@@ -1,32 +1,32 @@
 /* Cover gradients and foreground colors. Shared by both languages. */
-[data-project="medical"] { --from: #173584; --to: #355ad6; --fg: #ffffff; }
-[data-project="hyper"] { --from: #87e6d5; --to: #c7f7b6; --fg: #063d3b; }
-[data-project="care"] { --from: #ffa596; --to: #ffd19e; --fg: #622139; }
-[data-project="research"] { --from: #5532a0; --to: #8c56cf; --fg: #ffffff; }
-[data-project="qplus"] { --from: #ffd956; --to: #ffe999; --fg: #48310a; }
-[data-project="rihp"] { --from: #075269; --to: #0a7c83; --fg: #ffffff; }
-[data-project="child"] { --from: #ffd0ac; --to: #fca7b9; --fg: #632341; }
-[data-project="younghee"] { --from: #652c6a; --to: #bc3669; --fg: #ffffff; }
+[data-project="medical"] { --from: #eef3ff; --to: #bfd6ff; --fg: #123faf; }
+[data-project="hyper"] { --from: #e8fbfa; --to: #9fe9db; --fg: #064140; }
+[data-project="care"] { --from: #032b3c; --to: #076979; --fg: #ffffff; }
+[data-project="research"] { --from: #20154c; --to: #583497; --fg: #ffffff; }
+[data-project="qplus"] { --from: #080f1b; --to: #163e76; --fg: #ffffff; }
+[data-project="rihp"] { --from: #16332f; --to: #316756; --fg: #e3fff2; }
+[data-project="child"] { --from: #f7ffdc; --to: #9de5c8; --fg: #103d49; }
+[data-project="younghee"] { --from: #d8ecff; --to: #a1cfff; --fg: #074383; }
 [data-project="dia"] { --from: #b0d6ff; --to: #85e7ee; --fg: #103865; }
-[data-project="malaria"] { --from: #fcda75; --to: #aae27b; --fg: #264421; }
-[data-project="estro"] { --from: #064b52; --to: #00816c; --fg: #ffffff; }
+[data-project="malaria"] { --from: #fff1ca; --to: #ffae8e; --fg: #143740; }
+[data-project="estro"] { --from: #14141e; --to: #52304e; --fg: #fff0fa; }
 [data-project="andro"] { --from: #96bbff; --to: #c4c7ff; --fg: #1a285d; }
-[data-project="neuro"] { --from: #2d235e; --to: #4453aa; --fg: #ffffff; }
-[data-project="clean"] { --from: #02716a; --to: #064b54; --fg: #ffffff; }
+[data-project="neuro"] { --from: #f1f4de; --to: #c5dfa5; --fg: #244737; }
+[data-project="clean"] { --from: #263454; --to: #3753c7; --fg: #ffffff; }
 [data-project="emr"] { --from: #a9c7ff; --to: #96ebed; --fg: #102e58; }
 [data-project="voice"] { --from: #e6bbff; --to: #ffa4dc; --fg: #54215a; }
-[data-project="bible"] { --from: #3b2576; --to: #7252ae; --fg: #ffffff; }
-[data-project="study"] { --from: #91deea; --to: #bceefc; --fg: #033d5e; }
-[data-project="mes"] { --from: #ffd172; --to: #ffeeae; --fg: #502a06; }
-[data-project="cnc"] { --from: #55254f; --to: #903881; --fg: #ffffff; }
-[data-project="mhm"] { --from: #f9ac91; --to: #ffdac0; --fg: #641b20; }
-[data-project="cloud"] { --from: #144674; --to: #126caf; --fg: #ffffff; }
+[data-project="bible"] { --from: #29221a; --to: #624829; --fg: #ffe3a8; }
+[data-project="study"] { --from: #ffd089; --to: #ffa648; --fg: #502504; }
+[data-project="mes"] { --from: #112044; --to: #315d95; --fg: #ffffff; }
+[data-project="cnc"] { --from: #322044; --to: #825390; --fg: #ffffff; }
+[data-project="mhm"] { --from: #c8def7; --to: #fde2b6; --fg: #132d50; }
+[data-project="cloud"] { --from: #071839; --to: #006cca; --fg: #ffffff; }
 [data-project="choonsik"] { --from: #ffe495; --to: #ffbb62; --fg: #522a0b; }
 [data-project="pkm"] { --from: #d4c5ff; --to: #c1adff; --fg: #301f64; }
 [data-project="playlist"] { --from: #a72e47; --to: #ca344b; --fg: #ffffff; }
-[data-project="game"] { --from: #ccfa76; --to: #7edeb4; --fg: #123d34; }
-[data-project="photo"] { --from: #273047; --to: #47536a; --fg: #ffffff; }
-[data-project="aqua"] { --from: #65d8f5; --to: #98f2d1; --fg: #053e54; }
+[data-project="game"] { --from: #fff4ca; --to: #b8e4b5; --fg: #143e34; }
+[data-project="photo"] { --from: #241956; --to: #6652b1; --fg: #ffffff; }
+[data-project="aqua"] { --from: #042330; --to: #075866; --fg: #cffff3; }
 
 .project-filters { display: flex; flex-wrap: wrap; gap: .45rem; }
 .archive-tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block: .65rem .2rem; }
@@ -64,11 +64,40 @@
   opacity: .2;
 }
 .project-cover::after { right: -1%; width: 42%; background: currentColor; opacity: .08; }
+/* Let each miniature carry the visual identity of its service. */
+:is([data-project="medical"], [data-project="malaria"], [data-project="clean"], [data-project="estro"], [data-project="game"], [data-project="aqua"]) .project-cover::before {
+  inset: 0;
+  width: 100%;
+  transform: none;
+  border: none;
+  border-radius: 0;
+  background: radial-gradient(currentColor .32cqw, transparent .36cqw) 0 0 / 4cqw 4cqw;
+  mask-image: linear-gradient(90deg,transparent 34%,black);
+}
+:is([data-project="hyper"], [data-project="child"], [data-project="game"], [data-project="aqua"]) .project-cover::after,
+:is([data-project="photo"], [data-project="child"]) .project-cover::before { display: none; }
+[data-project="photo"] .project-cover {
+  background: radial-gradient(ellipse at 93% 87%, #ffe7ca, #e3a1d4 15%, transparent 34%), linear-gradient(135deg,var(--from),var(--to));
+}
+[data-project="photo"] .project-art { position: absolute; right: 0; bottom: 0; width: 34%; }
+[data-project="photo"] .project-cover::after {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  background: #181329;
+  opacity: 1;
+  clip-path: polygon(0 85%, 66% calc(100% - 9.3cqw), 100% 94%, 100% 100%, 0 100%);
+}
+:is([data-project="bible"], [data-project="rihp"]) .project-cover h3 { font-family: Georgia, serif; }
 .project-topic { display: block; font-size: clamp(.65rem,3.45cqw,.89rem); letter-spacing: .14em; font-weight: 720; text-transform: uppercase; margin-bottom: 1.25cqw; }
 .project-card h3 { line-height: 1.16; letter-spacing: -.045em; font-size: 7.65cqw; font-weight: 800; overflow-wrap: anywhere; word-break: keep-all; text-wrap: balance; }
 .project-card h3 span { font-size: .72em; letter-spacing: -.025em; }
 .project-card:has(.book-art) h3 { font-size: 5.8cqw; line-height: 1.25; }
 .project-art { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.project-cover svg.project-art { filter: drop-shadow(0 1cqw 1.2cqw #09152b24); }
 .book-art { height: 33cqw; width: auto; justify-self: center; transform: rotate(7deg); box-shadow: 0 1.5cqw 3cqw #20132d4a; border-radius: 2px; }
 .cat-art { justify-self: center; width: 33cqw; max-width: none; height: auto; margin-block: -4cqw; }
 .project-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1rem 1.15rem 1.15rem; }
