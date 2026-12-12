@@ -1,0 +1,108 @@
+"""Run with Python 3.10+ at the repository root. No credentials needed."""
+import argparse
+import concurrent.futures
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, urljoin
+
+ROOT = Path("site")
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids, self.links, self.nav = set(), set(), []
+        self.in_nav = False
+        self.feed(path.read_text())
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            assert a["id"] not in self.ids, a["id"]
+            self.ids.add(a["id"])
+        if tag == "nav":
+            self.in_nav = True
+        if tag == "a" and self.in_nav:
+            self.nav.append(a["href"])
+        if tag == "img":
+            assert "alt" in a
+        for name in ["href", "src"]:
+            if name in a:
+                self.links.add(a[name])
+        if a.get("property") == "og:image":
+            self.links.add(a["content"])
+
+    def handle_endtag(self, tag):
+        if tag == "nav":
+            self.in_nav = False
+
+
+def validate():
+    pages = {"/" + f.relative_to(ROOT).as_posix().removesuffix("index.html"): Page(f)
+             for f in ROOT.rglob("index.html")}
+    sitemap = {urlsplit(n.text).path for n in ET.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")}
+    assert set(pages) == sitemap
+    assert len(pages["/"].nav) == 6
+    pages["/404.html"] = Page(ROOT / "404.html")
+    icons = {s.attrib["id"] for s in ET.parse(ROOT / "icons.svg").iterfind(".//{*}symbol")}
+    remote = set()
+    for route, page in pages.items():
+        if route != "/404.html":
+            expected = pages["/"].nav.copy()
+            if route == "/en/":
+                expected[0] = route
+            assert page.nav == expected, route
+        for link in page.links:
+            url = urlsplit(urljoin("https://jisong.dev" + route, link))
+            if url.scheme == "mailto":
+                continue
+            if url.hostname != "jisong.dev":
+                assert url.scheme == "https", link
+                remote.add(url._replace(fragment="").geturl())
+            elif url.path in pages:
+                assert not url.fragment or url.fragment in pages[url.path].ids, link
+            else:
+                assert (ROOT / url.path.lstrip("/")).is_file(), link
+                if url.path == "/icons.svg":
+                    assert url.fragment in icons, link
+    archive = (ROOT / "projects/index.html").read_text()
+    count = archive.count("<li><strong>")
+    assert f">{count}개 프로젝트</p>" in archive
+    assert archive.count(f"프로젝트 {count}개") == 2
+    assert len(set(re.findall('data-project-group="(.*?)"', archive))) == 6
+    print(f"{len(sitemap)} pages, {count} projects, {len(remote)} external URLs")
+    return sorted(remote)
+
+
+def probe(url):
+    result = subprocess.run(["curl", "-LsS", "--proto", "=https", "--max-redirs", "5",
+                             "--max-time", "18", "--retry", "1", "--output", "/dev/null",
+                             "--write-out", "%{http_code} %{url_effective}", url],
+                            capture_output=True, text=True)
+    code, _, dest = result.stdout.partition(" ")
+    if urlsplit(url).hostname.endswith(".linkedin.com") and not code.startswith("2"):
+        return f"LinkedIn 수동 확인 {code} {url}"
+    if "streamlit.app" in url or "login" in dest or "auth" in dest:
+        return f"휴면·로그인 여부 확인 {code} {url}"
+    if result.returncode or code in {"401", "403", "429", "999"}:
+        return f"확인 필요 {code} {url}"
+    if code in {"404", "410"}:
+        return f"끊김 {code} {url}"
+    if not code.startswith("2"):
+        return f"확인 필요 {code} {url}"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--external", action="store_true")
+    urls = validate()
+    if parser.parse_args().external:
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:
+            findings = list(filter(None, pool.map(probe, urls)))
+        for line in findings:
+            print(line)
+        sys.exit(any(line.startswith("끊김") for line in findings))

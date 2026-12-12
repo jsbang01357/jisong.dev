@@ -1,0 +1,20 @@
+name: Check public portfolio links
+on:
+  schedule:
+    - cron: '23 0 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: cloudflare-site
+          persist-credentials: false
+      - run: python3 scripts/check.py --external | tee report.txt
+        shell: bash
+      - if: always()
+        run: cat report.txt >> "$GITHUB_STEP_SUMMARY"

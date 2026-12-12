@@ -1,0 +1,41 @@
+name: Deploy jisong.dev
+on:
+  push:
+    branches: [cloudflare-site]
+    paths: ["site/**", "wrangler.jsonc", "scripts/check.py", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jisong-dev-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/cloudflare-site' && github.repository == 'jsbang01357/jisong.dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: jisong-dev-production
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          python3 scripts/check.py
+          node --check site/site.js
+          git rev-parse HEAD > site/revision.txt
+      - uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.170.0'
+          command: deploy
+      - name: Verify both hostnames
+        run: |
+          for host in jisong.dev www.jisong.dev; do
+            for i in {1..10}; do
+              if [ "$(curl -fsS --max-time 10 "https://$host/revision.txt?sha=$GITHUB_SHA")" = "$GITHUB_SHA" ]; then break; fi
+              sleep 5
+            done
+            curl -fsS "https://$host/revision.txt?sha=$GITHUB_SHA" | cmp - site/revision.txt
+            curl -fsS "https://$host/projects/" | grep 'data-project-count'
+          done
