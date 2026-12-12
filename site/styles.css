@@ -397,7 +397,19 @@ p { word-break:keep-all; overflow-wrap:anywhere; }
 .resume header h2 { font-size:2rem; }
 .resume section { margin:1.3rem 0; }
 .resume section h2 { font-size:1.2rem; color:var(--blue-dark); }
-.entry { display:grid; grid-template-columns:27% 1fr; gap:.5rem; margin-top:.6rem; }
+.resume h3 { font-size:1em; }
+.resume h2 + *, .resume p + p, .institution + .institution { margin-top:.55rem; }
+.resume ul { padding-left:1.25em; margin:.4rem 0 0; }
+.resume li { word-break:keep-all; overflow-wrap:anywhere; }
+.resume li + li { margin-top:.4rem; }
+.cv-contact a { display:inline-block; }
+.institution { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:0 .75rem; }
+.institution span { color:var(--muted); text-align:right; }
+@media screen and (max-width:620px) {
+  .institution { display:block; }
+  .institution span { font-size:.9em; }
+}
+.entry { display:grid; grid-template-columns:19% 1fr; gap:.5rem; margin-top:.6rem; }
 .entry a { color:var(--ink); }
 .project-card:target { outline:3px solid var(--blue); outline-offset:3px; }
 dialog { width:min(94vw,38rem); padding:1rem; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:16px; }
@@ -451,14 +463,19 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
   .numbers a { text-align:center; flex-direction:column; gap:.35rem; font-size:.8rem; }
   .entry { grid-template-columns:1fr; gap:.1rem; }
 }
-@page { size:A4; margin:17mm; }
+@page { size:A4; margin:14mm 16mm; }
 @media print {
-  body[data-area=cv] { --ink:#19243a; --blue-dark:#173fb9; --surface:white; --line:#ccd6ea; background:white; color:var(--ink); font-size:11.5pt; line-height:1.65; }
+  body[data-area=cv] { --ink:#19243a; --blue-dark:#173fb9; --surface:white; --line:#ccd6ea; background:white; color:var(--ink); font-size:10.5pt; line-height:1.32; --muted:#374968; }
   .sidebar,.topbar,.skip,.signoff,.cv-actions,.journal>.landing-heading,dialog { display:none!important; }
   .site-layout { display:block; }
   .content,.resume { padding:0; box-shadow:none; border:0; animation:none; }
   .resume h2 { break-after:avoid; }
-  .entry { break-inside:avoid; grid-template-columns:27% 1fr; }
-  .resume section { margin:1.25rem 0; padding-top:1rem; }
+  .entry, .institution { break-inside:avoid; }
+  .resume header h2 { font-size:20pt; }
+  .resume section h2 { font-size:11pt; text-transform:uppercase; letter-spacing:.04em; }
+  .resume h2 + *, .resume p + p, .resume li + li, .resume ul, .entry { margin-top:3pt; }
+  .resume header p { font-size:9.5pt; }
+  .resume .entry { grid-template-columns:15% 1fr; }
+  .resume section { margin:8pt 0 0; padding-top:5pt; }
   .resume a { text-decoration:none; }
 }
