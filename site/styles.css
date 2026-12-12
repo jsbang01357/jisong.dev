@@ -102,6 +102,15 @@ img { display: block; max-width: 100%; }
 .activity-grid, .about-details { display: grid; gap: .9rem; }
 .activity-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .about-details { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+#sites { scroll-margin-top: 1.5rem; }
+#sites .activity-grid { align-items: start; }
+.site-group { padding: .9rem 1.05rem .35rem; }
+.site-group h3 { color: var(--muted); font-size: .9rem; margin: 0 0 .35rem; }
+.site-group ul { list-style: none; padding: 0; margin: 0; }
+.site-group li { border-top: 1px solid var(--line); }
+.site-group a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 46px; font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+.site-group a:hover, .site-group a:focus-visible { text-decoration: underline; }
+.site-group span { color: var(--blue); }
 .activity { display: flex; flex-direction: column; align-items: flex-start; padding: .95rem 1.05rem; border-top: 3px solid #a6bdf6; }
 .activity h3, .education h3 { font-size: 1.05rem; line-height: 1.5; letter-spacing: -.025em; }
 .activity p { margin: .35rem 0 .8rem; }
