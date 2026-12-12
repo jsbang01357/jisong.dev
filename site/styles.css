@@ -174,7 +174,7 @@ img { display: block; max-width: 100%; }
   .site-layout { display: block; }
   .sidebar { z-index: 3; height: auto; gap: .55rem; padding: .62rem var(--gutter) .55rem; border: 0; border-bottom: 1px solid var(--line); }
   .brand { margin: 0; gap: .55rem; }
-  .brand-mark { width: 50px; height: 50px; margin: -4px; }
+  .brand-mark { width: 44px; height: 44px; margin: 0; }
   .wordmark-note, .sidebar-contact, .topbar { display: none; }
   .site-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .site-nav a { justify-content: center; flex-direction: column; gap: .18rem; min-height: 48px; padding: .25rem 0; text-align: center; font-size: clamp(.72rem, 3vw, .875rem); word-break: keep-all; }
@@ -347,7 +347,6 @@ html[lang=en] .profile-summary { max-width: 64ch; }
 [data-theme=dark] :focus-visible { outline-color: #82c6ff; }
 .skip, .sidebar-contact { background: var(--background); }
 .site-nav a { color: var(--muted); }
-.site-nav a[aria-current] { box-shadow: inset 3px 0 var(--blue-dark); }
 .sidebar { gap: 1rem; }
 .sidebar-contact { display:flex; flex-wrap:wrap; gap:.6rem; }
 .sidebar-contact a { display:flex; align-items:center; gap:.3rem; text-decoration:none; font-size:.81rem; }
@@ -421,8 +420,16 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
   .sidebar { grid-template-columns:1fr auto auto auto; gap:.45rem; padding:.6rem .8rem; overflow:visible; }
   .sidebar-contact,.utilities span,.menu span { display:none; }
   .utilities { grid-column:2; grid-row:1; gap:.25rem; }
+  .utilities > *, .menu, .locales.mobile { height:44px; min-height:44px; }
   .utilities > *, .menu { padding:.3rem; flex:none; }
-  .utilities button, .menu { width:40px; justify-content:center; }
+  .utilities { position:relative; }
+  .utilities select { appearance:none; -webkit-appearance:none; padding-inline:.5rem 1.3rem; }
+  .utilities:has(select:not([hidden]))::after {
+    content:""; position:absolute; right:.55rem; width:6px; height:6px;
+    border:solid currentColor; border-width:0 1.5px 1.5px 0;
+    transform:translateY(-1px) rotate(45deg); pointer-events:none;
+  }
+  .utilities button, .menu { width:44px; justify-content:center; }
   .menu { display:flex; }
   .site-nav { grid-template-columns:repeat(3,minmax(0,1fr)); max-height:65dvh; overflow:auto; }
   .menu[aria-expanded=false]:not([hidden]) + .site-nav { display:none; }
@@ -436,9 +443,9 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
   .profile-actions a { justify-content:center; font-size:.86rem; padding-inline:.35rem; text-align:center; }
   .wordmark { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
-  .brand-mark { width:42px; height:42px; }
-  .sidebar { padding:.6rem; gap:.23rem; }
-  .locales.mobile a { padding:.2rem; min-width:37px; }
+  .brand-mark { margin-inline:-3px; }
+  .sidebar { padding:.6rem .5rem; gap:.23rem; }
+  .locales.mobile a { padding:.2rem .12rem; min-width:34px; white-space:nowrap; }
   .utilities select { width:4.7rem; font-size:.8rem; }
   .numbers { gap:.35rem; }
   .numbers a { text-align:center; flex-direction:column; gap:.35rem; font-size:.8rem; }
