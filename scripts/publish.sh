@@ -2,6 +2,7 @@
 # Run from the repo root. Keep analytics outside the public assets.
 set -eu
 python3 scripts/check.py --external
+python3 scripts/search_check.py
 node --check site/site.js
 node --check site/theme.js
 "${WRANGLER:-wrangler}" deploy

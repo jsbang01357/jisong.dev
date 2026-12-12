@@ -86,7 +86,7 @@ def validate():
     for key in cards:
         assert f'[data-project="{key}"]' in styles, key
     assert f">{count}개 프로젝트</p>" in archive
-    assert archive.count(f"프로젝트 {count}개") == 2
+    assert all(f"프로젝트 {count}개" in re.search(key + '" content="([^"]+)"', archive)[1] for key in ("description", "og:description"))
     assert len(set(re.findall('data-project-group="(.*?)"', archive))) == 6
     english = (ROOT / "en/projects/index.html").read_text()
     japanese = (ROOT / "ja/projects/index.html").read_text()

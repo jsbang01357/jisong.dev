@@ -31,6 +31,7 @@ async function render(browser, lang) {
       return {rows,title,area:document.body.dataset.area,image:new URL(document.querySelector('[property="og:image"]').content).pathname};
     });
     index.push(...data.rows);
+    if (process.env.SEARCH_ONLY === "1") continue;
     if (process.env.RENDER_LANGUAGE && lang !== process.env.RENDER_LANGUAGE && data.area !== 'card') continue;
     if (data.area === 'cv') {
       await page.pdf({path:'site/cv/jisong-bang-'+lang+'.pdf', preferCSSPageSize:true, tagged:true});
