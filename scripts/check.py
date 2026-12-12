@@ -74,12 +74,26 @@ def validate():
                 if url.path == "/icons.svg":
                     assert url.fragment in icons, link
     archive = (ROOT / "projects/index.html").read_text()
-    count = archive.count("<li><strong>")
+
+    def card_ids(document):
+        return re.findall(r'<li class="project-card panel" data-project="([^"]+)">', document)
+
+    cards = card_ids(archive)
+    count = len(cards)
+    assert count and len(set(cards)) == count
+    styles = (ROOT / "projects/gallery.css").read_text()
+    symbols = {n.attrib["id"] for n in ET.parse(ROOT / "media/projects.svg").iterfind(".//{*}symbol")}
+    for key in cards:
+        assert f'[data-project="{key}"]' in styles, key
     assert f">{count}개 프로젝트</p>" in archive
     assert archive.count(f"프로젝트 {count}개") == 2
     assert len(set(re.findall('data-project-group="(.*?)"', archive))) == 6
     english = (ROOT / "en/projects/index.html").read_text()
-    assert english.count("<li><strong>") == count
+    assert card_ids(english) == cards
+    for document in (archive, english):
+        refs = re.findall(r'/media/projects\.svg#([\w-]+)', document)
+        assert set(refs) == symbols
+        assert len(refs) + document.count('class="book-art"') + document.count('class="cat-art"') == count
     assert f">{count} projects</p>" in english
     for path in ["/sns/", "/en/sns/"]:
         posts = {link for link in pages[path].links if link.startswith("https://brunch.co.kr/@jsbang/")}

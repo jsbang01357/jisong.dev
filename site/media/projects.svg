@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="medical" viewBox="0 0 120 120">
+    <rect x="25" y="14" width="72" height="92" rx="11" fill="currentColor" fill-opacity=".16"/>
+    <path d="M50 26h15v11h11v14H65v11H50V51H39V37h11z" fill="currentColor" stroke="none"/>
+    <path d="M13 81h28l6-9 8 19 10-25 7 15h36"/>
+  </symbol>
+  <symbol id="hyper" viewBox="0 0 120 120">
+    <path d="m9 78 51 26 51-26M9 59l51 26 51-26"/>
+    <path d="m9 40 51-26 51 26-51 26Z" fill="currentColor" fill-opacity=".2"/>
+    <path d="M44 39h32M60 31v17" stroke-width="5"/>
+  </symbol>
+  <symbol id="care" viewBox="0 0 120 120">
+    <path d="M43 21H30q-8 0-8 8v68q0 8 8 8h51q8 0 8-8V29q0-8-8-8H67M37 49h35M37 63h20M37 77h12"/>
+    <rect x="43" y="13" width="24" height="17" rx="5" fill="currentColor"/>
+    <circle cx="84" cy="82" r="23" fill="var(--from)" stroke="currentColor"/>
+    <path d="m73 82 7 7 15-16" stroke-width="5"/>
+  </symbol>
+  <symbol id="research" viewBox="0 0 120 120">
+    <g transform="rotate(-30 60 60)"><ellipse cx="60" cy="60" rx="53" ry="20"/>
+    <ellipse cx="60" cy="60" rx="53" ry="20" transform="rotate(60 60 60)"/>
+    <ellipse cx="60" cy="60" rx="53" ry="20" transform="rotate(120 60 60)"/></g>
+    <g fill="currentColor"><circle cx="60" cy="60" r="8"/><circle cx="36" cy="20" r="4"/><circle cx="103" cy="35" r="4"/></g>
+  </symbol>
+  <symbol id="qplus" viewBox="0 0 120 120">
+    <rect x="15" y="22" width="90" height="81" rx="11" fill="currentColor" fill-opacity=".1"/>
+    <path d="M15 42h90M37 13v18M83 13v18M32 59h8m12 0h8m-28 20h8m12 0h8"/>
+    <path d="M83 62v25M71 75h24" stroke-width="7"/>
+  </symbol>
+  <symbol id="rihp" viewBox="0 0 120 120">
+    <path d="M20 96V17h63v24M32 32h30M32 46h16M11 102h49M31 84V69M42 84V57"/>
+    <circle cx="74" cy="65" r="25" fill="currentColor" fill-opacity=".18"/>
+    <path d="m92 84 17 18" stroke-width="8"/><path d="M65 70V60M75 70V54M85 70v-8"/>
+  </symbol>
+  <symbol id="child" viewBox="0 0 120 120">
+    <path d="M60 100V55M60 74Q19 78 16 35q39-3 44 39ZM60 57q0-42 44-42-1 40-44 42Z" fill="currentColor" fill-opacity=".2"/>
+    <path d="M27 103q33-16 66 0M18 14v12M12 20h12M95 62v18M86 71h18"/>
+  </symbol>
+  <symbol id="younghee" viewBox="0 0 120 120">
+    <path d="M34 17h52q22 0 22 22v23q0 23-22 23H55l-24 19 2-19Q12 85 12 62V39q0-22 22-22Z" fill="currentColor" fill-opacity=".15"/>
+    <path d="M34 48v8m12-17v26m14-37v47m14-34v20m12-13v8" stroke-width="6"/>
+  </symbol>
+  <symbol id="dia" viewBox="0 0 120 120">
+    <path d="M60 11C43 35 24 57 24 74a36 36 0 0 0 72 0C96 57 77 35 60 11Z" fill="currentColor" fill-opacity=".16"/>
+    <path d="m35 78 13-15 13 9 21-23M38 86q6 10 17 11"/>
+    <circle cx="61" cy="72" r="4" fill="currentColor"/>
+  </symbol>
+  <symbol id="malaria" viewBox="0 0 120 120">
+    <g transform="rotate(28 60 60)">
+      <rect x="43" y="12" width="27" height="50" rx="4" fill="currentColor" fill-opacity=".25"/>
+      <path d="M49 12V5h15v7M49 62v10h15V62M76 34Q105 53 85 85"/>
+    </g>
+    <path d="M37 100q0-24 25-24t25 24M20 104h84M18 71h33"/>
+    <circle cx="72" cy="82" r="8" fill="currentColor"/>
+  </symbol>
+  <symbol id="estro" viewBox="0 0 120 120">
+    <path d="M12 18v83h98M14 84C32-7 44 20 58 53S88 84 110 88"/>
+    <path d="M14 89C56 1 72 30 110 74M14 94Q80 34 110 56" opacity=".5"/>
+    <circle cx="58" cy="53" r="5" fill="currentColor"/>
+  </symbol>
+  <symbol id="andro" viewBox="0 0 120 120">
+    <path d="M11 68 26 42h30l15 26-15 26H26ZM56 42l15-26h30l15 26-15 26H71M23 68l10-17M32 85h18M77 25h18M70 68l13 23"/>
+    <circle cx="88" cy="98" r="7" fill="currentColor"/>
+  </symbol>
+  <symbol id="neuro" viewBox="0 0 120 120">
+    <path d="M54 14a46 46 0 1 0 52 55A40 40 0 0 1 54 14Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="m84 10 4 15 14 5-14 4-4 15-5-15-14-4 14-5z" fill="currentColor"/>
+    <path d="M28 66h8l6-14 8 31 7-19 5 8h12"/>
+  </symbol>
+  <symbol id="clean" viewBox="0 0 120 120">
+    <path d="M39 12H15v24m0 48v24h24m42 0h24V84m0-48V12H81M33 34h54M33 47h36M33 76h54M33 89h32"/>
+    <path d="M8 61h104" stroke-width="6"/>
+  </symbol>
+  <symbol id="emr" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="27" rx="40" ry="15" fill="currentColor" fill-opacity=".22"/>
+    <path d="M20 27v64c0 21 80 21 80 0V27M20 48c0 21 80 21 80 0M20 69c0 21 80 21 80 0"/>
+    <path d="M34 49h1M34 70h1M34 91h1" stroke-width="6"/>
+  </symbol>
+  <symbol id="voice" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="45" stroke-dasharray="2 7"/>
+    <path d="M9 57v6m12-13v20m13-31v42m13-52v62m13-47v32m13-40v48m13-33v18m13-24v30m12-20v10" stroke-width="6"/>
+  </symbol>
+  <symbol id="bible" viewBox="0 0 120 120">
+    <path d="M60 35Q36 20 12 28v68q24-8 48 6 24-14 48-6V28Q84 20 60 35v67" fill="currentColor" fill-opacity=".13"/>
+    <path d="M36 44v29M25 54h22M74 55l22-4M74 68l22-4M74 81l22-4"/>
+  </symbol>
+  <symbol id="study" viewBox="0 0 120 120">
+    <path d="M7 42 60 14l53 28-53 27Z" fill="currentColor" fill-opacity=".2"/>
+    <path d="M26 53v27q34 28 68 0V53M108 45v40M103 92h10l-5-7Z"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 120 120">
+    <path d="M37 87H26C0 87 0 44 29 43 37 5 91 9 91 47 120 49 118 87 94 87H83" fill="currentColor" fill-opacity=".18"/>
+    <path d="M60 104V52M42 71l18-19 18 19" stroke-width="6"/>
+  </symbol>
+  <symbol id="pkm" viewBox="0 0 120 120">
+    <path d="m19 40 44-28 37 24 6 45-53 26-38-28ZM19 40l43 20 1-48m37 24L62 60l44 21M53 107l9-47-47 19" fill="currentColor" fill-opacity=".11"/>
+    <circle cx="62" cy="60" r="7" fill="currentColor"/>
+  </symbol>
+  <symbol id="playlist" viewBox="0 0 120 120">
+    <path d="M32 15h56M21 26h78"/>
+    <rect x="9" y="38" width="102" height="62" rx="12" fill="currentColor" fill-opacity=".14"/>
+    <path d="m48 54 28 15-28 15Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="game" viewBox="0 0 120 120">
+    <path d="M30 31h60q11 0 14 15l8 40q2 16-14 10L78 78H42L22 96Q6 102 8 86l8-40q3-15 14-15Z" fill="currentColor" fill-opacity=".15"/>
+    <path d="M34 44v22M23 55h22M60 31v-9h14v-9" stroke-width="5"/>
+    <circle cx="78" cy="60" r="4" fill="currentColor"/><circle cx="91" cy="48" r="4" fill="currentColor"/>
+  </symbol>
+  <symbol id="photo" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="48"/><path d="M20 34h55l25 44M103 40 75 87H20M58 108 30 60l27-48M61 12l28 48-27 48M100 86H45L20 42M17 80l28-47"/>
+  </symbol>
+  <symbol id="aqua" viewBox="0 0 120 120">
+    <path d="M7 55Q40 9 85 55l24-21v42L85 55Q40 101 7 55Z" fill="currentColor" fill-opacity=".18"/>
+    <circle cx="30" cy="51" r="3" fill="currentColor"/><path d="M44 34q-15 21 0 42M16 93q11-8 22 0t22 0 22 0 22 0"/>
+    <circle cx="79" cy="22" r="6"/>
+  </symbol>
+</svg>

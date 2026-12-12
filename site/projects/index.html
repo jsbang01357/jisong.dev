@@ -7,8 +7,10 @@
   <meta name="theme-color" content="#f5f7fb">
   <title>프로젝트 전체 | 방지송</title>
   <link rel="canonical" href="https://jisong.dev/projects/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/choonsik.png" type="image/png">
+  <link rel="apple-touch-icon" href="/choonsik.png">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/projects/gallery.css">
   <meta property="og:title" content="프로젝트 전체 | 방지송">
   <meta property="og:description" content="방지송의 의료 AI, 의료 데이터, 책과 공개 지식, 개인 도구와 웹 프로젝트 28개를 분야별로 볼 수 있습니다.">
   <meta property="og:site_name" content="jisong.dev">
@@ -30,7 +32,7 @@
   <div class="site-layout">
     <aside class="sidebar">
       <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">JB</span>
+        <img class="brand-mark" src="/choonsik.png" width="56" height="56" alt="">
         <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">방지송 포트폴리오</span></span>
       </a>
       <div class="locales mobile" role="group" aria-label="언어 선택"><a href="/projects/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/projects/" lang="en" hreflang="en" aria-label="EN · English" data-switch>EN</a></div>
@@ -61,68 +63,346 @@
             <button class="filter-button" type="button" value="4" aria-pressed="false">개인 도구</button>
             <button class="filter-button" type="button" value="5" aria-pressed="false">게임·사진·웹</button>
         </div>
-        <label class="only-code" hidden><input type="checkbox" id="github"> GitHub 공개만 보기</label>
-        <p class="archive-status" data-project-count role="status">28개 프로젝트</p>
+        <div class="archive-tools">
+          <label class="only-code" hidden><input type="checkbox" id="github"> GitHub 공개만 보기</label>
+          <p class="archive-status" data-project-count role="status">28개 프로젝트</p>
+        </div>
         <p id="empty" hidden>이 분야에는 공개 저장소가 없습니다. GitHub 필터를 해제해 보세요.</p>
-        <div class="archive panel">
+        <div class="archive">
           <p class="archive-help">2026년 12월 12일 목록 확인 · 연도는 확인된 제작 또는 공개 이력 기준입니다. Streamlit 앱은 휴면 상태일 수 있습니다.</p>
           <div class="archive-grid">
             <div data-project-group="0">
               <h2>MedicalFrame · 병원과 연구</h2>
               <ul>
-                <li><strong>MedicalFrame</strong><small class="stamp">사이트 공개</small><span>병원에서 반복되는 기록과 확인 절차를 줄이려 시작한 회사</span><div class="small-links project-links"><a href="/work/medicalframe/" aria-label="MedicalFrame 작업 사례">작업 사례</a><a href="https://medicalframe.ai/" aria-label="MedicalFrame 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
-                <li><strong>HyperFrame</strong><small class="stamp">사이트 공개</small><span>HyperEMR, HyperSOAP 등 의료 AI 도구를 연결하는 작업 공간</span><div class="small-links project-links"><a href="https://hyperframe.medicalframe.ai/" aria-label="HyperFrame 공개 데모">공개 데모<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a href="https://medicalframe.ai/hyperframe/" aria-label="HyperFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
-                <li><strong>CareFrame · 병원 업무</strong><small class="stamp">사이트 공개</small><span>외래 전에 차트를 살피는 CleanBrief와 수술 준비 상태를 확인하는 CleanOps</span><div class="small-links project-links"><a href="https://medicalframe.ai/careframe/" aria-label="CareFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
-                <li><strong>ResearchFrame</strong><small class="stamp">사이트 공개</small><span>연구 대상 집단을 정하고, 자료를 분석하고, 관련 근거를 찾는 도구</span><div class="small-links project-links"><a href="https://medicalframe.ai/researchframe/" aria-label="ResearchFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
-                <li><strong>Qplus Surgery</strong><small class="stamp">공개 코드 · 2026 저장소 개설</small><span>수술 일정과 준비 상태를 관리하는 대시보드의 로컬 저장 방식과 권한 처리를 개발했습니다.</span><div class="small-links project-links"><a href="https://lgbtq.jisong.dev/" aria-label="Qplus Surgery 열기">열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/JisongFoundation/lgbtqplus_surgery" aria-label="Qplus Surgery GitHub"><svg class="icon " aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
-                <li><strong>RIHP Policy Finder</strong><small class="stamp">공개 코드 · 2026 저장소 개설</small><span>의료정책연구원 발간물을 검색하고 원문 출처를 확인하는 도구</span><div class="small-links project-links"><a href="https://rihp.jisong.dev/" aria-label="RIHP Policy Finder 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/RIHP_RAG" aria-label="RIHP Policy Finder GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
+                <li class="project-card panel" data-project="medical">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Clinical AI</span><h3>MedicalFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#medical"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">사이트 공개</small>
+                    <p>병원에서 반복되는 기록과 확인 절차를 줄이려 시작한 회사</p>
+                    <div class="small-links project-links"><a href="/work/medicalframe/" aria-label="MedicalFrame 작업 사례">작업 사례</a><a href="https://medicalframe.ai/" aria-label="MedicalFrame 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="hyper">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Workspace</span><h3>HyperFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#hyper"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">사이트 공개</small>
+                    <p>HyperEMR, HyperSOAP 등 의료 AI 도구를 연결하는 작업 공간</p>
+                    <div class="small-links project-links"><a href="https://hyperframe.medicalframe.ai/" aria-label="HyperFrame 공개 데모">공개 데모<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a href="https://medicalframe.ai/hyperframe/" aria-label="HyperFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="care">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Hospital</span><h3>CareFrame<br><span>병원 업무</span></h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#care"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">사이트 공개</small>
+                    <p>외래 전에 차트를 살피는 CleanBrief와 수술 준비 상태를 확인하는 CleanOps</p>
+                    <div class="small-links project-links"><a href="https://medicalframe.ai/careframe/" aria-label="CareFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="research">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Research</span><h3>ResearchFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#research"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">사이트 공개</small>
+                    <p>연구 대상 집단을 정하고, 자료를 분석하고, 관련 근거를 찾는 도구</p>
+                    <div class="small-links project-links"><a href="https://medicalframe.ai/researchframe/" aria-label="ResearchFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="qplus">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Scheduling</span><h3>Qplus Surgery</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#qplus"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">공개 코드 · 2026 저장소 개설</small>
+                    <p>수술 일정과 준비 상태를 관리하는 대시보드의 로컬 저장 방식과 권한 처리를 개발했습니다.</p>
+                    <div class="small-links project-links"><a href="https://lgbtq.jisong.dev/" aria-label="Qplus Surgery 열기">열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/JisongFoundation/lgbtqplus_surgery" aria-label="Qplus Surgery GitHub"><svg class="icon " aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="rihp">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Policy</span><h3>RIHP Policy Finder</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#rihp"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">공개 코드 · 2026 저장소 개설</small>
+                    <p>의료정책연구원 발간물을 검색하고 원문 출처를 확인하는 도구</p>
+                    <div class="small-links project-links"><a href="https://rihp.jisong.dev/" aria-label="RIHP Policy Finder 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/RIHP_RAG" aria-label="RIHP Policy Finder GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
               </ul>
             </div>
             <div data-project-group="1">
               <h2>건강과 생활 · 프로토타입</h2>
               <ul>
-                <li><strong>ChildFrame</strong><small class="stamp">시제품</small><span>보호자가 아이의 성장 기록과 발달 관찰을 모아 다음 진료를 준비하는 시안</span><div class="small-links project-links"><a href="https://childframe.pages.dev/" aria-label="ChildFrame 공개 데모">공개 데모<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
-                <li><strong>CareFrame · 영희 문진 데모</strong><small class="stamp">시제품 · 2026 저장소 개설</small><span>가상 증상을 입력하고 진료 전 기록을 검토하는 데모</span><div class="small-links project-links"><a href="https://careframe.jisong.dev/" aria-label="CareFrame · 영희 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/CareFrame" aria-label="CareFrame · 영희 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
-                <li><strong>DiaFrame</strong><small class="stamp">시제품</small><span>당뇨병 약제 의사결정 지원 프로토타입</span></li>
-                <li><strong>MalariaFrame</strong><small class="stamp">시제품 · 2026 저장소 개설</small><span>질병관리청 지침을 바탕으로 만든 말라리아 의사결정 지원 도구</span><div class="small-links project-links"><a href="https://malaria.jisong.dev/" aria-label="MalariaFrame 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/MalariaFrame" aria-label="MalariaFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
-                <li><strong>EstroFrame</strong><small class="stamp">시제품 · 2026 초록 채택</small><span>트랜스여성 호르몬 치료 연구용 도구</span><div class="small-links project-links"><a href="/research/estroframe/" aria-label="EstroFrame 연구 소개">연구 소개</a><a href="https://estroframe.jisong.dev/" aria-label="EstroFrame 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
-                <li><strong>AndroFrame</strong><small class="stamp">시제품 · 2026 저장소 개설</small><span>트랜스남성 호르몬 치료 연구용 도구</span><div class="small-links project-links"><a href="https://androframe.streamlit.app" aria-label="AndroFrame 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/JisongFoundation/AndroFrame" aria-label="AndroFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
-                <li><strong>NeuroFrame</strong><small class="stamp">시제품 · 2026 저장소 개설</small><span>교대근무 일정을 고려한 계획 도구</span><div class="small-links project-links"><a href="https://neuroframe.jisong.dev/" aria-label="NeuroFrame 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/NeuroFrame" aria-label="NeuroFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
+                <li class="project-card panel" data-project="child">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Growth</span><h3>ChildFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#child"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">시제품</small>
+                    <p>보호자가 아이의 성장 기록과 발달 관찰을 모아 다음 진료를 준비하는 시안</p>
+                    <div class="small-links project-links"><a href="https://childframe.pages.dev/" aria-label="ChildFrame 공개 데모">공개 데모<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="younghee">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Intake</span><h3>CareFrame<br><span>영희 문진 데모</span></h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#younghee"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">시제품 · 2026 저장소 개설</small>
+                    <p>가상 증상을 입력하고 진료 전 기록을 검토하는 데모</p>
+                    <div class="small-links project-links"><a href="https://careframe.jisong.dev/" aria-label="CareFrame · 영희 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/CareFrame" aria-label="CareFrame · 영희 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="dia">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Diabetes</span><h3>DiaFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#dia"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">시제품</small>
+                    <p>당뇨병 약제 의사결정 지원 프로토타입</p>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="malaria">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Public health</span><h3>MalariaFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#malaria"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">시제품 · 2026 저장소 개설</small>
+                    <p>질병관리청 지침을 바탕으로 만든 말라리아 의사결정 지원 도구</p>
+                    <div class="small-links project-links"><a href="https://malaria.jisong.dev/" aria-label="MalariaFrame 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/MalariaFrame" aria-label="MalariaFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="estro">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Modeling</span><h3>EstroFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#estro"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">시제품 · 2026 초록 채택</small>
+                    <p>트랜스여성 호르몬 치료 연구용 도구</p>
+                    <div class="small-links project-links"><a href="/research/estroframe/" aria-label="EstroFrame 연구 소개">연구 소개</a><a href="https://estroframe.jisong.dev/" aria-label="EstroFrame 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="andro">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Hormones</span><h3>AndroFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#andro"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">시제품 · 2026 저장소 개설</small>
+                    <p>트랜스남성 호르몬 치료 연구용 도구</p>
+                    <div class="small-links project-links"><a href="https://androframe.streamlit.app" aria-label="AndroFrame 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/JisongFoundation/AndroFrame" aria-label="AndroFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="neuro">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Focus</span><h3>NeuroFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#neuro"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">시제품 · 2026 저장소 개설</small>
+                    <p>교대근무 일정을 고려한 계획 도구</p>
+                    <div class="small-links project-links"><a href="https://neuroframe.jisong.dev/" aria-label="NeuroFrame 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/NeuroFrame" aria-label="NeuroFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
               </ul>
             </div>
             <div data-project-group="2">
               <h2>의료 데이터와 분석 도구</h2>
               <ul>
-                <li><strong>CleanText</strong><small class="stamp">사이트 공개</small><span>의무기록 텍스트 추출·구조화 도구</span><div class="small-links project-links"><a href="https://cleantext.jisong.dev/" aria-label="CleanText 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
-                <li><strong>CleanEMR</strong><small class="stamp">소개만 공개</small><span>SQLite를 이용한 의무기록 구조화 프로젝트</span></li>
-                <li><strong>VoiceGrape</strong><small class="stamp">공개 코드 · 2026 저장소 개설</small><span>이비인후과 음성 처리·분석 도구</span><div class="small-links project-links"><a href="https://voicegrape.streamlit.app" aria-label="VoiceGrape 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/VoiceGrape" aria-label="VoiceGrape GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
+                <li class="project-card panel" data-project="clean">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Extraction</span><h3>CleanText</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#clean"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">사이트 공개</small>
+                    <p>의무기록 텍스트 추출·구조화 도구</p>
+                    <div class="small-links project-links"><a href="https://cleantext.jisong.dev/" aria-label="CleanText 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="emr">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Database</span><h3>CleanEMR</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#emr"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">소개만 공개</small>
+                    <p>SQLite를 이용한 의무기록 구조화 프로젝트</p>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="voice">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Audio</span><h3>VoiceGrape</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#voice"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">공개 코드 · 2026 저장소 개설</small>
+                    <p>이비인후과 음성 처리·분석 도구</p>
+                    <div class="small-links project-links"><a href="https://voicegrape.streamlit.app" aria-label="VoiceGrape 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/VoiceGrape" aria-label="VoiceGrape GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
               </ul>
             </div>
             <div data-project-group="3">
               <h2>책과 공개 지식</h2>
               <ul>
-                <li><strong>BibleFrame</strong><small class="stamp">공개 코드 · 2026 저장소 개설</small><span>구절 검색과 장별 오디오를 함께 담은 한국어 성경 프로젝트. 공개 앱 73권, 저장소 66권</span><div class="small-links project-links"><a href="https://bibleframe.jisong.dev/" aria-label="BibleFrame 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/BibleFrame" aria-label="BibleFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
-                <li><strong>StudyFrame</strong><small class="stamp">사이트 공개</small><span>의료와 기술을 공부하며 만든 책과 공개 학습 자료 모음</span><div class="small-links project-links"><a href="https://medicalframe.ai/studyframe/" aria-label="StudyFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
-                <li><strong>의세계에 전생한 공학자는 자꾸 모델을 만든다</strong><small class="stamp">공개 코드 · 2026 저장소 개설</small><span>의대생 엔지니어의 의료 구조화 노트</span><div class="small-links project-links"><a href="https://mes.medicalframe.ai/" aria-label="의세계에 전생한 공학자는 자꾸 모델을 만든다 온라인 책">온라인 책<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/mes.medicalframe.ai" aria-label="의세계에 전생한 공학자는 자꾸 모델을 만든다 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
-                <li><strong>Codex, 니 이름은 이제부터 춘식이야</strong><small class="stamp">공개 코드 · 2026 저장소 개설</small><span>AI와 함께 일한 경험을 담은 책</span><div class="small-links project-links"><a href="https://cnc.medicalframe.ai/" aria-label="Codex, 니 이름은 이제부터 춘식이야 온라인 책">온라인 책<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/cnc.medicalframe.ai" aria-label="Codex, 니 이름은 이제부터 춘식이야 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
-                <li><strong>나는 딴 돈의 절반만 가져가</strong><small class="stamp">공개 코드 · 2026 저장소 개설</small><span>전자의무기록 위에서 바꿀 수 있는 병원 업무와 비용을 다룬 책</span><div class="small-links project-links"><a href="https://mhm.medicalframe.ai/" aria-label="나는 딴 돈의 절반만 가져가 온라인 책">온라인 책<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/mhm.medicalframe.ai" aria-label="나는 딴 돈의 절반만 가져가 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
+                <li class="project-card panel" data-project="bible">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Scripture</span><h3>BibleFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#bible"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">공개 코드 · 2026 저장소 개설</small>
+                    <p>구절 검색과 장별 오디오를 함께 담은 한국어 성경 프로젝트. 공개 앱 73권, 저장소 66권</p>
+                    <div class="small-links project-links"><a href="https://bibleframe.jisong.dev/" aria-label="BibleFrame 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/BibleFrame" aria-label="BibleFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="study">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Learning</span><h3>StudyFrame</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#study"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">사이트 공개</small>
+                    <p>의료와 기술을 공부하며 만든 책과 공개 학습 자료 모음</p>
+                    <div class="small-links project-links"><a href="https://medicalframe.ai/studyframe/" aria-label="StudyFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="mes">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Book 01</span><h3>의세계에 전생한 공학자는 자꾸 모델을 만든다</h3></div>
+                    <img class="book-art" src="/media/mes-cover.jpg" width="400" height="600" alt="" loading="lazy">
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">공개 코드 · 2026 저장소 개설</small>
+                    <p>의대생 엔지니어의 의료 구조화 노트</p>
+                    <div class="small-links project-links"><a href="https://mes.medicalframe.ai/" aria-label="의세계에 전생한 공학자는 자꾸 모델을 만든다 온라인 책">온라인 책<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/mes.medicalframe.ai" aria-label="의세계에 전생한 공학자는 자꾸 모델을 만든다 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="cnc">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Book 02</span><h3>Codex, 니 이름은 이제부터 춘식이야</h3></div>
+                    <img class="book-art" src="/media/cnc-cover.jpg" width="400" height="600" alt="" loading="lazy">
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">공개 코드 · 2026 저장소 개설</small>
+                    <p>AI와 함께 일한 경험을 담은 책</p>
+                    <div class="small-links project-links"><a href="https://cnc.medicalframe.ai/" aria-label="Codex, 니 이름은 이제부터 춘식이야 온라인 책">온라인 책<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/cnc.medicalframe.ai" aria-label="Codex, 니 이름은 이제부터 춘식이야 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="mhm">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Book 03</span><h3>나는 딴 돈의 절반만 가져가</h3></div>
+                    <img class="book-art" src="/media/mhm-cover.jpg" width="400" height="600" alt="" loading="lazy">
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">공개 코드 · 2026 저장소 개설</small>
+                    <p>전자의무기록 위에서 바꿀 수 있는 병원 업무와 비용을 다룬 책</p>
+                    <div class="small-links project-links"><a href="https://mhm.medicalframe.ai/" aria-label="나는 딴 돈의 절반만 가져가 온라인 책">온라인 책<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/mhm.medicalframe.ai" aria-label="나는 딴 돈의 절반만 가져가 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
               </ul>
             </div>
             <div data-project-group="4">
               <h2>개인 작업 공간과 도구</h2>
               <ul>
-                <li><strong>Jisong Cloud</strong><small class="stamp">개인 작업</small><span>파일과 메모를 한곳에 모아 두고 필요한 자료를 Gemini로 분석하는 개인 작업 공간</span><div class="small-links project-links"><a href="https://cloud.jisong.dev/">jCloud 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
-                <li><strong>Choonsik Workspace</strong><small class="stamp">개인 작업</small><span>AI 에이전트 춘식이와 일하는 작업 공간</span></li>
-                <li><strong>Obsidian PKM</strong><small class="stamp">개인 작업</small><span>Obsidian으로 구축한 개인 지식 관리 체계</span></li>
-                <li><strong>YT Playlist</strong><small class="stamp">공개 코드 · 2026 저장소 개설</small><span>YouTube 재생목록 관리 도구</span><div class="small-links project-links"><a class="repo-link" href="https://github.com/jsbang01357/YT_Playlist" aria-label="YT Playlist GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
+                <li class="project-card panel" data-project="cloud">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Workspace</span><h3>Jisong Cloud</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#cloud"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">개인 작업</small>
+                    <p>파일과 메모를 한곳에 모아 두고 필요한 자료를 Gemini로 분석하는 개인 작업 공간</p>
+                    <div class="small-links project-links"><a href="https://cloud.jisong.dev/">jCloud 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="choonsik">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">AI agent</span><h3>Choonsik Workspace</h3></div>
+                    <img class="cat-art" src="/choonsik.png" width="512" height="512" alt="" loading="lazy">
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">개인 작업</small>
+                    <p>AI 에이전트 춘식이와 일하는 작업 공간</p>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="pkm">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Knowledge</span><h3>Obsidian PKM</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#pkm"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">개인 작업</small>
+                    <p>Obsidian으로 구축한 개인 지식 관리 체계</p>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="playlist">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Video</span><h3>YT Playlist</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#playlist"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">공개 코드 · 2026 저장소 개설</small>
+                    <p>YouTube 재생목록 관리 도구</p>
+                    <div class="small-links project-links"><a class="repo-link" href="https://github.com/jsbang01357/YT_Playlist" aria-label="YT Playlist GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
               </ul>
             </div>
             <div data-project-group="5">
               <h2>게임·사진·웹</h2>
               <ul>
-                <li><strong>백만 외래 보기</strong><small class="stamp">사이트 공개 · 2026 제작</small><span>작은 내과에서 종합병원까지 키우는 경영 게임을 개발했습니다. 비용과 수가는 게임용 가상 값입니다.</span><div class="small-links project-links"><a href="https://games.jisong.dev/" aria-label="백만 외래 보기 열기">열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
-                <li><strong>Quiet Structure</strong><small class="stamp">공개 코드 · 2026 저장소 개설</small><span>2018년부터 2026년까지 찍은 사진에서 빛과 공간이 만나는 장면을 골랐습니다.</span><div class="small-links project-links"><a href="https://photo.jisong.dev/" aria-label="Quiet Structure 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/Photo_jisong" aria-label="Quiet Structure GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div></li>
-                <li><strong>아쿠아바이오텍 웹사이트</strong><small class="stamp">사이트 공개</small><span>어종별 연구와 양식 기술을 관련 논문·특허와 함께 찾아볼 수 있게 구성했습니다.</span><div class="small-links project-links"><a href="https://aquabiotech.net/" aria-label="아쿠아바이오텍 웹사이트 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></li>
+                <li class="project-card panel" data-project="game">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Game</span><h3>백만 외래 보기</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#game"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">사이트 공개 · 2026 제작</small>
+                    <p>작은 내과에서 종합병원까지 키우는 경영 게임을 개발했습니다. 비용과 수가는 게임용 가상 값입니다.</p>
+                    <div class="small-links project-links"><a href="https://games.jisong.dev/" aria-label="백만 외래 보기 열기">열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="photo">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Photography</span><h3>Quiet Structure</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#photo"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">공개 코드 · 2026 저장소 개설</small>
+                    <p>2018년부터 2026년까지 찍은 사진에서 빛과 공간이 만나는 장면을 골랐습니다.</p>
+                    <div class="small-links project-links"><a href="https://photo.jisong.dev/" aria-label="Quiet Structure 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/Photo_jisong" aria-label="Quiet Structure GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
+                  </div>
+                </li>
+                <li class="project-card panel" data-project="aqua">
+                  <div class="project-cover">
+                    <div><span class="project-topic" lang="en">Aquaculture</span><h3>아쿠아바이오텍 웹사이트</h3></div>
+                    <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#aqua"/></svg>
+                  </div>
+                  <div class="project-body">
+                    <small class="stamp">사이트 공개</small>
+                    <p>어종별 연구와 양식 기술을 관련 논문·특허와 함께 찾아볼 수 있게 구성했습니다.</p>
+                    <div class="small-links project-links"><a href="https://aquabiotech.net/" aria-label="아쿠아바이오텍 웹사이트 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </div>
