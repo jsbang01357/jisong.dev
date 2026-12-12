@@ -1,25 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jisong.dev/</loc></url>
+  <url><loc>https://jisong.dev/now/</loc></url>
   <url><loc>https://jisong.dev/work/</loc></url>
   <url><loc>https://jisong.dev/work/medicalframe/</loc></url>
+  <url><loc>https://jisong.dev/research/</loc></url>
   <url><loc>https://jisong.dev/research/estroframe/</loc></url>
   <url><loc>https://jisong.dev/projects/</loc></url>
   <url><loc>https://jisong.dev/sns/</loc></url>
-  <url><loc>https://jisong.dev/contact/</loc></url>
-  <url><loc>https://jisong.dev/en/</loc></url>
   <url><loc>https://jisong.dev/writing/</loc></url>
+  <url><loc>https://jisong.dev/cv/</loc></url>
+  <url><loc>https://jisong.dev/contact/</loc></url>
+  <url><loc>https://jisong.dev/card/</loc></url>
+  <url><loc>https://jisong.dev/en/</loc></url>
+  <url><loc>https://jisong.dev/en/now/</loc></url>
   <url><loc>https://jisong.dev/en/work/</loc></url>
   <url><loc>https://jisong.dev/en/work/medicalframe/</loc></url>
+  <url><loc>https://jisong.dev/en/research/</loc></url>
   <url><loc>https://jisong.dev/en/research/estroframe/</loc></url>
   <url><loc>https://jisong.dev/en/projects/</loc></url>
   <url><loc>https://jisong.dev/en/sns/</loc></url>
-  <url><loc>https://jisong.dev/en/contact/</loc></url>
   <url><loc>https://jisong.dev/en/writing/</loc></url>
-  <url><loc>https://jisong.dev/now/</loc></url>
-  <url><loc>https://jisong.dev/research/</loc></url>
-  <url><loc>https://jisong.dev/cv/</loc></url>
-  <url><loc>https://jisong.dev/en/now/</loc></url>
-  <url><loc>https://jisong.dev/en/research/</loc></url>
   <url><loc>https://jisong.dev/en/cv/</loc></url>
+  <url><loc>https://jisong.dev/en/contact/</loc></url>
+  <url><loc>https://jisong.dev/en/card/</loc></url>
+  <url><loc>https://jisong.dev/ja/</loc></url>
+  <url><loc>https://jisong.dev/ja/now/</loc></url>
+  <url><loc>https://jisong.dev/ja/work/</loc></url>
+  <url><loc>https://jisong.dev/ja/work/medicalframe/</loc></url>
+  <url><loc>https://jisong.dev/ja/research/</loc></url>
+  <url><loc>https://jisong.dev/ja/research/estroframe/</loc></url>
+  <url><loc>https://jisong.dev/ja/projects/</loc></url>
+  <url><loc>https://jisong.dev/ja/sns/</loc></url>
+  <url><loc>https://jisong.dev/ja/writing/</loc></url>
+  <url><loc>https://jisong.dev/ja/cv/</loc></url>
+  <url><loc>https://jisong.dev/ja/contact/</loc></url>
+  <url><loc>https://jisong.dev/ja/card/</loc></url>
 </urlset>

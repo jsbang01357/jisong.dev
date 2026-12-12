@@ -14,12 +14,12 @@ async function render(browser, lang) {
     return route.fulfill({path:file});
   });
   const index = [];
-  for (const url of urls.filter(url => url.startsWith(root+'/en/') === (lang === 'en'))) {
+  for (const url of urls.filter(url => (new URL(url).pathname.match(/^\/(en|ja)\//)?.[1] || 'ko') === lang)) {
     await page.goto(url);
     const data = await page.evaluate(() => {
       const path = location.pathname;
       const text = el => el.textContent.replace(/\s+/g,' ').trim();
-      const title = text(document.querySelector('h1'));
+      const title = text(document.querySelector('.calling .eyebrow, .landing-heading h1') || document.querySelector('h1'));
       const name = document.querySelector('.wordmark-note').textContent;
       const rows = [[path,title,name,document.querySelector('meta[name=description]').content]];
       for (const node of document.querySelectorAll('.project-card, .book, .selected-posts li, .profile-credentials, main h2[id], #teaching, #journey, #beyond, .resume')) {
@@ -31,6 +31,7 @@ async function render(browser, lang) {
       return {rows,title,area:document.body.dataset.area,image:new URL(document.querySelector('[property="og:image"]').content).pathname};
     });
     index.push(...data.rows);
+    if (process.env.RENDER_LANGUAGE && lang !== process.env.RENDER_LANGUAGE && data.area !== 'card') continue;
     if (data.area === 'cv') {
       await page.pdf({path:'site/cv/jisong-bang-'+lang+'.pdf', preferCSSPageSize:true, tagged:true});
     }
@@ -50,6 +51,6 @@ async function render(browser, lang) {
 }
 (async () => {
   const browser = await chromium.launch({channel:'chrome'});
-  try { for (const lang of ['ko','en']) await render(browser,lang); }
+  try { for (const lang of ['ko','en','ja']) await render(browser,lang); }
   finally { await browser.close(); }
 })();

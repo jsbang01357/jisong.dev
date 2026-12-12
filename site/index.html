@@ -60,6 +60,7 @@
   </script>
   <link rel="alternate" hreflang="ko" href="https://jisong.dev/">
   <link rel="alternate" hreflang="en" href="https://jisong.dev/en/">
+  <link rel="alternate" hreflang="ja" href="https://jisong.dev/ja/">
   <link rel="alternate" hreflang="x-default" href="https://jisong.dev/">
   <script src="/site.js" defer></script>
 </head>
@@ -71,7 +72,7 @@
         <img class="brand-mark" src="/choonsik.png" width="56" height="56" alt="">
         <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">방지송 포트폴리오</span></span>
       </a>
-      <div class="locales mobile" role="group" aria-label="언어 선택"><a href="/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/" lang="en" hreflang="en" aria-label="EN · English" data-switch>EN</a></div>
+      <div class="locales mobile" role="group" aria-label="언어 선택"><a href="/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/" lang="ja" hreflang="ja" data-switch>JA</a></div>
       <div class="utilities">
         <button data-search aria-label="사이트 검색 · ⌘ K" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg><span>⌘ K</span></button>
         <select data-mode aria-label="화면 테마" hidden><option value="auto">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select>
@@ -87,13 +88,14 @@
         <a href="/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>채널</span></a>
         <a href="/cv/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg><span>이력서</span></a>
         <a href="/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>연락</span></a>
+        <a href="/card/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#badge"/></svg><span>명함</span></a>
       </nav>
       <div class="sidebar-contact"><a href="/cv/"><img src="/jisong-bang.webp" width="34" height="34" alt="">방지송</a><a href="https://github.com/jsbang01357"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a><a href="https://orcid.org/0009-0001-5671-3814"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>ORCID</a><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
     </aside>
     <div>
       <header class="topbar">
         <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>소개</strong></p>
-        <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/" lang="en" hreflang="en" aria-label="EN · English" data-switch>EN</a></div>
+        <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content about-page" tabindex="-1">
@@ -121,7 +123,7 @@
           </div>
         </section>
 
-        <div class="numbers"><a href="/projects/"><b>28</b> 프로젝트</a><a href="/writing/"><b>3</b> 저서</a><a href="/projects/?github=1"><b>13</b> 공개 코드 연결</a></div><div class="nowline"><a href="/now/"><strong>NOW</strong> 진료 기록, 약동학, 그리고 춘식이와 쓴 책 →</a></div><div class="routes"><a href="/research/">연구 협업</a><a href="/work/">제품 협업</a><a href="/writing/#teaching">강의 의뢰</a><a href="/sns/#selected-posts">브런치 골라 읽기</a></div>
+        <div class="numbers"><a href="/projects/"><b>28</b> 프로젝트</a><a href="/writing/"><b>3</b> 저서</a><a href="/projects/?github=1"><b>13</b> 공개 코드 연결</a></div><div class="nowline"><a href="/now/"><strong>NOW</strong> 진료 기록, 약동학, 그리고 춘식이와 쓴 책 →</a></div><div class="routes"><a href="#map">관심 분야 지도</a><a href="/card/">명함</a><a href="/research/">연구 협업</a><a href="/work/">제품 협업</a><a href="/writing/#teaching">강의 의뢰</a><a href="/sns/#selected-posts">브런치 골라 읽기</a></div>
         <section class="about-section" aria-labelledby="activity-title">
           <h2 id="activity-title">대표 작업</h2>
           <div class="activity-grid">
@@ -175,6 +177,20 @@
             </div>
           </div>
         </section>
+        <section class="about-section" id="map"><h2 id="map-title">관심 분야 지도</h2>
+<div class="atlas panel"><div class="orbit"><span>Jisong<br>Bang</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 12 84 31 84 69 50 88 16 69 16 31Z M50 12V88M16 31 84 69M16 69 84 31"/></svg>
+<button type="button" aria-controls="topic-health" aria-pressed="true"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>의학</button>
+<button type="button" aria-controls="topic-scope" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>연구</button>
+<button type="button" aria-controls="topic-code" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>공학</button>
+<button type="button" aria-controls="topic-pen" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg>집필</button>
+<button type="button" aria-controls="topic-camera" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#camera"/></svg>사진</button>
+<button type="button" aria-controls="topic-tools" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#tools"/></svg>의료 AI</button></div><div class="map-links" aria-live="polite">
+<div id="topic-health"><h3>의학</h3><a href="/work/medicalframe/">MedicalFrame →</a><a href="/projects/#project-younghee">CareFrame →</a></div>
+<div id="topic-scope"><h3>연구</h3><a href="/research/estroframe/">EstroFrame →</a><a href="/projects/#project-malaria">MalariaFrame →</a></div>
+<div id="topic-code"><h3>공학</h3><a href="/projects/#project-clean">CleanText →</a><a href="/projects/#project-emr">CleanEMR →</a></div>
+<div id="topic-pen"><h3>집필</h3><a href="/writing/#cnc">코니춘 →</a><a href="/sns/#selected-posts">Brunch →</a></div>
+<div id="topic-camera"><h3>사진</h3><a href="/projects/#project-photo">Quiet Structure →</a><a href="https://photo.jisong.dev/">사진집 열기 →</a></div>
+<div id="topic-tools"><h3>의료 AI</h3><a href="/projects/#project-hyper">HyperFrame →</a><a href="/projects/#project-research">ResearchFrame →</a></div></div></div></section>
         <section id="journey" class="about-section"><h2>공학에서 의학으로</h2><ol class="timeline panel"><li><b>2019</b><p>조지워싱턴대학교 방문학생으로 토목공학을 공부했습니다.</p></li><li><b>2022</b><p>고려대학교에서 건축사회환경공학을 전공하고 조기졸업했습니다.</p></li><li><b>의대로</b><p>CAD로 공간을 그리다가, 건국대 의대 실습에서 진료 기록이 오가는 과정을 그리기 시작했습니다. 그 경험이 MedicalFrame으로 이어졌습니다.</p></li><li><b>2026</b><p>EstroFrame 연구 초록이 AsiaPATH E-Poster로 채택됐습니다. 의학과 개발 이야기를 책 세 권에 담았습니다.</p></li></ol></section>
         <div class="about-details">
           <section class="about-section" aria-labelledby="education-title">

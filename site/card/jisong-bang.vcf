@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Bang;Jisong;;;
+FN:Jisong Bang
+ORG:MedicalFrame
+TITLE:Founder & CEO
+EMAIL;TYPE=INTERNET,WORK:jisong@medicalframe.ai
+URL:https://jisong.dev/card/
+END:VCARD

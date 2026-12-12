@@ -6,7 +6,7 @@ node --check site/site.js
 node --check site/theme.js
 "${WRANGLER:-wrangler}" deploy
 for host in jisong.dev www.jisong.dev; do
-  for file in site.js theme.js search-ko.json search-en.json; do
+  for file in site.js theme.js search-ko.json search-en.json search-ja.json; do
     curl --fail --silent --show-error --max-time 20 --retry 2 "https://$host/$file" | cmp - "site/$file"
   done
 done

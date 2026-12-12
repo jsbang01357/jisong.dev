@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="術前にエストラジオールの投与を中止した後の濃度変化を薬物動態モデルで調べました。">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>EstroFrame 薬物動態研究 · AsiaPATH 2026 | Jisong Bang</title>
+  <link rel="canonical" href="https://jisong.dev/ja/research/estroframe/">
+  <link rel="icon" href="/choonsik.png" type="image/png">
+  <link rel="apple-touch-icon" href="/choonsik.png">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:title" content="EstroFrame 薬物動態研究 · AsiaPATH 2026 | Jisong Bang">
+  <meta property="og:description" content="術前にエストラジオールの投与を中止した後の濃度変化を薬物動態モデルで調べました。">
+  <meta property="og:site_name" content="jisong.dev">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://jisong.dev/ja/research/estroframe/">
+  <meta property="og:image" content="https://jisong.dev/media/share-ja-research-estroframe.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EstroFrame 薬物動態研究 · AsiaPATH 2026 | Jisong Bang">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="ko" href="https://jisong.dev/research/estroframe/">
+  <link rel="alternate" hreflang="en" href="https://jisong.dev/en/research/estroframe/">
+  <link rel="alternate" hreflang="ja" href="https://jisong.dev/ja/research/estroframe/">
+  <link rel="alternate" hreflang="x-default" href="https://jisong.dev/research/estroframe/">
+  <script src="/site.js" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "EstroFrame 薬物動態研究 · AsiaPATH 2026 | Jisong Bang",
+  "url": "https://jisong.dev/ja/research/estroframe/",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Person",
+    "@id": "https://jisong.dev/#jisong-bang",
+    "name": "Jisong Bang"
+  }
+}</script>
+</head>
+<body data-area="research">
+  <a class="skip" href="#main">本文へ</a>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <a class="brand" href="/ja/">
+        <img class="brand-mark" src="/choonsik.png" width="56" height="56" alt="">
+        <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">Jisong Bang</span></span>
+      </a>
+      <div class="locales mobile" role="group" aria-label="言語"><a href="/research/estroframe/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/research/estroframe/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/research/estroframe/" lang="ja" hreflang="ja" aria-current="true">JA</a></div>
+      <div class="utilities">
+        <button data-search aria-label="サイト内検索 · ⌘ K" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg><span>⌘ K</span></button>
+        <select data-mode aria-label="表示テーマ" hidden><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select>
+      </div>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#menu"/></svg><span>メニュー</span></button>
+      <nav id="navigation" class="site-nav" aria-label="サイトメニュー">
+        <a href="/ja/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>自己紹介</span></a>
+        <a href="/ja/now/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#clock"/></svg><span>近況</span></a>
+        <a href="/ja/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>代表作</span></a>
+        <a href="/ja/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>プロジェクト</span></a>
+        <a href="/ja/research/" aria-current="location"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg><span>研究</span></a>
+        <a href="/ja/writing/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>執筆・講演</span></a>
+        <a href="/ja/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>SNS</span></a>
+        <a href="/ja/cv/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg><span>履歴書</span></a>
+        <a href="/ja/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>お問い合わせ</span></a>
+        <a href="/ja/card/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#badge"/></svg><span>名刺</span></a>
+      </nav>
+      <div class="sidebar-contact"><a href="/ja/cv/"><img src="/jisong-bang.webp" width="34" height="34" alt="">Jisong Bang</a><a href="https://github.com/jsbang01357"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a><a href="https://orcid.org/0009-0001-5671-3814"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>ORCID</a><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
+    </aside>
+    <div>
+      <header class="topbar">
+        <p class="path"><span>ポートフォリオ</span><span aria-hidden="true">/</span><strong>EstroFrameの研究</strong></p>
+        <div class="locales desktop" role="group" aria-label="言語"><a href="/research/estroframe/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/research/estroframe/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/research/estroframe/" lang="ja" hreflang="ja" aria-current="true">JA</a></div>
+        <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        <header class="landing-heading"><h1>EstroFrameの研究</h1></header>
+        <p class="page-intro">術前にエストラジオールの投与を中止した後の濃度変化を薬物動態モデルで調べました。</p>
+        <article class="case-panel panel" id="english">
+          <section aria-labelledby="research-question">
+            <h2 id="research-question">研究の問い</h2>
+            <p>トランスジェンダー女性が手術前に治療を中断したとき、エストラジオールの血中濃度は時間とともにどう変わるのでしょうか。授業で生まれた疑問をシミュレーションで検討しました。</p>
+          </section>
+          <section aria-labelledby="research-method">
+            <h2 id="research-method">研究方法と担当範囲</h2>
+            <p class="eyebrow">授業での問い → シミュレーション設計 → 2026年に抄録採択</p>
+            <p>投与中止後の濃度の推移を比較するため、薬物動態シミュレーションを選びました。結果はモデルの仮定に依存します。この研究から個人の手術リスクや休薬時期を判断することはできません。</p>
+          </section>
+          <section aria-labelledby="research-output">
+            <h2 id="research-output">AsiaPATH 2026で電子ポスターの抄録が採択</h2>
+            <p lang="ja">Development of a Pharmacokinetic Simulation Framework for Perioperative Estradiol Cessation in Transfeminine Hormone Therapy</p>
+            <p>2026年9月30日から10月2日にバンコクで初めて対面開催されたAsiaPATHで、電子ポスターの抄録が採択されました。演題と採択の報告はLinkedInで公開しました。</p>
+          </section>
+          <div class="case-source activity-links">
+            <a href="https://estroframe.jisong.dev/">EstroFrameアプリ<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+            <a href="https://asiapath2026.org/datacontent/program">AsiaPATH 2026 プログラム<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+            <a href="https://kr.linkedin.com/in/jisong-bang-24179a316#:~:text=Development%20of%20a%20Pharmacokinetic%20Simulation%20Framework%20for%20Perioperative%20Estradiol%20Cessation%20in%20Transfeminine%20Hormone%20Therapy">LinkedInで採択の報告を見る<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+            <a href="https://orcid.org/0009-0001-5671-3814">ORCID<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+          </div>
+
+        </article>
+        <p class="case-footer"><a href="/ja/projects/">全プロジェクトを見る</a></p>
+      </main>
+      <footer class="signoff"><img src="/choonsik.png" alt="" width="40" height="40">Jisong Bang · jisong.dev <a href="/ja/cv/">履歴書</a><a href="#main">ページ上部へ ↑</a></footer>
+    </div>
+  </div>
+</body>
+</html>

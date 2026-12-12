@@ -47,19 +47,18 @@ def validate():
              for f in ROOT.rglob("index.html")}
     sitemap = {urlsplit(n.text).path for n in ET.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")}
     assert set(pages) == sitemap
-    assert len(pages["/"].nav) == 9
+    assert len(pages["/"].nav) == 10
     pages["/404.html"] = Page(ROOT / "404.html")
     icons = {s.attrib["id"] for s in ET.parse(ROOT / "icons.svg").iterfind(".//{*}symbol")}
     remote = set()
     for route, page in pages.items():
         if route != "/404.html":
             expected = pages["/"].nav.copy()
-            if route.startswith("/en/"):
-                expected = ["/en" + url for url in expected]
-                counterpart = route[3:]
-            else:
-                counterpart = "/en" + route
-            assert counterpart in pages and counterpart in page.links, route
+            prefix = route[:3] if route.startswith(('/en/', '/ja/')) else ''
+            expected = [prefix + url for url in expected]
+            for language in ('', '/en', '/ja'):
+                counterpart = language + route[len(prefix):]
+                assert counterpart in pages and counterpart in page.links, route
             assert page.nav == expected, route
         for link in page.links:
             url = urlsplit(urljoin("https://jisong.dev" + route, link))
@@ -90,25 +89,33 @@ def validate():
     assert archive.count(f"프로젝트 {count}개") == 2
     assert len(set(re.findall('data-project-group="(.*?)"', archive))) == 6
     english = (ROOT / "en/projects/index.html").read_text()
-    assert card_ids(english) == cards
-    for document in (archive, english):
+    japanese = (ROOT / "ja/projects/index.html").read_text()
+    assert card_ids(english) == card_ids(japanese) == cards
+    for document in (archive, english, japanese):
         refs = re.findall(r'/media/projects\.svg#([\w-]+)', document)
         assert set(refs) == symbols
         assert len(refs) + document.count('class="book-art"') + document.count('class="cat-art"') == count
     assert f">{count} projects</p>" in english
-    for lang in ('ko', 'en'):
-        home = (ROOT / ('en' if lang == 'en' else '') / 'index.html').read_text()
+    assert f">{count}件のプロジェクト</p>" in japanese
+    vcard = (ROOT / "card/jisong-bang.vcf").read_text().splitlines()
+    assert "FN:Jisong Bang" in vcard and not any(line.startswith("TEL") for line in vcard)
+    for lang in ('ko', 'en', 'ja'):
+        home = (ROOT / (lang if lang != 'ko' else '') / 'index.html').read_text()
+        assert home.count('aria-controls="topic-') == 6
+        card = (ROOT / (lang if lang != 'ko' else '') / 'card/index.html').read_text()
+        assert f'/card/{lang}.png' in card and '/card/jisong-bang.vcf' in card
+        assert f'/cv/jisong-bang-{lang}.pdf' in card
         stats = re.findall(r'<b>([0-9]+)</b>', home.split('class="numbers">')[1].split('</div>')[0])
         books = (ROOT / 'writing/index.html').read_text().count('class="book panel"')
         assert list(map(int, stats)) == [count, books, archive.count('class="repo-link"')], stats
         index = json.loads((ROOT / f"search-{lang}.json").read_text())
-        routes = {route for route in pages if route != '/404.html' and route.startswith('/en/') == (lang == 'en')}
+        routes = {route for route in pages if route != '/404.html' and (route.split('/')[1] if route.startswith(('/en/', '/ja/')) else 'ko') == lang}
         assert {row[0] for row in index if '#' not in row[0]} == routes
         for url, title, section, text in index:
             path, _, fragment = url.partition('#')
             assert title and path in routes and (not fragment or fragment in pages[path].ids), url
         assert {row[0].split('#project-')[1] for row in index if '#project-' in row[0]} == set(cards)
-    for path in ["/sns/", "/en/sns/"]:
+    for path in ["/sns/", "/en/sns/", "/ja/sns/"]:
         posts = {link for link in pages[path].links if link.startswith("https://brunch.co.kr/@jsbang/")}
         assert posts == {f"https://brunch.co.kr/@jsbang/{n}" for n in (1, 18, 55)}
     print(f"{len(sitemap)} pages, {count} projects, {len(remote)} external URLs")

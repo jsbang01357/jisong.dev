@@ -22,8 +22,10 @@
 
 ## 포트폴리오 갱신과 통계
 
-- 요즘 하는 일은 `site/now/`와 `site/en/now/` 양쪽 기준일을 함께 갱신한다. 홈의 프로젝트·도서·코드 연결 수는 실제 목록과 대조한다.
-- 콘텐츠나 경로를 바꾸면 로컬에서 Playwright와 Chrome을 사용해 `node scripts/render.cjs`를 실행한다. 사이트맵 기준 한영 검색 색인과 페이지별 공유 이미지, A4 이력서를 만든다. 생성 파일은 검토 후 소스와 함께 커밋한다.
+- 요즘 하는 일은 `site/now/`, `site/en/now/`, `site/ja/now/`의 기준일을 함께 갱신한다. 홈의 프로젝트·도서·코드 연결 수는 실제 목록과 대조한다.
+- 콘텐츠나 경로를 바꾸면 로컬에서 Playwright와 Chrome을 사용해 `node scripts/render.cjs`를 실행한다. 사이트맵 기준 한영일 검색 색인과 페이지별 공유 이미지, A4 이력서를 만든다. 생성 파일은 검토 후 소스와 함께 커밋한다.
 - `python3 scripts/check.py --external`로 링크와 프로젝트별 검색 경로를 확인한다. 로그인·휴면 여부는 HTTP 응답만으로 확정할 수 없다.
 - `python3 scripts/traffic.py`는 Python 3.11 이상에서 Cloudflare API 토큰 또는 macOS의 Wrangler 로그인으로 최근 약 24시간 두 호스트의 HTML 응답을 상태별로 집계한다. 자동 방문과 운영 점검 요청도 포함된다. 원본 경로·방문자 식별 정보는 저장하지 않는다.
 - 수동 배포는 저장소 루트에서 `sh scripts/publish.sh`로 실행한다. Wrangler가 PATH에 없다면 WRANGLER에 실행 파일 경로를 지정한다. 링크 점검과 자바스크립트 문법 검사 후 배포하고 두 호스트의 스크립트·검색 색인을 대조한 뒤 통계를 출력한다. 통계 권한이 없어도 배포에는 영향이 없다.
+
+- 명함 경로는 `/card/`, `/en/card/`, `/ja/card/`다. 주소 변경 시 각 언어 QR, 공용 vCard와 소셜 링크를 확인한다. vCard는 업무 이메일만 사용한다.

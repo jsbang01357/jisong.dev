@@ -1,3 +1,4 @@
+const japanese = document.documentElement.lang === 'ja';
 const english = document.documentElement.lang === 'en';
 
 function syncLanguages() {
@@ -39,7 +40,7 @@ if (filter) {
       group.hidden = !shown || (index >= 0 && Number(group.dataset.projectGroup) !== index);
       if (!group.hidden) count += shown;
     }
-    matchCount.textContent = english
+    matchCount.textContent = japanese ? count + "件のプロジェクト" : english
       ? count + (count === 1 ? ' project' : ' projects')
       : count + '개 프로젝트';
     syncLanguages();
@@ -72,9 +73,9 @@ if (copyButton && navigator.clipboard?.writeText) {
   copyButton.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(email.textContent.trim());
-      feedback.textContent = english ? 'Email address copied.' : '이메일 주소를 복사했어요.';
+      feedback.textContent = japanese ? 'メールアドレスをコピーしました。' : english ? 'Email address copied.' : '이메일 주소를 복사했어요.';
     } catch {
-      feedback.textContent = english ? 'Select the email address and copy it manually.' : '이메일 주소를 길게 누르거나 선택해서 복사해 주세요.';
+      feedback.textContent = japanese ? 'メールアドレスを選択してコピーしてください。' : english ? 'Select the email address and copy it manually.' : '이메일 주소를 길게 누르거나 선택해서 복사해 주세요.';
     }
   });
 }
@@ -105,11 +106,11 @@ if (printButton) {
 // The search index stays on this origin. Queries never leave the browser.
 const search = document.querySelector('[data-search]');
 const dialog = document.createElement('dialog');
-const label = english ? 'Search this site' : '사이트 검색';
+const label = japanese ? 'サイト内検索' : english ? 'Search this site' : '사이트 검색';
 dialog.setAttribute('aria-label', label);
 dialog.innerHTML = `<form method="dialog">
-  <input type="search" autofocus autocomplete="off" aria-label="${label}" placeholder="${english ? 'Projects, articles, experience…' : '프로젝트, 글, 경력 검색…'}">
-  <button type="button" class="filter-button">${english ? 'Close' : '닫기'}</button>
+  <input type="search" autofocus autocomplete="off" aria-label="${label}" placeholder="${japanese ? 'プロジェクト、記事、経歴を検索…' : english ? 'Projects, articles, experience…' : '프로젝트, 글, 경력 검색…'}">
+  <button type="button" class="filter-button">${japanese ? '閉じる' : english ? 'Close' : '닫기'}</button>
 </form><p role="status"></p><div class="results"></div>`;
 document.body.append(dialog);
 const input = dialog.querySelector('input');
@@ -136,7 +137,7 @@ function listResults() {
     results.append(a);
   }
   results.scrollTop = 0;
-  statusLine.textContent = english ? `Results: ${matches.length}` : `검색 결과 ${matches.length}개`;
+  statusLine.textContent = japanese ? "検索結果 " + matches.length + "件" : english ? `Results: ${matches.length}` : `검색 결과 ${matches.length}개`;
 }
 async function openSearch() {
   closeMenu();
@@ -144,13 +145,13 @@ async function openSearch() {
   input.select();
   if (!entries) {
     statusLine.innerHTML = '<img width="42" height="42" src="/choonsik.png" alt="">';
-    statusLine.append(english ? 'Loading…' : '검색 목록을 불러오는 중입니다.');
+    statusLine.append(japanese ? '読み込み中…' : english ? 'Loading…' : '검색 목록을 불러오는 중입니다.');
     try {
-      const response = await fetch(english ? '/search-en.json' : '/search-ko.json');
+      const response = await fetch(japanese ? '/search-ja.json' : english ? '/search-en.json' : '/search-ko.json');
       if (!response.ok) throw new Error();
       entries = await response.json();
     } catch {
-      statusLine.textContent = english ? 'Unable to load search. Reopen to retry.' : '검색 목록을 불러오지 못했어요. 창을 다시 열어 주세요.';
+      statusLine.textContent = japanese ? '検索データを読み込めませんでした。もう一度開いてください。' : english ? 'Unable to load search. Reopen to retry.' : '검색 목록을 불러오지 못했어요. 창을 다시 열어 주세요.';
       return;
     }
   }
@@ -183,3 +184,30 @@ document.addEventListener('keydown', e => {
     (e.key === 'ArrowDown' ? current.nextElementSibling : current.previousElementSibling || input)?.focus();
   }
 });
+
+const atlas = document.querySelector('.atlas');
+if (atlas) {
+  const topics = [...atlas.querySelectorAll('button')];
+  function chooseTopic(active) {
+    for (const button of topics) {
+      button.setAttribute('aria-pressed', String(active === button));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active;
+    }
+  }
+  topics.forEach(button => button.addEventListener('click', () => chooseTopic(button)));
+  chooseTopic(topics[0]);
+}
+
+const progressBar = document.createElement('div');
+progressBar.className = 'reading-progress';
+progressBar.setAttribute('aria-hidden', 'true');
+document.body.append(progressBar);
+function updateProgress() {
+  const range = document.documentElement.scrollHeight - innerHeight;
+  const fraction = range > 1 ? Math.max(0, Math.min(scrollY / range, 1)) : 0;
+  progressBar.style.transform = 'scaleX(' + fraction + ')';
+}
+addEventListener('scroll', updateProgress, {passive:true});
+addEventListener('resize', updateProgress);
+new ResizeObserver(updateProgress).observe(document.body);
+updateProgress();
