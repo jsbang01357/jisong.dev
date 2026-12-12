@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://jisong.dev/sns/">
   <link rel="icon" href="/choonsik.png" type="image/png">
   <link rel="apple-touch-icon" href="/choonsik.png">
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="SNS 및 공개 프로필 | 방지송">
   <meta property="og:description" content="방지송의 브런치, 인스타그램, 쓰레드, GitHub, LinkedIn, ORCID 등 공식 프로필과 골라 읽을 글을 모았습니다.">
@@ -16,17 +17,18 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://jisong.dev/sns/">
-  <meta property="og:image" content="https://jisong.dev/jisong-share.jpg">
+  <meta property="og:image" content="https://jisong.dev/media/share-ko-sns.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="방지송 · Jisong Bang">
+  <meta property="og:image:alt" content="SNS 및 공개 프로필 | 방지송">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="ko" href="https://jisong.dev/sns/">
   <link rel="alternate" hreflang="en" href="https://jisong.dev/en/sns/">
   <link rel="alternate" hreflang="x-default" href="https://jisong.dev/sns/">
   <script src="/site.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "SNS 및 공개 프로필 | 방지송", "url": "https://jisong.dev/sns/", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://jisong.dev/#jisong-bang", "name": "방지송"}}</script>
 </head>
-<body>
+<body data-area="sns">
   <a class="skip" href="#main">본문 바로가기</a>
   <div class="site-layout">
     <aside class="sidebar">
@@ -35,15 +37,23 @@
         <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">방지송 포트폴리오</span></span>
       </a>
       <div class="locales mobile" role="group" aria-label="언어 선택"><a href="/sns/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/sns/" lang="en" hreflang="en" aria-label="EN · English" data-switch>EN</a></div>
-      <nav class="site-nav" aria-label="페이지 메뉴">
+      <div class="utilities">
+        <button data-search aria-label="사이트 검색 · ⌘ K" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg><span>⌘ K</span></button>
+        <select data-mode aria-label="화면 테마" hidden><option value="auto">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select>
+      </div>
+      <button class="menu" aria-label="메뉴" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#menu"/></svg><span>메뉴</span></button>
+      <nav id="navigation" class="site-nav" aria-label="페이지 메뉴">
         <a href="/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>소개</span></a>
+        <a href="/now/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#clock"/></svg><span>요즘</span></a>
         <a href="/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>대표작</span></a>
         <a href="/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>프로젝트</span></a>
+        <a href="/research/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg><span>연구</span></a>
         <a href="/writing/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>집필·강의</span></a>
         <a href="/sns/" aria-current="page"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>채널</span></a>
+        <a href="/cv/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg><span>이력서</span></a>
         <a href="/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>연락</span></a>
       </nav>
-      <div class="sidebar-contact"><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
+      <div class="sidebar-contact"><a href="/cv/"><img src="/jisong-bang.webp" width="34" height="34" alt="">방지송</a><a href="https://github.com/jsbang01357"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a><a href="https://orcid.org/0009-0001-5671-3814"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>ORCID</a><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
     </aside>
     <div>
       <header class="topbar">
@@ -66,21 +76,22 @@
         <section id="selected-posts" class="selected-posts" aria-labelledby="selected-posts-title">
           <h2 id="selected-posts-title">골라 읽기</h2>
           <ul class="writing-list panel">
-            <li><a href="https://brunch.co.kr/@jsbang/1" hreflang="ko">
+            <li id="post-1"><a href="https://brunch.co.kr/@jsbang/1" hreflang="ko">
               <span><strong>방향을 기록합니다.</strong><span class="post-excerpt">공학에서 의학으로 옮겨 오면서도 계속 붙들고 있는 질문, “이건 어떤 구조로 이루어져 있을까?”</span></span>
               <span class="source">브런치<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></span>
             </a></li>
-            <li><a href="https://brunch.co.kr/@jsbang/18" hreflang="ko">
+            <li id="post-18"><a href="https://brunch.co.kr/@jsbang/18" hreflang="ko">
               <span><strong>0. 의료를 구조화한다는 것</strong><span class="post-excerpt">교과서처럼 말하지 않는 환자와 하나의 답을 주지 않는 검사 결과 앞에서, 의학의 불확실성을 어떻게 정리할까.</span></span>
               <span class="source">브런치<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></span>
             </a></li>
-            <li><a href="https://brunch.co.kr/@jsbang/55" hreflang="ko">
+            <li id="post-55"><a href="https://brunch.co.kr/@jsbang/55" hreflang="ko">
               <span><strong>출판 계약, 사업자등록, 의사국시 실기</strong><span class="post-excerpt">브런치를 한 달 쉬는 동안 겹쳐 찾아온 출판 계약과 사업자등록, 의사국시 실기 이야기.</span></span>
               <span class="source">브런치<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></span>
             </a></li>
           </ul>
         </section>
       </main>
+      <footer class="signoff"><img src="/choonsik.png" alt="" width="40" height="40">방지송 · jisong.dev <a href="/cv/">이력서</a><a href="#main">맨 위로 ↑</a></footer>
     </div>
   </div>
 </body>

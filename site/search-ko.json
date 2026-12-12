@@ -1,0 +1,374 @@
+[
+ [
+  "/",
+  "방지송",
+  "방지송 포트폴리오",
+  "방지송(Jisong Bang)은 MedicalFrame 창업자이자 의대생·엔지니어입니다. 의료진의 진료 기록 검토와 외래 준비를 돕는 도구를 만듭니다."
+ ],
+ [
+  "/#activity-title",
+  "대표 작업",
+  "방지송",
+  "대표 작업 제품 개발 · MedicalFrame차트에 있는 내용을 왜 또 적어야 할까? 창업자로서 팀과 함께 진료 메모를 검토 가능한 초안으로 옮기는 과정을 설계했습니다.기록 검토 과정 보기 → 연구 · EstroFrame약동학 수업에서 시작한 질문 투약을 멈춘 뒤 시간에 따른 농도 변화를 모델로 살폈습니다. AsiaPATH 2026 E-Poster에 초록이 채택됐습니다.연구 질문과 방법 보기 → 집필 · 코니춘AI에게 일을 맡긴 뒤, 나는 뭘 확인해야 할까? 춘식이와 일하다 막힌 순간과 그때마다 바꾼 작업 방식을 책에 담았습니다.책과 첫 글 읽기 → 대표 작업 더 보기공개 코드 모아보기강의 제안"
+ ],
+ [
+  "/#sites-title",
+  "사이트 바로가기",
+  "방지송",
+  "사이트 바로가기 의료와 연구 CareFrame가상 증상으로 문진 기록 만들기 EstroFrame약동학 시뮬레이션 MalariaFrame말라리아 지침 탐색 Qplus Surgery수술 일정과 준비 상태 확인 RIHP Policy Finder의료정책 발간물과 원문 검색 도구와 자료 CleanText진료 기록 텍스트 정리 NeuroFrame집중 리듬과 교대 일정 관리 BibleFrame성경 구절 검색과 듣기 jCloud파일과 메모 관리 · 개인용 게임과 사진 백만 외래 보기병원 경영 게임 Quiet Structure빛과 공간을 담은 사진집"
+ ],
+ [
+  "/#journey",
+  "공학에서 의학으로",
+  "방지송",
+  "공학에서 의학으로2019조지워싱턴대학교 방문학생으로 토목공학을 공부했습니다.2022고려대학교에서 건축사회환경공학을 전공하고 조기졸업했습니다.의대로CAD로 공간을 그리다가, 건국대 의대 실습에서 진료 기록이 오가는 과정을 그리기 시작했습니다. 그 경험이 MedicalFrame으로 이어졌습니다.2026EstroFrame 연구 초록이 AsiaPATH E-Poster로 채택됐습니다. 의학과 개발 이야기를 책 세 권에 담았습니다."
+ ],
+ [
+  "/#education-title",
+  "학력",
+  "방지송",
+  "학력 2027.02 예정 건국대학교 의학 과정의학 학위 취득 예정 · 수석 입학 2022.02 고려대학교 공학사건축사회환경공학 · 공학교육인증(ABEEK) 과정최우등(Great Honor) · 조기졸업 · 2년 전액 장학 2019.08–12 조지워싱턴대학교방문학생으로 토목공학 과목 수강"
+ ],
+ [
+  "/#study-title",
+  "연구와 교육 경험",
+  "방지송",
+  "연구와 교육 경험 2026AsiaPATH 2026에스트라디올 약동학 시뮬레이션 연구 초록이 E-Poster로 채택됐습니다.연구 질문과 출처 2019삼성드림클래스여름 수학 수업을 맡았습니다. 자격과 기술 임상KALS Provider 언어한국어 · 영어(TOEFL iBT 110, New TEPS 550) · 일본어(JLPT N1) 멤버십Mensa Korea 정회원 개발Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker 지식 관리Obsidian"
+ ],
+ [
+  "/#credentials",
+  "자격과 기술",
+  "방지송",
+  "자격과 기술 임상KALS Provider 언어한국어 · 영어(TOEFL iBT 110, New TEPS 550) · 일본어(JLPT N1) 멤버십Mensa Korea 정회원 개발Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker 지식 관리Obsidian"
+ ],
+ [
+  "/#profile-links-title",
+  "다른 곳에서 보기",
+  "방지송",
+  "다른 곳에서 보기 SNS와 공개 프로필"
+ ],
+ [
+  "/#beyond",
+  "카메라를 들고",
+  "방지송",
+  "카메라를 들고사진을 찍을 때도 공간을 봅니다. 빛과 사람, 건물이 잠깐 한 장면을 이루는 순간을 모았습니다.Quiet Structure ↗"
+ ],
+ [
+  "/work/",
+  "대표 작업",
+  "방지송 포트폴리오",
+  "방지송의 대표 작업. MedicalFrame의 진료 기록 검토 사례, EstroFrame 연구, CleanText, BibleFrame과 AI 협업에 관한 책을 소개합니다."
+ ],
+ [
+  "/work/medicalframe/",
+  "MedicalFrame",
+  "방지송 포트폴리오",
+  "MedicalFrame 창업자 방지송이 진료 기록과 반복 입력 문제를 발견한 과정, 제품에서 맡은 역할, HyperFrame 공개 데모를 소개합니다."
+ ],
+ [
+  "/work/medicalframe/#problem-title",
+  "어디서 시작했나요?",
+  "MedicalFrame",
+  "어디서 시작했나요? 병원 실습에서 진료에 필요한 내용이 이미 기록에 있어도, 다른 화면에서 찾아 정리하고 다시 입력하는 일을 봤습니다. 실습 중에 필요했던 작은 프로그램을 만들었고, 이후 MedicalFrame을 시작했습니다."
+ ],
+ [
+  "/work/medicalframe/#my-role-title",
+  "제가 맡은 일",
+  "MedicalFrame",
+  "제가 맡은 일 병원 실습 중 개인 도구 제작 → 창업 후 팀 개발 · 제품 기획과 기록 검토 흐름 설계 창업자로서 의료진의 기록 흐름에서 반복 작업을 찾고, 어떤 문제부터 제품으로 풀지 정합니다. 팀과 함께 진료 입력을 가져와 정리하고, 의료진이 초안을 검토한 뒤 기존 기록으로 넘길 수 있는 흐름을 설계합니다."
+ ],
+ [
+  "/work/medicalframe/#result-title",
+  "만든 작업 흐름",
+  "MedicalFrame",
+  "만든 작업 흐름 HyperFrame에서 의료 AI 도구를 열 수 있습니다. 진료 기록 정리와 검토는 HyperEMR에서, 진료 메모를 SOAP 초안으로 만드는 작업은 HyperSOAP에서 다룹니다. 아래 공개 데모는 합성 데이터를 사용합니다. 공개 데모 열기MedicalFrame 홈페이지"
+ ],
+ [
+  "/research/estroframe/",
+  "EstroFrame 연구",
+  "방지송 포트폴리오",
+  "방지송의 EstroFrame 연구. 수술 전 투약 중단 후 에스트라디올 농도 변화를 모델링한 연구와 AsiaPATH 2026 E-Poster 채택 정보입니다."
+ ],
+ [
+  "/research/estroframe/#research-question",
+  "연구 질문",
+  "EstroFrame 연구",
+  "연구 질문 트랜스여성 호르몬 치료에서 수술 전에 에스트라디올 투약을 중단하면, 시간이 지나면서 혈중 농도가 어떻게 달라질까요? 약동학 수업에서 시작한 이 질문을 시뮬레이션으로 다뤘습니다."
+ ],
+ [
+  "/research/estroframe/#research-method",
+  "연구 방법과 제가 맡은 일",
+  "EstroFrame 연구",
+  "연구 방법과 제가 맡은 일 약동학 수업에서 연구 질문 설정 → 시뮬레이션 설계 → 2026년 초록 채택 투약을 멈춘 뒤 에스트라디올 농도가 변하는 양상을 약동학 모델로 시뮬레이션합니다. 시간에 따른 변화를 비교하기 위해 시뮬레이션을 택했습니다. 모델의 가정에 따라 결과가 달라지므로 이 연구로 개인의 수술 위험이나 투약 시점을 결정할 수는 없습니다."
+ ],
+ [
+  "/research/estroframe/#research-output",
+  "AsiaPATH 2026 E-Poster 채택",
+  "EstroFrame 연구",
+  "AsiaPATH 2026 E-Poster 채택 Development of a Pharmacokinetic Simulation Framework for Perioperative Estradiol Cessation in Transfeminine Hormone Therapy 2026년 9월 30일부터 10월 2일까지 방콕에서 열린 첫 AsiaPATH 대면 학회에 E-Poster 초록으로 채택됐습니다. 아래 LinkedIn 프로필에서 초록 제목과 채택 소식을 확인할 수 있습니다."
+ ],
+ [
+  "/projects/",
+  "프로젝트 전체",
+  "방지송 포트폴리오",
+  "방지송의 의료 AI, 의료 데이터, 책과 공개 지식, 개인 도구와 웹 프로젝트 28개를 분야별로 볼 수 있습니다."
+ ],
+ [
+  "/projects/#project-medical",
+  "MedicalFrame",
+  "프로젝트 전체",
+  "Clinical AIMedicalFrame 사이트 공개 병원에서 반복되는 기록과 확인 절차를 줄이려 시작한 회사 작업 사례사이트"
+ ],
+ [
+  "/projects/#project-hyper",
+  "HyperFrame",
+  "프로젝트 전체",
+  "WorkspaceHyperFrame 사이트 공개 HyperEMR, HyperSOAP 등 의료 AI 도구를 연결하는 작업 공간 공개 데모제품 소개"
+ ],
+ [
+  "/projects/#project-care",
+  "CareFrame병원 업무",
+  "프로젝트 전체",
+  "HospitalCareFrame병원 업무 사이트 공개 외래 전에 차트를 살피는 CleanBrief와 수술 준비 상태를 확인하는 CleanOps 제품 소개"
+ ],
+ [
+  "/projects/#project-research",
+  "ResearchFrame",
+  "프로젝트 전체",
+  "ResearchResearchFrame 사이트 공개 연구 대상 집단을 정하고, 자료를 분석하고, 관련 근거를 찾는 도구 제품 소개"
+ ],
+ [
+  "/projects/#project-qplus",
+  "Qplus Surgery",
+  "프로젝트 전체",
+  "SchedulingQplus Surgery 공개 코드 · 2026 저장소 개설 수술 일정과 준비 상태를 관리하는 대시보드의 로컬 저장 방식과 권한 처리를 개발했습니다. 열기GitHub"
+ ],
+ [
+  "/projects/#project-rihp",
+  "RIHP Policy Finder",
+  "프로젝트 전체",
+  "PolicyRIHP Policy Finder 공개 코드 · 2026 저장소 개설 의료정책연구원 발간물을 검색하고 원문 출처를 확인하는 도구 사이트GitHub"
+ ],
+ [
+  "/projects/#project-child",
+  "ChildFrame",
+  "프로젝트 전체",
+  "GrowthChildFrame 시제품 보호자가 아이의 성장 기록과 발달 관찰을 모아 다음 진료를 준비하는 시안 공개 데모"
+ ],
+ [
+  "/projects/#project-younghee",
+  "CareFrame영희 문진 데모",
+  "프로젝트 전체",
+  "IntakeCareFrame영희 문진 데모 시제품 · 2026 저장소 개설 가상 증상을 입력하고 진료 전 기록을 검토하는 데모 사이트GitHub"
+ ],
+ [
+  "/projects/#project-dia",
+  "DiaFrame",
+  "프로젝트 전체",
+  "DiabetesDiaFrame 시제품 당뇨병 약제 의사결정 지원 프로토타입"
+ ],
+ [
+  "/projects/#project-malaria",
+  "MalariaFrame",
+  "프로젝트 전체",
+  "Public healthMalariaFrame 시제품 · 2026 저장소 개설 질병관리청 지침을 바탕으로 만든 말라리아 의사결정 지원 도구 사이트GitHub"
+ ],
+ [
+  "/projects/#project-estro",
+  "EstroFrame",
+  "프로젝트 전체",
+  "ModelingEstroFrame 시제품 · 2026 초록 채택 트랜스여성 호르몬 치료 연구용 도구 연구 소개앱 열기"
+ ],
+ [
+  "/projects/#project-andro",
+  "AndroFrame",
+  "프로젝트 전체",
+  "HormonesAndroFrame 시제품 · 2026 저장소 개설 트랜스남성 호르몬 치료 연구용 도구 앱 열기GitHub"
+ ],
+ [
+  "/projects/#project-neuro",
+  "NeuroFrame",
+  "프로젝트 전체",
+  "FocusNeuroFrame 시제품 · 2026 저장소 개설 교대근무 일정을 고려한 계획 도구 앱 열기GitHub"
+ ],
+ [
+  "/projects/#project-clean",
+  "CleanText",
+  "프로젝트 전체",
+  "ExtractionCleanText 사이트 공개 의무기록 텍스트 추출·구조화 도구 앱 열기"
+ ],
+ [
+  "/projects/#project-emr",
+  "CleanEMR",
+  "프로젝트 전체",
+  "DatabaseCleanEMR 소개만 공개 SQLite를 이용한 의무기록 구조화 프로젝트"
+ ],
+ [
+  "/projects/#project-voice",
+  "VoiceGrape",
+  "프로젝트 전체",
+  "AudioVoiceGrape 공개 코드 · 2026 저장소 개설 이비인후과 음성 처리·분석 도구 앱 열기GitHub"
+ ],
+ [
+  "/projects/#project-bible",
+  "BibleFrame",
+  "프로젝트 전체",
+  "ScriptureBibleFrame 공개 코드 · 2026 저장소 개설 구절 검색과 장별 오디오를 함께 담은 한국어 성경 프로젝트. 공개 앱 73권, 저장소 66권 사이트GitHub"
+ ],
+ [
+  "/projects/#project-study",
+  "StudyFrame",
+  "프로젝트 전체",
+  "LearningStudyFrame 사이트 공개 의료와 기술을 공부하며 만든 책과 공개 학습 자료 모음 제품 소개"
+ ],
+ [
+  "/projects/#project-mes",
+  "의세계에 전생한 공학자는 자꾸 모델을 만든다",
+  "프로젝트 전체",
+  "Book 01의세계에 전생한 공학자는 자꾸 모델을 만든다 공개 코드 · 2026 저장소 개설 의대생 엔지니어의 의료 구조화 노트 온라인 책GitHub"
+ ],
+ [
+  "/projects/#project-cnc",
+  "Codex, 니 이름은 이제부터 춘식이야",
+  "프로젝트 전체",
+  "Book 02Codex, 니 이름은 이제부터 춘식이야 공개 코드 · 2026 저장소 개설 AI와 함께 일한 경험을 담은 책 온라인 책GitHub"
+ ],
+ [
+  "/projects/#project-mhm",
+  "나는 딴 돈의 절반만 가져가",
+  "프로젝트 전체",
+  "Book 03나는 딴 돈의 절반만 가져가 공개 코드 · 2026 저장소 개설 전자의무기록 위에서 바꿀 수 있는 병원 업무와 비용을 다룬 책 온라인 책GitHub"
+ ],
+ [
+  "/projects/#project-cloud",
+  "Jisong Cloud",
+  "프로젝트 전체",
+  "WorkspaceJisong Cloud 개인 작업 파일과 메모를 한곳에 모아 두고 필요한 자료를 Gemini로 분석하는 개인 작업 공간 jCloud 열기"
+ ],
+ [
+  "/projects/#project-choonsik",
+  "Choonsik Workspace",
+  "프로젝트 전체",
+  "AI agentChoonsik Workspace 개인 작업 AI 에이전트 춘식이와 일하는 작업 공간"
+ ],
+ [
+  "/projects/#project-pkm",
+  "Obsidian PKM",
+  "프로젝트 전체",
+  "KnowledgeObsidian PKM 개인 작업 Obsidian으로 구축한 개인 지식 관리 체계"
+ ],
+ [
+  "/projects/#project-playlist",
+  "YT Playlist",
+  "프로젝트 전체",
+  "VideoYT Playlist 공개 코드 · 2026 저장소 개설 YouTube 재생목록 관리 도구 GitHub"
+ ],
+ [
+  "/projects/#project-game",
+  "백만 외래 보기",
+  "프로젝트 전체",
+  "Game백만 외래 보기 사이트 공개 · 2026 제작 작은 내과에서 종합병원까지 키우는 경영 게임을 개발했습니다. 비용과 수가는 게임용 가상 값입니다. 열기"
+ ],
+ [
+  "/projects/#project-photo",
+  "Quiet Structure",
+  "프로젝트 전체",
+  "PhotographyQuiet Structure 공개 코드 · 2026 저장소 개설 2018년부터 2026년까지 찍은 사진에서 빛과 공간이 만나는 장면을 골랐습니다. 사이트GitHub"
+ ],
+ [
+  "/projects/#project-aqua",
+  "아쿠아바이오텍 웹사이트",
+  "프로젝트 전체",
+  "Aquaculture아쿠아바이오텍 웹사이트 사이트 공개 어종별 연구와 양식 기술을 관련 논문·특허와 함께 찾아볼 수 있게 구성했습니다. 사이트"
+ ],
+ [
+  "/sns/",
+  "채널",
+  "방지송 포트폴리오",
+  "방지송의 브런치, 인스타그램, 쓰레드, GitHub, LinkedIn, ORCID 등 공식 프로필과 골라 읽을 글을 모았습니다."
+ ],
+ [
+  "/sns/#selected-posts-title",
+  "골라 읽기",
+  "채널",
+  "골라 읽기 방향을 기록합니다.공학에서 의학으로 옮겨 오면서도 계속 붙들고 있는 질문, “이건 어떤 구조로 이루어져 있을까?” 브런치 0. 의료를 구조화한다는 것교과서처럼 말하지 않는 환자와 하나의 답을 주지 않는 검사 결과 앞에서, 의학의 불확실성을 어떻게 정리할까. 브런치 출판 계약, 사업자등록, 의사국시 실기브런치를 한 달 쉬는 동안 겹쳐 찾아온 출판 계약과 사업자등록, 의사국시 실기 이야기. 브런치"
+ ],
+ [
+  "/sns/#post-1",
+  "방향을 기록합니다.",
+  "채널",
+  "방향을 기록합니다.공학에서 의학으로 옮겨 오면서도 계속 붙들고 있는 질문, “이건 어떤 구조로 이루어져 있을까?” 브런치"
+ ],
+ [
+  "/sns/#post-18",
+  "0. 의료를 구조화한다는 것",
+  "채널",
+  "0. 의료를 구조화한다는 것교과서처럼 말하지 않는 환자와 하나의 답을 주지 않는 검사 결과 앞에서, 의학의 불확실성을 어떻게 정리할까. 브런치"
+ ],
+ [
+  "/sns/#post-55",
+  "출판 계약, 사업자등록, 의사국시 실기",
+  "채널",
+  "출판 계약, 사업자등록, 의사국시 실기브런치를 한 달 쉬는 동안 겹쳐 찾아온 출판 계약과 사업자등록, 의사국시 실기 이야기. 브런치"
+ ],
+ [
+  "/contact/",
+  "연락",
+  "방지송 포트폴리오",
+  "방지송에게 연구, 강의, 협업을 제안하는 연락 페이지입니다. 이메일은 me@jisong.dev입니다."
+ ],
+ [
+  "/writing/",
+  "집필과 강의",
+  "방지송 포트폴리오",
+  "의학과 공학 사이에서 직접 만든 도구와 그 과정에서 생긴 질문을 글과 수업으로 나눕니다."
+ ],
+ [
+  "/writing/#cnc",
+  "Codex, 니 이름은 이제부터 춘식이야",
+  "집필과 강의",
+  "Codex, 니 이름은 이제부터 춘식이야“해줘” 한마디로 어디까지 맡길 수 있을까?제가 직접 겪은 시행착오를 썼습니다. AI가 만든 결과가 그럴듯해도 원자료와 대조하는 일을 어디까지 맡길 수 있는지, 실제 작업을 따라가며 살폈습니다. 첫 글 읽기 (PDF 6쪽) 책 소개와 이용 조건"
+ ],
+ [
+  "/writing/#mes",
+  "의세계에 전생한 공학자는 자꾸 모델을 만든다",
+  "집필과 강의",
+  "의세계에 전생한 공학자는 자꾸 모델을 만든다공학을 공부한 눈으로 의학을 보면 무엇이 보일까?낯선 의학 지식을 구조와 데이터로 이해해 온 과정을 썼습니다. 프롤로그 읽기 (PDF 6쪽) 책 소개와 이용 조건"
+ ],
+ [
+  "/writing/#mhm",
+  "나는 딴 돈의 절반만 가져가",
+  "집필과 강의",
+  "나는 딴 돈의 절반만 가져가병원의 전자의무기록을 교체하지 않고도 일하는 순서를 바꿀 수 있을까?병원 소프트웨어를 만드는 사람의 책임과 비용, 그 위에 놓을 도구를 이야기합니다. 프롤로그 읽기 (PDF 4쪽) 책 소개와 이용 조건"
+ ],
+ [
+  "/writing/#teaching",
+  "강의와 워크숍",
+  "집필과 강의",
+  "강의와 워크숍 학생 30명 이상에게 수학·과학·영어를 가르쳤고, 2019년 삼성드림클래스에서 수학 수업을 맡았습니다. 강의안 예시 · AI가 쓴 기록에서 빠진 것 찾기 의대생과 의료 소프트웨어 개발자를 위한 45분 워크숍입니다. 아래 순서는 제안용 예시로, 대상에 맞춰 조정할 수 있습니다. 10분 · 기록을 옮겨 적는 과정에서 의미가 달라지는 지점 찾기 20분 · 가상 메모와 초안을 나란히 놓고 출처가 없는 표현 표시하기 15분 · 자동화할 일과 직접 확인할 일을 나누고 검토표 만들기 실습용 메모와 초안강의 문의다른 글 보기"
+ ],
+ [
+  "/now/",
+  "요즘 하는 일",
+  "방지송 포트폴리오",
+  "의대 생활, MedicalFrame에서 만드는 도구, 글로 남기는 작업 기록입니다."
+ ],
+ [
+  "/research/",
+  "연구",
+  "방지송 포트폴리오",
+  "약동학 모델링과 의료진의 기록 검토 과정을 연구합니다."
+ ],
+ [
+  "/cv/",
+  "이력서",
+  "방지송 포트폴리오",
+  "MedicalFrame 창업자 · 의대생 · 엔지니어"
+ ],
+ [
+  "/cv/#main",
+  "이력서",
+  "이력서",
+  "방지송MedicalFrame 창업자 · 의대생 · 엔지니어me@jisong.dev · jisong.dev · ORCID 0009-0001-5671-3814학력2027.02 예정건국대학교 의학 과정 · 수석 입학 2022.02고려대학교 건축사회환경공학 공학사 · 최우등 조기졸업 · 2년 전액 장학 2019.08–12조지워싱턴대학교 방문학생 · 토목공학 제품 개발과 연구MedicalFrame창업자 · 진료 메모에서 초안을 만들고 원문과 대조하는 흐름 설계 AsiaPATH 2026수술 전 에스트라디올 투약 중단 후의 농도 변화를 약동학 모델로 살폈습니다. E-Poster 초록 채택 집필과 교육2026《Codex, 니 이름은 이제부터 춘식이야》 · 《의세계에 전생한 공학자는 자꾸 모델을 만든다》 · 《나는 딴 돈의 절반만 가져가》 2019삼성드림클래스 여름 수학 수업 자격과 기술임상 · 언어KALS Provider · 한국어 · 영어 TOEFL iBT 110 · 일본어 JLPT N1 개발Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker 2026년 12월 12일 기준"
+ ]
+]

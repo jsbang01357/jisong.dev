@@ -1,5 +1,6 @@
 """Run with Python 3.10+ at the repository root. No credentials needed."""
 import argparse
+import json
 import concurrent.futures
 import re
 import subprocess
@@ -46,7 +47,7 @@ def validate():
              for f in ROOT.rglob("index.html")}
     sitemap = {urlsplit(n.text).path for n in ET.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")}
     assert set(pages) == sitemap
-    assert len(pages["/"].nav) == 6
+    assert len(pages["/"].nav) == 9
     pages["/404.html"] = Page(ROOT / "404.html")
     icons = {s.attrib["id"] for s in ET.parse(ROOT / "icons.svg").iterfind(".//{*}symbol")}
     remote = set()
@@ -76,7 +77,7 @@ def validate():
     archive = (ROOT / "projects/index.html").read_text()
 
     def card_ids(document):
-        return re.findall(r'<li class="project-card panel" data-project="([^"]+)">', document)
+        return re.findall(r'<li class="project-card panel" data-project="([^"]+)" id="project-\1">', document)
 
     cards = card_ids(archive)
     count = len(cards)
@@ -95,6 +96,18 @@ def validate():
         assert set(refs) == symbols
         assert len(refs) + document.count('class="book-art"') + document.count('class="cat-art"') == count
     assert f">{count} projects</p>" in english
+    for lang in ('ko', 'en'):
+        home = (ROOT / ('en' if lang == 'en' else '') / 'index.html').read_text()
+        stats = re.findall(r'<b>([0-9]+)</b>', home.split('class="numbers">')[1].split('</div>')[0])
+        books = (ROOT / 'writing/index.html').read_text().count('class="book panel"')
+        assert list(map(int, stats)) == [count, books, archive.count('class="repo-link"')], stats
+        index = json.loads((ROOT / f"search-{lang}.json").read_text())
+        routes = {route for route in pages if route != '/404.html' and route.startswith('/en/') == (lang == 'en')}
+        assert {row[0] for row in index if '#' not in row[0]} == routes
+        for url, title, section, text in index:
+            path, _, fragment = url.partition('#')
+            assert title and path in routes and (not fragment or fragment in pages[path].ids), url
+        assert {row[0].split('#project-')[1] for row in index if '#project-' in row[0]} == set(cards)
     for path in ["/sns/", "/en/sns/"]:
         posts = {link for link in pages[path].links if link.startswith("https://brunch.co.kr/@jsbang/")}
         assert posts == {f"https://brunch.co.kr/@jsbang/{n}" for n in (1, 18, 55)}

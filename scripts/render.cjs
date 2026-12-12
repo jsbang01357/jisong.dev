@@ -1,0 +1,55 @@
+// Run from the repository root with Playwright and Chrome installed.
+const fs = require('node:fs');
+const { chromium } = require('playwright');
+const root = 'https://jisong.dev';
+const urls = [...fs.readFileSync('site/sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+
+async function render(browser, lang) {
+  const page = await browser.newPage({viewport:{width:1200,height:630}, reducedMotion:'reduce'});
+  // Keep PDF links canonical while rendering exclusively from the local tree.
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    const file = 'site' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '');
+    if (url.origin !== root || !fs.existsSync(file)) return route.abort();
+    return route.fulfill({path:file});
+  });
+  const index = [];
+  for (const url of urls.filter(url => url.startsWith(root+'/en/') === (lang === 'en'))) {
+    await page.goto(url);
+    const data = await page.evaluate(() => {
+      const path = location.pathname;
+      const text = el => el.textContent.replace(/\s+/g,' ').trim();
+      const title = text(document.querySelector('h1'));
+      const name = document.querySelector('.wordmark-note').textContent;
+      const rows = [[path,title,name,document.querySelector('meta[name=description]').content]];
+      for (const node of document.querySelectorAll('.project-card, .book, .selected-posts li, .profile-credentials, main h2[id], #teaching, #journey, #beyond, .resume')) {
+        const target = node.id ? node : node.closest('[id]');
+        const heading = node.matches('.resume') ? document.querySelector('h1') : node.querySelector('h3,h2,strong,summary') || node;
+        const body = node.matches('h2') ? node.parentElement : node;
+        rows.push([path+'#'+target.id,text(heading),title,text(body)]);
+      }
+      return {rows,title,area:document.body.dataset.area,image:new URL(document.querySelector('[property="og:image"]').content).pathname};
+    });
+    index.push(...data.rows);
+    if (data.area === 'cv') {
+      await page.pdf({path:'site/cv/jisong-bang-'+lang+'.pdf', preferCSSPageSize:true, tagged:true});
+    }
+    await page.evaluate(({title,area}) => {
+      const color = ({research:'#56309b',writing:'#90400c',now:'#066056',projects:'#104b85'})[area] || '#193579';
+      const card = document.createElement('div');
+      card.style.cssText = 'width:1200px;height:630px;padding:85px;color:white;display:flex;align-items:center;justify-content:space-between;background:radial-gradient(circle at 86% 20%,#ffffff33,transparent 50%),'+color;
+      card.innerHTML = '<div style="font-size:35px;font-weight:600">jisong.dev<h1 style="font-size:84px;letter-spacing:-.05em;margin:38px 0;max-width:710px"></h1>방지송 · Jisong Bang</div><img width="265" height="265" src="/choonsik.png" alt="">';
+      card.querySelector('h1').textContent = title;
+      document.body.replaceChildren(card);
+      return card.querySelector('img').decode();
+    }, data);
+    await page.screenshot({path:'site'+data.image,quality:87});
+  }
+  fs.writeFileSync('site/search-'+lang+'.json', JSON.stringify(index,null,1)+'\n');
+  await page.close();
+}
+(async () => {
+  const browser = await chromium.launch({channel:'chrome'});
+  try { for (const lang of ['ko','en']) await render(browser,lang); }
+  finally { await browser.close(); }
+})();

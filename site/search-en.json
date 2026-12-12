@@ -1,0 +1,380 @@
+[
+ [
+  "/en/",
+  "Jisong Bang",
+  "Jisong Bang",
+  "Jisong Bang is a MedicalFrame founder, engineer, and medical student in Seoul, working on clinical documentation and pharmacokinetic modeling."
+ ],
+ [
+  "/en/#activity-title",
+  "Selected work",
+  "Jisong Bang",
+  "Selected work Product design · MedicalFrameWhy type what’s already in the chart? As founder, I worked with the team to turn visit notes into drafts that clinicians can check.See the review process → Research · EstroFrameA question from pharmacokinetics class I modeled how estradiol levels change after dosing stops. The abstract was accepted for an e-poster at AsiaPATH 2026.Explore the study → Writing · ChoonsikAfter delegating to AI, what should I check? My book follows the moments when Choonsik and I got stuck, and how each one changed the way I work.Explore the book → More selected workBrowse public codeSpeaking inquiries"
+ ],
+ [
+  "/en/#sites-title",
+  "Explore sites",
+  "Jisong Bang",
+  "Explore sites Health and research CareFrameTry a simulated intake EstroFrameExplore a pharmacokinetic model MalariaFrameExplore a malaria guide Qplus SurgeryView surgery schedules RIHP Policy FinderFind health policy publications Tools and resources CleanTextOrganize clinical text NeuroFramePlan around shift work BibleFrameSearch and listen to scripture jCloudPersonal files and notes Games and photography Million OutpatientsRun a virtual clinic Quiet StructureA study of light and space"
+ ],
+ [
+  "/en/#journey",
+  "From engineering to medicine",
+  "Jisong Bang",
+  "From engineering to medicine2019I studied civil engineering as a visiting student at George Washington University.2022I graduated early from Korea University with a degree in Civil, Environmental and Architectural Engineering.MedicineI went from drawing spaces in CAD to mapping the path of a clinical note at Konkuk University. That work led to MedicalFrame.2026AsiaPATH accepted my EstroFrame abstract for an e-poster. I also wrote three books on medicine and software."
+ ],
+ [
+  "/en/#education-title",
+  "Education",
+  "Jisong Bang",
+  "Education Expected Feb 2027 Medicine, Konkuk UniversityMedical degree in progress · Top-ranked entrant 2022.02 Bachelor of Engineering, Korea UniversityCivil, Environmental and Architectural Engineering · ABEEK-accredited programGreat Honor · Early graduation · Two-year full scholarship 2019.08–12 George Washington UniversityCivil engineering coursework as a visiting student"
+ ],
+ [
+  "/en/#study-title",
+  "Research and teaching",
+  "Jisong Bang",
+  "Research and teaching 2026AsiaPATH 2026My abstract on simulating estradiol pharmacokinetics was accepted for an e-poster.Research question and sources 2019Samsung Dream ClassI taught mathematics in the summer program. Qualifications and skills ClinicalKALS Provider LanguagesKorean · English (TOEFL iBT 110, New TEPS 550) · Japanese (JLPT N1) MembershipMember of Mensa Korea DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker Knowledge managementObsidian"
+ ],
+ [
+  "/en/#credentials",
+  "Qualifications and skills",
+  "Jisong Bang",
+  "Qualifications and skills ClinicalKALS Provider LanguagesKorean · English (TOEFL iBT 110, New TEPS 550) · Japanese (JLPT N1) MembershipMember of Mensa Korea DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker Knowledge managementObsidian"
+ ],
+ [
+  "/en/#profile-links-title",
+  "Elsewhere",
+  "Jisong Bang",
+  "Elsewhere Social and professional profiles"
+ ],
+ [
+  "/en/#public-links-title",
+  "Profiles",
+  "Jisong Bang",
+  "Profiles LinkedInGitHubORCID"
+ ],
+ [
+  "/en/#beyond",
+  "Behind the camera",
+  "Jisong Bang",
+  "Behind the cameraI still look for structure when I carry a camera. Quiet Structure brings together light, people and the spaces between them.Quiet Structure ↗"
+ ],
+ [
+  "/en/work/",
+  "Selected work",
+  "Jisong Bang",
+  "Explore Jisong Bang’s work in clinical documentation, pharmacokinetic research, software and writing."
+ ],
+ [
+  "/en/work/medicalframe/",
+  "MedicalFrame",
+  "Jisong Bang",
+  "How Jisong Bang identified repetitive charting during clinical rotations and helped design the MedicalFrame workflow. Includes a public demo."
+ ],
+ [
+  "/en/work/medicalframe/#problem-title",
+  "Where it started",
+  "MedicalFrame",
+  "Where it started During clinical rotations, I watched people search for information that was already in the chart, organize it and type it into another screen. I built a small tool for my own use and later founded MedicalFrame."
+ ],
+ [
+  "/en/work/medicalframe/#my-role-title",
+  "My role",
+  "MedicalFrame",
+  "My role Personal tool during clinical rotations → Team development after founding MedicalFrame · Product planning and review workflow design As founder, I identify repetitive tasks and decide which to address first. I work with the team to organize clinical input so clinicians can review a draft before transferring it to the existing record."
+ ],
+ [
+  "/en/work/medicalframe/#result-title",
+  "The workflow",
+  "MedicalFrame",
+  "The workflow HyperFrame brings our medical AI tools together. HyperEMR supports organizing and reviewing records. HyperSOAP turns visit notes into SOAP drafts. The public demo uses synthetic data. Open public demoMedicalFrame website"
+ ],
+ [
+  "/en/research/estroframe/",
+  "EstroFrame research",
+  "Jisong Bang",
+  "Jisong Bang’s EstroFrame study models changes in estradiol concentrations after preoperative cessation."
+ ],
+ [
+  "/en/research/estroframe/#research-question",
+  "Research question",
+  "EstroFrame research",
+  "Research question How do blood estradiol concentrations change over time when transgender women pause treatment before surgery? I explored this question from a pharmacokinetics class through simulation."
+ ],
+ [
+  "/en/research/estroframe/#research-method",
+  "Method and my role",
+  "EstroFrame research",
+  "Method and my role Research question in class → Simulation design → Abstract accepted in 2026 I chose a pharmacokinetic simulation to compare concentrations over time after dosing stops. The results depend on the assumptions in the model. This study cannot determine an individual’s surgical risk or when to stop medication."
+ ],
+ [
+  "/en/research/estroframe/#research-output",
+  "E-poster abstract accepted at AsiaPATH 2026",
+  "EstroFrame research",
+  "E-poster abstract accepted at AsiaPATH 2026 Development of a Pharmacokinetic Simulation Framework for Perioperative Estradiol Cessation in Transfeminine Hormone Therapy The abstract was accepted for an e-poster at the first in-person AsiaPATH conference in Bangkok, September 30 to October 2, 2026. I shared the title and acceptance news on LinkedIn."
+ ],
+ [
+  "/en/projects/",
+  "All projects",
+  "Jisong Bang",
+  "Explore 28 projects by Jisong Bang in healthcare, research, software, publishing and photography."
+ ],
+ [
+  "/en/projects/#project-medical",
+  "MedicalFrame",
+  "All projects",
+  "Clinical AIMedicalFrame Public website I started MedicalFrame to reduce repetitive documentation and checks in hospitals. Case studyWebsite"
+ ],
+ [
+  "/en/projects/#project-hyper",
+  "HyperFrame",
+  "All projects",
+  "WorkspaceHyperFrame Public website A shared workspace for medical AI tools including HyperEMR and HyperSOAP. Public demoOverview"
+ ],
+ [
+  "/en/projects/#project-care",
+  "CareFrameHospital workflows",
+  "All projects",
+  "HospitalCareFrameHospital workflows Public website CleanBrief for pre-visit chart review and CleanOps for surgical readiness checks. Overview"
+ ],
+ [
+  "/en/projects/#project-research",
+  "ResearchFrame",
+  "All projects",
+  "ResearchResearchFrame Public website Define research cohorts, analyze data and find supporting evidence. Overview"
+ ],
+ [
+  "/en/projects/#project-qplus",
+  "Qplus Surgery",
+  "All projects",
+  "SchedulingQplus Surgery Public code · Repository created in 2026 I worked on local storage and access controls for a dashboard that tracks surgery schedules and preparation. OpenGitHub"
+ ],
+ [
+  "/en/projects/#project-rihp",
+  "RIHP Policy Finder",
+  "All projects",
+  "PolicyRIHP Policy Finder Public code · Repository created in 2026 Search health policy publications and find the original sources. WebsiteGitHub"
+ ],
+ [
+  "/en/projects/#project-child",
+  "ChildFrame",
+  "All projects",
+  "GrowthChildFrame Prototype A prototype for parents to collect growth records and developmental observations before a visit. Public demo"
+ ],
+ [
+  "/en/projects/#project-younghee",
+  "CareFrameYounghee intake demo",
+  "All projects",
+  "IntakeCareFrameYounghee intake demo Prototype · Repository created in 2026 Enter fictional symptoms and review a draft pre-visit note. WebsiteGitHub"
+ ],
+ [
+  "/en/projects/#project-dia",
+  "DiaFrame",
+  "All projects",
+  "DiabetesDiaFrame Prototype A prototype for exploring medication decisions in diabetes care."
+ ],
+ [
+  "/en/projects/#project-malaria",
+  "MalariaFrame",
+  "All projects",
+  "Public healthMalariaFrame Prototype · Repository created in 2026 A malaria decision support tool based on guidance from the Korea Disease Control and Prevention Agency. WebsiteGitHub"
+ ],
+ [
+  "/en/projects/#project-estro",
+  "EstroFrame",
+  "All projects",
+  "ModelingEstroFrame Prototype · Abstract accepted in 2026 A research tool for studying hormone therapy in transgender women. ResearchOpen app"
+ ],
+ [
+  "/en/projects/#project-andro",
+  "AndroFrame",
+  "All projects",
+  "HormonesAndroFrame Prototype · Repository created in 2026 A research tool for studying hormone therapy in transgender men. Open appGitHub"
+ ],
+ [
+  "/en/projects/#project-neuro",
+  "NeuroFrame",
+  "All projects",
+  "FocusNeuroFrame Prototype · Repository created in 2026 A planning tool that accounts for shift work. Open appGitHub"
+ ],
+ [
+  "/en/projects/#project-clean",
+  "CleanText",
+  "All projects",
+  "ExtractionCleanText Public website Extract and structure text from clinical records. Open app"
+ ],
+ [
+  "/en/projects/#project-emr",
+  "CleanEMR",
+  "All projects",
+  "DatabaseCleanEMR Description only A project for structuring clinical records with SQLite."
+ ],
+ [
+  "/en/projects/#project-voice",
+  "VoiceGrape",
+  "All projects",
+  "AudioVoiceGrape Public code · Repository created in 2026 Voice processing and analysis for otolaryngology. Open appGitHub"
+ ],
+ [
+  "/en/projects/#project-bible",
+  "BibleFrame",
+  "All projects",
+  "ScriptureBibleFrame Public code · Repository created in 2026 Search Korean Bible passages and listen by chapter. The public app covers 73 books and the repository covers 66. WebsiteGitHub"
+ ],
+ [
+  "/en/projects/#project-study",
+  "StudyFrame",
+  "All projects",
+  "LearningStudyFrame Public website Books and open learning materials from my studies in medicine and technology. Overview"
+ ],
+ [
+  "/en/projects/#project-mes",
+  "An Engineer Reborn in Medicine Keeps Building Models",
+  "All projects",
+  "Book 01An Engineer Reborn in Medicine Keeps Building Models Public code · Repository created in 2026 Notes on structuring medical knowledge from a medical student with an engineering background. Online bookGitHub"
+ ],
+ [
+  "/en/projects/#project-cnc",
+  "Codex, I’m Calling You Choonsik Now",
+  "All projects",
+  "Book 02Codex, I’m Calling You Choonsik Now Public code · Repository created in 2026 A book about what I learned working with AI. Online bookGitHub"
+ ],
+ [
+  "/en/projects/#project-mhm",
+  "I Only Take Half the Winnings",
+  "All projects",
+  "Book 03I Only Take Half the Winnings Public code · Repository created in 2026 A book about hospital workflows and costs, and what can change without replacing electronic medical records. Online bookGitHub"
+ ],
+ [
+  "/en/projects/#project-cloud",
+  "Jisong Cloud",
+  "All projects",
+  "WorkspaceJisong Cloud Personal project A workspace for organizing files and notes and analyzing them with Gemini. Open jCloud"
+ ],
+ [
+  "/en/projects/#project-choonsik",
+  "Choonsik Workspace",
+  "All projects",
+  "AI agentChoonsik Workspace Personal project My workspace for collaborating with Choonsik, an AI agent."
+ ],
+ [
+  "/en/projects/#project-pkm",
+  "Obsidian PKM",
+  "All projects",
+  "KnowledgeObsidian PKM Personal project A personal knowledge management system built in Obsidian."
+ ],
+ [
+  "/en/projects/#project-playlist",
+  "YT Playlist",
+  "All projects",
+  "VideoYT Playlist Public code · Repository created in 2026 A YouTube playlist manager. GitHub"
+ ],
+ [
+  "/en/projects/#project-game",
+  "Million Outpatients",
+  "All projects",
+  "GameMillion Outpatients Public website · Built in 2026 I built a management game where you grow a small clinic into a general hospital. All costs and fees are fictional. Open"
+ ],
+ [
+  "/en/projects/#project-photo",
+  "Quiet Structure",
+  "All projects",
+  "PhotographyQuiet Structure Public code · Repository created in 2026 A collection of photographs I took between 2018 and 2026 exploring light and space. WebsiteGitHub"
+ ],
+ [
+  "/en/projects/#project-aqua",
+  "AquaBiotech website",
+  "All projects",
+  "AquacultureAquaBiotech website Public website I organized research by species and aquaculture technique with links to relevant papers and patents. Website"
+ ],
+ [
+  "/en/sns/",
+  "Profiles",
+  "Jisong Bang",
+  "Find Jisong Bang on Brunch, Instagram, Threads, GitHub, LinkedIn and ORCID."
+ ],
+ [
+  "/en/sns/#selected-posts-title",
+  "Selected reading",
+  "Profiles",
+  "Selected reading Keeping Track of My DirectionThe question that followed me from engineering to medicine. How is this put together? Brunch · Korean 0. What It Means to Structure Medical CareHow do we organize clinical uncertainty when symptoms and test results resist neat categories? Brunch · Korean A Book Deal, Business Registration and the Clinical Skills ExamWhat kept me away from Brunch for a month as writing, starting a business and medical school converged. Brunch · Korean"
+ ],
+ [
+  "/en/sns/#post-1",
+  "Keeping Track of My Direction",
+  "Profiles",
+  "Keeping Track of My DirectionThe question that followed me from engineering to medicine. How is this put together? Brunch · Korean"
+ ],
+ [
+  "/en/sns/#post-18",
+  "0. What It Means to Structure Medical Care",
+  "Profiles",
+  "0. What It Means to Structure Medical CareHow do we organize clinical uncertainty when symptoms and test results resist neat categories? Brunch · Korean"
+ ],
+ [
+  "/en/sns/#post-55",
+  "A Book Deal, Business Registration and the Clinical Skills Exam",
+  "Profiles",
+  "A Book Deal, Business Registration and the Clinical Skills ExamWhat kept me away from Brunch for a month as writing, starting a business and medical school converged. Brunch · Korean"
+ ],
+ [
+  "/en/contact/",
+  "Contact",
+  "Jisong Bang",
+  "Contact Jisong Bang about research, speaking or collaboration at me@jisong.dev."
+ ],
+ [
+  "/en/writing/",
+  "Books and teaching",
+  "Jisong Bang",
+  "I write and teach about tools I’ve built and the questions that came up along the way, usually somewhere between medicine and engineering."
+ ],
+ [
+  "/en/writing/#cnc",
+  "Codex, I’m Calling You Choonsik Now",
+  "Books and teaching",
+  "Codex, I’m Calling You Choonsik NowHow much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Read the opening essay (Korean PDF, p. 6) Book and terms of use"
+ ],
+ [
+  "/en/writing/#mes",
+  "An Engineer Reborn in Medicine Keeps Building Models",
+  "Books and teaching",
+  "An Engineer Reborn in Medicine Keeps Building ModelsWhat does medicine look like through an engineer’s eyes?How I used structure and data to make sense of unfamiliar medical concepts. Read the prologue (Korean PDF, p. 6) Book and terms of use"
+ ],
+ [
+  "/en/writing/#mhm",
+  "I Only Take Half the Winnings",
+  "Books and teaching",
+  "I Only Take Half the WinningsCan a hospital change how work gets done without replacing its electronic medical record system?I explore the responsibilities and costs of building hospital software and the tools that can sit on top of existing systems. Read the prologue (Korean PDF, p. 4) Book and terms of use"
+ ],
+ [
+  "/en/writing/#teaching",
+  "Talks and workshops",
+  "Books and teaching",
+  "Talks and workshops I have taught math, science and English to over 30 students. In 2019, I taught math in Samsung Dream Class. Sample workshop · Finding gaps in AI-generated clinical notes A proposed 45-minute workshop for medical students and healthcare software developers. The agenda can be adapted to the audience. 10 min · Identify where meaning changes when notes are copied. 20 min · Compare a fictional note with a draft and mark unsupported statements. 15 min · Decide which tasks to automate and create a review checklist. Sample note and draftSpeaking inquiriesMore writing"
+ ],
+ [
+  "/en/now/",
+  "What I’m working on",
+  "Jisong Bang",
+  "Notes from medical school, product development and writing."
+ ],
+ [
+  "/en/research/",
+  "Research",
+  "Jisong Bang",
+  "My research interests include pharmacokinetic modeling and clinical documentation."
+ ],
+ [
+  "/en/cv/",
+  "CV",
+  "Jisong Bang",
+  "MedicalFrame founder · Medical student · Engineer"
+ ],
+ [
+  "/en/cv/#main",
+  "CV",
+  "CV",
+  "Jisong BangMedicalFrame founder · Medical student · Engineerme@jisong.dev · jisong.dev · ORCID 0009-0001-5671-3814EducationFeb 2027 (expected)Medicine, Konkuk University · Top-ranked entrant 2022.02B.Eng., Civil, Environmental and Architectural Engineering, Korea University · Great Honor, early graduation, two-year full scholarship 2019.08–12Visiting student, Civil Engineering, George Washington University Product development and researchMedicalFrameFounder · Designed the workflow for creating and reviewing draft clinical notes. AsiaPATH 2026I modeled how estradiol levels change after dosing stops before surgery. E-poster abstract accepted. Writing and teaching2026Three Korean books on working with Codex, engineering models in medicine and clinical software. 2019Mathematics instructor, Samsung Dream Class summer program Credentials and skillsClinical · LanguagesKALS Provider · Korean · English (TOEFL iBT 110) · Japanese (JLPT N1) DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker Updated 12 December 2026"
+ ]
+]

@@ -1,0 +1,24 @@
+(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  let mode = 'auto';
+  try { mode = localStorage.getItem('scheme') || mode; } catch {}
+  function apply() {
+    root.dataset.theme = mode === 'auto' ? (system.matches ? 'dark' : 'light') : mode;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = root.dataset.theme === 'dark' ? '#101522' : '#f5f7fb';
+  }
+  apply();
+  system.addEventListener('change', apply);
+  document.addEventListener('DOMContentLoaded', () => {
+    const picker = document.querySelector('[data-mode]');
+    if (!picker) return;
+    picker.hidden = false;
+    picker.value = mode;
+    picker.onchange = () => {
+      mode = picker.value;
+      try { localStorage.setItem('scheme', mode); } catch {}
+      apply();
+    };
+  });
+})();

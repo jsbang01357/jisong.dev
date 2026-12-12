@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://jisong.dev/en/sns/">
   <link rel="icon" href="/choonsik.png" type="image/png">
   <link rel="apple-touch-icon" href="/choonsik.png">
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="Writing and profiles | Jisong Bang">
   <meta property="og:description" content="Find Jisong Bang on Brunch, Instagram, Threads, GitHub, LinkedIn and ORCID.">
@@ -16,17 +17,18 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://jisong.dev/en/sns/">
-  <meta property="og:image" content="https://jisong.dev/jisong-share.jpg">
+  <meta property="og:image" content="https://jisong.dev/media/share-en-sns.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Jisong Bang">
+  <meta property="og:image:alt" content="Writing and profiles | Jisong Bang">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="ko" href="https://jisong.dev/sns/">
   <link rel="alternate" hreflang="en" href="https://jisong.dev/en/sns/">
   <link rel="alternate" hreflang="x-default" href="https://jisong.dev/sns/">
   <script src="/site.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Writing and profiles | Jisong Bang", "url": "https://jisong.dev/en/sns/", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://jisong.dev/#jisong-bang", "name": "Jisong Bang"}}</script>
 </head>
-<body>
+<body data-area="sns">
   <a class="skip" href="#main">Skip to content</a>
   <div class="site-layout">
     <aside class="sidebar">
@@ -35,15 +37,23 @@
         <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">Jisong Bang</span></span>
       </a>
       <div class="locales mobile" role="group" aria-label="Language"><a href="/sns/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/sns/" lang="en" hreflang="en" aria-label="EN · English" aria-current="true">EN</a></div>
-      <nav class="site-nav" aria-label="Site menu">
+      <div class="utilities">
+        <button data-search aria-label="Search site · ⌘ K" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg><span>⌘ K</span></button>
+        <select data-mode aria-label="Color scheme" hidden><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </div>
+      <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#menu"/></svg><span>Menu</span></button>
+      <nav id="navigation" class="site-nav" aria-label="Site menu">
         <a href="/en/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>About</span></a>
+        <a href="/en/now/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#clock"/></svg><span>Now</span></a>
         <a href="/en/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>Work</span></a>
         <a href="/en/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>Projects</span></a>
+        <a href="/en/research/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg><span>Research</span></a>
         <a href="/en/writing/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>Writing</span></a>
         <a href="/en/sns/" aria-current="page"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>Social</span></a>
+        <a href="/en/cv/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg><span>CV</span></a>
         <a href="/en/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>Contact</span></a>
       </nav>
-      <div class="sidebar-contact"><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
+      <div class="sidebar-contact"><a href="/en/cv/"><img src="/jisong-bang.webp" width="34" height="34" alt="">Jisong Bang</a><a href="https://github.com/jsbang01357"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a><a href="https://orcid.org/0009-0001-5671-3814"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>ORCID</a><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
     </aside>
     <div>
       <header class="topbar">
@@ -66,21 +76,22 @@
         <section id="selected-posts" class="selected-posts" aria-labelledby="selected-posts-title">
           <h2 id="selected-posts-title">Selected reading</h2>
           <ul class="writing-list panel">
-            <li><a href="https://brunch.co.kr/@jsbang/1" hreflang="ko">
+            <li id="post-1"><a href="https://brunch.co.kr/@jsbang/1" hreflang="ko">
               <span><strong>Keeping Track of My Direction</strong><span class="post-excerpt">The question that followed me from engineering to medicine. How is this put together?</span></span>
               <span class="source">Brunch · Korean<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></span>
             </a></li>
-            <li><a href="https://brunch.co.kr/@jsbang/18" hreflang="ko">
+            <li id="post-18"><a href="https://brunch.co.kr/@jsbang/18" hreflang="ko">
               <span><strong>0. What It Means to Structure Medical Care</strong><span class="post-excerpt">How do we organize clinical uncertainty when symptoms and test results resist neat categories?</span></span>
               <span class="source">Brunch · Korean<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></span>
             </a></li>
-            <li><a href="https://brunch.co.kr/@jsbang/55" hreflang="ko">
+            <li id="post-55"><a href="https://brunch.co.kr/@jsbang/55" hreflang="ko">
               <span><strong>A Book Deal, Business Registration and the Clinical Skills Exam</strong><span class="post-excerpt">What kept me away from Brunch for a month as writing, starting a business and medical school converged.</span></span>
               <span class="source">Brunch · Korean<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></span>
             </a></li>
           </ul>
         </section>
       </main>
+      <footer class="signoff"><img src="/choonsik.png" alt="" width="40" height="40">Jisong Bang · jisong.dev <a href="/en/cv/">CV</a><a href="#main">Back to top ↑</a></footer>
     </div>
   </div>
 </body>

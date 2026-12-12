@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://jisong.dev/projects/">
   <link rel="icon" href="/choonsik.png" type="image/png">
   <link rel="apple-touch-icon" href="/choonsik.png">
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/projects/gallery.css">
   <meta property="og:title" content="프로젝트 전체 | 방지송">
@@ -17,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://jisong.dev/projects/">
-  <meta property="og:image" content="https://jisong.dev/media/projects.jpg">
+  <meta property="og:image" content="https://jisong.dev/media/share-ko-projects.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="프로젝트 전체 | 방지송">
@@ -26,8 +27,9 @@
   <link rel="alternate" hreflang="ko" href="https://jisong.dev/projects/">
   <link rel="alternate" hreflang="en" href="https://jisong.dev/en/projects/">
   <link rel="alternate" hreflang="x-default" href="https://jisong.dev/projects/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "프로젝트 전체 | 방지송", "url": "https://jisong.dev/projects/", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://jisong.dev/#jisong-bang", "name": "방지송"}}</script>
 </head>
-<body>
+<body data-area="projects">
   <a class="skip" href="#main">본문 바로가기</a>
   <div class="site-layout">
     <aside class="sidebar">
@@ -36,15 +38,23 @@
         <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">방지송 포트폴리오</span></span>
       </a>
       <div class="locales mobile" role="group" aria-label="언어 선택"><a href="/projects/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/projects/" lang="en" hreflang="en" aria-label="EN · English" data-switch>EN</a></div>
-      <nav class="site-nav" aria-label="페이지 메뉴">
+      <div class="utilities">
+        <button data-search aria-label="사이트 검색 · ⌘ K" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg><span>⌘ K</span></button>
+        <select data-mode aria-label="화면 테마" hidden><option value="auto">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select>
+      </div>
+      <button class="menu" aria-label="메뉴" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#menu"/></svg><span>메뉴</span></button>
+      <nav id="navigation" class="site-nav" aria-label="페이지 메뉴">
         <a href="/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>소개</span></a>
+        <a href="/now/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#clock"/></svg><span>요즘</span></a>
         <a href="/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>대표작</span></a>
         <a href="/projects/" aria-current="page"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>프로젝트</span></a>
+        <a href="/research/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg><span>연구</span></a>
         <a href="/writing/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>집필·강의</span></a>
         <a href="/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>채널</span></a>
+        <a href="/cv/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg><span>이력서</span></a>
         <a href="/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>연락</span></a>
       </nav>
-      <div class="sidebar-contact"><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
+      <div class="sidebar-contact"><a href="/cv/"><img src="/jisong-bang.webp" width="34" height="34" alt="">방지송</a><a href="https://github.com/jsbang01357"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a><a href="https://orcid.org/0009-0001-5671-3814"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>ORCID</a><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
     </aside>
     <div>
       <header class="topbar">
@@ -74,7 +84,7 @@
             <div data-project-group="0">
               <h2>MedicalFrame · 병원과 연구</h2>
               <ul>
-                <li class="project-card panel" data-project="medical">
+                <li class="project-card panel" data-project="medical" id="project-medical">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Clinical AI</span><h3>MedicalFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#medical"/></svg>
@@ -85,7 +95,7 @@
                     <div class="small-links project-links"><a href="/work/medicalframe/" aria-label="MedicalFrame 작업 사례">작업 사례</a><a href="https://medicalframe.ai/" aria-label="MedicalFrame 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="hyper">
+                <li class="project-card panel" data-project="hyper" id="project-hyper">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Workspace</span><h3>HyperFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#hyper"/></svg>
@@ -96,7 +106,7 @@
                     <div class="small-links project-links"><a href="https://hyperframe.medicalframe.ai/" aria-label="HyperFrame 공개 데모">공개 데모<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a href="https://medicalframe.ai/hyperframe/" aria-label="HyperFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="care">
+                <li class="project-card panel" data-project="care" id="project-care">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Hospital</span><h3>CareFrame<br><span>병원 업무</span></h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#care"/></svg>
@@ -107,7 +117,7 @@
                     <div class="small-links project-links"><a href="https://medicalframe.ai/careframe/" aria-label="CareFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="research">
+                <li class="project-card panel" data-project="research" id="project-research">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Research</span><h3>ResearchFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#research"/></svg>
@@ -118,7 +128,7 @@
                     <div class="small-links project-links"><a href="https://medicalframe.ai/researchframe/" aria-label="ResearchFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="qplus">
+                <li class="project-card panel" data-project="qplus" id="project-qplus">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Scheduling</span><h3>Qplus Surgery</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#qplus"/></svg>
@@ -129,7 +139,7 @@
                     <div class="small-links project-links"><a href="https://lgbtq.jisong.dev/" aria-label="Qplus Surgery 열기">열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/JisongFoundation/lgbtqplus_surgery" aria-label="Qplus Surgery GitHub"><svg class="icon " aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="rihp">
+                <li class="project-card panel" data-project="rihp" id="project-rihp">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Policy</span><h3>RIHP Policy Finder</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#rihp"/></svg>
@@ -145,7 +155,7 @@
             <div data-project-group="1">
               <h2>건강과 생활 · 프로토타입</h2>
               <ul>
-                <li class="project-card panel" data-project="child">
+                <li class="project-card panel" data-project="child" id="project-child">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Growth</span><h3>ChildFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#child"/></svg>
@@ -156,7 +166,7 @@
                     <div class="small-links project-links"><a href="https://childframe.pages.dev/" aria-label="ChildFrame 공개 데모">공개 데모<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="younghee">
+                <li class="project-card panel" data-project="younghee" id="project-younghee">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Intake</span><h3>CareFrame<br><span>영희 문진 데모</span></h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#younghee"/></svg>
@@ -167,7 +177,7 @@
                     <div class="small-links project-links"><a href="https://careframe.jisong.dev/" aria-label="CareFrame · 영희 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/CareFrame" aria-label="CareFrame · 영희 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="dia">
+                <li class="project-card panel" data-project="dia" id="project-dia">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Diabetes</span><h3>DiaFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#dia"/></svg>
@@ -177,7 +187,7 @@
                     <p>당뇨병 약제 의사결정 지원 프로토타입</p>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="malaria">
+                <li class="project-card panel" data-project="malaria" id="project-malaria">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Public health</span><h3>MalariaFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#malaria"/></svg>
@@ -188,7 +198,7 @@
                     <div class="small-links project-links"><a href="https://malaria.jisong.dev/" aria-label="MalariaFrame 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/MalariaFrame" aria-label="MalariaFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="estro">
+                <li class="project-card panel" data-project="estro" id="project-estro">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Modeling</span><h3>EstroFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#estro"/></svg>
@@ -199,7 +209,7 @@
                     <div class="small-links project-links"><a href="/research/estroframe/" aria-label="EstroFrame 연구 소개">연구 소개</a><a href="https://estroframe.jisong.dev/" aria-label="EstroFrame 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="andro">
+                <li class="project-card panel" data-project="andro" id="project-andro">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Hormones</span><h3>AndroFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#andro"/></svg>
@@ -210,7 +220,7 @@
                     <div class="small-links project-links"><a href="https://androframe.streamlit.app" aria-label="AndroFrame 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/JisongFoundation/AndroFrame" aria-label="AndroFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="neuro">
+                <li class="project-card panel" data-project="neuro" id="project-neuro">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Focus</span><h3>NeuroFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#neuro"/></svg>
@@ -226,7 +236,7 @@
             <div data-project-group="2">
               <h2>의료 데이터와 분석 도구</h2>
               <ul>
-                <li class="project-card panel" data-project="clean">
+                <li class="project-card panel" data-project="clean" id="project-clean">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Extraction</span><h3>CleanText</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#clean"/></svg>
@@ -237,7 +247,7 @@
                     <div class="small-links project-links"><a href="https://cleantext.jisong.dev/" aria-label="CleanText 앱 열기">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="emr">
+                <li class="project-card panel" data-project="emr" id="project-emr">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Database</span><h3>CleanEMR</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#emr"/></svg>
@@ -247,7 +257,7 @@
                     <p>SQLite를 이용한 의무기록 구조화 프로젝트</p>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="voice">
+                <li class="project-card panel" data-project="voice" id="project-voice">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Audio</span><h3>VoiceGrape</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#voice"/></svg>
@@ -263,7 +273,7 @@
             <div data-project-group="3">
               <h2>책과 공개 지식</h2>
               <ul>
-                <li class="project-card panel" data-project="bible">
+                <li class="project-card panel" data-project="bible" id="project-bible">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Scripture</span><h3>BibleFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#bible"/></svg>
@@ -274,7 +284,7 @@
                     <div class="small-links project-links"><a href="https://bibleframe.jisong.dev/" aria-label="BibleFrame 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/BibleFrame" aria-label="BibleFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="study">
+                <li class="project-card panel" data-project="study" id="project-study">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Learning</span><h3>StudyFrame</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#study"/></svg>
@@ -285,7 +295,7 @@
                     <div class="small-links project-links"><a href="https://medicalframe.ai/studyframe/" aria-label="StudyFrame 제품 소개">제품 소개<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="mes">
+                <li class="project-card panel" data-project="mes" id="project-mes">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Book 01</span><h3>의세계에 전생한 공학자는 자꾸 모델을 만든다</h3></div>
                     <img class="book-art" src="/media/mes-cover.jpg" width="400" height="600" alt="" loading="lazy">
@@ -296,7 +306,7 @@
                     <div class="small-links project-links"><a href="https://mes.medicalframe.ai/" aria-label="의세계에 전생한 공학자는 자꾸 모델을 만든다 온라인 책">온라인 책<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/mes.medicalframe.ai" aria-label="의세계에 전생한 공학자는 자꾸 모델을 만든다 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="cnc">
+                <li class="project-card panel" data-project="cnc" id="project-cnc">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Book 02</span><h3>Codex, 니 이름은 이제부터 춘식이야</h3></div>
                     <img class="book-art" src="/media/cnc-cover.jpg" width="400" height="600" alt="" loading="lazy">
@@ -307,7 +317,7 @@
                     <div class="small-links project-links"><a href="https://cnc.medicalframe.ai/" aria-label="Codex, 니 이름은 이제부터 춘식이야 온라인 책">온라인 책<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/MedicalFrame/cnc.medicalframe.ai" aria-label="Codex, 니 이름은 이제부터 춘식이야 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="mhm">
+                <li class="project-card panel" data-project="mhm" id="project-mhm">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Book 03</span><h3>나는 딴 돈의 절반만 가져가</h3></div>
                     <img class="book-art" src="/media/mhm-cover.jpg" width="400" height="600" alt="" loading="lazy">
@@ -323,7 +333,7 @@
             <div data-project-group="4">
               <h2>개인 작업 공간과 도구</h2>
               <ul>
-                <li class="project-card panel" data-project="cloud">
+                <li class="project-card panel" data-project="cloud" id="project-cloud">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Workspace</span><h3>Jisong Cloud</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#cloud"/></svg>
@@ -334,7 +344,7 @@
                     <div class="small-links project-links"><a href="https://cloud.jisong.dev/">jCloud 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="choonsik">
+                <li class="project-card panel" data-project="choonsik" id="project-choonsik">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">AI agent</span><h3>Choonsik Workspace</h3></div>
                     <img class="cat-art" src="/choonsik.png" width="512" height="512" alt="" loading="lazy">
@@ -344,7 +354,7 @@
                     <p>AI 에이전트 춘식이와 일하는 작업 공간</p>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="pkm">
+                <li class="project-card panel" data-project="pkm" id="project-pkm">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Knowledge</span><h3>Obsidian PKM</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#pkm"/></svg>
@@ -354,7 +364,7 @@
                     <p>Obsidian으로 구축한 개인 지식 관리 체계</p>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="playlist">
+                <li class="project-card panel" data-project="playlist" id="project-playlist">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Video</span><h3>YT Playlist</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#playlist"/></svg>
@@ -370,7 +380,7 @@
             <div data-project-group="5">
               <h2>게임·사진·웹</h2>
               <ul>
-                <li class="project-card panel" data-project="game">
+                <li class="project-card panel" data-project="game" id="project-game">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Game</span><h3>백만 외래 보기</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#game"/></svg>
@@ -381,7 +391,7 @@
                     <div class="small-links project-links"><a href="https://games.jisong.dev/" aria-label="백만 외래 보기 열기">열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="photo">
+                <li class="project-card panel" data-project="photo" id="project-photo">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Photography</span><h3>Quiet Structure</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#photo"/></svg>
@@ -392,7 +402,7 @@
                     <div class="small-links project-links"><a href="https://photo.jisong.dev/" aria-label="Quiet Structure 사이트">사이트<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="repo-link" href="https://github.com/jsbang01357/Photo_jisong" aria-label="Quiet Structure GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a></div>
                   </div>
                 </li>
-                <li class="project-card panel" data-project="aqua">
+                <li class="project-card panel" data-project="aqua" id="project-aqua">
                   <div class="project-cover">
                     <div><span class="project-topic" lang="en">Aquaculture</span><h3>아쿠아바이오텍 웹사이트</h3></div>
                     <svg class="project-art" aria-hidden="true" viewBox="0 0 120 120"><use href="/media/projects.svg#aqua"/></svg>
@@ -409,6 +419,7 @@
           <div class="archive-note"><img src="/choonsik.png" alt="춘식이" width="40" height="40" loading="lazy"><p>의료 관련 앱은 연구·교육용 프로토타입입니다. 실제 진료나 의료 판단에는 사용하지 마세요.</p></div>
         </div>
       </main>
+      <footer class="signoff"><img src="/choonsik.png" alt="" width="40" height="40">방지송 · jisong.dev <a href="/cv/">이력서</a><a href="#main">맨 위로 ↑</a></footer>
     </div>
   </div>
 </body>

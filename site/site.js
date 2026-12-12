@@ -78,3 +78,108 @@ if (copyButton && navigator.clipboard?.writeText) {
     }
   });
 }
+
+const menu = document.querySelector('.menu');
+const navigation = document.querySelector('.site-nav');
+menu.hidden = false;
+const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+menu.onclick = () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) closeMenu();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+navigation.addEventListener('focusout', e => {
+  if (e.relatedTarget && !navigation.contains(e.relatedTarget) && e.relatedTarget !== menu) closeMenu();
+});
+const printButton = document.querySelector('[data-print]');
+if (printButton) {
+  printButton.hidden = false;
+  printButton.onclick = () => window.print();
+}
+
+// The search index stays on this origin. Queries never leave the browser.
+const search = document.querySelector('[data-search]');
+const dialog = document.createElement('dialog');
+const label = english ? 'Search this site' : '사이트 검색';
+dialog.setAttribute('aria-label', label);
+dialog.innerHTML = `<form method="dialog">
+  <input type="search" autofocus autocomplete="off" aria-label="${label}" placeholder="${english ? 'Projects, articles, experience…' : '프로젝트, 글, 경력 검색…'}">
+  <button type="button" class="filter-button">${english ? 'Close' : '닫기'}</button>
+</form><p role="status"></p><div class="results"></div>`;
+document.body.append(dialog);
+const input = dialog.querySelector('input');
+const statusLine = dialog.querySelector('p');
+const results = dialog.querySelector('.results');
+let entries;
+function listResults() {
+  if (!entries) return;
+  const terms = input.value.toLowerCase().trim().split(/\s+/);
+  const matches = entries.filter(row => terms.every(term => row.join(' ').toLowerCase().includes(term)));
+  if (input.value.trim()) {
+    const score = row => terms.filter(term => row[1].toLowerCase().includes(term)).length;
+    matches.sort((a,b) => score(b) - score(a));
+  }
+  results.replaceChildren();
+  for (const [url, title, section] of matches) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.textContent = title;
+    const hint = document.createElement('small');
+    hint.textContent = section;
+    a.append(hint);
+    a.onclick = () => dialog.close();
+    results.append(a);
+  }
+  results.scrollTop = 0;
+  statusLine.textContent = english ? `Results: ${matches.length}` : `검색 결과 ${matches.length}개`;
+}
+async function openSearch() {
+  closeMenu();
+  dialog.showModal();
+  input.select();
+  if (!entries) {
+    statusLine.innerHTML = '<img width="42" height="42" src="/choonsik.png" alt="">';
+    statusLine.append(english ? 'Loading…' : '검색 목록을 불러오는 중입니다.');
+    try {
+      const response = await fetch(english ? '/search-en.json' : '/search-ko.json');
+      if (!response.ok) throw new Error();
+      entries = await response.json();
+    } catch {
+      statusLine.textContent = english ? 'Unable to load search. Reopen to retry.' : '검색 목록을 불러오지 못했어요. 창을 다시 열어 주세요.';
+      return;
+    }
+  }
+  listResults();
+}
+dialog.querySelector('button').onclick = () => dialog.close();
+dialog.querySelector('form').onsubmit = e => {
+  e.preventDefault();
+  results.firstElementChild?.click();
+};
+input.oninput = listResults;
+search.hidden = false;
+search.onclick = openSearch;
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    if (dialog.open) dialog.close();
+    else openSearch();
+  }
+  if (dialog.open && e.key === 'Escape' && !e.isComposing) {
+    e.preventDefault();
+    dialog.close();
+    return;
+  }
+  if (!dialog.open || !['ArrowDown','ArrowUp'].includes(e.key) || e.isComposing) return;
+  e.preventDefault();
+  const current = document.activeElement;
+  if (current === input) results.firstElementChild?.focus();
+  else if (results.contains(current)) {
+    (e.key === 'ArrowDown' ? current.nextElementSibling : current.previousElementSibling || input)?.focus();
+  }
+});
