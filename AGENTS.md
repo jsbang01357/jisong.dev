@@ -96,3 +96,7 @@ A task is complete only if:
 - edge cases are reasonably handled
 - output is readable and consistent
 - no obvious regression is introduced
+
+## Portfolio UI
+
+홈과 하위 페이지의 UI를 변경하기 전에 [DESIGN.md](DESIGN.md)를 읽고, 세 언어의 공통 스타일과 모바일 줄바꿈을 확인한다.

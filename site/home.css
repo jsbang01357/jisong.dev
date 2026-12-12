@@ -1,9 +1,3 @@
-:root[data-theme=light] {
-  --background:#fbf9f4;
-  --blue-dark:#493e9a;
-  --blue-pale:#efecff;
-  --line:#e3dfd9;
-}
 .journal { max-width:1140px; }
 .journal .profile { background:transparent; border:0; box-shadow:none; padding-inline:0; }
 .journal .profile-portrait img { border-radius:48% 48% 14px 14px; }
@@ -35,3 +29,43 @@
   .chapters :is(.pair,.photo) { grid-template-columns:1fr; gap:1rem; }
   .chapters .photo>img { max-width:18rem; justify-self:center; }
 }
+
+/* Demonstration, illustrated projects and reading column */
+.chapters .feature { background:color-mix(in srgb,var(--surface) 84%,#8182f5); }
+.chapters .feature h3 { font-size:clamp(1.4rem,2.3vw,2rem); }
+.chapters .example { font-size:1rem; border:0; margin:.65rem 0; }
+.chapters .example summary { color:var(--blue-dark); font-size:.95rem; padding-block:.5rem; }
+.chapters .example p { font-size:.9rem; margin:.6rem 0; color:var(--muted); }
+.chapters .example mark { border-radius:4px; padding:.1em .24em; }
+.work-shelf { margin-top:1rem; display:grid; gap:1rem; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; }
+.work-shelf .clean { --tint:#4dc4e2; }
+.work-shelf .estro { --tint:#35c8aa; }
+.work-shelf .game { --tint:#f3aa42; }
+.chapters .work-shelf details { padding:0; background:color-mix(in srgb,var(--surface) 81%,var(--tint)); border:0; border-radius:20px; }
+.work-shelf summary { padding:1.25rem; position:relative; list-style:none; min-height:15rem; }
+.work-shelf summary::-webkit-details-marker { display:none; }
+.work-shelf summary::after { content:'+'; position:absolute; right:1rem; top:1rem; width:2rem; line-height:2rem; text-align:center; background:var(--surface); border-radius:50%; }
+.work-shelf details[open] summary::after { content:'−'; }
+.work-shelf svg { display:block; }
+.work-shelf summary small { color:var(--ink); font-size:.8rem; }
+.work-shelf details p { font-size:1rem; margin:0 1.25rem .8rem; }
+.work-shelf details a { display:inline-block; margin:0 1.25rem 1.25rem; }
+.chapters .essay h2 { max-width:14em; margin-block:.5em 1em; }
+.chapters .essay blockquote { font-family:Georgia,"AppleMyungjo","Noto Serif KR",serif; font-size:clamp(1.4rem,2.45vw,2rem); line-height:1.55; text-wrap:balance; }
+.chapters .essay h3 { clear:both; }
+.chapters .essay .cover { width:min(30%,9rem); height:auto; float:right; margin:1rem .5rem 1rem 1.5rem; border-radius:3px 8px 8px 3px; box-shadow:0 12px 24px #1b112833; transform:rotate(3deg); }
+.essay { display:flow-root; }
+.chapters #contact { border-top:0; background:var(--blue-pale); padding:clamp(1.3rem,4vw,3rem); border-radius:22px; margin-bottom:2rem; }
+@media(max-width:980px) {
+  .work-shelf { grid-template-columns:1fr; }
+  .work-shelf summary { min-height:7rem; padding:1rem 3.2rem 1rem 5.3rem; font-size:1rem; }
+  .work-shelf summary svg { position:absolute; left:.9rem; top:1.4rem; width:56px; height:56px; }
+  .work-shelf summary small { margin-top:0; }
+}
+@media(max-width:390px) {
+  .work-shelf summary small { font-size:.76rem; letter-spacing:0; }
+  .work-shelf summary { padding-inline:4.4rem 2.8rem; }
+  .work-shelf summary svg { width:44px; height:44px; }
+  .work-shelf summary::after { right:.6rem; width:1.75rem; line-height:1.75rem; }
+}
+.profile-role span { white-space:nowrap; }

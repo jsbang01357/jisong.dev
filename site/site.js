@@ -109,7 +109,7 @@ const dialog = document.createElement('dialog');
 const label = japanese ? 'サイト内検索' : english ? 'Search this site' : '사이트 검색';
 dialog.setAttribute('aria-label', label);
 dialog.innerHTML = `<form method="dialog">
-  <input type="search" autofocus autocomplete="off" aria-label="${label}" placeholder="${japanese ? 'プロジェクト、記事、経歴を検索…' : english ? 'Projects, articles, experience…' : '프로젝트, 글, 경력 검색…'}">
+  <input type="search" name="q" spellcheck="false" autofocus autocomplete="off" aria-label="${label}" placeholder="${japanese ? 'プロジェクト、記事、経歴を検索…' : english ? 'Projects, articles, experience…' : '프로젝트, 글, 경력 검색…'}">
   <button type="button" class="filter-button">${japanese ? '閉じる' : english ? 'Close' : '닫기'}</button>
 </form><p role="status"></p><div class="results"></div>`;
 document.body.append(dialog);
@@ -179,9 +179,9 @@ document.addEventListener('keydown', e => {
   if (!dialog.open || !['ArrowDown','ArrowUp'].includes(e.key) || e.isComposing) return;
   e.preventDefault();
   const current = document.activeElement;
-  if (current === input) results.firstElementChild?.focus();
+  if (current === input) (e.key === 'ArrowDown' ? results.firstElementChild : results.lastElementChild)?.focus();
   else if (results.contains(current)) {
-    (e.key === 'ArrowDown' ? current.nextElementSibling : current.previousElementSibling || input)?.focus();
+    (e.key === 'ArrowDown' ? current.nextElementSibling || input : current.previousElementSibling || input)?.focus();
   }
 });
 
