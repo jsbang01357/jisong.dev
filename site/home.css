@@ -1,0 +1,37 @@
+:root[data-theme=light] {
+  --background:#fbf9f4;
+  --blue-dark:#493e9a;
+  --blue-pale:#efecff;
+  --line:#e3dfd9;
+}
+.journal { max-width:1140px; }
+.journal .profile { background:transparent; border:0; box-shadow:none; padding-inline:0; }
+.journal .profile-portrait img { border-radius:48% 48% 14px 14px; }
+.journal .profile-lead { text-wrap:balance; }
+.chapters { font-size:clamp(1rem,1.4vw,1.125rem); line-height:1.85; word-break:keep-all; overflow-wrap:anywhere; }
+.chapters section { border-top:1px solid var(--line); padding-block:clamp(2rem,5vw,4rem); scroll-margin-top:80px; }
+.chapters :is(h2,h3) { line-height:1.35; letter-spacing:-.045em; text-wrap:balance; }
+.chapters h2 { font-size:clamp(1.45rem,3vw,2.45rem); }
+.chapters h3 { font-size:clamp(1.18rem,2vw,1.55rem); margin-top:1rem; }
+.chapters p { margin:1em 0; max-width:40em; }
+.chapters :is(small,.k) { display:block; color:var(--blue-dark); font-size:.86rem; font-weight:700; margin-block:.5rem; }
+.chapters a { font-weight:700; font-size:.96rem; }
+.chapters :is(.spread,.actions) { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; }
+.chapters .spread { justify-content:space-between; margin-bottom:1.5rem; }
+.chapters .feature { background:var(--blue-pale); padding:clamp(1rem,3vw,2.3rem); border-radius:22px; }
+.chapters :is(.pair,.photo) { display:grid; grid-template-columns:1.2fr 1fr; gap:1.6rem; align-items:center; }
+.chapters .example { background:var(--surface); padding:.8rem 1.2rem; border-radius:14px; margin-block:1rem; }
+.chapters mark { color:#503605; background:#ffecaa; }
+.chapters details { padding-block:1.25rem; border-bottom:1px solid var(--line); }
+.chapters summary { font-weight:750; cursor:pointer; line-height:1.5; }
+.chapters summary::marker { color:var(--blue-dark); }
+.chapters .essay { max-width:38em; margin:auto; }
+.chapters .essay h3 { margin-top:3em; }
+.chapters blockquote { margin:1.6em 0; color:var(--blue-dark); font-size:1.28em; font-weight:750; letter-spacing:-.035em; }
+.chapters .photo { grid-template-columns:2fr 3fr; }
+.chapters img { width:100%; height:auto; border-radius:16px; }
+.chapters .primary { padding:.65rem 1rem; background:#473e92; color:white; text-decoration:none; border-radius:10px; }
+@media(max-width:760px) {
+  .chapters :is(.pair,.photo) { grid-template-columns:1fr; gap:1rem; }
+  .chapters .photo>img { max-width:18rem; justify-self:center; }
+}
