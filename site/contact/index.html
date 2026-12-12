@@ -32,9 +32,10 @@
       </a>
       <nav class="site-nav" aria-label="페이지 메뉴">
         <a href="/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>소개</span></a>
-        <a href="/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>대표 작업</span></a>
-        <a href="/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>프로젝트 전체</span></a>
-        <a href="/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>SNS</span></a>
+        <a href="/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>대표작</span></a>
+        <a href="/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>프로젝트</span></a>
+        <a href="/writing/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>집필·강의</span></a>
+        <a href="/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>채널</span></a>
         <a href="/contact/" aria-current="page"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>연락</span></a>
       </nav>
       <div class="sidebar-contact"><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
@@ -42,22 +43,22 @@
     <div>
       <header class="topbar">
         <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>연락</strong></p>
-        <a href="https://github.com/jsbang01357">GitHub</a>
+        <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
         <header class="landing-heading"><h1>연락</h1></header>
-        <p class="page-intro">제안하고 싶은 주제와 함께 하려는 일을 짧게 적어 보내주세요. 강의 제안에는 대상과 희망 일정을 함께 알려주시면 좋습니다.</p>
+        <p class="page-intro">어떤 일을 함께하고 싶은지 알려주세요. 환자 정보나 원본 진료 기록, 비공개 연구 자료는 보내지 마세요.</p>
         <div class="contact-address contact-panel panel">
           <a class="contact-email" href="mailto:me@jisong.dev">me@jisong.dev</a>
           <button class="filter-button" type="button" data-copy-email hidden>이메일 복사</button>
           <span class="copy-feedback" role="status" data-copy-feedback></span>
         </div>
         <div class="contact-grid">
-          <article class="contact-topic panel"><h2>연구</h2><p>약동학 모델링, 의료 데이터 구조화, 임상정보학 관련 공동 연구 제안을 받습니다.</p><a href="mailto:me@jisong.dev?subject=%5B%EC%97%B0%EA%B5%AC%20%EB%AC%B8%EC%9D%98%5D%20">이메일로 연구 문의</a></article>
-          <article class="contact-topic panel"><h2>강의</h2><p>의료 현장에서 AI를 쓰는 법, 개발 경험, 기술 글쓰기에 관한 강의나 워크숍 제안을 받습니다.</p><a href="mailto:me@jisong.dev?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D%20">이메일로 강의 문의</a></article>
-          <article class="contact-topic panel"><h2>협업 제안</h2><p>의료 소프트웨어, 공개 지식 프로젝트, 책과 콘텐츠 관련 협업 제안을 받습니다.</p><a href="mailto:me@jisong.dev?subject=%5B%ED%98%91%EC%97%85%20%EC%A0%9C%EC%95%88%5D%20">이메일로 협업 제안</a></article>
+          <article class="contact-topic panel" id="study"><h2>연구</h2><p>연구 질문과 보유한 데이터의 범위, 함께 검토하고 싶은 방법을 알려주세요.</p><a href="mailto:me@jisong.dev?subject=%5B%EC%97%B0%EA%B5%AC%20%EB%AC%B8%EC%9D%98%5D%20&amp;body=%EC%97%B0%EA%B5%AC%20%EC%A7%88%EB%AC%B8%20%E2%80%93%20%0A%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%A2%85%EB%A5%98%EC%99%80%20%EB%B2%94%EC%9C%84%20%28%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%A0%9C%EC%99%B8%29%20%E2%80%93%20%0A%ED%95%84%EC%9A%94%ED%95%9C%20%ED%98%91%EB%A0%A5%20%E2%80%93%20">이메일로 연구 문의</a></article>
+          <article class="contact-topic panel" id="talk"><h2>강의</h2><p>청중이 누구인지, 어떤 것을 배워 가면 좋을지 알려주세요.</p><a href="mailto:me@jisong.dev?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D%20&amp;body=%EB%8C%80%EC%83%81%EA%B3%BC%20%EC%9D%B8%EC%9B%90%20%E2%80%93%20%0A%EC%A3%BC%EC%A0%9C%EC%99%80%20%EC%8B%9C%EA%B0%84%20%E2%80%93%20%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%EA%B3%BC%20%EC%9E%A5%EC%86%8C%20%E2%80%93%20">이메일로 강의 문의</a></article>
+          <article class="contact-topic panel" id="partner"><h2>협업 제안</h2><p>지금 겪고 있는 문제와 제가 맡았으면 하는 역할을 적어주세요.</p><a href="mailto:me@jisong.dev?subject=%5B%ED%98%91%EC%97%85%20%EC%A0%9C%EC%95%88%5D%20&amp;body=%EB%AA%A9%ED%91%9C%20%E2%80%93%20%0A%EC%9A%94%EC%B2%AD%20%EC%97%AD%ED%95%A0%20%E2%80%93%20%0A%EC%98%88%EC%83%81%20%EA%B8%B0%EA%B0%84%20%E2%80%93%20">이메일로 협업 제안</a></article>
         </div>
-        <p class="case-footer"><a href="/sns/">SNS와 공개 프로필</a></p>
+        <p class="case-footer"><a href="/writing/#teaching">강의안 예시</a> · <a href="/sns/">SNS와 공개 프로필</a></p>
       </main>
     </div>
   </div>

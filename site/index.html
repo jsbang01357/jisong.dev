@@ -70,9 +70,10 @@
       </a>
       <nav class="site-nav" aria-label="페이지 메뉴">
         <a href="/" aria-current="page"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>소개</span></a>
-        <a href="/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>대표 작업</span></a>
-        <a href="/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>프로젝트 전체</span></a>
-        <a href="/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>SNS</span></a>
+        <a href="/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>대표작</span></a>
+        <a href="/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>프로젝트</span></a>
+        <a href="/writing/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>집필·강의</span></a>
+        <a href="/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>채널</span></a>
         <a href="/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>연락</span></a>
       </nav>
       <div class="sidebar-contact"><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
@@ -80,7 +81,7 @@
     <div>
       <header class="topbar">
         <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>소개</strong></p>
-        <a href="https://github.com/jsbang01357">GitHub</a>
+        <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content about-page" tabindex="-1">
         <section id="about" class="profile panel" aria-labelledby="profile-name">
@@ -88,7 +89,7 @@
             <div class="profile-name">
               <h1 id="profile-name">방지송</h1>
               <span lang="en">Jisong Bang</span>
-              <a class="language-link" href="/en/" lang="en" hreflang="en" aria-label="English introduction">EN</a>
+              <a class="language-link" href="/en/" lang="en" hreflang="en" aria-label="EN · English introduction">EN</a>
             </div>
             <p class="profile-role">MedicalFrame 창업자 · 의대생 · 엔지니어</p>
           </header>
@@ -96,10 +97,10 @@
             <img src="/jisong-bang.webp" width="827" height="1063" alt="방지송의 프로필 사진" fetchpriority="high">
           </div>
           <div class="profile-summary">
-            <p class="profile-lead">의료진이 진료 기록 초안을 검토하고 외래를 준비하는 도구를 만듭니다.</p>
-            <p>의대에 오기 전에는 건축공학을 공부했습니다. CAD로 공간을 그리다가 병원 실습에 와 보니, 같은 기록을 찾아서 다시 옮겨 적는 일이 자꾸 눈에 들어왔습니다. 그래서 일단 제가 쓸 작은 프로그램부터 만들었습니다. 그게 MedicalFrame을 시작한 계기였습니다.</p>
+            <p class="profile-lead">병원 실습에서 같은 기록을 몇 번씩 옮겨 적는 일이 눈에 들어왔습니다.</p>
+            <p>그래서 의료진이 진료 메모를 초안으로 정리하고 원문과 대조해 고칠 수 있는 도구를 만듭니다. 건축공학을 공부할 때는 CAD로 공간을 그렸고, 지금은 팀과 함께 병원에서 기록이 오가는 과정을 그립니다.</p>
             <div class="profile-actions">
-              <a class="profile-button" href="/work/">대표 작업 보기</a>
+              <a class="profile-button" href="/work/medicalframe/">MedicalFrame 작업 과정 보기</a>
               <a class="profile-button profile-button-secondary" href="#sites">사이트 바로가기</a>
               <a class="profile-button profile-button-secondary" href="/contact/">연락하기</a>
             </div>
@@ -107,24 +108,25 @@
         </section>
 
         <section class="about-section" aria-labelledby="activity-title">
-          <h2 id="activity-title">하는 일</h2>
+          <h2 id="activity-title">대표 작업</h2>
           <div class="activity-grid">
-            <article class="activity panel">
-              <h3>의료 AI 제품 개발</h3>
-              <p>MedicalFrame을 창업해 제품 개발을 이끌고 있습니다. 의료진이 기록 초안을 검토하고 외래를 준비하는 데 필요한 도구를 만들며, 병원에서 어떤 일부터 바꾸면 좋을지 살핍니다.</p>
-              <a href="/work/medicalframe/">MedicalFrame 작업 사례</a>
+            <article class="story panel">
+              <img class="thumb" src="/media/medical.jpg" width="1200" height="630" alt="">
+              <div><p class="eyebrow">제품 개발 · MedicalFrame</p><h3>차트에 있는 내용을 왜 또 적어야 할까?</h3>
+              <p>창업자로서 팀과 함께 진료 메모를 검토 가능한 초안으로 옮기는 과정을 설계했습니다.</p><a href="/work/medicalframe/">기록 검토 과정 보기 →</a></div>
             </article>
-            <article class="activity panel">
-              <h3>의료공학 연구</h3>
-              <p>의무기록을 분석에 쓸 수 있게 정리하고, 약물 농도 변화와 임상 위험을 모델링하는 데 관심이 있습니다. EstroFrame에서는 수술 전 투약을 중단했을 때 에스트라디올 농도가 어떻게 달라지는지 모델로 살폈습니다.</p>
-              <div class="activity-links"><a href="/research/estroframe/">EstroFrame 연구 소개</a><a href="https://orcid.org/0009-0001-5671-3814">ORCID</a></div>
+            <article class="story panel">
+              <img class="thumb" src="/media/estro.jpg" width="1200" height="630" alt="">
+              <div><p class="eyebrow">연구 · EstroFrame</p><h3>약동학 수업에서 시작한 질문</h3>
+              <p>투약을 멈춘 뒤 시간에 따른 농도 변화를 모델로 살폈습니다. AsiaPATH 2026 E-Poster에 초록이 채택됐습니다.</p><a href="/research/estroframe/">연구 질문과 방법 보기 →</a></div>
             </article>
-            <article class="activity panel">
-              <h3>교육과 글쓰기</h3>
-              <p>학생 30명 이상에게 수학·과학·영어를 가르쳤고, 삼성드림클래스에서 수학 수업을 맡았습니다. 요즘은 도구를 만들고 쓰면서 겪은 일을 브런치와 책에 정리합니다.</p>
-              <a href="/sns/#selected-posts">쓴 글 보기</a>
+            <article class="story panel">
+              <img class="thumb" src="/media/cnc.jpg" width="1200" height="630" alt="">
+              <div><p class="eyebrow">집필 · 코니춘</p><h3>AI에게 일을 맡긴 뒤, 나는 뭘 확인해야 할까?</h3>
+              <p>춘식이와 일하다 막힌 순간과 그때마다 바꾼 작업 방식을 책에 담았습니다.</p><a href="/writing/#cnc">책과 첫 글 읽기 →</a></div>
             </article>
           </div>
+          <div class="route-links"><a href="/work/">대표 작업 더 보기</a><a href="/projects/?github=1">공개 코드 모아보기</a><a href="/writing/#teaching">강의 제안</a></div>
         </section>
 
         <section class="about-section" id="sites" aria-labelledby="sites-title">
@@ -133,27 +135,27 @@
             <div class="site-group panel">
               <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>의료와 연구</h3>
               <ul>
-                <li><a href="https://careframe.jisong.dev/">CareFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://estroframe.jisong.dev/">EstroFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://malaria.jisong.dev/">MalariaFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://lgbtq.jisong.dev/">Qplus Surgery<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://rihp.jisong.dev/">RIHP Policy Finder<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://careframe.jisong.dev/"><span>CareFrame<small>가상 증상으로 문진 기록 만들기</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://estroframe.jisong.dev/"><span>EstroFrame<small>약동학 시뮬레이션</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://malaria.jisong.dev/"><span>MalariaFrame<small>말라리아 지침 탐색</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://lgbtq.jisong.dev/"><span>Qplus Surgery<small>수술 일정과 준비 상태 확인</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://rihp.jisong.dev/"><span>RIHP Policy Finder<small>의료정책 발간물과 원문 검색</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
               </ul>
             </div>
             <div class="site-group panel">
               <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#tools"/></svg>도구와 자료</h3>
               <ul>
-                <li><a href="https://cleantext.jisong.dev/">CleanText<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://neuroframe.jisong.dev/">NeuroFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://bibleframe.jisong.dev/">BibleFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://cloud.jisong.dev/">jCloud<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://cleantext.jisong.dev/"><span>CleanText<small>진료 기록 텍스트 정리</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://neuroframe.jisong.dev/"><span>NeuroFrame<small>집중 리듬과 교대 일정 관리</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://bibleframe.jisong.dev/"><span>BibleFrame<small>성경 구절 검색과 듣기</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://cloud.jisong.dev/"><span>jCloud<small>파일과 메모 관리 · 개인용</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
               </ul>
             </div>
             <div class="site-group panel">
               <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#camera"/></svg>게임과 사진</h3>
               <ul>
-                <li><a href="https://games.jisong.dev/">백만 외래 보기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://photo.jisong.dev/">Quiet Structure<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://games.jisong.dev/"><span>백만 외래 보기<small>병원 경영 게임</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
+                <li><a href="https://photo.jisong.dev/"><span>Quiet Structure<small>빛과 공간을 담은 사진집</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
               </ul>
             </div>
           </div>

@@ -4,24 +4,46 @@ if (filter) {
   const groups = [...document.querySelectorAll('[data-project-group]')];
   const buttons = [...filter.querySelectorAll('button')];
   const matchCount = document.querySelector('[data-project-count]');
+  const github = document.querySelector('#github');
+  const fields = ['clinical', 'health', 'data', 'books', 'tools', 'creative'];
   filter.hidden = false;
+  github.parentElement.hidden = false;
 
-  filter.addEventListener('click', event => {
-    const selected = event.target.closest('button');
-    if (!selected) return;
-
+  function render() {
+    const params = new URLSearchParams(location.search);
+    const index = fields.indexOf(params.get('field'));
+    github.checked = params.get('github') === '1';
     for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button === selected));
+      button.setAttribute('aria-pressed', String(button.value === (index < 0 ? 'all' : String(index))));
     }
-
     let count = 0;
     for (const group of groups) {
-      group.hidden = selected.value !== 'all' && group.dataset.projectGroup !== selected.value;
-      if (!group.hidden) count += group.querySelectorAll('li').length;
+      let shown = 0;
+      for (const item of group.querySelectorAll('li')) {
+        item.hidden = github.checked && !item.querySelector('.repo-link');
+        if (!item.hidden) shown++;
+      }
+      group.hidden = !shown || (index >= 0 && Number(group.dataset.projectGroup) !== index);
+      if (!group.hidden) count += shown;
     }
-
     matchCount.textContent = count + '개 프로젝트';
+    document.querySelector('#empty').hidden = count !== 0;
+  }
+
+  function change(key, value) {
+    const url = new URL(location.href);
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+    if (url.href !== location.href) history.pushState(null, '', url);
+    render();
+  }
+  filter.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) change('field', fields[button.value]);
   });
+  github.addEventListener('change', () => change('github', github.checked ? '1' : ''));
+  window.addEventListener('popstate', render);
+  render();
 }
 
 const copyButton = document.querySelector('[data-copy-email]');
