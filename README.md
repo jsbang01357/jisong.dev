@@ -1,0 +1,60 @@
+# 방지송 · Jisong Bang
+
+[한국어 홈페이지](https://jisong.dev/) · [English](https://jisong.dev/en/) · [日本語](https://jisong.dev/ja/) · [변경 기록](CHANGELOG.md) · [디자인 규칙](DESIGN.md) · [배포와 검색 관리](automation/README.md)
+
+## 운영 인계 · 2026년 12월 13일
+
+**홈페이지를 수정할 때는 `cloudflare-site` 브랜치의 [site/](site/)에서 시작한다.** GitHub 기본 브랜치 `main`에는 이전 Streamlit 앱과 이력이 남아 있다. 현재 홈페이지는 정적 HTML, CSS, JavaScript로 구성되어 별도 빌드가 필요 없다.
+
+| 항목 | 인계 시점 상태 |
+| --- | --- |
+| 마지막 웹 변경 | [6d33706](https://github.com/jsbang01357/jisong.dev/commit/6d33706) · 2026-12-13 배포 |
+| 운영 환경 | Cloudflare Worker `jisong-dev-web` · [설정](wrangler.jsonc) |
+| 주소 | [jisong.dev](https://jisong.dev/)는 Worker 경로, [www.jisong.dev](https://www.jisong.dev/)는 사용자 지정 도메인 |
+| 공개 범위 | `site/`만 배포한다. 기존 Pages 원본과 다른 서브도메인은 유지한다. |
+| 자동화 | GitHub 푸시와 운영 배포는 별개다. [자동화 예시](automation/)는 인증을 미뤄 둔 비활성 상태다. |
+| 콘텐츠 | 3개 언어 총 36페이지, 프로젝트 28개, 공개 저장소 연결 13개, 저서 3권 |
+
+## 수정할 곳
+
+| 작업 | 파일과 확인 사항 |
+| --- | --- |
+| 소개와 대표작 | [한국어](site/index.html) · [영어](site/en/index.html) · [일본어](site/ja/index.html). 긴 에세이, 도서 표지와 사진집은 한국어 홈에만 추가했다. |
+| 공통 UI | [공통 CSS](site/styles.css), [한국어 홈 CSS](site/home.css), [아이콘](site/icons.svg), [검색과 메뉴](site/site.js), [화면 테마](site/theme.js). 먼저 [디자인 규칙](DESIGN.md)을 읽는다. |
+| 프로젝트 | [목록](site/projects/index.html), [카드 스타일](site/projects/gallery.css), [삽화](site/media/projects.svg). 세 언어의 프로젝트 ID와 홈 집계, 필터, 저장소 링크를 함께 확인한다. |
+| 이력서와 명함 | [이력서](site/cv/)의 언어별 HTML과 PDF, [명함](site/card/)의 QR 및 연락처를 대조한다. |
+| 검색과 공유 | [한국어](site/search-ko.json) · [영어](site/search-en.json) · [일본어](site/search-ja.json) 검색 색인은 수동으로 갱신한다. 신규 경로는 [사이트맵](site/sitemap.xml), 언어별 링크, 대표 URL, 공유 이미지와 함께 확인한다. |
+
+## 다음 작업 순서
+
+저장소 루트에서 브랜치와 미커밋 변경을 확인한다. 아래 명령은 로컬 검사와 미리보기용이다. Python 3.10 이상과 Node.js가 필요하다.
+
+```sh
+git status -sb
+git fetch origin cloudflare-site
+git rev-list --left-right --count HEAD...origin/cloudflare-site
+python3 scripts/check.py
+python3 scripts/search_check.py
+node --check site/site.js
+node --check site/theme.js
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+[로컬 미리보기](http://127.0.0.1:8000/)에서 320·390·768·1440px로 확인한다. 홈과 MedicalFrame 상세 페이지가 버튼 클래스를 공유하므로 좁은 화면에서 두 곳을 함께 본다. 언어 전환, 다크 모드, 검색 방향키와 Esc, 프로젝트 필터, PDF 링크도 확인한다.
+
+운영 변경이 필요한 경우에만 검증한 커밋을 푸시하고 Wrangler 인증 및 대상 Worker를 확인한다. [배포 스크립트](scripts/publish.sh)는 외부 링크 검사 후 **실제로 운영에 배포**한다. Wrangler가 PATH에 없다면 `WRANGLER` 환경 변수에 실행 파일 경로를 지정한다.
+
+```sh
+git push origin cloudflare-site
+sh scripts/publish.sh
+python3 scripts/search_check.py --live
+```
+
+배포 후 양쪽 주소에서 변경한 페이지와 정적 파일을 확인한다. 스크립트가 배포 이후 검사에서 실패할 수도 있으므로 재실행 전에 현재 Worker 버전을 확인한다. 문서만 바꿀 때는 GitHub 푸시로 끝낸다.
+
+## 남은 작업
+
+- 자동 배포는 인증과 권한을 확보한 뒤 [운영 안내](automation/README.md)에 따라 활성화한다.
+- 검색용 HTML과 메타데이터 검사는 통과했다. Google Search Console의 실제 색인과 ‘방지송’ 검색 순위는 미확인이다. 2026년 12월 26일 이후 재측정을 권장한다.
+- 영어·일본어의 장문 소개, 연구 시각화 확장, 별도 디자인 시안 3종 비교는 미완료 항목이다. 현재 공통 디자인은 세 언어에 적용했다.
+- 디자인 보조 스킬은 개발 기기에 설치했다. 사이트 실행과 배포에는 필요하지 않다. 개인 원고, 작업 메모, 인증 파일은 공개 저장소에 추가하지 않는다.
