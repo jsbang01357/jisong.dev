@@ -53,8 +53,12 @@ def validate():
     for route, page in pages.items():
         if route != "/404.html":
             expected = pages["/"].nav.copy()
-            if route == "/en/":
-                expected[0] = route
+            if route.startswith("/en/"):
+                expected = ["/en" + url for url in expected]
+                counterpart = route[3:]
+            else:
+                counterpart = "/en" + route
+            assert counterpart in pages and counterpart in page.links, route
             assert page.nav == expected, route
         for link in page.links:
             url = urlsplit(urljoin("https://jisong.dev" + route, link))
@@ -74,6 +78,12 @@ def validate():
     assert f">{count}개 프로젝트</p>" in archive
     assert archive.count(f"프로젝트 {count}개") == 2
     assert len(set(re.findall('data-project-group="(.*?)"', archive))) == 6
+    english = (ROOT / "en/projects/index.html").read_text()
+    assert english.count("<li><strong>") == count
+    assert f">{count} projects</p>" in english
+    for path in ["/sns/", "/en/sns/"]:
+        posts = {link for link in pages[path].links if link.startswith("https://brunch.co.kr/@jsbang/")}
+        assert posts == {f"https://brunch.co.kr/@jsbang/{n}" for n in (1, 18, 55)}
     print(f"{len(sitemap)} pages, {count} projects, {len(remote)} external URLs")
     return sorted(remote)
 

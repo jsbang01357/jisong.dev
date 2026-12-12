@@ -312,3 +312,28 @@ img { display: block; max-width: 100%; }
   .book img { width: 7.5rem; }
 }
 .other-heading { margin-block: 1.6rem .7rem; font-size: 1.3rem; }
+
+/* Parallel language editions */
+.locales { display: inline-flex; align-items: center; border: 1px solid #dbe3ef; border-radius: 11px; padding: 3px; background: var(--background); }
+.locales.desktop { margin-left: auto; }
+.locales.mobile { display: none; }
+.locales a { display: grid; place-items: center; min-width: 44px; min-height: 34px; border: 0; border-radius: 8px; padding: .22rem .65rem; font-weight: 700; font-size: .83rem; text-decoration: none; color: var(--muted); }
+.locales a:hover { background: var(--blue-pale); color: var(--blue-dark); }
+.locales a[aria-current] { background: var(--blue); color: white; }
+.writing-list a { padding-block: 1rem; gap: 1.1rem; }
+.writing-list strong { color: var(--ink); font-size: 1.02rem; }
+.writing-list .post-excerpt { font-size: .92rem; }
+.writing-list .source { color: var(--blue-dark); font-weight: 700; }
+:lang(en) { overflow-wrap: break-word; }
+html[lang=en] .profile-summary { max-width: 64ch; }
+@media (max-width: 870px) {
+  .sidebar { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .site-nav { grid-column: 1 / -1; }
+  .locales.mobile { display: inline-flex; }
+  .locales a { min-height: 36px; }
+}
+@media (max-width: 520px) {
+  .writing-list a { grid-template-columns: minmax(0,1fr); gap: .4rem; }
+  html[lang=en] .site-nav a { font-size: clamp(.65rem, 3vw, .83rem); }
+  html[lang=en] .profile-name h1 { font-size: 2.2rem; }
+}

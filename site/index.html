@@ -20,9 +20,6 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="방지송 · Jisong Bang">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="ko" href="https://jisong.dev/">
-  <link rel="alternate" hreflang="en" href="https://jisong.dev/en/">
-  <link rel="alternate" hreflang="x-default" href="https://jisong.dev/">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,6 +56,10 @@
   }
 }
   </script>
+  <link rel="alternate" hreflang="ko" href="https://jisong.dev/">
+  <link rel="alternate" hreflang="en" href="https://jisong.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://jisong.dev/">
+  <script src="/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
@@ -68,6 +69,7 @@
         <span class="brand-mark" aria-hidden="true">JB</span>
         <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">방지송 포트폴리오</span></span>
       </a>
+      <div class="locales mobile" role="group" aria-label="언어 선택"><a href="/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/" lang="en" hreflang="en" aria-label="EN · English" data-switch>EN</a></div>
       <nav class="site-nav" aria-label="페이지 메뉴">
         <a href="/" aria-current="page"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>소개</span></a>
         <a href="/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>대표작</span></a>
@@ -81,6 +83,7 @@
     <div>
       <header class="topbar">
         <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>소개</strong></p>
+        <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/" lang="en" hreflang="en" aria-label="EN · English" data-switch>EN</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content about-page" tabindex="-1">
@@ -89,7 +92,7 @@
             <div class="profile-name">
               <h1 id="profile-name">방지송</h1>
               <span lang="en">Jisong Bang</span>
-              <a class="language-link" href="/en/" lang="en" hreflang="en" aria-label="EN · English introduction">EN</a>
+
             </div>
             <p class="profile-role">MedicalFrame 창업자 · 의대생 · 엔지니어</p>
           </header>
@@ -185,7 +188,7 @@
               <li><span class="education-date">2026</span><div><h3>AsiaPATH 2026</h3><p>에스트라디올 약동학 시뮬레이션 연구 초록이 E-Poster로 채택됐습니다.</p><a href="/research/estroframe/">연구 질문과 출처</a></div></li>
               <li><span class="education-date">2019</span><div><h3>삼성드림클래스</h3><p>여름 수학 수업을 맡았습니다.</p></div></li>
             </ul>
-            <details class="profile-credentials panel">
+            <details class="profile-credentials panel" open>
               <summary>자격과 기술</summary>
               <dl class="credentials">
                 <div><dt>임상</dt><dd>KALS Provider</dd></div>

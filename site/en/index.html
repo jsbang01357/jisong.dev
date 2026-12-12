@@ -20,9 +20,6 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Jisong Bang | MedicalFrame Founder">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="ko" href="https://jisong.dev/">
-  <link rel="alternate" hreflang="en" href="https://jisong.dev/en/">
-  <link rel="alternate" hreflang="x-default" href="https://jisong.dev/">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,6 +56,10 @@
   }
 }
   </script>
+  <link rel="alternate" hreflang="ko" href="https://jisong.dev/">
+  <link rel="alternate" hreflang="en" href="https://jisong.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://jisong.dev/">
+  <script src="/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -68,23 +69,25 @@
         <span class="brand-mark" aria-hidden="true">JB</span>
         <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">Jisong Bang</span></span>
       </a>
+      <div class="locales mobile" role="group" aria-label="Language"><a href="/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/" lang="en" hreflang="en" aria-label="EN · English" aria-current="true">EN</a></div>
       <nav class="site-nav" aria-label="Site menu">
         <a href="/en/" aria-current="page"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>About</span></a>
-        <a href="/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>Work <small>KO</small></span></a>
-        <a href="/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>Projects <small>KO</small></span></a>
-        <a href="/writing/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>Writing <small>KO</small></span></a>
-        <a href="/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>Profiles <small>KO</small></span></a>
-        <a href="/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>Contact <small>KO</small></span></a>
+        <a href="/en/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>Work</span></a>
+        <a href="/en/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>Projects</span></a>
+        <a href="/en/writing/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>Writing</span></a>
+        <a href="/en/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>Social</span></a>
+        <a href="/en/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>Contact</span></a>
       </nav>
       <div class="sidebar-contact"><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
     </aside>
     <div>
       <header class="topbar">
         <p class="path"><span>Portfolio</span><span aria-hidden="true">/</span><strong>About</strong></p>
+        <div class="locales desktop" role="group" aria-label="Language"><a href="/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/" lang="en" hreflang="en" aria-label="EN · English" aria-current="true">EN</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content about-page" tabindex="-1">
-        <section class="profile panel en-profile" aria-labelledby="profile-name">
+        <section id="about" class="profile panel" aria-labelledby="profile-name">
           <header class="profile-identity">
             <div class="profile-name"><h1 id="profile-name">Jisong Bang</h1><span lang="ko">방지송</span></div>
             <p class="profile-role">MedicalFrame founder · Medical student · Engineer</p>
@@ -95,18 +98,35 @@
           <div class="profile-summary">
             <p class="profile-lead">I build tools that help clinicians check draft notes against the original record.</p>
             <p>I studied architectural engineering at Korea University before entering medical school at Konkuk University. During clinical rotations, I saw how often clinicians had to find and re-enter information. I started by writing small programs for the work in front of me. That led to MedicalFrame.</p>
-            <div class="profile-actions"><a class="profile-button" href="mailto:me@jisong.dev">Email me</a><a class="profile-button profile-button-secondary" href="#sites">Explore sites</a><a class="profile-button profile-button-secondary" href="/" lang="ko" hreflang="ko">한국어</a></div>
+            <div class="profile-actions">
+              <a class="profile-button" href="/en/work/medicalframe/">Explore MedicalFrame</a>
+              <a class="profile-button profile-button-secondary" href="#sites">Explore sites</a>
+              <a class="profile-button profile-button-secondary" href="/en/contact/">Contact me</a>
+            </div>
           </div>
         </section>
-        <section class="about-section" aria-labelledby="english-work-title">
-          <p class="language-note">The site menu links to Korean pages. Both case studies below include English summaries.</p>
-          <h2 id="english-work-title">Selected work</h2>
+        <section class="about-section" aria-labelledby="activity-title">
+          <h2 id="activity-title">Selected work</h2>
           <div class="activity-grid">
-            <article class="activity panel"><h3>MedicalFrame</h3><p>I lead product development for tools that help clinicians prepare and review draft notes.</p><a href="/work/medicalframe/#english">Read the case in English</a></article>
-            <article class="activity panel"><h3>EstroFrame research</h3><p>I explored how estradiol levels change after preoperative cessation using pharmacokinetic simulation. The abstract was accepted as an e-poster at AsiaPATH 2026.</p><a href="/research/estroframe/#english">Read the study in English</a></article>
-            <article class="activity panel"><h3>Teaching and collaboration</h3><p>I have taught mathematics, science, and English. I welcome research, speaking, and collaboration inquiries.</p><a href="mailto:me@jisong.dev">me@jisong.dev</a></article>
+            <article class="story panel">
+              <img class="thumb" src="/media/medical.jpg" width="1200" height="630" alt="">
+              <div><p class="eyebrow">Product design · MedicalFrame</p><h3>Why type what’s already in the chart?</h3>
+              <p>As founder, I worked with the team to turn visit notes into drafts that clinicians can check.</p><a href="/en/work/medicalframe/">See the review process →</a></div>
+            </article>
+            <article class="story panel">
+              <img class="thumb" src="/media/estro.jpg" width="1200" height="630" alt="">
+              <div><p class="eyebrow">Research · EstroFrame</p><h3>A question from pharmacokinetics class</h3>
+              <p>I modeled how estradiol levels change after dosing stops. The abstract was accepted for an e-poster at AsiaPATH 2026.</p><a href="/en/research/estroframe/">Explore the study →</a></div>
+            </article>
+            <article class="story panel">
+              <img class="thumb" src="/media/cnc.jpg" width="1200" height="630" alt="">
+              <div><p class="eyebrow">Writing · Choonsik</p><h3>After delegating to AI, what should I check?</h3>
+              <p>My book follows the moments when Choonsik and I got stuck, and how each one changed the way I work.</p><a href="/en/writing/#cnc">Explore the book →</a></div>
+            </article>
           </div>
+          <div class="route-links"><a href="/en/work/">More selected work</a><a href="/en/projects/?github=1">Browse public code</a><a href="/en/writing/#teaching">Speaking inquiries</a></div>
         </section>
+
         <section class="about-section" id="sites" aria-labelledby="sites-title">
           <h2 id="sites-title">Explore sites</h2>
           <div class="activity-grid">
@@ -137,6 +157,50 @@
               </ul>
             </div>
           </div>
+        </section>
+        <div class="about-details">
+          <section class="about-section" aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <ul class="education panel">
+              <li>
+                <span class="education-date">Expected Feb 2027</span>
+                <div><h3>Medicine, Konkuk University</h3><p>Medical degree in progress · Top-ranked entrant</p></div>
+              </li>
+              <li>
+                <span class="education-date">2022.02</span>
+                <div><h3>Bachelor of Engineering, Korea University</h3><p>Civil, Environmental and Architectural Engineering · ABEEK-accredited program</p><p>Great Honor · Early graduation · Two-year full scholarship</p></div>
+              </li>
+              <li>
+                <span class="education-date">2019.08–12</span>
+                <div><h3>George Washington University</h3><p>Civil engineering coursework as a visiting student</p></div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="about-section" aria-labelledby="study-title">
+            <h2 id="study-title">Research and teaching</h2>
+            <ul class="education panel">
+              <li><span class="education-date">2026</span><div><h3>AsiaPATH 2026</h3><p>My abstract on simulating estradiol pharmacokinetics was accepted for an e-poster.</p><a href="/en/research/estroframe/">Research question and sources</a></div></li>
+              <li><span class="education-date">2019</span><div><h3>Samsung Dream Class</h3><p>I taught mathematics in the summer program.</p></div></li>
+            </ul>
+            <details class="profile-credentials panel" open>
+              <summary>Qualifications and skills</summary>
+              <dl class="credentials">
+                <div><dt>Clinical</dt><dd>KALS Provider</dd></div>
+                <div><dt>Languages</dt><dd>Korean · English (TOEFL iBT 110, New TEPS 550) · Japanese (JLPT N1)</dd></div>
+                <div><dt>Membership</dt><dd>Member of Mensa Korea</dd></div>
+                <div><dt>Development</dt><dd>Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker</dd></div>
+                <div><dt>Knowledge management</dt><dd>Obsidian</dd></div>
+              </dl>
+            </details>
+          </section>
+        </div>
+
+        <section class="about-section" aria-labelledby="profile-links-title">
+          <h2 id="profile-links-title">Elsewhere</h2>
+          <ul class="profile-links panel">
+            <li><a href="/en/sns/">Social and professional profiles</a></li>
+          </ul>
         </section>
         <section class="about-section" aria-labelledby="public-links-title">
           <h2 id="public-links-title">Profiles</h2>

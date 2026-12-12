@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Jisong Bang identified repetitive charting during clinical rotations and helped design the MedicalFrame workflow. Includes a public demo.">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>MedicalFrame case study | Jisong Bang</title>
+  <link rel="canonical" href="https://jisong.dev/en/work/medicalframe/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:title" content="MedicalFrame case study | Jisong Bang">
+  <meta property="og:description" content="How Jisong Bang identified repetitive charting during clinical rotations and helped design the MedicalFrame workflow. Includes a public demo.">
+  <meta property="og:site_name" content="jisong.dev">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://jisong.dev/en/work/medicalframe/">
+  <meta property="og:image" content="https://jisong.dev/media/medical.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MedicalFrame case study | Jisong Bang">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="ko" href="https://jisong.dev/work/medicalframe/">
+  <link rel="alternate" hreflang="en" href="https://jisong.dev/en/work/medicalframe/">
+  <link rel="alternate" hreflang="x-default" href="https://jisong.dev/work/medicalframe/">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <a class="brand" href="/en/">
+        <span class="brand-mark" aria-hidden="true">JB</span>
+        <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">Jisong Bang</span></span>
+      </a>
+      <div class="locales mobile" role="group" aria-label="Language"><a href="/work/medicalframe/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/medicalframe/" lang="en" hreflang="en" aria-label="EN · English" aria-current="true">EN</a></div>
+      <nav class="site-nav" aria-label="Site menu">
+        <a href="/en/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>About</span></a>
+        <a href="/en/work/" aria-current="location"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>Work</span></a>
+        <a href="/en/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>Projects</span></a>
+        <a href="/en/writing/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>Writing</span></a>
+        <a href="/en/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>Social</span></a>
+        <a href="/en/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>Contact</span></a>
+      </nav>
+      <div class="sidebar-contact"><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
+    </aside>
+    <div>
+      <header class="topbar">
+        <p class="path"><span>Portfolio</span><span aria-hidden="true">/</span><strong>MedicalFrame</strong></p>
+        <div class="locales desktop" role="group" aria-label="Language"><a href="/work/medicalframe/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/medicalframe/" lang="en" hreflang="en" aria-label="EN · English" aria-current="true">EN</a></div>
+        <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        <header class="landing-heading"><h1>MedicalFrame</h1><span>Work</span></header>
+        <p class="page-intro">A clinical AI project that aims to reduce retyping across multiple screens.</p>
+        <article class="case-panel panel" id="english">
+          <section class="review" aria-label="Example of reviewing a fictional note">
+            <div><h2>01 · Original note</h2><p>“I brought a copy of my records. I think my appointment is sometime next week.”</p></div>
+            <div><h2>02 · Draft for review</h2><p>Documents — Copy of records brought to visit</p><p>Appointment date　<mark>Exact date needs confirmation</mark></p></div>
+          </section>
+          <p class="caption">This fictional example illustrates the workflow. The public demo below shows the actual product.</p>
+          <section aria-labelledby="problem-title">
+            <h2 id="problem-title">Where it started</h2>
+            <p>During clinical rotations, I watched people search for information that was already in the chart, organize it and type it into another screen. I built a small tool for my own use and later founded MedicalFrame.</p>
+          </section>
+          <section aria-labelledby="my-role-title">
+            <h2 id="my-role-title">My role</h2>
+            <p class="eyebrow">Personal tool during clinical rotations → Team development after founding MedicalFrame · Product planning and review workflow design</p>
+            <p>As founder, I identify repetitive tasks and decide which to address first. I work with the team to organize clinical input so clinicians can review a draft before transferring it to the existing record.</p>
+          </section>
+          <section><h2>Why we keep a review step</h2>
+            <p>Turning “sometime next week” into a definite date adds information the source never gave us. Review takes time, but it gives clinicians a chance to check and correct uncertain wording. The demo illustrates this workflow. It cannot tell us how much time it saves or how accurate it is in practice.</p></section>
+          <section aria-labelledby="result-title">
+            <h2 id="result-title">The workflow</h2>
+            <p>HyperFrame brings our medical AI tools together. HyperEMR supports organizing and reviewing records. HyperSOAP turns visit notes into SOAP drafts. The public demo uses synthetic data.</p>
+            <div class="profile-actions"><a class="profile-button" href="https://hyperframe.medicalframe.ai/">Open public demo<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="profile-button profile-button-secondary" href="https://medicalframe.ai/">MedicalFrame website<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </section>
+          <figure class="case-figure">
+            <img src="/hyperframe-public-demo.webp" width="1440" height="750" alt="HyperFrame demo showing links to HyperEMR, HyperSOAP, HyperRAG and Companion">
+            <figcaption>HyperFrame public demo. Source — HyperFrame.</figcaption>
+          </figure>
+
+        </article>
+        <p class="case-footer"><a href="/en/work/">Back to selected work</a></p>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

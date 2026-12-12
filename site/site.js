@@ -1,3 +1,16 @@
+const english = document.documentElement.lang === 'en';
+
+function syncLanguages() {
+  for (const link of document.querySelectorAll('.locales a')) {
+    const target = new URL(link.href);
+    target.search = location.search;
+    target.hash = location.hash;
+    link.href = target.href;
+  }
+}
+syncLanguages();
+window.addEventListener('hashchange', syncLanguages);
+
 const filter = document.querySelector('[data-project-filters]');
 
 if (filter) {
@@ -26,7 +39,10 @@ if (filter) {
       group.hidden = !shown || (index >= 0 && Number(group.dataset.projectGroup) !== index);
       if (!group.hidden) count += shown;
     }
-    matchCount.textContent = count + '개 프로젝트';
+    matchCount.textContent = english
+      ? count + (count === 1 ? ' project' : ' projects')
+      : count + '개 프로젝트';
+    syncLanguages();
     document.querySelector('#empty').hidden = count !== 0;
   }
 
@@ -56,9 +72,9 @@ if (copyButton && navigator.clipboard?.writeText) {
   copyButton.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(email.textContent.trim());
-      feedback.textContent = '이메일 주소를 복사했어요.';
+      feedback.textContent = english ? 'Email address copied.' : '이메일 주소를 복사했어요.';
     } catch {
-      feedback.textContent = '이메일 주소를 길게 누르거나 선택해서 복사해 주세요.';
+      feedback.textContent = english ? 'Select the email address and copy it manually.' : '이메일 주소를 길게 누르거나 선택해서 복사해 주세요.';
     }
   });
 }
