@@ -725,7 +725,7 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
 .shelf-strip { margin:2.25rem 0; }
 .shelf-strip>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4%; margin-top:1.5rem; }
 .shelf-strip a { display:flex; align-items:center; flex-direction:column; gap:1.3rem; padding:clamp(.7rem,2.3vw,2rem); background:var(--background); border-radius:16px; text-decoration:none; text-align:center; color:var(--ink); font-weight:700; }
-.shelf-strip img { width:68%; height:auto; border-radius:3px 8px 8px 3px; box-shadow:0 12px 20px #10233f22; }
+.shelf-strip a > img { width:min(68%, 200px); height:auto; border-radius:3px 8px 8px 3px; box-shadow:0 12px 20px #10233f22; }
 .shelf-strip a:hover span { text-decoration:underline; }
 .game-image { background:#e1f7ef; border-radius:12px; display:grid; place-items:center; aspect-ratio:1200/630; margin-bottom:1rem; }
 .game-image svg { width:48%; stroke:#095757; stroke-width:3; fill:none; stroke-linecap:round; }
@@ -736,8 +736,8 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
 .curve-card p { margin-bottom:1em; }
 @media(max-width:670px) {
   .shelf-strip>div,.curve-card { grid-template-columns:minmax(0,1fr); gap:1rem; }
-  .shelf-strip a { flex-direction:row; text-align:left; }
-  .shelf-strip img { width:24%; }
+  .shelf-strip a { padding:1rem 1rem 1.25rem; gap:.9rem; }
+  .shelf-strip a > img { width:min(60%, 170px); }
 }
 @media(min-width:1000px) {
   .work-grid.more-work { grid-template-columns:repeat(2,minmax(0,1fr)); }
