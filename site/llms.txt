@@ -16,3 +16,10 @@
 - [프로젝트](https://jisong.dev/projects/): 제품과 연구용 시제품, 공개 코드
 - [집필과 강의](https://jisong.dev/writing/): 저서 원문과 워크숍 개요
 - [글과 공개 채널](https://jisong.dev/sns/): 브런치 글, ORCID, GitHub, LinkedIn
+
+## 제작과 기록
+
+- [CleanText](https://jisong.dev/work/cleantext/)
+- [백만 외래 보기](https://jisong.dev/work/clinic/)
+- [BibleFrame](https://jisong.dev/work/bibleframe/)
+- [춘식이와의 작업](https://jisong.dev/choonsik/)

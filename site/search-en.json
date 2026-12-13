@@ -1,68 +1,68 @@
 [
  [
   "/en/",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "Jisong Bang",
   "Jisong Bang (방지송) is the founder and CEO of MedicalFrame, a medical student at Konkuk University and an engineer. Explore clinical software, research, books and teaching."
  ],
  [
   "/en/#activity-title",
   "Selected work",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "Selected work Product design · MedicalFrameWhy type what’s already in the chart? As founder, I worked with the team to turn visit notes into drafts that clinicians can check.See the review process → Research · EstroFrameA question from pharmacokinetics class I modeled how estradiol levels change after dosing stops. The abstract was accepted for an e-poster at AsiaPATH 2026.Explore the study → Writing · ChoonsikAfter delegating to AI, what should I check? My book follows the moments when Choonsik and I got stuck, and how each one changed the way I work.Explore the book → More selected workBrowse public codeSpeaking inquiries"
  ],
  [
   "/en/#sites-title",
   "Explore sites",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "Explore sites Health and research CareFrameTry a simulated intake EstroFrameExplore a pharmacokinetic model MalariaFrameExplore a malaria guide Qplus SurgeryView surgery schedules RIHP Policy FinderFind health policy publications Tools and resources CleanTextOrganize clinical text NeuroFramePlan around shift work BibleFrameSearch and listen to scripture jCloudPersonal files and notes Games and photography Million OutpatientsRun a virtual clinic Quiet StructureA study of light and space"
  ],
  [
   "/en/#map-title",
   "Explore my interests",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "Explore my interests JisongBang Medicine Research Engineering Writing Photos Health AI MedicineMedicalFrame →CareFrame → ResearchEstroFrame →MalariaFrame → EngineeringCleanText →CleanEMR → WritingChoonsik →Brunch → PhotosQuiet Structure →View gallery → Health AIHyperFrame →ResearchFrame →"
  ],
  [
   "/en/#journey",
   "From engineering to medicine",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "From engineering to medicine2019I studied civil engineering as a visiting student at George Washington University.2022I graduated early from Korea University with a degree in Civil, Environmental and Architectural Engineering.MedicineI went from drawing spaces in CAD to mapping the path of a clinical note at Konkuk University. That work led to MedicalFrame.2026AsiaPATH accepted my EstroFrame abstract for an e-poster. I also wrote three books on medicine and software."
  ],
  [
   "/en/#education-title",
   "Education",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "Education Expected Feb 2027 Medicine, Konkuk UniversityMedical degree in progress · Top-ranked entrant 2022.02 Bachelor of Engineering, Korea UniversityCivil, Environmental and Architectural Engineering · ABEEK-accredited programGreat Honor · Early graduation · Two-year full scholarship 2019.08–12 George Washington UniversityCivil engineering coursework as a visiting student"
  ],
  [
   "/en/#study-title",
   "Research and teaching",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "Research and teaching 2026AsiaPATH 2026My abstract on simulating estradiol pharmacokinetics was accepted for an e-poster.Research question and sources 2019Samsung Dream ClassI taught mathematics in the summer program. Qualifications and skills ClinicalKALS Provider LanguagesKorean · English (TOEFL iBT 110, New TEPS 550) · Japanese (JLPT N1) MembershipMember of Mensa Korea DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker Knowledge managementObsidian"
  ],
  [
   "/en/#credentials",
   "Qualifications and skills",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "Qualifications and skills ClinicalKALS Provider LanguagesKorean · English (TOEFL iBT 110, New TEPS 550) · Japanese (JLPT N1) MembershipMember of Mensa Korea DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker Knowledge managementObsidian"
  ],
  [
   "/en/#profile-links-title",
   "Elsewhere",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "Elsewhere Social and professional profiles"
  ],
  [
   "/en/#public-links-title",
   "Profiles",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "Profiles LinkedInGitHubORCID"
  ],
  [
   "/en/#beyond",
   "Behind the camera",
-  "Jisong Bang",
+  "Hello, I’m Jisong Bang.",
   "Behind the cameraI still look for structure when I carry a camera. Quiet Structure brings together light, people and the spaces between them.Quiet Structure ↗"
  ],
  [
@@ -219,7 +219,7 @@
   "/en/projects/#project-clean",
   "CleanText",
   "All projects",
-  "ExtractionCleanText Public website Extract and structure text from clinical records. Open app"
+  "ExtractionCleanText Public website Extract and structure text from clinical records. Inside the projectOpen app"
  ],
  [
   "/en/projects/#project-emr",
@@ -237,7 +237,7 @@
   "/en/projects/#project-bible",
   "BibleFrame",
   "All projects",
-  "ScriptureBibleFrame Public code · Repository created in 2026 Search Korean Bible passages and listen by chapter. The public app covers 73 books and the repository covers 66. WebsiteGitHub"
+  "ScriptureBibleFrame Public code · Repository created in 2026 Search Korean Bible passages and listen by chapter. The public app covers 73 books and the repository covers 66. Inside the projectWebsiteGitHub"
  ],
  [
   "/en/projects/#project-study",
@@ -255,7 +255,7 @@
   "/en/projects/#project-cnc",
   "Codex, I’m Calling You Choonsik Now",
   "All projects",
-  "Book 02Codex, I’m Calling You Choonsik Now Public code · Repository created in 2026 A book about what I learned working with AI. Online bookGitHub"
+  "Book 02Codex, I’m Calling You Choonsik Now 대광서림 · Expected February 2027 A book about what I learned working with AI. Online bookGitHub"
  ],
  [
   "/en/projects/#project-mhm",
@@ -291,7 +291,7 @@
   "/en/projects/#project-game",
   "Million Outpatients",
   "All projects",
-  "GameMillion Outpatients Public website · Built in 2026 I built a management game where you grow a small clinic into a general hospital. All costs and fees are fictional. Open"
+  "GameMillion Outpatients Public website · Built in 2026 I built a management game where you grow a small clinic into a general hospital. All costs and fees are fictional. Inside the projectOpen"
  ],
  [
   "/en/projects/#project-photo",
@@ -337,33 +337,57 @@
  ],
  [
   "/en/writing/",
-  "Books and teaching",
+  "Library · Books and teaching",
   "Jisong Bang",
   "I write and teach about tools I’ve built and the questions that came up along the way, usually somewhere between medicine and engineering."
  ],
  [
   "/en/writing/#cnc",
   "Codex, I’m Calling You Choonsik Now",
-  "Books and teaching",
-  "Codex, I’m Calling You Choonsik NowHow much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Read the opening essay (Korean PDF, p. 6) Book and terms of use"
+  "Library · Books and teaching",
+  "Codex, I’m Calling You Choonsik NowThe Korean edition is in preparation with 대광서림 and is scheduled for February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Explore bookRead the opening essay (Korean PDF, p. 6) Book and terms of use"
  ],
  [
   "/en/writing/#mes",
   "An Engineer Reborn in Medicine Keeps Building Models",
-  "Books and teaching",
-  "An Engineer Reborn in Medicine Keeps Building ModelsWhat does medicine look like through an engineer’s eyes?How I used structure and data to make sense of unfamiliar medical concepts. Read the prologue (Korean PDF, p. 6) Book and terms of use"
+  "Library · Books and teaching",
+  "An Engineer Reborn in Medicine Keeps Building ModelsWhat does medicine look like through an engineer’s eyes?How I used structure and data to make sense of unfamiliar medical concepts. Explore bookRead the prologue (Korean PDF, p. 6) Book and terms of use"
  ],
  [
   "/en/writing/#mhm",
   "I Only Take Half the Winnings",
-  "Books and teaching",
-  "I Only Take Half the WinningsCan a hospital change how work gets done without replacing its electronic medical record system?I explore the responsibilities and costs of building hospital software and the tools that can sit on top of existing systems. Read the prologue (Korean PDF, p. 4) Book and terms of use"
+  "Library · Books and teaching",
+  "I Only Take Half the WinningsCan a hospital change how work gets done without replacing its electronic medical record system?I explore the responsibilities and costs of building hospital software and the tools that can sit on top of existing systems. Explore bookRead the prologue (Korean PDF, p. 4) Book and terms of use"
  ],
  [
   "/en/writing/#teaching",
   "Talks and workshops",
-  "Books and teaching",
+  "Library · Books and teaching",
   "Talks and workshops I have taught math, science and English to over 30 students. In 2019, I taught math in Samsung Dream Class. Sample workshop · Finding gaps in AI-generated clinical notes A proposed 45-minute workshop for medical students and healthcare software developers. The agenda can be adapted to the audience. 10 min · Identify where meaning changes when notes are copied. 20 min · Compare a fictional note with a draft and mark unsupported statements. 15 min · Decide which tasks to automate and create a review checklist. Sample note and draftSpeaking inquiriesMore writing"
+ ],
+ [
+  "/en/writing/#selected-posts-title",
+  "Selected reading",
+  "Library · Books and teaching",
+  "Selected reading Keeping Track of My DirectionThe question that followed me from engineering to medicine. How is this put together? Brunch · Korean 0. What It Means to Structure Medical CareHow do we organize clinical uncertainty when symptoms and test results resist neat categories? Brunch · Korean A Book Deal, Business Registration and the Clinical Skills ExamWhat kept me away from Brunch for a month as writing, starting a business and medical school converged. Brunch · Korean"
+ ],
+ [
+  "/en/writing/#post-1",
+  "Keeping Track of My Direction",
+  "Library · Books and teaching",
+  "Keeping Track of My DirectionThe question that followed me from engineering to medicine. How is this put together? Brunch · Korean"
+ ],
+ [
+  "/en/writing/#post-18",
+  "0. What It Means to Structure Medical Care",
+  "Library · Books and teaching",
+  "0. What It Means to Structure Medical CareHow do we organize clinical uncertainty when symptoms and test results resist neat categories? Brunch · Korean"
+ ],
+ [
+  "/en/writing/#post-55",
+  "A Book Deal, Business Registration and the Clinical Skills Exam",
+  "Library · Books and teaching",
+  "A Book Deal, Business Registration and the Clinical Skills ExamWhat kept me away from Brunch for a month as writing, starting a business and medical school converged. Brunch · Korean"
  ],
  [
   "/en/cv/",
@@ -388,5 +412,65 @@
   "Digital business card",
   "Jisong Bang",
   "Jisong Bang · Founder & CEO, MedicalFrame"
+ ],
+ [
+  "/en/work/cleantext/",
+  "CleanText",
+  "Jisong Bang",
+  "Where does a sentence fit in a spreadsheet?"
+ ],
+ [
+  "/en/work/clinic/",
+  "One Million Visits",
+  "Jisong Bang",
+  "More exam rooms, same queue?"
+ ],
+ [
+  "/en/work/bibleframe/",
+  "BibleFrame",
+  "Jisong Bang",
+  "Find a verse, listen to a chapter"
+ ],
+ [
+  "/en/writing/cnc/",
+  "Codex, I’m Calling You Choonsik Now",
+  "Jisong Bang",
+  "How much can you delegate with a simple “Do it for me”?"
+ ],
+ [
+  "/en/writing/cnc/#cnc",
+  "Codex, I’m Calling You Choonsik NowThe Korean edition is in preparation with 대광서림 and is scheduled for February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Read the opening essay (Korean PDF, p. 6) Book and terms of use",
+  "Codex, I’m Calling You Choonsik Now",
+  "Codex, I’m Calling You Choonsik NowThe Korean edition is in preparation with 대광서림 and is scheduled for February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Read the opening essay (Korean PDF, p. 6) Book and terms of use"
+ ],
+ [
+  "/en/writing/mes/",
+  "An Engineer Reborn in Medicine Keeps Building Models",
+  "Jisong Bang",
+  "What does medicine look like through an engineer’s eyes?"
+ ],
+ [
+  "/en/writing/mes/#mes",
+  "An Engineer Reborn in Medicine Keeps Building ModelsWhat does medicine look like through an engineer’s eyes?How I used structure and data to make sense of unfamiliar medical concepts. Read the prologue (Korean PDF, p. 6) Book and terms of use",
+  "An Engineer Reborn in Medicine Keeps Building Models",
+  "An Engineer Reborn in Medicine Keeps Building ModelsWhat does medicine look like through an engineer’s eyes?How I used structure and data to make sense of unfamiliar medical concepts. Read the prologue (Korean PDF, p. 6) Book and terms of use"
+ ],
+ [
+  "/en/writing/mhm/",
+  "I Only Take Half the Winnings",
+  "Jisong Bang",
+  "Can a hospital change how work gets done without replacing its electronic medical record system?"
+ ],
+ [
+  "/en/writing/mhm/#mhm",
+  "I Only Take Half the WinningsCan a hospital change how work gets done without replacing its electronic medical record system?I explore the responsibilities and costs of building hospital software and the tools that can sit on top of existing systems. Read the prologue (Korean PDF, p. 4) Book and terms of use",
+  "I Only Take Half the Winnings",
+  "I Only Take Half the WinningsCan a hospital change how work gets done without replacing its electronic medical record system?I explore the responsibilities and costs of building hospital software and the tools that can sit on top of existing systems. Read the prologue (Korean PDF, p. 4) Book and terms of use"
+ ],
+ [
+  "/en/choonsik/",
+  "Choonsik",
+  "Jisong Bang",
+  "The AI assistants I work with all go by Choonsik."
  ]
 ]

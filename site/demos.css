@@ -1,0 +1,26 @@
+.lab { box-shadow:var(--shadow); overflow-wrap:anywhere; }
+.lab .lab-head,.lab .choices { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; margin-bottom:1rem; }
+.lab .lab-head { justify-content:space-between; color:var(--blue-dark); }
+.lab h2 { margin-bottom:1rem; }
+.lab button { cursor:pointer; font:inherit; font-weight:700; border:1px solid var(--line); border-radius:12px; padding:.6rem .95rem; min-height:44px; color:var(--blue-dark); background:var(--blue-pale); }
+.lab button[data-action=reset] { background:transparent; font-size:.9rem; }
+.lab button:hover,.lab button[aria-pressed=true] { background:var(--action); color:white; }
+.lab button:disabled { cursor:default; color:var(--muted); background:var(--background); }
+.lab p,.lab small { display:block; margin-block:.8rem; line-height:1.65; }
+.lab .feedback:empty,.lab .limits:empty {display:none}
+.lab .feedback:not(:empty),.lab blockquote,.lab pre { margin:1rem 0; background:var(--blue-pale); border-radius:12px; padding:1rem; color:var(--ink); white-space:pre-wrap; }
+.lab .stations {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-block:1.25rem}
+.stations div { text-align:center; padding:1rem .25rem; background:var(--background); border:1px solid var(--line); border-radius:14px; }
+.stations .here { background:var(--blue-pale); color:var(--blue-dark); border-color:var(--blue); }
+.stations b { display:block; font-size:1.65rem; }
+.lab table {width:100%; table-layout:fixed; border-collapse:collapse; font-size:.92rem;}
+.lab :is(td,th) {padding:.45rem .1rem; text-align:center; border-bottom:1px solid var(--line);}
+.lab .checked tr:first-child td:last-child,.lab .checked tr:last-child td:nth-child(2) { background:#ffe4a3;color:#583800;font-weight:800; }
+.lab li { padding:.45rem; }
+.lab li[value] { color:var(--blue-dark); background:var(--blue-pale); }
+.lab svg text { font-size:12px; }
+@media(max-width:540px) {
+  .lab.experiment {padding:1rem}
+  .lab .stations {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lab button {font-size:.95rem}
+}

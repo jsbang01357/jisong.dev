@@ -19,6 +19,13 @@ if (filter) {
   const buttons = [...filter.querySelectorAll('button')];
   const matchCount = document.querySelector('[data-project-count]');
   const github = document.querySelector('#github');
+  const order = document.querySelector('[data-order]');
+  const sort = order.querySelector('select');
+  const lists = groups.map(group => group.querySelector('ul'));
+  const initial = lists.map(list => [...list.children]);
+  const collator = new Intl.Collator(document.documentElement.lang);
+  order.hidden = false;
+  sort.onchange = () => change('sort', sort.value);
   const fields = ['clinical', 'health', 'data', 'books', 'tools', 'creative'];
   filter.hidden = false;
   github.parentElement.hidden = false;
@@ -26,6 +33,12 @@ if (filter) {
   function render() {
     const params = new URLSearchParams(location.search);
     const index = fields.indexOf(params.get('field'));
+    sort.value = params.get('sort') === 'name' ? 'name' : '';
+    lists.forEach((list, i) => {
+      const cards = [...initial[i]];
+      if (sort.value) cards.sort((a,b) => collator.compare(a.querySelector('h3').textContent,b.querySelector('h3').textContent));
+      list.replaceChildren(...cards);
+    });
     github.checked = params.get('github') === '1';
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.value === (index < 0 ? 'all' : String(index))));

@@ -47,7 +47,7 @@ def validate():
              for f in ROOT.rglob("index.html")}
     sitemap = {urlsplit(n.text).path for n in ET.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")}
     assert set(pages) == sitemap
-    assert len(pages["/"].nav) == 10
+    assert pages["/"].nav == ["/", "/now/", "/work/", "/projects/", "/research/", "/writing/", "/sns/", "/cv/", "/contact/", "/card/"]
     pages["/404.html"] = Page(ROOT / "404.html")
     icons = {s.attrib["id"] for s in ET.parse(ROOT / "icons.svg").iterfind(".//{*}symbol")}
     remote = set()

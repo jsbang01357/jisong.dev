@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="複数の画面で同じ情報を入力する手間を減らすための医療AIプロジェクトです。">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" content="#ffffff">
   <title>MedicalFrameの事例 | Jisong Bang</title>
   <link rel="canonical" href="https://jisong.dev/ja/work/medicalframe/">
   <link rel="icon" href="/choonsik.png" type="image/png">
@@ -46,6 +46,8 @@
     "@id": "https://jisong.dev/#website"
   }
 }</script>
+  <link rel="stylesheet" href="/demos.css">
+  <script src="/demos.js" defer></script>
 </head>
 <body data-area="work">
   <a class="skip" href="#main">本文へ</a>
@@ -85,10 +87,10 @@
         <header class="landing-heading"><h1>MedicalFrame</h1><span>代表作</span></header>
         <p class="page-intro">複数の画面で同じ情報を入力する手間を減らすための医療AIプロジェクトです。</p>
         <article class="case-panel panel" id="english">
-          <section class="review" aria-label="架空の診療メモを確認する例">
+          <section class="experiment lab" id="review" data-demo="review" hidden></section><noscript><section class="review" aria-label="架空の診療メモを確認する例">
             <div><h2>01 · 元のメモ</h2><p>「記録のコピーを持ってきました。予約は来週のどこかだったと思います」</p></div>
             <div><h2>02 · 確認用の下書き</h2><p>書類 — 記録のコピーを持参</p><p>予約日　<mark>正確な日付は要確認</mark></p></div>
-          </section>
+          </section></noscript>
           <p class="caption">流れを示すための架空の例です。実際の製品は下の公開デモでご覧いただけます。</p>
           <section aria-labelledby="problem-title">
             <h2 id="problem-title">きっかけ</h2>
@@ -114,7 +116,7 @@
         </article>
         <p class="case-footer"><a href="/ja/work/">代表作に戻る</a></p>
       </main>
-      <footer class="signoff"><img src="/choonsik.png" alt="" width="40" height="40">Jisong Bang · jisong.dev <a href="/ja/cv/">履歴書</a><a href="#main">ページ上部へ ↑</a></footer>
+      <footer class="signoff"><a href="/ja/choonsik/"><img src="/choonsik.png" alt="チュンシク" width="40" height="40"></a>Jisong Bang · jisong.dev <a href="/ja/cv/">履歴書</a><a href="#main">ページ上部へ ↑</a></footer>
     </div>
   </div>
 </body>

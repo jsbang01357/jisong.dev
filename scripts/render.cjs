@@ -33,15 +33,18 @@ async function render(browser, lang) {
     index.push(...data.rows);
     if (process.env.SEARCH_ONLY === "1") continue;
     if (process.env.RENDER_LANGUAGE && lang !== process.env.RENDER_LANGUAGE && data.area !== 'card') continue;
+    if (process.env.NEW_ONLY && fs.existsSync('site'+data.image)) continue;
     if (data.area === 'cv') {
       await page.pdf({path:'site/cv/jisong-bang-'+lang+'.pdf', preferCSSPageSize:true, tagged:true});
     }
     await page.evaluate(({title,area}) => {
-      const color = ({research:'#56309b',writing:'#90400c',now:'#066056',projects:'#104b85'})[area] || '#193579';
+      const color = ({research:'#56309b',writing:'#90400c',now:'#066056',projects:'#104b85'})[area] || '#0056bc';
       const card = document.createElement('div');
       card.style.cssText = 'width:1200px;height:630px;padding:85px;color:white;display:flex;align-items:center;justify-content:space-between;background:radial-gradient(circle at 86% 20%,#ffffff33,transparent 50%),'+color;
-      card.innerHTML = '<div style="font-size:35px;font-weight:600">jisong.dev<h1 style="font-size:84px;letter-spacing:-.05em;margin:38px 0;max-width:710px"></h1>방지송 · Jisong Bang</div><img width="265" height="265" src="/choonsik.png" alt="">';
-      card.querySelector('h1').textContent = title;
+      card.innerHTML = '<div style="font-size:35px;font-weight:600">jisong.dev<h1 style="font-size:clamp(46px, 6vw, 72px);line-height:1.2;letter-spacing:-.05em;margin:38px 0;max-width:710px"></h1>방지송 · Jisong Bang</div><img width="265" height="265" src="/choonsik.png" alt="">';
+      const heading = card.querySelector('h1');
+      heading.textContent = title;
+      for (let size=70; heading.offsetHeight>285 && size>=36; size-=2) heading.style.fontSize=size+'px';
       document.body.replaceChildren(card);
       return card.querySelector('img').decode();
     }, data);
@@ -51,7 +54,7 @@ async function render(browser, lang) {
   await page.close();
 }
 (async () => {
-  const browser = await chromium.launch({channel:'chrome'});
+  const browser = await chromium.launch({channel:'chrome', headless:true});
   try { for (const lang of ['ko','en','ja']) await render(browser,lang); }
   finally { await browser.close(); }
 })();
