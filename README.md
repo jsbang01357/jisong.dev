@@ -4,7 +4,11 @@
 
 ## 운영 인계 · 2026년 12월 13일
 
-**홈페이지를 수정할 때는 `cloudflare-site` 브랜치의 [site/](site/)에서 시작한다.** GitHub 기본 브랜치 `main`에는 이전 Streamlit 앱과 이력이 남아 있다. 현재 홈페이지는 정적 HTML, CSS, JavaScript로 구성되어 별도 빌드가 필요 없다.
+**운영 홈페이지는 기본 브랜치 `main`의 [site/](site/)에서 수정한다.** 이전 작업 브랜치 [cloudflare-site](https://github.com/jsbang01357/jisong.dev/tree/cloudflare-site)는 전환 시점의 기록으로 남긴다.
+
+기존 Streamlit 앱은 [legacy/streamlit/](legacy/streamlit/)에 보관한다. 이전 루트 구조가 필요하면 [legacy-streamlit 브랜치](https://github.com/jsbang01357/jisong.dev/tree/legacy-streamlit)를 별도 작업 폴더에서 사용한다. 예전 Cloud Build 설정은 현행 배포에 사용하지 않는다.
+
+현재 홈페이지는 정적 HTML, CSS, JavaScript로 구성되어 별도 빌드가 필요 없다.
 
 | 항목 | 인계 시점 상태 |
 | --- | --- |
@@ -31,8 +35,9 @@
 
 ```sh
 git status -sb
-git fetch origin cloudflare-site
-git rev-list --left-right --count HEAD...origin/cloudflare-site
+git switch main
+git fetch origin main
+git rev-list --left-right --count HEAD...origin/main
 python3 scripts/check.py
 python3 scripts/search_check.py
 node --check site/site.js
@@ -45,7 +50,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 운영 변경이 필요한 경우에만 검증한 커밋을 푸시하고 Wrangler 인증 및 대상 Worker를 확인한다. [배포 스크립트](scripts/publish.sh)는 외부 링크 검사 후 **실제로 운영에 배포**한다. Wrangler가 PATH에 없다면 `WRANGLER` 환경 변수에 실행 파일 경로를 지정한다.
 
 ```sh
-git push origin cloudflare-site
+git push origin main
 sh scripts/publish.sh
 python3 scripts/search_check.py --live
 ```

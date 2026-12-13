@@ -1,7 +1,7 @@
 name: Deploy jisong.dev
 on:
   push:
-    branches: [cloudflare-site]
+    branches: [main]
     paths: ["site/**", "wrangler.jsonc", "scripts/check.py", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 permissions:
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/cloudflare-site' && github.repository == 'jsbang01357/jisong.dev'
+    if: github.ref == 'refs/heads/main' && github.repository == 'jsbang01357/jisong.dev'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: jisong-dev-production
