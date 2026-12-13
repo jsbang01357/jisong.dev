@@ -482,7 +482,7 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
 
 /* Portfolio navigation, reading progress and motion */
 .reading-progress { position:fixed; z-index:6; inset:0 0 auto; height:3px; pointer-events:none; background:linear-gradient(90deg,var(--blue),var(--violet),var(--green)); transform-origin:left; }
-.site-nav .icon, .orbit .icon, .card-actions .icon { width:1.3rem; height:1.3rem; stroke-width:1.8; }
+.site-nav .icon, .orbit .icon, .card-actions .icon { width:20px; height:20px; stroke-width:1.8; }
 .site-nav a[aria-current] .icon { stroke-width:2.2; }
 .profile.panel {
   background:
@@ -576,6 +576,17 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
   :focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
   .site-nav a { border-radius:12px; }
   .nav-icon { width:20px; height:20px; }
+  .sidebar :is(.utilities button, .menu) { justify-content:center; }
+  .topbar .locales { min-height:44px; }
+  .topbar > a {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    gap:.35rem;
+  }
+  .topbar .outbound { margin:0; }
+  .sidebar :is(.utilities button, .utilities select, .menu) { line-height:1.25; }
+  .site-nav a > span { line-height:1.25; }
   .sidebar :is(button,select),.filter-button,.profile .profile-actions a,.project-links a { min-height:44px; }
   .profile .profile-actions a { gap:.5rem; border-radius:12px; }
   .profile .profile-actions a:nth-child(n+3) { border:0; background:transparent; padding-inline:.45rem; color:var(--muted); }
