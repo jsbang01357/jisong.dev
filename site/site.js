@@ -208,7 +208,13 @@ if (atlas) {
     }
   }
   topics.forEach(button => button.addEventListener('click', () => chooseTopic(button)));
+  function showTopic() {
+    const match = topics.find(node => node.getAttribute('aria-controls') === location.hash.slice(1));
+    if (match) chooseTopic(match);
+  }
   chooseTopic(topics[0]);
+  showTopic();
+  window.addEventListener('hashchange', showTopic);
 }
 
 const progressBar = document.createElement('div');

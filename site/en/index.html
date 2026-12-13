@@ -88,6 +88,10 @@
   <link rel="alternate" hreflang="ja" href="https://jisong.dev/ja/">
   <link rel="alternate" hreflang="x-default" href="https://jisong.dev/">
   <script src="/site.js" defer></script>
+  <link rel="stylesheet" href="/home.css">
+  <script src="/profile.js" defer></script>
+  <script src="/clinic.js" defer></script>
+  <script src="/home-links.js" defer></script>
 </head>
 <body data-area="">
   <a class="skip" href="#main">Skip to content</a>
@@ -128,128 +132,91 @@
           <header class="profile-identity"><h1 id="profile-name">Hello, I’m Jisong Bang.</h1></header>
           <div class="profile-portrait"><img src="/media/jisong-hero.webp" width="900" height="1125" alt="Jisong Bang" fetchpriority="high"></div>
           <div class="profile-summary"><p class="profile-lead">I study medicine.<br><em>I make things.</em></p><p>I went from civil engineering to medical school. Clinical rotations led to software, a pharmacokinetics class led to a simulator, and working with AI turned into a book.</p>
-          <div class="hero-links"><a href="/en/work/">My projects →</a><a href="/en/writing/">My writing →</a></div>
+          <div class="hero-links"><a href="/en/work/">Selected work →</a><a href="/en/sns/#selected-posts">Essays in Korean →</a></div>
           <p class="byline"><a href="/en/work/medicalframe/">Founder, MedicalFrame</a> · <a href="/en/cv/">CV</a> · <a href="/en/contact/">Contact</a></p></div>
         </section>
-        <div class="numbers"><a href="/en/projects/"><b>28</b> Projects</a><a href="/en/writing/"><b>3</b> Books</a><a href="/en/projects/?github=1"><b>13</b> With code</a></div><div class="nowline"><a href="/en/now/"><strong>NOW</strong> Clinical notes, pharmacokinetics and a book about AI →</a></div><div class="routes"><a href="#map">Interests</a><a href="/en/card/">Card</a><a href="/en/research/">Research</a><a href="/en/work/">Product work</a><a href="/en/writing/#teaching">Workshops</a><a href="/en/sns/#selected-posts">Essays</a></div>
-        <section class="about-section" aria-labelledby="activity-title">
-          <h2 id="activity-title">Selected work</h2>
-          <div class="activity-grid">
-            <article class="story panel">
-              <img class="thumb" src="/media/medical.jpg" width="1200" height="630" alt="">
-              <div><p class="eyebrow">Product design · MedicalFrame</p><h3>Why type what’s already in the chart?</h3>
-              <p>As founder, I worked with the team to turn visit notes into drafts that clinicians can check.</p><a href="/en/work/medicalframe/">See the review process →</a></div>
-            </article>
-            <article class="story panel">
-              <img class="thumb" src="/media/estro.jpg" width="1200" height="630" alt="">
-              <div><p class="eyebrow">Research · EstroFrame</p><h3>A question from pharmacokinetics class</h3>
-              <p>I modeled how estradiol levels change after dosing stops. The abstract was accepted for an e-poster at AsiaPATH 2026.</p><a href="/en/research/estroframe/">Explore the study →</a></div>
-            </article>
-            <article class="story panel">
-              <img class="thumb" src="/media/cnc.jpg" width="1200" height="630" alt="">
-              <div><p class="eyebrow">Writing · Choonsik</p><h3>After delegating to AI, what should I check?</h3>
-              <p>My book follows the moments when Choonsik and I got stuck, and how each one changed the way I work.</p><a href="/en/writing/#cnc">Explore the book →</a></div>
-            </article>
+
+        <section id="story" aria-labelledby="question">
+          <div class="preface">
+            <p class="folio-label">From engineering to medicine　/　One Million Visits</p>
+            <h2 id="question">What would I put here?</h2>
+            <p>As an engineering student, I used to study the evacuation map on the wall at Burger King. In medical school I built a game about running a clinic.</p>
           </div>
-          <div class="route-links"><a href="/en/work/">More selected work</a><a href="/en/projects/?github=1">Browse public code</a><a href="/en/writing/#teaching">Speaking inquiries</a></div>
+          <div class="choose">
+            <h3>What would you expand first?</h3>
+            <p>Ten people have arrived. In an hour the clinic can see eight people and check out four.</p>
+            <div class="switch" role="group" hidden aria-label="Compare clinic layouts">
+              <button data-option="base" aria-pressed="true" data-result="Four people went home. Where are the other six waiting?">As is</button>
+              <button data-option="room" aria-pressed="false" data-result="All ten saw a doctor, but only four went home. The queue moved to checkout.">+1 exam room</button>
+              <button data-option="bill" aria-pressed="false" data-result="Eight went home. Two are still waiting for an exam.">+1 checkout</button>
+            </div>
+            <p class="reply" role="status" aria-atomic="true">With an extra exam room, four go home. With an extra checkout desk, eight go home.</p>
+            <a class="more" href="/en/work/clinic/">Explore One Million Visits →</a>
+          </div>
+          <figure id="clinic-drawing">
+            <div class="plan-key"><span>One hour later</span><span>10 patients</span></div>
+            <svg class="ward" viewBox="0 0 640 344" aria-hidden="true"><use href="/media/clinic.svg#building"/><use href="/media/clinic.svg#wait-0"/><use href="/media/clinic.svg#wait-1"/><use href="/media/clinic.svg#pay-0"/><use href="/media/clinic.svg#pay-1"/><use href="/media/clinic.svg#pay-2"/><use href="/media/clinic.svg#pay-3"/><use href="/media/clinic.svg#out-0"/><use href="/media/clinic.svg#out-1"/><use href="/media/clinic.svg#out-2"/><use href="/media/clinic.svg#out-3"/></svg>
+            <figcaption>
+              <div><i></i>Waiting<strong data-unit="">2</strong></div>
+              <div><i></i>Checkout queue<strong data-unit="">4</strong></div>
+              <div><i></i>Home<strong data-unit="">4</strong></div>
+            </figcaption>
+            <div class="floor-note">Game example. Staff wear white.</div>
+          </figure>
         </section>
-
-        <section class="shelf-strip"><h2>Books I wrote</h2><div><a href="/en/writing/cnc/"><img src="/media/cnc-cover.jpg" loading="lazy" alt="" width="200" height="300"><span>Codex, I’m Calling You Choonsik Now<small class="publication">대광서림 · Expected February 2027</small></span></a><a href="/en/writing/mes/"><img src="/media/mes-cover.jpg" loading="lazy" alt="" width="200" height="300"><span>An Engineer Reborn in Medicine Keeps Building Models</span></a><a href="/en/writing/mhm/"><img src="/media/mhm-cover.jpg" loading="lazy" alt="" width="200" height="300"><span>I Only Take Half the Winnings</span></a></div></section>
-<section class="about-section" id="sites" aria-labelledby="sites-title">
-          <h2 id="sites-title">Explore sites</h2>
-          <div class="activity-grid">
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>Health and research</h3>
-              <ul>
-                <li><a href="https://careframe.jisong.dev/"><span>CareFrame<small>Try a simulated intake</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://estroframe.jisong.dev/"><span>EstroFrame<small>Explore a pharmacokinetic model</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://malaria.jisong.dev/"><span>MalariaFrame<small>Explore a malaria guide</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://lgbtq.jisong.dev/"><span>Qplus Surgery<small>View surgery schedules</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://rihp.jisong.dev/"><span>RIHP Policy Finder<small>Find health policy publications</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#tools"/></svg>Tools and resources</h3>
-              <ul>
-                <li><a href="https://cleantext.jisong.dev/"><span>CleanText<small>Organize clinical text</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://neuroframe.jisong.dev/"><span>NeuroFrame<small>Plan around shift work</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://bibleframe.jisong.dev/"><span>BibleFrame<small>Search and listen to scripture</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://cloud.jisong.dev/"><span>jCloud<small>Personal files and notes</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#camera"/></svg>Games and photography</h3>
-              <ul>
-                <li><a href="https://games.jisong.dev/"><span>Million Outpatients<small>Run a virtual clinic</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://photo.jisong.dev/"><span>Quiet Structure<small>A study of light and space</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
+        <details class="more-story">
+          <summary>How I went from engineering to medicine</summary>
+          <article><p>While I was preparing for medical school, I would study glucose metabolism at the library, then stop at Burger King and stare at the floor plan on the wall. I wondered where I would put things.</p><p>In my first year of medical school, I went to the library because I was overwhelmed by the coursework. I came back with a civil engineering exam prep book.</p><p>These days I follow a line in a medical record from one screen to the next. When I see someone typing the same thing twice, I have a place to start building.</p></article>
+        </details>
+        <section class="journal-links" id="work">
+          <p class="folio-label">Writing and projects</p>
+          <h2 id="activity-title">Some projects turned into stories.</h2>
+          <div class="row">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#medical"/></svg>
+            <div><h3>What gets lost in “sometime next week”?</h3><p>Some words are worth keeping in a clinical note.</p></div>
+            <div class="pair-link"><a href="/en/work/medicalframe/#review">Check a sample note →</a><a href="https://brunch.co.kr/@jsbang/18">Read my essay (Korean) ↗</a></div>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#estro"/></svg>
+            <div><h3>What happened between two blood tests?</h3><p>Two different curves can pass through the same observations.</p></div>
+            <div class="pair-link"><a href="/en/research/estroframe/#curve">Compare two curves →</a><a href="/en/research/estroframe/">Methods and limitations →</a></div>
+          </div>
+          <div class="row">
+            <img src="/media/cnc-cover.jpg" width="58" height="87" loading="lazy" alt="">
+            <div><h3>While Choonsik made the PDF</h3><p>I let Codex handle typesetting and read webcomics. A notification meant it was my turn to check the PDF.</p></div>
+            <div class="pair-link"><a href="/en/writing/cnc/">Explore the book →</a><a href="/en/choonsik/">Meet Choonsik →</a></div>
+          </div>
+          <div class="pair-link"><a href="/en/projects/">All projects →</a><a href="/en/writing/">My books →</a></div>
+        </section>
+        <section class="photobook" id="beyond">
+          <img src="/media/quiet-reflection.jpg" width="1536" height="1152" loading="lazy" alt="Buildings reflected in the lake at dusk">
+          <div><p class="folio-label">Photography　 /　Quiet Structure</p>
+          <h2>I follow lines with my camera, too.</h2>
+          <p>Where does a building end and its reflection begin? How much space does a person take up in the frame? I ended up naming the collection Quiet Structure.</p>
+          <div class="pair-link"><a href="https://photo.jisong.dev/">Open the collection ↗</a></div></div>
+        </section>
+        <section class="media-kit" id="contact" aria-labelledby="bio-title">
+          <div>
+            <p class="folio-label">Talks · Interviews · Writing</p>
+            <h2 id="bio-title">Introducing Jisong</h2>
+            <p>Choose a bio for your event or publication.</p>
+            <div class="pair-link">
+              <a href="/jisong-bang.webp" download="Jisong-Bang.webp">Headshot ↓</a>
+              <a href="/en/writing/#teaching">45-minute workshop →</a>
+              <a href="/en/contact/#talk">Speaking inquiry →</a>
+              <a href="/en/cv/">CV →</a>
             </div>
           </div>
+          <div class="bio">
+            <div class="switch" role="group" aria-label="Bio length" hidden>
+              <button aria-pressed="true" data-bio="short">One sentence</button>
+              <button aria-pressed="false" data-bio="long">One paragraph</button>
+            </div>
+            <div aria-live="polite"><p id="short">Jisong Bang is a medical student and the founder of MedicalFrame, a company building tools for clinical note review.</p><p id="long">Jisong Bang studied civil engineering at Korea University and now studies medicine at Konkuk University. Repeated paperwork during clinical rotations inspired Jisong to start MedicalFrame. Jisong and the team build tools for comparing AI drafts with original clinical notes, and Jisong writes about the questions that arise along the way.</p></div>
+            <button hidden id="grab" data-success="Copied." data-manual="Copy the selected text.">Copy bio</button>
+            <span role="status" id="copied"></span>
+          </div>
         </section>
-        <section class="about-section" id="map"><h2 id="map-title">Explore my interests</h2>
-<div class="atlas panel"><div class="orbit"><span>Jisong<br>Bang</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 12 84 31 84 69 50 88 16 69 16 31Z M50 12V88M16 31 84 69M16 69 84 31"/></svg>
-<button type="button" aria-controls="topic-health" aria-pressed="true"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>Medicine</button>
-<button type="button" aria-controls="topic-scope" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>Research</button>
-<button type="button" aria-controls="topic-code" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>Engineering</button>
-<button type="button" aria-controls="topic-pen" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg>Writing</button>
-<button type="button" aria-controls="topic-camera" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#camera"/></svg>Photos</button>
-<button type="button" aria-controls="topic-tools" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#tools"/></svg>Health AI</button></div><div class="map-links" aria-live="polite">
-<div id="topic-health"><h3>Medicine</h3><a href="/en/work/medicalframe/">MedicalFrame →</a><a href="/en/projects/#project-younghee">CareFrame →</a></div>
-<div id="topic-scope"><h3>Research</h3><a href="/en/research/estroframe/">EstroFrame →</a><a href="/en/projects/#project-malaria">MalariaFrame →</a></div>
-<div id="topic-code"><h3>Engineering</h3><a href="/en/projects/#project-clean">CleanText →</a><a href="/en/projects/#project-emr">CleanEMR →</a></div>
-<div id="topic-pen"><h3>Writing</h3><a href="/en/writing/#cnc">Choonsik →</a><a href="/en/sns/#selected-posts">Brunch →</a></div>
-<div id="topic-camera"><h3>Photos</h3><a href="/en/projects/#project-photo">Quiet Structure →</a><a href="https://photo.jisong.dev/">View gallery →</a></div>
-<div id="topic-tools"><h3>Health AI</h3><a href="/en/projects/#project-hyper">HyperFrame →</a><a href="/en/projects/#project-research">ResearchFrame →</a></div></div></div></section>
-        <section id="journey" class="about-section"><h2>From engineering to medicine</h2><ol class="timeline panel"><li><b>2019</b><p>I studied civil engineering as a visiting student at George Washington University.</p></li><li><b>2022</b><p>I graduated early from Korea University with a degree in Civil, Environmental and Architectural Engineering.</p></li><li><b>Medicine</b><p>I went from drawing spaces in CAD to mapping the path of a clinical note at Konkuk University. That work led to MedicalFrame.</p></li><li><b>2026</b><p>AsiaPATH accepted my EstroFrame abstract for an e-poster. I also wrote three books on medicine and software.</p></li></ol></section>
-        <div class="about-details">
-          <section class="about-section" aria-labelledby="education-title">
-            <h2 id="education-title">Education</h2>
-            <ul class="education panel">
-              <li>
-                <span class="education-date">Expected Feb 2027</span>
-                <div><h3>Medicine, Konkuk University</h3><p>Medical degree in progress · Top-ranked entrant</p></div>
-              </li>
-              <li>
-                <span class="education-date">2022.02</span>
-                <div><h3>Bachelor of Engineering, Korea University</h3><p>Civil, Environmental and Architectural Engineering · ABEEK-accredited program</p><p>Great Honor · Early graduation · Two-year full scholarship</p></div>
-              </li>
-              <li>
-                <span class="education-date">2019.08–12</span>
-                <div><h3>George Washington University</h3><p>Civil engineering coursework as a visiting student</p></div>
-              </li>
-            </ul>
-          </section>
-
-          <section class="about-section" aria-labelledby="study-title">
-            <h2 id="study-title">Research and teaching</h2>
-            <ul class="education panel">
-              <li><span class="education-date">2026</span><div><h3>AsiaPATH 2026</h3><p>My abstract on simulating estradiol pharmacokinetics was accepted for an e-poster.</p><a href="/en/research/estroframe/">Research question and sources</a></div></li>
-              <li><span class="education-date">2019</span><div><h3>Samsung Dream Class</h3><p>I taught mathematics in the summer program.</p></div></li>
-            </ul>
-            <details id="credentials" class="profile-credentials panel" open>
-              <summary>Qualifications and skills</summary>
-              <dl class="credentials">
-                <div><dt>Clinical</dt><dd>KALS Provider</dd></div>
-                <div><dt>Languages</dt><dd>Korean · English (TOEFL iBT 110, New TEPS 550) · Japanese (JLPT N1)</dd></div>
-                <div><dt>Membership</dt><dd>Member of Mensa Korea</dd></div>
-                <div><dt>Development</dt><dd>Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker</dd></div>
-                <div><dt>Knowledge management</dt><dd>Obsidian</dd></div>
-              </dl>
-            </details>
-          </section>
-        </div>
-
-        <section class="about-section" aria-labelledby="profile-links-title">
-          <h2 id="profile-links-title">Elsewhere</h2>
-          <ul class="profile-links panel">
-            <li><a href="/en/sns/">Social and professional profiles</a></li>
-          </ul>
-        </section>
-        <section class="about-section" aria-labelledby="public-links-title">
-          <h2 id="public-links-title">Profiles</h2>
-          <ul class="profile-links panel"><li><a href="https://www.linkedin.com/in/jisong-bang-24179a316/">LinkedIn<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li><li><a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li><li><a href="https://orcid.org/0009-0001-5671-3814">ORCID<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li></ul>
-        </section>
-      <section id="beyond" class="about-section beyond"><h2>Behind the camera</h2><p>I still look for structure when I carry a camera. Quiet Structure brings together light, people and the spaces between them.</p><a href="https://photo.jisong.dev/">Quiet Structure ↗</a></section>
       </main>
       <footer class="signoff"><a href="/en/choonsik/"><img src="/choonsik.png" alt="Choonsik" width="40" height="40"></a>Jisong Bang · jisong.dev <a href="/en/cv/">CV</a><a href="#main">Back to top ↑</a></footer>
     </div>

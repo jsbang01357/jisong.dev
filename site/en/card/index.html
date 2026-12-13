@@ -55,6 +55,8 @@
     "@id": "https://jisong.dev/#website"
   }
 }</script>
+  <link rel="stylesheet" href="/home.css">
+  <script src="/profile.js" defer></script>
 </head>
 <body data-area="card">
   <a class="skip" href="#main">Skip to content</a>
@@ -103,6 +105,28 @@
           <div class="socials"><a href="https://linkedin.com/in/jisongbang">LinkedIn</a><a href="https://github.com/jsbang01357">GitHub</a><a href="https://orcid.org/0009-0001-5671-3814">ORCID</a></div>
           <figure><img width="184" height="184" src="/card/en.png" alt="https://jisong.dev/en/card/ QR"><figcaption><a href="/en/card/">jisong.dev/en/card</a></figcaption></figure>
         </article>
+      <section class="media-kit" id="contact" aria-labelledby="bio-title">
+  <div>
+    <p class="folio-label">Talks · Interviews · Writing</p>
+    <h2 id="bio-title">Introducing Jisong</h2>
+    <p>Choose a bio for your event or publication.</p>
+    <div class="pair-link">
+      <a href="/jisong-bang.webp" download="Jisong-Bang.webp">Headshot ↓</a>
+      <a href="/en/writing/#teaching">45-minute workshop →</a>
+      <a href="/en/contact/#talk">Speaking inquiry →</a>
+      <a href="/en/cv/">CV →</a>
+    </div>
+  </div>
+  <div class="bio">
+    <div class="switch" role="group" aria-label="Bio length" hidden>
+      <button aria-pressed="true" data-bio="short">One sentence</button>
+      <button aria-pressed="false" data-bio="long">One paragraph</button>
+    </div>
+    <div aria-live="polite"><p id="short">Jisong Bang is a medical student and the founder of MedicalFrame, a company building tools for clinical note review.</p><p id="long">Jisong Bang studied civil engineering at Korea University and now studies medicine at Konkuk University. Repeated paperwork during clinical rotations inspired Jisong to start MedicalFrame. Jisong and the team build tools for comparing AI drafts with original clinical notes, and Jisong writes about the questions that arise along the way.</p></div>
+    <button hidden id="grab" data-success="Copied." data-manual="Copy the selected text.">Copy bio</button>
+    <span role="status" id="copied"></span>
+  </div>
+</section>
       </main>
       <footer class="signoff"><img src="/choonsik.png" width="40" height="40" alt=""><a href="/en/">Jisong Bang · Portfolio</a></footer>
     </div>

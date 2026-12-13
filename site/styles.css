@@ -466,7 +466,7 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
 @page { size:A4; margin:14mm 16mm; }
 @media print {
   body[data-area=cv] { --ink:#19243a; --blue-dark:#173fb9; --surface:white; --line:#ccd6ea; background:white; color:var(--ink); font-size:10.5pt; line-height:1.32; --muted:#374968; }
-  .sidebar,.topbar,.skip,.signoff,.cv-actions,.journal>.landing-heading,dialog { display:none!important; }
+  .sidebar,.topbar,.skip,.signoff,.cv-actions,.resume + .about-details,.journal>.landing-heading,dialog { display:none!important; }
   .site-layout { display:block; }
   .content,.resume { padding:0; box-shadow:none; border:0; animation:none; }
   .resume h2 { break-after:avoid; }
@@ -745,3 +745,6 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
 }
 :lang(ko) .curve-card h2 { word-break:keep-all; }
 .folio :lang(ja):is(h1,h2,p) { word-break:normal; }
+
+[data-area=projects] .routes {margin-bottom:1rem}
+[data-area=projects] #map, [data-area=projects] #sites, .media-kit, .lab {scroll-margin-top:80px}

@@ -6,70 +6,40 @@
   "Jisong Bang（방지송）はMedicalFrameの創業者・CEOで、建国大学校で医学を学ぶエンジニアです。診療記録の確認ツール、薬物動態の研究、著書と講演を紹介します。"
  ],
  [
+  "/ja/#story",
+  "自分ならここに何を置くだろう。",
+  "こんにちは、Jisong Bangです。",
+  "工学から医学へ / 100万外来チャレンジ 自分ならここに何を置くだろう。 工学部の頃、バーガーキングに行くと壁の避難経路図を眺めていました。医学を学び始めてからは、病院を経営するゲームを作りました。 一か所だけ増やすなら？ 患者さんが10人来ました。1時間に診察は8人、会計は4人までです。 そのまま 診察室＋1 会計窓口＋1 帰れたのは4人。残りの6人はどこで待っているでしょう？ ゲームの紹介 → 架空の外来 / 1時間後患者10人 診察待ち2人 会計待ち4人 帰宅4人 ゲーム用の例です。白い服はスタッフです。"
+ ],
+ [
   "/ja/#activity-title",
-  "主な取り組み",
+  "作っているうちに、文章も書きました。",
   "こんにちは、Jisong Bangです。",
-  "主な取り組み 製品設計 · MedicalFrameカルテにある情報を、なぜもう一度入力するのか 創業者として、診療メモを医療者が確認できる下書きに変える手順をチームと設計しました。確認の流れを見る → 研究 · EstroFrame薬物動態学の授業で生まれた問い エストラジオールの投与中止後の濃度変化をモデル化しました。抄録はAsiaPATH 2026の電子ポスターに採択されました。研究を読む → 執筆 · チュンシクAIに任せた後、自分は何を確認するのか チュンシクと行き詰まるたびに仕事の進め方をどう変えたか、一冊にまとめました。本を読む → ほかの代表作公開コード一覧講演のご依頼"
- ],
- [
-  "/ja/#sites-title",
-  "サイト一覧",
-  "こんにちは、Jisong Bangです。",
-  "サイト一覧 医療と研究 CareFrame模擬問診を試す EstroFrame薬物動態モデルを見る MalariaFrameマラリアのガイドを見る Qplus Surgery手術予定を確認する RIHP Policy Finder医療政策の文献を探す ツールと資料 CleanText診療記録を整理する NeuroFrameシフト勤務の計画を立てる BibleFrame聖書を検索して聴く jCloud個人用のファイルとメモ ゲームと写真 百万外来仮想クリニックを経営する Quiet Structure光と空間の写真集"
- ],
- [
-  "/ja/#map-title",
-  "関心分野マップ",
-  "こんにちは、Jisong Bangです。",
-  "関心分野マップ JisongBang 医学 研究 工学 執筆 写真 医療AI 医学MedicalFrame →CareFrame → 研究EstroFrame →MalariaFrame → 工学CleanText →CleanEMR → 執筆チュンシク →Brunch → 写真Quiet Structure →写真集へ → 医療AIHyperFrame →ResearchFrame →"
- ],
- [
-  "/ja/#journey",
-  "工学から医学へ",
-  "こんにちは、Jisong Bangです。",
-  "工学から医学へ2019ジョージ・ワシントン大学で訪問学生として土木工学を学びました。2022高麗大学校で土木・建築・環境工学を専攻し、早期卒業しました。医学へCADで空間を描いていた私が、建国大学校の臨床実習で診療記録の流れを描くようになりました。そこからMedicalFrameが生まれました。2026EstroFrameの抄録がAsiaPATHの電子ポスターに採択されました。医学とソフトウェアについて本を3冊書きました。"
- ],
- [
-  "/ja/#education-title",
-  "学歴",
-  "こんにちは、Jisong Bangです。",
-  "学歴 2027年2月卒業予定 建国大学校 医学課程在学中・首席入学 2022.02 高麗大学校 工学士土木・建築・環境工学・ABEEK認定課程最優等・早期卒業・2年間の全額奨学金 2019.08–12 ジョージ・ワシントン大学訪問学生として土木工学を履修"
- ],
- [
-  "/ja/#study-title",
-  "研究・教育経験",
-  "こんにちは、Jisong Bangです。",
-  "研究・教育経験 2026AsiaPATH 2026エストラジオールの薬物動態に関するシミュレーション研究の抄録が電子ポスターに採択されました。研究の問いと出典 2019Samsung Dream Class夏期プログラムで数学を教えました。 資格とスキル 臨床KALS Provider 言語韓国語・英語（TOEFL iBT 110、New TEPS 550）・日本語（JLPT N1） 所属Mensa Korea 正会員 開発Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker 知識管理Obsidian"
- ],
- [
-  "/ja/#credentials",
-  "資格とスキル",
-  "こんにちは、Jisong Bangです。",
-  "資格とスキル 臨床KALS Provider 言語韓国語・英語（TOEFL iBT 110、New TEPS 550）・日本語（JLPT N1） 所属Mensa Korea 正会員 開発Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker 知識管理Obsidian"
- ],
- [
-  "/ja/#profile-links-title",
-  "関連リンク",
-  "こんにちは、Jisong Bangです。",
-  "関連リンク SNSと公開プロフィール"
- ],
- [
-  "/ja/#public-links-title",
-  "プロフィール",
-  "こんにちは、Jisong Bangです。",
-  "プロフィール LinkedInGitHubORCID"
+  "執筆と制作 作っているうちに、文章も書きました。 「来週あたり」の「あたり」を消すと？診療メモを整理するときも、あえて残したい言葉があります。 架空のメモを照合 →医療の構造化について（韓国語） ↗ 2回の採血の間に何が起きた？同じ2点を通る曲線を二つ描いてみました。 曲線を比較 →研究方法と限界 → チュンシクがPDFを作る間に組版はCodexに任せてウェブ漫画を読みました。通知が来たら、漫画をいったん閉じてPDFを読みます。 本の紹介 →チュンシクの紹介 → すべてのプロジェクト →著書 →"
  ],
  [
   "/ja/#beyond",
-  "カメラを手に",
+  "写真を撮るときも、線を追います。",
   "こんにちは、Jisong Bangです。",
-  "カメラを手に写真を撮るときも、空間の構造に目が向きます。光と人と建物が一つの風景になる瞬間を、Quiet Structureに集めました。Quiet Structure ↗"
+  "写真集 / Quiet Structure 写真を撮るときも、線を追います。 建物はどこで終わり、水面に映った建物はどこから始まるのか。あの人は画面の中でどれくらいの場所を占めるのか。そういえば、写真集の題名にも「構造」が入っています。 写真集を見る ↗"
+ ],
+ [
+  "/ja/#contact",
+  "ご紹介いただく際に",
+  "こんにちは、Jisong Bangです。",
+  "講演・取材・執筆 ご紹介いただく際に イベント案内などに使う紹介文を選んでコピーできます。 プロフィール写真 ↓ 45分の講座例 → 講演依頼 → 履歴書 → 一文 一段落 Jisong BangはMedicalFrameの創業者で、医学を学びながら診療記録の確認を支援するツールを作っています。Jisong Bangは高麗大学校で土木・建築・環境工学を専攻し、現在は建国大学校で医学を学んでいます。病院実習で記録の転記作業に関心を持ち、MedicalFrameを創業しました。医療者がAIの下書きと原文を照合できるツールをチームで開発し、その過程で生まれた問いを文章に残しています。 紹介文をコピー"
  ],
  [
   "/ja/now/",
   "最近の取り組み",
   "Jisong Bang",
   "医学の勉強、製品開発、執筆の記録です。"
+ ],
+ [
+  "/ja/now/#journey",
+  "工学から医学へ",
+  "最近の取り組み",
+  "工学から医学へ2019ジョージ・ワシントン大学で訪問学生として土木工学を学びました。2022高麗大学校で土木・建築・環境工学を専攻し、早期卒業しました。医学へCADで空間を描いていた私が、建国大学校の臨床実習で診療記録の流れを描くようになりました。そこからMedicalFrameが生まれました。2026EstroFrameの抄録がAsiaPATHの電子ポスターに採択されました。医学とソフトウェアについて本を3冊書きました。"
  ],
  [
   "/ja/work/",
@@ -306,6 +276,18 @@
   "水産養殖AquaBiotechのサイト 公開サイト 魚種や養殖技術ごとに研究を整理し、関連論文や特許へのリンクをまとめました。 サイト"
  ],
  [
+  "/ja/projects/#sites-title",
+  "サイト一覧",
+  "プロジェクト一覧",
+  "サイト一覧 医療と研究 CareFrame模擬問診を試す EstroFrame薬物動態モデルを見る MalariaFrameマラリアのガイドを見る Qplus Surgery手術予定を確認する RIHP Policy Finder医療政策の文献を探す ツールと資料 CleanText診療記録を整理する NeuroFrameシフト勤務の計画を立てる BibleFrame聖書を検索して聴く jCloud個人用のファイルとメモ ゲームと写真 百万外来仮想クリニックを経営する Quiet Structure光と空間の写真集"
+ ],
+ [
+  "/ja/projects/#map-title",
+  "関心分野マップ",
+  "プロジェクト一覧",
+  "関心分野マップ JisongBang 医学 研究 工学 執筆 写真 医療AI 医学MedicalFrame →CareFrame → 研究EstroFrame →MalariaFrame → 工学CleanText →CleanEMR → 執筆チュンシク →Brunch → 写真Quiet Structure →写真集へ → 医療AIHyperFrame →ResearchFrame →"
+ ],
+ [
   "/ja/sns/",
   "プロフィール",
   "Jisong Bang",
@@ -402,6 +384,24 @@
   "Jisong Bang韓国・ソウル · jisong@medicalframe.ai · linkedin.com/in/jisongbang · jisong.dev 自己紹介 医学を学びながら、エンジニア兼起業家として医療現場の業務改善に取り組んでいます。AI製品の試作、診療業務の分析、授業の運営を経験し、医療機関でのAI導入支援やコンサルティングに関心があります。 職歴 MedicalFrame韓国・ソウル創業者・CEO2026年6月〜現在 臨床情報の構造化・要約と業務の自動化に取り組む医療技術企業を設立しました。 製品戦略の策定と試作を主導し、医療機関のニーズ調査、提携、初期の事業開発を担当しています。 診療や運営上の課題を分析し、医療者が判断の主体であり続けられるようにAIを使った業務手順と試作品を設計しています。 教育・ファシリテーション 主な指導経験 30名以上に数学・理科・英語を個別指導し、生徒の理解度と目標に合わせて説明や学習計画を調整しました。 MS Math & Science Academyで10名以上の理科クラスを、2019年夏にはSamsung Dream Classで数学の授業を担当しました。 QANDA（Mathpresso）とE-Chaptersの個別指導で、複雑な概念を実践しやすい手順に分けて説明しました。 学歴 建国大学校 医学課程韓国・ソウル医学課程在学中2027年2月卒業予定 高麗大学校韓国・ソウル工学士（土木・建築・環境工学）2022年2月 ジョージ・ワシントン大学米国ワシントンD.C.訪問学生として土木工学を履修2019年8月〜12月 主なプロジェクトと研究 EstroFrame — エストラジオールの薬物動態モデリングと後ろ向き検証のための計算基盤。 医療情報学 / MedicalFrame — AIを活用した診療業務の構造化・要約と医療システム工学。 スキル・資格 言語韓国語（母語）、英語（母語相当）、日本語（業務レベル、JLPT N1） 臨床Korean Advanced Life Support (KALS) Provider 専門分野医療分野のAI活用、AI業務設計、医療情報学、技術コミュニケーション、ソフトウェアの試作"
  ],
  [
+  "/ja/cv/#education-title",
+  "学歴",
+  "履歴書",
+  "学歴 2027年2月卒業予定 建国大学校 医学課程在学中・首席入学 2022.02 高麗大学校 工学士土木・建築・環境工学・ABEEK認定課程最優等・早期卒業・2年間の全額奨学金 2019.08–12 ジョージ・ワシントン大学訪問学生として土木工学を履修"
+ ],
+ [
+  "/ja/cv/#study-title",
+  "研究・教育経験",
+  "履歴書",
+  "研究・教育経験 2026AsiaPATH 2026エストラジオールの薬物動態に関するシミュレーション研究の抄録が電子ポスターに採択されました。研究の問いと出典 2019Samsung Dream Class夏期プログラムで数学を教えました。 資格とスキル 臨床KALS Provider 言語韓国語・英語（TOEFL iBT 110、New TEPS 550）・日本語（JLPT N1） 所属Mensa Korea 正会員 開発Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker 知識管理Obsidian"
+ ],
+ [
+  "/ja/cv/#credentials",
+  "資格とスキル",
+  "履歴書",
+  "資格とスキル 臨床KALS Provider 言語韓国語・英語（TOEFL iBT 110、New TEPS 550）・日本語（JLPT N1） 所属Mensa Korea 正会員 開発Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker 知識管理Obsidian"
+ ],
+ [
   "/ja/contact/",
   "お問い合わせ",
   "Jisong Bang",
@@ -412,6 +412,12 @@
   "デジタル名刺",
   "Jisong Bang",
   "Jisong Bang · MedicalFrame 創業者・CEO"
+ ],
+ [
+  "/ja/card/#contact",
+  "ご紹介いただく際に",
+  "デジタル名刺",
+  "講演・取材・執筆 ご紹介いただく際に イベント案内などに使う紹介文を選んでコピーできます。 プロフィール写真 ↓ 45分の講座例 → 講演依頼 → 履歴書 → 一文 一段落 Jisong BangはMedicalFrameの創業者で、医学を学びながら診療記録の確認を支援するツールを作っています。Jisong Bangは高麗大学校で土木・建築・環境工学を専攻し、現在は建国大学校で医学を学んでいます。病院実習で記録の転記作業に関心を持ち、MedicalFrameを創業しました。医療者がAIの下書きと原文を照合できるツールをチームで開発し、その過程で生まれた問いを文章に残しています。 紹介文をコピー"
  ],
  [
   "/ja/work/cleantext/",

@@ -101,11 +101,18 @@ def validate():
     assert "FN:Jisong Bang" in vcard and not any(line.startswith("TEL") for line in vcard)
     for lang in ('ko', 'en', 'ja'):
         home = (ROOT / (lang if lang != 'ko' else '') / 'index.html').read_text()
-        assert home.count('aria-controls="topic-') == 6
+        projects = (ROOT / (lang if lang != 'ko' else '') / 'projects/index.html').read_text()
+        assert projects.count('aria-controls="topic-') == 6
+        assert home.count('data-option=') == 3
         card = (ROOT / (lang if lang != 'ko' else '') / 'card/index.html').read_text()
+        for page in (home, card):
+            assert 'download="Jisong-Bang.webp"' in page and 'id="grab"' in page
+        for key in ['short','long']:
+            pattern = f'<p id="{key}">([^<]+)</p>'
+            assert re.search(pattern, home)[1] == re.search(pattern, card)[1]
         assert f'/card/{lang}.png' in card and '/card/jisong-bang.vcf' in card
         assert f'/cv/jisong-bang-{lang}.pdf' in card
-        stats = re.findall(r'<b>([0-9]+)</b>', home.split('class="numbers">')[1].split('</div>')[0])
+        stats = re.findall(r'<b>([0-9]+)</b>', projects.split('class="numbers">')[1].split('</div>')[0])
         books = (ROOT / 'writing/index.html').read_text().count('class="book panel"')
         assert list(map(int, stats)) == [count, books, archive.count('class="repo-link"')], stats
         index = json.loads((ROOT / f"search-{lang}.json").read_text())

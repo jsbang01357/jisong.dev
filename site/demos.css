@@ -24,3 +24,43 @@
   .lab .stations {grid-template-columns:repeat(2,minmax(0,1fr))}
   .lab button {font-size:.95rem}
 }
+
+/* The drawings follow the same choices as the text and reset with each example. */
+.lab [hidden] {display:none!important}
+.lab .ward,.lab .plot,.lab .illustration {border-radius:16px;margin:1rem auto;stroke-linejoin:round;stroke-linecap:round}
+.lab .ward {background:var(--background);padding:.5rem;max-width:490px}
+.lab .plot {background:var(--background);padding:.5rem}
+.lab .illustration {fill:#203957;color:#75552a;font-weight:700;max-width:480px}
+.lab .memo {background:#eaf2ff}
+.lab .memo .day,.lab .memo .question {font-size:25px}
+.lab .memo .question {fill:#a43524}
+.lab .memo .question,.lab .memo .approved,.lab .sheet .fix {display:none}
+.lab:is([data-stage=source],[data-stage=hold]) .approved,
+.lab[data-stage=hold] .question,.lab[data-stage=checked] .fix {display:inline}
+.lab[data-stage=hold] .day,.lab[data-stage=start] .parsed {display:none}
+.lab[data-stage=hold] .highlight,.lab[data-stage=checked] .unit rect {fill:#ffdb8d}
+.lab .sheet {background:#e3f6f6}
+.lab[data-stage=fixed] .unit {transform:translateX(-54px)}
+.lab[data-stage=fixed] .parsed>text:nth-child(2) {display:none}
+.lab .bible {background:#fcf0db}
+.lab .verse {opacity:.42}
+.lab .verse rect {fill:transparent}
+.lab[data-stage=context] .verse,.lab[data-stage=found] .v16 {opacity:1}
+.lab[data-stage=context] .verse rect {fill:#faeacb}
+.lab:is([data-stage=found],[data-stage=context]) .v16 rect {fill:#ffc456}
+.lab .series {display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-bottom:1rem;font-weight:700}
+.lab .series span::before {content:'';display:inline-block;vertical-align:middle;width:18px;margin-right:5px;border-top:2px dashed currentColor}
+.lab .series [data-b]::before {border-top:3px solid var(--violet)}
+.lab .series [data-observed]::before {width:9px;height:9px;background:#ffb546;border:1px solid #98490c;transform:rotate(45deg)}
+.lab .choices {margin-top:1rem}
+.lab .stations div {padding:.5rem .2rem}
+.lab .choices button[data-action=skip] {background:var(--surface)}
+.lab .choices button[data-action=skip]:hover {background:var(--action)}
+.lab .plot text {font-weight:650}
+@media (max-width:420px) {
+  .lab.experiment {padding:.8rem}
+  .lab .illustration,.lab .plot {padding:0}
+  .lab .illustration text {font-size:13px}
+  .lab .memo .highlight+text {font-size:11px}
+  .lab .series {font-size:.9rem}
+}

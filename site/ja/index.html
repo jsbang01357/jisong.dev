@@ -88,6 +88,10 @@
   <link rel="alternate" hreflang="ja" href="https://jisong.dev/ja/">
   <link rel="alternate" hreflang="x-default" href="https://jisong.dev/">
   <script src="/site.js" defer></script>
+  <link rel="stylesheet" href="/home.css">
+  <script src="/profile.js" defer></script>
+  <script src="/clinic.js" defer></script>
+  <script src="/home-links.js" defer></script>
 </head>
 <body data-area="">
   <a class="skip" href="#main">本文へ</a>
@@ -128,128 +132,91 @@
           <header class="profile-identity"><h1 id="profile-name">こんにちは、Jisong Bangです。</h1></header>
           <div class="profile-portrait"><img src="/media/jisong-hero.webp" width="900" height="1125" alt="Jisong Bang" fetchpriority="high"></div>
           <div class="profile-summary"><p class="profile-lead">医学を学び、<br><em>いろいろ作ります。</em></p><p>土木工学を学んでから医学部に来ました。病院実習でプログラムを、薬物動態の授業でシミュレーターを作り、AIを使っているうちに本も書きました。</p>
-          <div class="hero-links"><a href="/ja/work/">作ったもの →</a><a href="/ja/writing/">書いたもの →</a></div>
+          <div class="hero-links"><a href="/ja/work/">代表作 →</a><a href="/ja/sns/#selected-posts">エッセイ（韓国語） →</a></div>
           <p class="byline"><a href="/ja/work/medicalframe/">MedicalFrame 代表</a> · <a href="/ja/cv/">履歴書</a> · <a href="/ja/contact/">連絡</a></p></div>
         </section>
-        <div class="numbers"><a href="/ja/projects/"><b>28</b> プロジェクト</a><a href="/ja/writing/"><b>3</b> 著書</a><a href="/ja/projects/?github=1"><b>13</b> コード公開</a></div><div class="nowline"><a href="/ja/now/"><strong>NOW</strong> 診療記録、薬物動態、AIと書いた本 →</a></div><div class="routes"><a href="#map">関心分野</a><a href="/ja/card/">名刺</a><a href="/ja/research/">研究</a><a href="/ja/work/">製品開発</a><a href="/ja/writing/#teaching">ワークショップ</a><a href="/ja/sns/#selected-posts">エッセイ</a></div>
-        <section class="about-section" aria-labelledby="activity-title">
-          <h2 id="activity-title">主な取り組み</h2>
-          <div class="activity-grid">
-            <article class="story panel">
-              <img class="thumb" src="/media/medical.jpg" width="1200" height="630" alt="">
-              <div><p class="eyebrow">製品設計 · MedicalFrame</p><h3>カルテにある情報を、なぜもう一度入力するのか</h3>
-              <p>創業者として、診療メモを医療者が確認できる下書きに変える手順をチームと設計しました。</p><a href="/ja/work/medicalframe/">確認の流れを見る →</a></div>
-            </article>
-            <article class="story panel">
-              <img class="thumb" src="/media/estro.jpg" width="1200" height="630" alt="">
-              <div><p class="eyebrow">研究 · EstroFrame</p><h3>薬物動態学の授業で生まれた問い</h3>
-              <p>エストラジオールの投与中止後の濃度変化をモデル化しました。抄録はAsiaPATH 2026の電子ポスターに採択されました。</p><a href="/ja/research/estroframe/">研究を読む →</a></div>
-            </article>
-            <article class="story panel">
-              <img class="thumb" src="/media/cnc.jpg" width="1200" height="630" alt="">
-              <div><p class="eyebrow">執筆 · チュンシク</p><h3>AIに任せた後、自分は何を確認するのか</h3>
-              <p>チュンシクと行き詰まるたびに仕事の進め方をどう変えたか、一冊にまとめました。</p><a href="/ja/writing/#cnc">本を読む →</a></div>
-            </article>
+
+        <section id="story" aria-labelledby="question">
+          <div class="preface">
+            <p class="folio-label">工学から医学へ　/　100万外来チャレンジ</p>
+            <h2 id="question">自分ならここに何を置くだろう。</h2>
+            <p>工学部の頃、バーガーキングに行くと壁の避難経路図を眺めていました。医学を学び始めてからは、病院を経営するゲームを作りました。</p>
           </div>
-          <div class="route-links"><a href="/ja/work/">ほかの代表作</a><a href="/ja/projects/?github=1">公開コード一覧</a><a href="/ja/writing/#teaching">講演のご依頼</a></div>
+          <div class="choose">
+            <h3>一か所だけ増やすなら？</h3>
+            <p>患者さんが10人来ました。1時間に診察は8人、会計は4人までです。</p>
+            <div class="switch" role="group" hidden aria-label="外来の配置を比較">
+              <button data-option="base" aria-pressed="true" data-result="帰れたのは4人。残りの6人はどこで待っているでしょう？">そのまま</button>
+              <button data-option="room" aria-pressed="false" data-result="10人とも診察を終えましたが、帰れたのは4人のまま。列が会計に移りました。">診察室＋1</button>
+              <button data-option="bill" aria-pressed="false" data-result="8人が会計を終えて帰り、2人が診察を待っています。">会計窓口＋1</button>
+            </div>
+            <p class="reply" role="status" aria-atomic="true">診察室を増やしても帰れるのは4人。会計窓口を増やすと8人が帰れます。</p>
+            <a class="more" href="/ja/work/clinic/">ゲームの紹介 →</a>
+          </div>
+          <figure id="clinic-drawing">
+            <div class="plan-key"><span>架空の外来　/　1時間後</span><span>患者10人</span></div>
+            <svg class="ward" viewBox="0 0 640 344" aria-hidden="true"><use href="/media/clinic.svg#building"/><use href="/media/clinic.svg#wait-0"/><use href="/media/clinic.svg#wait-1"/><use href="/media/clinic.svg#pay-0"/><use href="/media/clinic.svg#pay-1"/><use href="/media/clinic.svg#pay-2"/><use href="/media/clinic.svg#pay-3"/><use href="/media/clinic.svg#out-0"/><use href="/media/clinic.svg#out-1"/><use href="/media/clinic.svg#out-2"/><use href="/media/clinic.svg#out-3"/></svg>
+            <figcaption>
+              <div><i></i>診察待ち<strong data-unit="人">2人</strong></div>
+              <div><i></i>会計待ち<strong data-unit="人">4人</strong></div>
+              <div><i></i>帰宅<strong data-unit="人">4人</strong></div>
+            </figcaption>
+            <div class="floor-note">ゲーム用の例です。白い服はスタッフです。</div>
+          </figure>
         </section>
-
-        <section class="shelf-strip"><h2>私の本</h2><div><a href="/ja/writing/cnc/"><img src="/media/cnc-cover.jpg" loading="lazy" alt="" width="200" height="300"><span>Codex、今日から君はチュンシクだ<small class="publication">대광서림 · 2027年2月発売予定</small></span></a><a href="/ja/writing/mes/"><img src="/media/mes-cover.jpg" loading="lazy" alt="" width="200" height="300"><span>医学の世界に転生したエンジニアはモデルを作り続ける</span></a><a href="/ja/writing/mhm/"><img src="/media/mhm-cover.jpg" loading="lazy" alt="" width="200" height="300"><span>私は勝ち分の半分だけを受け取る</span></a></div></section>
-<section class="about-section" id="sites" aria-labelledby="sites-title">
-          <h2 id="sites-title">サイト一覧</h2>
-          <div class="activity-grid">
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>医療と研究</h3>
-              <ul>
-                <li><a href="https://careframe.jisong.dev/"><span>CareFrame<small>模擬問診を試す</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://estroframe.jisong.dev/"><span>EstroFrame<small>薬物動態モデルを見る</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://malaria.jisong.dev/"><span>MalariaFrame<small>マラリアのガイドを見る</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://lgbtq.jisong.dev/"><span>Qplus Surgery<small>手術予定を確認する</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://rihp.jisong.dev/"><span>RIHP Policy Finder<small>医療政策の文献を探す</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#tools"/></svg>ツールと資料</h3>
-              <ul>
-                <li><a href="https://cleantext.jisong.dev/"><span>CleanText<small>診療記録を整理する</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://neuroframe.jisong.dev/"><span>NeuroFrame<small>シフト勤務の計画を立てる</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://bibleframe.jisong.dev/"><span>BibleFrame<small>聖書を検索して聴く</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://cloud.jisong.dev/"><span>jCloud<small>個人用のファイルとメモ</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#camera"/></svg>ゲームと写真</h3>
-              <ul>
-                <li><a href="https://games.jisong.dev/"><span>百万外来<small>仮想クリニックを経営する</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://photo.jisong.dev/"><span>Quiet Structure<small>光と空間の写真集</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
+        <details class="more-story">
+          <summary>工学部から医学の道に進んだ話を読む</summary>
+          <article><p>医学専門大学院の入試を準備していた頃、自習室では糖代謝を勉強し、バーガーキングでは壁の平面図を眺めていました。自分ならここに何を置くだろう、と。</p><p>医学の勉強があまりに大変で、1年生のときに図書館へ行きました。借りてきたのは土木の資格試験の参考書でした。</p><p>今は病院で、記録の一行がどこで生まれ、誰の手を経てどの画面に届くのかを追っています。同じことを二度入力する場面があれば、そこから私の出番です。</p></article>
+        </details>
+        <section class="journal-links" id="work">
+          <p class="folio-label">執筆と制作</p>
+          <h2 id="activity-title">作っているうちに、文章も書きました。</h2>
+          <div class="row">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#medical"/></svg>
+            <div><h3>「来週あたり」の「あたり」を消すと？</h3><p>診療メモを整理するときも、あえて残したい言葉があります。</p></div>
+            <div class="pair-link"><a href="/ja/work/medicalframe/#review">架空のメモを照合 →</a><a href="https://brunch.co.kr/@jsbang/18">医療の構造化について（韓国語） ↗</a></div>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#estro"/></svg>
+            <div><h3>2回の採血の間に何が起きた？</h3><p>同じ2点を通る曲線を二つ描いてみました。</p></div>
+            <div class="pair-link"><a href="/ja/research/estroframe/#curve">曲線を比較 →</a><a href="/ja/research/estroframe/">研究方法と限界 →</a></div>
+          </div>
+          <div class="row">
+            <img src="/media/cnc-cover.jpg" width="58" height="87" loading="lazy" alt="">
+            <div><h3>チュンシクがPDFを作る間に</h3><p>組版はCodexに任せてウェブ漫画を読みました。通知が来たら、漫画をいったん閉じてPDFを読みます。</p></div>
+            <div class="pair-link"><a href="/ja/writing/cnc/">本の紹介 →</a><a href="/ja/choonsik/">チュンシクの紹介 →</a></div>
+          </div>
+          <div class="pair-link"><a href="/ja/projects/">すべてのプロジェクト →</a><a href="/ja/writing/">著書 →</a></div>
+        </section>
+        <section class="photobook" id="beyond">
+          <img src="/media/quiet-reflection.jpg" width="1536" height="1152" loading="lazy" alt="夕方の湖面に映る建物">
+          <div><p class="folio-label">写真集　 /　Quiet Structure</p>
+          <h2>写真を撮るときも、線を追います。</h2>
+          <p>建物はどこで終わり、水面に映った建物はどこから始まるのか。あの人は画面の中でどれくらいの場所を占めるのか。そういえば、写真集の題名にも「構造」が入っています。</p>
+          <div class="pair-link"><a href="https://photo.jisong.dev/">写真集を見る ↗</a></div></div>
+        </section>
+        <section class="media-kit" id="contact" aria-labelledby="bio-title">
+          <div>
+            <p class="folio-label">講演・取材・執筆</p>
+            <h2 id="bio-title">ご紹介いただく際に</h2>
+            <p>イベント案内などに使う紹介文を選んでコピーできます。</p>
+            <div class="pair-link">
+              <a href="/jisong-bang.webp" download="Jisong-Bang.webp">プロフィール写真 ↓</a>
+              <a href="/ja/writing/#teaching">45分の講座例 →</a>
+              <a href="/ja/contact/#talk">講演依頼 →</a>
+              <a href="/ja/cv/">履歴書 →</a>
             </div>
           </div>
+          <div class="bio">
+            <div class="switch" role="group" aria-label="紹介文の長さ" hidden>
+              <button aria-pressed="true" data-bio="short">一文</button>
+              <button aria-pressed="false" data-bio="long">一段落</button>
+            </div>
+            <div aria-live="polite"><p id="short">Jisong BangはMedicalFrameの創業者で、医学を学びながら診療記録の確認を支援するツールを作っています。</p><p id="long">Jisong Bangは高麗大学校で土木・建築・環境工学を専攻し、現在は建国大学校で医学を学んでいます。病院実習で記録の転記作業に関心を持ち、MedicalFrameを創業しました。医療者がAIの下書きと原文を照合できるツールをチームで開発し、その過程で生まれた問いを文章に残しています。</p></div>
+            <button hidden id="grab" data-success="コピーしました。" data-manual="選択された文章をコピーしてください。">紹介文をコピー</button>
+            <span role="status" id="copied"></span>
+          </div>
         </section>
-        <section class="about-section" id="map"><h2 id="map-title">関心分野マップ</h2>
-<div class="atlas panel"><div class="orbit"><span>Jisong<br>Bang</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 12 84 31 84 69 50 88 16 69 16 31Z M50 12V88M16 31 84 69M16 69 84 31"/></svg>
-<button type="button" aria-controls="topic-health" aria-pressed="true"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>医学</button>
-<button type="button" aria-controls="topic-scope" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>研究</button>
-<button type="button" aria-controls="topic-code" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>工学</button>
-<button type="button" aria-controls="topic-pen" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg>執筆</button>
-<button type="button" aria-controls="topic-camera" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#camera"/></svg>写真</button>
-<button type="button" aria-controls="topic-tools" aria-pressed="false"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#tools"/></svg>医療AI</button></div><div class="map-links" aria-live="polite">
-<div id="topic-health"><h3>医学</h3><a href="/ja/work/medicalframe/">MedicalFrame →</a><a href="/ja/projects/#project-younghee">CareFrame →</a></div>
-<div id="topic-scope"><h3>研究</h3><a href="/ja/research/estroframe/">EstroFrame →</a><a href="/ja/projects/#project-malaria">MalariaFrame →</a></div>
-<div id="topic-code"><h3>工学</h3><a href="/ja/projects/#project-clean">CleanText →</a><a href="/ja/projects/#project-emr">CleanEMR →</a></div>
-<div id="topic-pen"><h3>執筆</h3><a href="/ja/writing/#cnc">チュンシク →</a><a href="/ja/sns/#selected-posts">Brunch →</a></div>
-<div id="topic-camera"><h3>写真</h3><a href="/ja/projects/#project-photo">Quiet Structure →</a><a href="https://photo.jisong.dev/">写真集へ →</a></div>
-<div id="topic-tools"><h3>医療AI</h3><a href="/ja/projects/#project-hyper">HyperFrame →</a><a href="/ja/projects/#project-research">ResearchFrame →</a></div></div></div></section>
-        <section id="journey" class="about-section"><h2>工学から医学へ</h2><ol class="timeline panel"><li><b>2019</b><p>ジョージ・ワシントン大学で訪問学生として土木工学を学びました。</p></li><li><b>2022</b><p>高麗大学校で土木・建築・環境工学を専攻し、早期卒業しました。</p></li><li><b>医学へ</b><p>CADで空間を描いていた私が、建国大学校の臨床実習で診療記録の流れを描くようになりました。そこからMedicalFrameが生まれました。</p></li><li><b>2026</b><p>EstroFrameの抄録がAsiaPATHの電子ポスターに採択されました。医学とソフトウェアについて本を3冊書きました。</p></li></ol></section>
-        <div class="about-details">
-          <section class="about-section" aria-labelledby="education-title">
-            <h2 id="education-title">学歴</h2>
-            <ul class="education panel">
-              <li>
-                <span class="education-date">2027年2月卒業予定</span>
-                <div><h3>建国大学校 医学課程</h3><p>在学中・首席入学</p></div>
-              </li>
-              <li>
-                <span class="education-date">2022.02</span>
-                <div><h3>高麗大学校 工学士</h3><p>土木・建築・環境工学・ABEEK認定課程</p><p>最優等・早期卒業・2年間の全額奨学金</p></div>
-              </li>
-              <li>
-                <span class="education-date">2019.08–12</span>
-                <div><h3>ジョージ・ワシントン大学</h3><p>訪問学生として土木工学を履修</p></div>
-              </li>
-            </ul>
-          </section>
-
-          <section class="about-section" aria-labelledby="study-title">
-            <h2 id="study-title">研究・教育経験</h2>
-            <ul class="education panel">
-              <li><span class="education-date">2026</span><div><h3>AsiaPATH 2026</h3><p>エストラジオールの薬物動態に関するシミュレーション研究の抄録が電子ポスターに採択されました。</p><a href="/ja/research/estroframe/">研究の問いと出典</a></div></li>
-              <li><span class="education-date">2019</span><div><h3>Samsung Dream Class</h3><p>夏期プログラムで数学を教えました。</p></div></li>
-            </ul>
-            <details id="credentials" class="profile-credentials panel" open>
-              <summary>資格とスキル</summary>
-              <dl class="credentials">
-                <div><dt>臨床</dt><dd>KALS Provider</dd></div>
-                <div><dt>言語</dt><dd>韓国語・英語（TOEFL iBT 110、New TEPS 550）・日本語（JLPT N1）</dd></div>
-                <div><dt>所属</dt><dd>Mensa Korea 正会員</dd></div>
-                <div><dt>開発</dt><dd>Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker</dd></div>
-                <div><dt>知識管理</dt><dd>Obsidian</dd></div>
-              </dl>
-            </details>
-          </section>
-        </div>
-
-        <section class="about-section" aria-labelledby="profile-links-title">
-          <h2 id="profile-links-title">関連リンク</h2>
-          <ul class="profile-links panel">
-            <li><a href="/ja/sns/">SNSと公開プロフィール</a></li>
-          </ul>
-        </section>
-        <section class="about-section" aria-labelledby="public-links-title">
-          <h2 id="public-links-title">プロフィール</h2>
-          <ul class="profile-links panel"><li><a href="https://www.linkedin.com/in/jisong-bang-24179a316/">LinkedIn<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li><li><a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li><li><a href="https://orcid.org/0009-0001-5671-3814">ORCID<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li></ul>
-        </section>
-      <section id="beyond" class="about-section beyond"><h2>カメラを手に</h2><p>写真を撮るときも、空間の構造に目が向きます。光と人と建物が一つの風景になる瞬間を、Quiet Structureに集めました。</p><a href="https://photo.jisong.dev/">Quiet Structure ↗</a></section>
       </main>
       <footer class="signoff"><a href="/ja/choonsik/"><img src="/choonsik.png" alt="チュンシク" width="40" height="40"></a>Jisong Bang · jisong.dev <a href="/ja/cv/">履歴書</a><a href="#main">ページ上部へ ↑</a></footer>
     </div>

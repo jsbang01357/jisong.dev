@@ -4,8 +4,9 @@
 
 ## 공식 프로필
 
-- [방지송 소개](https://jisong.dev/): 학력, 주요 활동, 공개 프로필
-- [이력서](https://jisong.dev/cv/): 창업과 교육 경력, 자격, 기술
+- [방지송 소개](https://jisong.dev/): 대표작 체험, 글, 행사 소개문, 프로필 사진
+- [행사 소개 자료](https://jisong.dev/card/#contact): 한 줄 및 한 문단 소개문, 프로필 사진, 강의안 예시
+- [이력서](https://jisong.dev/cv/): 학력, 창업과 교육 경력, 자격, 기술
 - [English profile](https://jisong.dev/en/): Jisong Bang, founder and CEO of MedicalFrame
 - [日本語プロフィール](https://jisong.dev/ja/): Jisong Bangの経歴と活動
 

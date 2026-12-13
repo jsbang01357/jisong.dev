@@ -35,6 +35,22 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
  }
  await page.click('[data-search]');await page.fill('dialog input','CleanText');await page.waitForSelector('.results a[href="/work/cleantext/"]');await page.keyboard.press('Escape');
  for(const pre of ['/','/en/','/ja/']){
+  await page.goto(root+pre);
+  for (const [key,expected] of [['room',[0,6,4]],['bill',[2,0,8]],['base',[2,4,4]]]){
+    await page.click('[data-option='+key+']');
+    assert.deepEqual((await page.locator('#clinic-drawing strong').allTextContents()).map(n=>parseInt(n)),expected);
+    await page.waitForFunction(()=>[...document.querySelectorAll('.ward use')].every(el=>el.getBBox().width>0) && document.querySelector('.ward').getBBox().width>500);
+  }
+  for (const path of ['', 'card/']) {
+    await page.goto(root+pre+path);
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.bioCopied=t}}));
+    for(const id of ['long','short']){
+      await page.click('[data-bio='+id+']');await page.click('#grab');
+      assert.equal(await page.evaluate(()=>window.bioCopied),await page.textContent('#'+id));
+    }
+  }
+  await page.goto(root+pre+'#map');
+  await page.waitForURL(root+pre+'projects/#map');
   await page.goto(root+pre+'projects/');
   await page.selectOption('[data-order] select','name');await page.check('#github');assert.equal(await page.locator('.project-card:visible').count(),13);
   const act = key => page.click('[data-action="'+key+'"]');
@@ -63,6 +79,9 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
     assert(await result());
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path);
     if(shots&&pre==='/')await page.locator('.lab').screenshot({path:shots+'/'+path.split('/')[1]+'.png'});
+    if(path==='work/cleantext'){
+      await act('fix');assert.equal(await page.innerText('tbody td:nth-child(3)'),'mg');
+    }
     await act('reset');
     assert(await page.isEnabled('[data-action="'+actions[0]+'"]'));
   }

@@ -6,70 +6,40 @@
   "Jisong Bang (방지송) is the founder and CEO of MedicalFrame, a medical student at Konkuk University and an engineer. Explore clinical software, research, books and teaching."
  ],
  [
+  "/en/#story",
+  "What would I put here?",
+  "Hello, I’m Jisong Bang.",
+  "From engineering to medicine / One Million Visits What would I put here? As an engineering student, I used to study the evacuation map on the wall at Burger King. In medical school I built a game about running a clinic. What would you expand first? Ten people have arrived. In an hour the clinic can see eight people and check out four. As is +1 exam room +1 checkout Four people went home. Where are the other six waiting? Explore One Million Visits → One hour later10 patients Waiting2 Checkout queue4 Home4 Game example. Staff wear white."
+ ],
+ [
   "/en/#activity-title",
-  "Selected work",
+  "Some projects turned into stories.",
   "Hello, I’m Jisong Bang.",
-  "Selected work Product design · MedicalFrameWhy type what’s already in the chart? As founder, I worked with the team to turn visit notes into drafts that clinicians can check.See the review process → Research · EstroFrameA question from pharmacokinetics class I modeled how estradiol levels change after dosing stops. The abstract was accepted for an e-poster at AsiaPATH 2026.Explore the study → Writing · ChoonsikAfter delegating to AI, what should I check? My book follows the moments when Choonsik and I got stuck, and how each one changed the way I work.Explore the book → More selected workBrowse public codeSpeaking inquiries"
- ],
- [
-  "/en/#sites-title",
-  "Explore sites",
-  "Hello, I’m Jisong Bang.",
-  "Explore sites Health and research CareFrameTry a simulated intake EstroFrameExplore a pharmacokinetic model MalariaFrameExplore a malaria guide Qplus SurgeryView surgery schedules RIHP Policy FinderFind health policy publications Tools and resources CleanTextOrganize clinical text NeuroFramePlan around shift work BibleFrameSearch and listen to scripture jCloudPersonal files and notes Games and photography Million OutpatientsRun a virtual clinic Quiet StructureA study of light and space"
- ],
- [
-  "/en/#map-title",
-  "Explore my interests",
-  "Hello, I’m Jisong Bang.",
-  "Explore my interests JisongBang Medicine Research Engineering Writing Photos Health AI MedicineMedicalFrame →CareFrame → ResearchEstroFrame →MalariaFrame → EngineeringCleanText →CleanEMR → WritingChoonsik →Brunch → PhotosQuiet Structure →View gallery → Health AIHyperFrame →ResearchFrame →"
- ],
- [
-  "/en/#journey",
-  "From engineering to medicine",
-  "Hello, I’m Jisong Bang.",
-  "From engineering to medicine2019I studied civil engineering as a visiting student at George Washington University.2022I graduated early from Korea University with a degree in Civil, Environmental and Architectural Engineering.MedicineI went from drawing spaces in CAD to mapping the path of a clinical note at Konkuk University. That work led to MedicalFrame.2026AsiaPATH accepted my EstroFrame abstract for an e-poster. I also wrote three books on medicine and software."
- ],
- [
-  "/en/#education-title",
-  "Education",
-  "Hello, I’m Jisong Bang.",
-  "Education Expected Feb 2027 Medicine, Konkuk UniversityMedical degree in progress · Top-ranked entrant 2022.02 Bachelor of Engineering, Korea UniversityCivil, Environmental and Architectural Engineering · ABEEK-accredited programGreat Honor · Early graduation · Two-year full scholarship 2019.08–12 George Washington UniversityCivil engineering coursework as a visiting student"
- ],
- [
-  "/en/#study-title",
-  "Research and teaching",
-  "Hello, I’m Jisong Bang.",
-  "Research and teaching 2026AsiaPATH 2026My abstract on simulating estradiol pharmacokinetics was accepted for an e-poster.Research question and sources 2019Samsung Dream ClassI taught mathematics in the summer program. Qualifications and skills ClinicalKALS Provider LanguagesKorean · English (TOEFL iBT 110, New TEPS 550) · Japanese (JLPT N1) MembershipMember of Mensa Korea DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker Knowledge managementObsidian"
- ],
- [
-  "/en/#credentials",
-  "Qualifications and skills",
-  "Hello, I’m Jisong Bang.",
-  "Qualifications and skills ClinicalKALS Provider LanguagesKorean · English (TOEFL iBT 110, New TEPS 550) · Japanese (JLPT N1) MembershipMember of Mensa Korea DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker Knowledge managementObsidian"
- ],
- [
-  "/en/#profile-links-title",
-  "Elsewhere",
-  "Hello, I’m Jisong Bang.",
-  "Elsewhere Social and professional profiles"
- ],
- [
-  "/en/#public-links-title",
-  "Profiles",
-  "Hello, I’m Jisong Bang.",
-  "Profiles LinkedInGitHubORCID"
+  "Writing and projects Some projects turned into stories. What gets lost in “sometime next week”?Some words are worth keeping in a clinical note. Check a sample note →Read my essay (Korean) ↗ What happened between two blood tests?Two different curves can pass through the same observations. Compare two curves →Methods and limitations → While Choonsik made the PDFI let Codex handle typesetting and read webcomics. A notification meant it was my turn to check the PDF. Explore the book →Meet Choonsik → All projects →My books →"
  ],
  [
   "/en/#beyond",
-  "Behind the camera",
+  "I follow lines with my camera, too.",
   "Hello, I’m Jisong Bang.",
-  "Behind the cameraI still look for structure when I carry a camera. Quiet Structure brings together light, people and the spaces between them.Quiet Structure ↗"
+  "Photography / Quiet Structure I follow lines with my camera, too. Where does a building end and its reflection begin? How much space does a person take up in the frame? I ended up naming the collection Quiet Structure. Open the collection ↗"
+ ],
+ [
+  "/en/#contact",
+  "Introducing Jisong",
+  "Hello, I’m Jisong Bang.",
+  "Talks · Interviews · Writing Introducing Jisong Choose a bio for your event or publication. Headshot ↓ 45-minute workshop → Speaking inquiry → CV → One sentence One paragraph Jisong Bang is a medical student and the founder of MedicalFrame, a company building tools for clinical note review.Jisong Bang studied civil engineering at Korea University and now studies medicine at Konkuk University. Repeated paperwork during clinical rotations inspired Jisong to start MedicalFrame. Jisong and the team build tools for comparing AI drafts with original clinical notes, and Jisong writes about the questions that arise along the way. Copy bio"
  ],
  [
   "/en/now/",
   "What I’m working on",
   "Jisong Bang",
   "Notes from medical school, product development and writing."
+ ],
+ [
+  "/en/now/#journey",
+  "From engineering to medicine",
+  "What I’m working on",
+  "From engineering to medicine2019I studied civil engineering as a visiting student at George Washington University.2022I graduated early from Korea University with a degree in Civil, Environmental and Architectural Engineering.MedicineI went from drawing spaces in CAD to mapping the path of a clinical note at Konkuk University. That work led to MedicalFrame.2026AsiaPATH accepted my EstroFrame abstract for an e-poster. I also wrote three books on medicine and software."
  ],
  [
   "/en/work/",
@@ -306,6 +276,18 @@
   "AquacultureAquaBiotech website Public website I organized research by species and aquaculture technique with links to relevant papers and patents. Website"
  ],
  [
+  "/en/projects/#sites-title",
+  "Explore sites",
+  "All projects",
+  "Explore sites Health and research CareFrameTry a simulated intake EstroFrameExplore a pharmacokinetic model MalariaFrameExplore a malaria guide Qplus SurgeryView surgery schedules RIHP Policy FinderFind health policy publications Tools and resources CleanTextOrganize clinical text NeuroFramePlan around shift work BibleFrameSearch and listen to scripture jCloudPersonal files and notes Games and photography Million OutpatientsRun a virtual clinic Quiet StructureA study of light and space"
+ ],
+ [
+  "/en/projects/#map-title",
+  "Explore my interests",
+  "All projects",
+  "Explore my interests JisongBang Medicine Research Engineering Writing Photos Health AI MedicineMedicalFrame →CareFrame → ResearchEstroFrame →MalariaFrame → EngineeringCleanText →CleanEMR → WritingChoonsik →Brunch → PhotosQuiet Structure →View gallery → Health AIHyperFrame →ResearchFrame →"
+ ],
+ [
   "/en/sns/",
   "Profiles",
   "Jisong Bang",
@@ -402,6 +384,24 @@
   "Jisong BangSeoul, South Korea · jisong@medicalframe.ai · linkedin.com/in/jisongbang · jisong.dev Profile Physician-in-training, engineer, and founder working across healthcare, AI, and workflow transformation. Experience in AI product prototyping, clinical workflow analysis, and teaching/facilitation. Interested in Healthcare AX consulting and practical AI adoption. Experience MedicalFrameSeoul, KoreaFounder & CEOJun 2026–Present Founded a healthcare technology company building AI-native tools for clinical information structuring, summarization, and workflow automation. Lead product strategy, software prototyping, customer discovery, partnerships, and early business development across healthcare organizations. Translate clinical and operational problems into practical AI workflows and prototypes while preserving clinician control. Teaching & Facilitation Selected Teaching Experience Taught 30+ students through individualized tutoring in mathematics, science, and English; adapted explanations and study plans to learner level and goals. Led science classes of 10+ students at MS Math & Science Academy and a mathematics class through Samsung Dream Class (Summer 2019), building experience in group facilitation and learner guidance. Delivered one-on-one instruction through QANDA (Mathpresso) / E-Chapters; developed a repeatable ability to translate complex concepts into clear, practical frameworks. Education Konkuk University School of MedicineSeoul, KoreaM.D. CandidateExpected Feb 2027 Korea UniversitySeoul, KoreaB.Eng., Civil, Architectural & Environmental EngineeringFeb 2022 The George Washington UniversityWashington, DCVisiting Coursework, Civil EngineeringAug–Dec 2019 Selected Projects & Research EstroFrame — Computational framework for estradiol pharmacokinetic modeling and retrospective validation. Clinical Informatics / MedicalFrame — AI-assisted clinical workflow structuring, summarization, and healthcare systems engineering. Skills & Credentials LanguagesKorean (native), English (native/bilingual proficiency), Japanese (professional working proficiency, JLPT N1) ClinicalKorean Advanced Life Support (KALS) Provider FocusHealthcare AX, AI workflow design, clinical informatics, technical communication, software prototyping"
  ],
  [
+  "/en/cv/#education-title",
+  "Education",
+  "CV",
+  "Education Expected Feb 2027 Medicine, Konkuk UniversityMedical degree in progress · Top-ranked entrant 2022.02 Bachelor of Engineering, Korea UniversityCivil, Environmental and Architectural Engineering · ABEEK-accredited programGreat Honor · Early graduation · Two-year full scholarship 2019.08–12 George Washington UniversityCivil engineering coursework as a visiting student"
+ ],
+ [
+  "/en/cv/#study-title",
+  "Research and teaching",
+  "CV",
+  "Research and teaching 2026AsiaPATH 2026My abstract on simulating estradiol pharmacokinetics was accepted for an e-poster.Research question and sources 2019Samsung Dream ClassI taught mathematics in the summer program. Qualifications and skills ClinicalKALS Provider LanguagesKorean · English (TOEFL iBT 110, New TEPS 550) · Japanese (JLPT N1) MembershipMember of Mensa Korea DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker Knowledge managementObsidian"
+ ],
+ [
+  "/en/cv/#credentials",
+  "Qualifications and skills",
+  "CV",
+  "Qualifications and skills ClinicalKALS Provider LanguagesKorean · English (TOEFL iBT 110, New TEPS 550) · Japanese (JLPT N1) MembershipMember of Mensa Korea DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker Knowledge managementObsidian"
+ ],
+ [
   "/en/contact/",
   "Contact",
   "Jisong Bang",
@@ -412,6 +412,12 @@
   "Digital business card",
   "Jisong Bang",
   "Jisong Bang · Founder & CEO, MedicalFrame"
+ ],
+ [
+  "/en/card/#contact",
+  "Introducing Jisong",
+  "Digital business card",
+  "Talks · Interviews · Writing Introducing Jisong Choose a bio for your event or publication. Headshot ↓ 45-minute workshop → Speaking inquiry → CV → One sentence One paragraph Jisong Bang is a medical student and the founder of MedicalFrame, a company building tools for clinical note review.Jisong Bang studied civil engineering at Korea University and now studies medicine at Konkuk University. Repeated paperwork during clinical rotations inspired Jisong to start MedicalFrame. Jisong and the team build tools for comparing AI drafts with original clinical notes, and Jisong writes about the questions that arise along the way. Copy bio"
  ],
  [
   "/en/work/cleantext/",
