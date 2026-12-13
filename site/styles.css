@@ -677,8 +677,9 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
 #about .profile-lead { font-size:clamp(2.25rem,4.45vw,4.1rem); line-height:1.16; letter-spacing:-.065em; margin-bottom:1.4rem; }
 #about em { color:var(--blue); font-style:normal; }
 #about .profile-summary>p:nth-child(2) { font-size:clamp(1rem,1.42vw,1.15rem); letter-spacing:-.02em; }
-#about .profile-portrait { width:87%; max-width:358px; justify-self:center; margin:0; }
-#about .profile-portrait img { width:78%; object-fit:cover; aspect-ratio: .8; border-radius:48% 48% 8% 8%; }
+#about .profile-portrait { width:90%; max-width:340px; max-height:none; justify-self:center; margin:0; }
+#about .profile-portrait::before { display:none; }
+#about .profile-portrait img { width:100%; height:auto; max-height:none; border-radius:clamp(8px, 3vw, 26px); }
 .hero-links,.casebar { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin-block:1.55rem 1rem; }
 .hero-links a,.casebar a { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:.62rem 1.15rem; font-weight:700; text-decoration:none; border-radius:100px; background:var(--blue-pale); color:var(--blue-dark); }
 .hero-links a:first-child { color:white; background:var(--action); }
