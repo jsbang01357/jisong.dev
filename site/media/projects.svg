@@ -180,4 +180,16 @@
       <circle cx="43" cy="84" r="3" fill="#0c4959"/>
     </g>
   </symbol>
+  <symbol id="lunch" viewBox="0 0 120 120">
+    <g stroke="#713121" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="10" y="36" width="96" height="68" rx="12" fill="#e56041"/>
+      <rect x="10" y="30" width="96" height="65" rx="12" fill="#fff7de"/>
+      <path d="M62 31v63M63 65h42" fill="none"/>
+      <path d="M20 80q-4-7 1-15l10-18q5-8 11 0l10 18q6 13-4 15Z" fill="#fff"/>
+      <path d="M30 68h13v12H30Z" fill="#244a43"/>
+      <path d="M71 80q8-20 15-3 8-11 12 3v5H71Z" fill="#74b869"/>
+      <circle cx="84" cy="35" r="23" fill="#fff"/>
+      <path d="M84 20v15l11 5M78 6h12" fill="none" stroke-width="5"/>
+    </g>
+  </symbol>
 </svg>

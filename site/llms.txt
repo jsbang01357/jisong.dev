@@ -21,6 +21,6 @@
 ## 제작과 기록
 
 - [CleanText](https://jisong.dev/work/cleantext/)
-- [백만 외래 보기](https://jisong.dev/work/clinic/)
+- [지송 오락실](https://games.jisong.dev/): [백만 외래 보기](https://games.jisong.dev/million)는 병원 경영 게임, [점심을 지켜라!](https://games.jisong.dev/lunch)는 90초 동안 22명의 수납을 마치는 타임어택입니다. [외래 체험과 게임 소개](https://jisong.dev/work/clinic/)
 - [BibleFrame](https://jisong.dev/work/bibleframe/)
 - [춘식이와의 작업](https://jisong.dev/choonsik/)

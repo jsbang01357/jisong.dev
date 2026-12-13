@@ -12,12 +12,12 @@
 
 | 항목 | 인계 시점 상태 |
 | --- | --- |
-| 마지막 웹 변경 | [6d33706](https://github.com/jsbang01357/jisong.dev/commit/6d33706) · 2026-12-13 배포 |
+| 웹 변경 이력 | [최신 커밋](https://github.com/jsbang01357/jisong.dev/commits/main/site/) · [변경 기록](CHANGELOG.md) |
 | 운영 환경 | Cloudflare Worker `jisong-dev-web` · [설정](wrangler.jsonc) |
 | 주소 | [jisong.dev](https://jisong.dev/)는 Worker 경로, [www.jisong.dev](https://www.jisong.dev/)는 사용자 지정 도메인 |
 | 공개 범위 | `site/`만 배포한다. 기존 Pages 원본과 다른 서브도메인은 유지한다. |
 | 자동화 | GitHub 푸시와 운영 배포는 별개다. [자동화 예시](automation/)는 인증을 미뤄 둔 비활성 상태다. |
-| 콘텐츠 | 3개 언어 총 36페이지, 프로젝트 28개, 공개 저장소 연결 13개, 저서 3권 |
+| 콘텐츠 | 3개 언어 총 57페이지, 프로젝트 29개, 공개 저장소 연결 13개, 저서 3권 |
 
 ## 수정할 곳
 

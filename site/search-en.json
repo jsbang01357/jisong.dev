@@ -9,7 +9,7 @@
   "/en/#story",
   "What would I put here?",
   "Hello, I’m Jisong Bang.",
-  "From engineering to medicine / One Million Visits What would I put here? As an engineering student, I used to study the evacuation map on the wall at Burger King. In medical school I built a game about running a clinic. What would you expand first? Ten people have arrived. In an hour the clinic can see eight people and check out four. As is +1 exam room +1 checkout Four people went home. Where are the other six waiting? Explore One Million Visits → One hour later10 patients Waiting2 Checkout queue4 Home4 Game example. Staff wear white."
+  "From engineering to medicine / Million Outpatients What would I put here? As an engineering student, I used to study the evacuation map on the wall at Burger King. In medical school I built a game about running a clinic. What would you expand first? Ten people have arrived. In an hour the clinic can see eight people and check out four. As is +1 exam room +1 checkout Four people went home. Where are the other six waiting? Explore Million Outpatients → One hour later10 patients Waiting2 Checkout queue4 Home4 Game example. Staff wear white. Save Your Lunch!"
  ],
  [
   "/en/#activity-title",
@@ -105,7 +105,7 @@
   "/en/projects/",
   "All projects",
   "Jisong Bang",
-  "Explore 28 projects by Jisong Bang in healthcare, research, software, publishing and photography."
+  "Explore 29 projects by Jisong Bang in healthcare, research, software, publishing and photography."
  ],
  [
   "/en/projects/#project-medical",
@@ -264,6 +264,12 @@
   "GameMillion Outpatients Public website · Built in 2026 I built a management game where you grow a small clinic into a general hospital. All costs and fees are fictional. Inside the projectOpen"
  ],
  [
+  "/en/projects/#project-lunch",
+  "Save Your Lunch!",
+  "All projects",
+  "Time attack 90 seconds until lunch, 22 patients to check out. Move the doctor to the longest queue to help the team. Jisong Games 점심을 지켜라!"
+ ],
+ [
   "/en/projects/#project-photo",
   "Quiet Structure",
   "All projects",
@@ -279,7 +285,7 @@
   "/en/projects/#sites-title",
   "Explore sites",
   "All projects",
-  "Explore sites Health and research CareFrameTry a simulated intake EstroFrameExplore a pharmacokinetic model MalariaFrameExplore a malaria guide Qplus SurgeryView surgery schedules RIHP Policy FinderFind health policy publications Tools and resources CleanTextOrganize clinical text NeuroFramePlan around shift work BibleFrameSearch and listen to scripture jCloudPersonal files and notes Games and photography Million OutpatientsRun a virtual clinic Quiet StructureA study of light and space"
+  "Explore sites Health and research CareFrameTry a simulated intake EstroFrameExplore a pharmacokinetic model MalariaFrameExplore a malaria guide Qplus SurgeryView surgery schedules RIHP Policy FinderFind health policy publications Tools and resources CleanTextOrganize clinical text NeuroFramePlan around shift work BibleFrameSearch and listen to scripture jCloudPersonal files and notes Games and photography Jisong Games Clinic management and a 90-second challenge Quiet StructureA study of light and space"
  ],
  [
   "/en/projects/#map-title",
@@ -427,9 +433,9 @@
  ],
  [
   "/en/work/clinic/",
-  "One Million Visits",
+  "Million Outpatients",
   "Jisong Bang",
-  "More exam rooms, same queue?"
+  "More exam rooms, same queue? Save Your Lunch! · Jisong Games"
  ],
  [
   "/en/work/bibleframe/",

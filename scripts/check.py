@@ -104,6 +104,13 @@ def validate():
         projects = (ROOT / (lang if lang != 'ko' else '') / 'projects/index.html').read_text()
         assert projects.count('aria-controls="topic-') == 6
         assert home.count('data-option=') == 3
+        arcade = "https://games.jisong.dev/"
+        clinic = (ROOT / (lang if lang != 'ko' else '') / 'work/clinic/index.html').read_text()
+        assert f'href="{arcade}"' in projects and f'href="{arcade}lunch"' in home, lang
+        for key, route in (("game", "million"), ("lunch", "lunch")):
+            game_card = projects.split(f'id="project-{key}"', 1)[1].split("</li>", 1)[0]
+            link = f'href="{arcade}{route}"'
+            assert link in game_card and link in clinic, (lang, route)
         card = (ROOT / (lang if lang != 'ko' else '') / 'card/index.html').read_text()
         for page in (home, card):
             assert 'download="Jisong-Bang.webp"' in page and 'id="grab"' in page
