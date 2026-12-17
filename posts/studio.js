@@ -1,6 +1,7 @@
-import { authenticate } from "./auth.js";
+import { authenticate, changePassword } from "./auth.js";
 import { backupToR2 } from "./backup.js";
 import { asset, clean } from "./content.js";
+import { PORTFOLIO_WORKS } from "./series.js";
 const headers = {
   "Cache-Control": "private, no-store",
   "X-Robots-Tag": "noindex",
@@ -15,6 +16,42 @@ const publicMediaHeaders = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
 };
 const reply = (data, status = 200) => Response.json(data, { status, headers });
+
+function sanitizeRelated(input) {
+  if (!Array.isArray(input)) return "[]";
+  const valid = [...new Set(input.filter((k) => PORTFOLIO_WORKS[k]))];
+  return JSON.stringify(valid);
+}
+
+function sanitizeTranslations(input) {
+  if (!input || typeof input !== "object") return { json: "{}", media: [] };
+  const out = {};
+  const extraMedia = [];
+  for (const lang of ["en", "ja"]) {
+    const item = input[lang];
+    if (!item || typeof item !== "object") continue;
+    const title = String(item.title ?? "").trim();
+    const subtitle = String(item.subtitle ?? "").trim();
+    const rawBody = String(item.body ?? "").trim();
+    if (!title && !rawBody) continue;
+    if (!title || title.length > 250 || !rawBody) {
+      throw Error(
+        (lang === "en" ? "영어" : "일본어") +
+          " 번역은 제목과 본문을 모두 입력해 주세요.",
+      );
+    }
+    const cleaned = clean(rawBody);
+    if (new TextEncoder().encode(cleaned).length > 400000) {
+      throw Error("번역 본문이 너무 깁니다.");
+    }
+    for (const m of cleaned.matchAll(/<img loading="lazy" src="([^"]+)"/g)) {
+      extraMedia.push(m[1]);
+    }
+    out[lang] = { title, subtitle, body: cleaned };
+  }
+  return { json: JSON.stringify(out), media: extraMedia };
+}
+
 export async function media(env, path, admin) {
   if (!asset.test(path)) return new Response(null, { status: 404 });
   if (
@@ -35,6 +72,7 @@ export async function media(env, path, admin) {
     },
   });
 }
+
 export async function studio(req, env, ctx) {
   const gate = await authenticate(req, env);
   if (gate) return gate;
@@ -48,16 +86,67 @@ export async function studio(req, env, ctx) {
         { headers: { ...headers, "Content-Type": "text/html;charset=utf-8" } },
       );
     if (path.startsWith("media/")) return media(env, "/posts/" + path, true);
-    if (path === "api/list")
-      return reply(
-        (
-          await db
-            .prepare(
-              "SELECT id,title,published,updated,revision FROM posts ORDER BY COALESCE(published,updated) DESC,id DESC",
-            )
-            .all()
-        ).results,
-      );
+    if (path === "api/list") {
+      const posts = (
+        await db
+          .prepare(
+            "SELECT p.id, p.title, p.series, p.published, p.updated, p.revision, p.pinned, p.translations, COALESCE(v.views, 0) AS views, EXISTS(SELECT 1 FROM drafts d WHERE d.key = CAST(p.id AS TEXT)) AS hasDraft FROM posts p LEFT JOIN post_views v ON v.id = p.id ORDER BY p.pinned DESC, COALESCE(p.published, p.updated) DESC, p.id DESC",
+          )
+          .all()
+      ).results;
+      return reply(posts);
+    }
+    if (path === "api/draft-new") {
+      const draft = await db
+        .prepare("SELECT payload, updated FROM drafts WHERE key='new'")
+        .bind()
+        .first();
+      return reply({ draft });
+    }
+    if (path === "api/stats") {
+      const dayNow = Date.now() + 9 * 3600 * 1000;
+      const d7 = new Date(dayNow - 6 * 86400 * 1000).toISOString().slice(0, 10);
+      const d30 = new Date(dayNow - 29 * 86400 * 1000)
+        .toISOString()
+        .slice(0, 10);
+      const totalRow = await db
+        .prepare("SELECT COALESCE(SUM(views), 0) AS total FROM post_views")
+        .bind()
+        .first();
+      const weekRow = await db
+        .prepare(
+          "SELECT COALESCE(SUM(views), 0) AS total FROM daily_views WHERE day >= ?",
+        )
+        .bind(d7)
+        .first();
+      const monthRow = await db
+        .prepare(
+          "SELECT COALESCE(SUM(views), 0) AS total FROM daily_views WHERE day >= ?",
+        )
+        .bind(d30)
+        .first();
+      const topPosts = (
+        await db
+          .prepare(
+            "SELECT p.id, p.title, p.series, v.views FROM post_views v JOIN posts p ON p.id = v.id WHERE v.views > 0 ORDER BY v.views DESC, p.id DESC LIMIT 15",
+          )
+          .all()
+      ).results;
+      const sources = (
+        await db
+          .prepare(
+            "SELECT source, SUM(hits) AS hits FROM referrers GROUP BY source ORDER BY hits DESC LIMIT 12",
+          )
+          .all()
+      ).results;
+      return reply({
+        totalViews: totalRow?.total ?? 0,
+        last7Days: weekRow?.total ?? 0,
+        last30Days: monthRow?.total ?? 0,
+        topPosts,
+        sources,
+      });
+    }
     if (path === "api/backup")
       return reply({
         posts: (await db.prepare("SELECT * FROM posts").all()).results,
@@ -80,6 +169,10 @@ export async function studio(req, env, ctx) {
             .bind(m[1])
             .all()
         ).results.map((r) => JSON.parse(r.snapshot)),
+        draft: await db
+          .prepare("SELECT payload, updated FROM drafts WHERE key=?")
+          .bind(m[1])
+          .first(),
       });
     return reply("없음", 404);
   }
@@ -91,6 +184,33 @@ export async function studio(req, env, ctx) {
     return reply("요청 거부", 403);
   if (+req.headers.get("Content-Length") > 10 * 1024 * 1024)
     return reply("최대 10 MB", 413);
+  if (path === "api/password") {
+    return changePassword(req, env);
+  }
+  if (path === "api/draft") {
+    const d = await req.json();
+    const key = d?.key === "new" ? "new" : /^\d+$/.test(String(d?.key)) ? String(d.key) : null;
+    if (!key || !d?.payload || typeof d.payload !== "object")
+      return reply("임시 원고 형식 오류", 400);
+    const raw = JSON.stringify(d.payload);
+    if (new TextEncoder().encode(raw).length > 600000)
+      return reply("임시 원고가 너무 깁니다.", 413);
+    const updated = new Date().toISOString();
+    await db
+      .prepare(
+        "INSERT INTO drafts(key, payload, updated) VALUES(?, ?, ?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload, updated=excluded.updated",
+      )
+      .bind(key, raw, updated)
+      .all();
+    return reply({ ok: true, updated });
+  }
+  if (path === "api/draft-clear") {
+    const d = await req.json();
+    const key = d?.key === "new" ? "new" : /^\d+$/.test(String(d?.key)) ? String(d.key) : null;
+    if (!key) return reply("키 오류", 400);
+    await db.prepare("DELETE FROM drafts WHERE key=?").bind(key).all();
+    return reply({ ok: true });
+  }
   if (path === "api/image") {
     const bytes = new Uint8Array(await req.arrayBuffer());
     const sig = String.fromCharCode(...bytes.slice(0, 12));
@@ -127,9 +247,10 @@ export async function studio(req, env, ctx) {
     (p.cover && !asset.test(p.cover))
   )
     return reply("제목 또는 표지를 확인해 주세요.", 400);
-  let body;
+  let body, tr;
   try {
     body = clean(p.body);
+    tr = sanitizeTranslations(p.translations);
   } catch (e) {
     return reply(e.message, 400);
   }
@@ -141,9 +262,12 @@ export async function studio(req, env, ctx) {
           body.matchAll(/<img loading="lazy" src="([^"]+)"/g),
           (m) => m[1],
         ),
+        ...tr.media,
       ].filter(Boolean),
     ),
   ]);
+  const pinned = p.pinned ? 1 : 0;
+  const related = sanitizeRelated(p.related);
   const values = [
     p.title,
     p.subtitle || "",
@@ -153,6 +277,9 @@ export async function studio(req, env, ctx) {
     mediaList,
     p.published ? new Date(p.published).toISOString() : null,
     new Date().toISOString(),
+    pinned,
+    related,
+    tr.json,
   ];
   if (new TextEncoder().encode(body).length > 400000)
     return reply("본문이 너무 깁니다.", 413);
@@ -161,7 +288,7 @@ export async function studio(req, env, ctx) {
       return reply("원문 번호 오류", 400);
     const result = await db
       .prepare(
-        "INSERT INTO posts(title,subtitle,series,body,cover,media,published,updated,source) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(source) DO NOTHING RETURNING id",
+        "INSERT INTO posts(title,subtitle,series,body,cover,media,published,updated,pinned,related,translations,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(source) DO NOTHING RETURNING id",
       )
       .bind(...values, p.source)
       .first();
@@ -181,27 +308,33 @@ export async function studio(req, env, ctx) {
   const result = p.id
     ? await db
         .prepare(
-          "UPDATE posts SET title=?,subtitle=?,series=?,body=?,cover=?,media=?,published=?,updated=?,revision=revision+1 WHERE id=? AND revision=? RETURNING id,revision",
+          "UPDATE posts SET title=?,subtitle=?,series=?,body=?,cover=?,media=?,published=?,updated=?,pinned=?,related=?,translations=?,revision=revision+1 WHERE id=? AND revision=? RETURNING id,revision",
         )
         .bind(...values, p.id, p.revision)
         .first()
     : await db
         .prepare(
-          "INSERT INTO posts(title,subtitle,series,body,cover,media,published,updated) VALUES(?,?,?,?,?,?,?,?) RETURNING id,revision",
+          "INSERT INTO posts(title,subtitle,series,body,cover,media,published,updated,pinned,related,translations) VALUES(?,?,?,?,?,?,?,?,?,?,?) RETURNING id,revision",
         )
         .bind(...values)
         .first();
-  if (result && env.BACKUP_BUCKET && ctx?.waitUntil)
-    ctx.waitUntil(
-      backupToR2(env, { quick: true }).catch((err) =>
-        console.error(
-          JSON.stringify({
-            event: "r2_quick_backup_failed",
-            error: String(err),
-          }),
+  if (result) {
+    await db
+      .prepare("DELETE FROM drafts WHERE key=?")
+      .bind(p.id ? String(p.id) : "new")
+      .all();
+    if (env.BACKUP_BUCKET && ctx?.waitUntil)
+      ctx.waitUntil(
+        backupToR2(env, { quick: true }).catch((err) =>
+          console.error(
+            JSON.stringify({
+              event: "r2_quick_backup_failed",
+              error: String(err),
+            }),
+          ),
         ),
-      ),
-    );
+      );
+  }
   return result
     ? reply(result)
     : reply("다른 창의 수정 사항이 있습니다. 백업 후 다시 열어 주세요.", 409);

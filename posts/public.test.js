@@ -169,3 +169,65 @@ test("intrinsic image size is optional and only looked up for rendered assets", 
   });
   assert.match(sized, /width="300" height="400"/);
 });
+
+test("series pages, pinned posts, related works, feed.json, and optional EN/JA translations render and enforce visibility", async () => {
+  db.prepare(
+    "INSERT INTO posts (title,subtitle,series,body,media,cover,published,updated,revision,pinned,related,translations) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+  ).run(
+    "의료 AI 기록 검토",
+    "부제목",
+    "의료를 구조화하다",
+    "<p>한국어 원문입니다.</p>",
+    "[]",
+    "",
+    "2026-12-10T00:00:00.000Z",
+    "2026-12-10T00:00:00.000Z",
+    1,
+    1,
+    JSON.stringify(["work/medicalframe/", "research/estroframe/"]),
+    JSON.stringify({
+      en: {
+        title: "Clinical AI Chart Review",
+        subtitle: "English subtitle",
+        body: "<p>English translated essay.</p>",
+      },
+    }),
+  );
+
+  // Series index & detail in ko/en/ja
+  for (const pre of ["", "/en", "/ja"]) {
+    const sIdx = await html(`${pre}/posts/series/`);
+    assert(sIdx.includes(`${pre}/posts/series/structuring-medicine/`));
+    const sDet = await html(`${pre}/posts/series/structuring-medicine/`);
+    assert(sDet.includes(pre === "/en" ? "Clinical AI Chart Review" : "의료 AI 기록 검토"));
+  }
+  assert.equal((await fetchPath("/posts/series/non-existent/")).status, 404);
+  assert.equal((await fetchPath("/posts/series")).status, 301);
+
+  // Optional translation: /en/posts/5/ is 200 with hreflang, /ja/posts/5/ is 404
+  const enArticle = await html("/en/posts/5/");
+  const enHead = enArticle.split("</head>")[0];
+  assert(enArticle.includes("<h1>Clinical AI Chart Review</h1>"));
+  assert(enHead.includes('hreflang="ko" href="https://jisong.dev/posts/5/"'));
+  assert(enHead.includes('hreflang="en" href="https://jisong.dev/en/posts/5/"'));
+  assert(!enHead.includes('hreflang="ja"'));
+  assert(enArticle.includes('href="/en/work/medicalframe/"'));
+  assert.equal((await fetchPath("/ja/posts/5/")).status, 404);
+
+  // Pinned post appears in featured section and feed.json
+  const koArchive = await html("/posts/");
+  assert(koArchive.includes("대표 글 · 의료를 구조화하다"));
+  const feedRes = await fetchPath("/posts/feed.json");
+  assert.equal(feedRes.status, 200);
+  const feed = await feedRes.json();
+  assert.equal(feed.recent[0].id, 5);
+  assert.equal(feed.recent[0].pinned, true);
+  assert.equal(feed.recent[0].translations.en.href, "/en/posts/5/");
+  assert(feed.byWork["work/medicalframe/"].some((p) => p.id === 5));
+
+  // Sitemap includes series pages and translated post URL
+  const sitemap = await html("/sitemap.xml");
+  assert(sitemap.includes("<loc>https://jisong.dev/posts/series/structuring-medicine/</loc>"));
+  assert(sitemap.includes("<loc>https://jisong.dev/en/posts/5/</loc>"));
+  assert(!sitemap.includes("<loc>https://jisong.dev/ja/posts/5/</loc>"));
+});

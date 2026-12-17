@@ -20,18 +20,71 @@ function page(status = 200, msg = "") {
     },
   );
 }
-async function sign(env, text) {
+async function signWithKey(authKey, text) {
   const key = await crypto.subtle.importKey(
     "raw",
-    encode(env.AUTH_KEY),
+    encode(authKey),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"],
   );
   return new Uint8Array(await crypto.subtle.sign("HMAC", key, encode(text)));
 }
-async function digest(env, id) {
-  return btoa(String.fromCharCode(...(await sign(env, "session:" + id))));
+async function sha256Hex(text) {
+  return Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", encode(text))),
+    (b) => b.toString(16).padStart(2, "0"),
+  ).join("");
+}
+async function secretTag(env) {
+  return sha256Hex(`${env.AUTH_KEY || ""}:${env.PASSWORD_MAC || ""}`);
+}
+async function activeCredentials(env) {
+  const fallback = { authKey: env.AUTH_KEY, passwordMac: env.PASSWORD_MAC };
+  if (!env.DB) return fallback;
+  try {
+    const { results } = await env.DB.prepare(
+      "SELECT k, v FROM auth_config",
+    ).all();
+    if (!results?.length) return fallback;
+    const map = Object.fromEntries(results.map((r) => [r.k, r.v]));
+    if (
+      map.auth_key?.length >= 32 &&
+      map.password_mac &&
+      map.secret_tag === (await secretTag(env))
+    ) {
+      return { authKey: map.auth_key, passwordMac: map.password_mac };
+    }
+  } catch {}
+  return fallback;
+}
+async function digestWithKey(authKey, id) {
+  return btoa(
+    String.fromCharCode(...(await signWithKey(authKey, "session:" + id))),
+  );
+}
+function timingSafeEqualBytes(a, b) {
+  if (a.byteLength !== b.byteLength) return false;
+  if (typeof crypto.subtle.timingSafeEqual === "function") {
+    return crypto.subtle.timingSafeEqual(a, b);
+  }
+  let diff = 0;
+  for (let i = 0; i < a.byteLength; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+async function checkPassword(creds, ownerEmail, email, password) {
+  if (!creds.authKey || !creds.passwordMac || typeof password !== "string")
+    return false;
+  const mac = await signWithKey(creds.authKey, JSON.stringify([email, password]));
+  let expected;
+  try {
+    expected = Uint8Array.from(atob(creds.passwordMac.trim()), (c) =>
+      c.charCodeAt(0),
+    );
+  } catch {
+    expected = new Uint8Array(0);
+  }
+  return timingSafeEqualBytes(mac, expected) && email === ownerEmail;
 }
 const local = (u, env) =>
   env.LOCAL_PREVIEW === "1" &&
@@ -50,11 +103,21 @@ export async function owner(req, env) {
   if (local(u, env)) return true;
   const id = token(req);
   if (!enabled(u, env) || !id) return false;
+  const creds = await activeCredentials(env);
   return !!(await env.DB.prepare(
     "SELECT 1 FROM sessions WHERE digest=? AND until>?",
   )
-    .bind(await digest(env, id), Date.now())
+    .bind(await digestWithKey(creds.authKey, id), Date.now())
     .first());
+}
+function sessionCookie(id = "") {
+  return (
+    cookie +
+    "=" +
+    id +
+    "; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=" +
+    (id ? 28800 : 0)
+  );
 }
 function redirect(id = "") {
   return new Response(null, {
@@ -62,14 +125,70 @@ function redirect(id = "") {
     headers: {
       ...headers,
       Location: "/admin/",
-      "Set-Cookie":
-        cookie +
-        "=" +
-        id +
-        "; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=" +
-        (id ? 28800 : 0),
+      "Set-Cookie": sessionCookie(id),
     },
   });
+}
+export async function changePassword(req, env) {
+  const u = new URL(req.url);
+  if (local(u, env)) {
+    return Response.json(
+      "로컬 미리보기에서는 비밀번호를 변경하지 않습니다.",
+      { status: 400, headers },
+    );
+  }
+  if (!enabled(u, env))
+    return Response.json("권한이 없습니다.", { status: 403, headers });
+  const body = await req.json();
+  const current = String(body?.currentPassword ?? "");
+  const next = String(body?.newPassword ?? "");
+  if (next.length < 8 || next.length > 128) {
+    return Response.json("새 비밀번호는 8자 이상으로 입력해 주세요.", {
+      status: 400,
+      headers,
+    });
+  }
+  const creds = await activeCredentials(env);
+  const email = env.OWNER_EMAIL.trim().toLowerCase();
+  if (!(await checkPassword(creds, email, email, current))) {
+    return Response.json("현재 비밀번호가 일치하지 않습니다.", {
+      status: 401,
+      headers,
+    });
+  }
+  const nextKey = Array.from(
+    crypto.getRandomValues(new Uint8Array(32)),
+    (b) => b.toString(16).padStart(2, "0"),
+  ).join("");
+  const nextMac = btoa(
+    String.fromCharCode(
+      ...(await signWithKey(nextKey, JSON.stringify([email, next]))),
+    ),
+  );
+  const tag = await secretTag(env);
+  for (const [k, v] of [
+    ["auth_key", nextKey],
+    ["password_mac", nextMac],
+    ["secret_tag", tag],
+  ]) {
+    await env.DB.prepare(
+      "INSERT INTO auth_config(k, v) VALUES(?, ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v",
+    )
+      .bind(k, v)
+      .all();
+  }
+  await env.DB.prepare("DELETE FROM sessions").bind().all();
+  const newSessionId = crypto.randomUUID();
+  await env.DB.prepare("INSERT INTO sessions VALUES(?, ?)")
+    .bind(await digestWithKey(nextKey, newSessionId), Date.now() + 28800000)
+    .all();
+  return Response.json(
+    { ok: true },
+    {
+      status: 200,
+      headers: { ...headers, "Set-Cookie": sessionCookie(newSessionId) },
+    },
+  );
 }
 export async function authenticate(req, env) {
   const u = new URL(req.url);
@@ -79,10 +198,12 @@ export async function authenticate(req, env) {
   if (req.method === "POST" && req.headers.get("Origin") !== u.origin)
     return deny();
   if (req.method === "POST" && u.pathname === "/admin/logout") {
-    if (token(req))
+    if (token(req)) {
+      const creds = await activeCredentials(env);
       await env.DB.prepare("DELETE FROM sessions WHERE digest=?")
-        .bind(await digest(env, token(req)))
+        .bind(await digestWithKey(creds.authKey, token(req)))
         .all();
+    }
     return redirect();
   }
   if (req.method === "POST" && u.pathname === "/admin/login") {
@@ -98,19 +219,14 @@ export async function authenticate(req, env) {
       return page(429, "잠시 후 다시 시도해 주세요.");
     const form = new URLSearchParams(await req.text());
     const email = (form.get("email") || "").trim().toLowerCase();
-    const mac = await sign(env, JSON.stringify([email, form.get("password")]));
-    let expected;
-    try {
-      expected = Uint8Array.from(atob(env.PASSWORD_MAC.trim()), (c) =>
-        c.charCodeAt(0),
-      );
-    } catch {
-      expected = new Uint8Array(0);
-    }
+    const creds = await activeCredentials(env);
     if (
-      mac.byteLength !== expected.byteLength ||
-      !crypto.subtle.timingSafeEqual(mac, expected) ||
-      email !== env.OWNER_EMAIL
+      !(await checkPassword(
+        creds,
+        env.OWNER_EMAIL.trim().toLowerCase(),
+        email,
+        form.get("password") ?? "",
+      ))
     )
       return page(401, "이메일과 비밀번호를 확인해 주세요.");
     const id = crypto.randomUUID();
@@ -119,7 +235,7 @@ export async function authenticate(req, env) {
       .bind(Date.now())
       .all();
     await env.DB.prepare("INSERT INTO sessions VALUES(?,?)")
-      .bind(await digest(env, id), Date.now() + 28800000)
+      .bind(await digestWithKey(creds.authKey, id), Date.now() + 28800000)
       .all();
     return redirect(id);
   }

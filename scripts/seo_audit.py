@@ -52,11 +52,12 @@ def audit(base):
     urls = [n.text for n in ET.fromstring(get('sitemap.xml')).iterfind('.//{*}loc')]
     assert len(urls)==len(set(urls)) and all(u.startswith(ROOT) and u.endswith('/') for u in urls)
     paths = [u[len(ROOT):] for u in urls]
-    articles = {p for p in paths if re.fullmatch(r'posts/[1-9]\d*/', p)}
+    ko_articles = {p for p in paths if re.fullmatch(r'posts/[1-9]\d*/', p)}
+    articles = {p for p in paths if re.fullmatch(r'(?:(?:en|ja)/)?posts/[1-9]\d*/', p)}
     assert not any(p.startswith('admin/') for p in paths)
     if base:
         rss = ET.fromstring(get('rss.xml'))
-        assert articles and {ROOT+p for p in articles}=={n.text for n in rss.findall('.//item/link')}
+        assert ko_articles and {ROOT+p for p in ko_articles}=={n.text for n in rss.findall('.//item/link')}
     with ThreadPoolExecutor(4) as pool:
         pages = dict(zip(paths,pool.map(get,paths)))
     defs, refs, tags = {}, set(), Counter()
@@ -92,8 +93,8 @@ def audit(base):
                 assert all(q['item'] in urls and q['name'] for q in items) and items[-1]['item']==url,path
         alternates=re.findall(r'rel="alternate" hreflang="([^"]+)" href="([^"]+)"',src)
         if path in articles:
-            assert not alternates and lang=='ko' and docs[0]['@type']=='BlogPosting'
-            assert docs[0]['@id']==url+'#article' and docs[0]['author']['@id']==PERSON
+            assert (not alternates or all(u in urls for _, u in alternates)) and docs[0]['@type']=='BlogPosting'
+            assert docs[0]['inLanguage']==lang and docs[0]['@id']==url+'#article' and docs[0]['author']['@id']==PERSON
         else:
             suffix=path.removeprefix(PREFIX[lang])
             assert len(alternates)==4 and all(u in urls and u==ROOT+PREFIX.get(k,'')+suffix for k,u in alternates)

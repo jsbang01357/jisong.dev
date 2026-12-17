@@ -39,6 +39,19 @@ export async function backupToR2(
     { httpMetadata: { contentType: "application/json; charset=utf-8" } },
   );
 
+  try {
+    const drafts = (
+      await env.DB.prepare("SELECT key, payload, updated FROM drafts").all()
+    ).results;
+    if (drafts?.length) {
+      await bucket.put(
+        `snapshots/${day}/drafts.json`,
+        JSON.stringify({ backedUpAt: iso, drafts }, null, 2),
+        { httpMetadata: { contentType: "application/json; charset=utf-8" } },
+      );
+    }
+  } catch {}
+
   if (!quick || !(await bucket.head(`snapshots/${day}/versions.json`))) {
     await bucket.put(
       `snapshots/${day}/versions.json`,

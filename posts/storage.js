@@ -1,5 +1,6 @@
 import { dimensions } from "./dimensions.js";
 import { recordAttempt } from "./auth.js";
+import { ensureSchema, recordPostHit } from "./migrate.js";
 import { DurableObject } from "cloudflare:workers";
 import schema from "./schema.sql";
 
@@ -7,7 +8,7 @@ export class Journal extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
-    this.sql.exec(schema);
+    ensureSchema(this.sql, schema);
   }
   query(sql, args) {
     return this.sql.exec(sql, ...args).toArray();
@@ -50,6 +51,9 @@ export class Journal extends DurableObject {
   }
   attempt(ip) {
     return recordAttempt(this.sql, ip);
+  }
+  hit(id, referrer) {
+    return recordPostHit(this.sql, id, referrer);
   }
 }
 export function bindings(env) {

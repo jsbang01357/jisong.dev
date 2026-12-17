@@ -3,9 +3,15 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { clean } from "./content.js";
-import { authenticate, owner, recordAttempt } from "./auth.js";
+import {
+  authenticate,
+  changePassword,
+  owner,
+  recordAttempt,
+} from "./auth.js";
 import { backupToR2 } from "./backup.js";
-import { media } from "./studio.js";
+import { classifyReferrer, ensureSchema, recordPostHit } from "./migrate.js";
+import { media, studio } from "./studio.js";
 test("stored markup has no executable attributes or remote embeds", () => {
   assert.equal(
     clean(
@@ -184,4 +190,196 @@ test("R2 backup snapshots posts/versions, deduplicates media, and preserves mont
 
   const second = await backupToR2(env, { quick: true, now });
   assert.equal(second.imagesUploaded, 0);
+});
+test("ensureSchema migrates pre-P2 posts table non-destructively and records post hits/referrers", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(`
+    CREATE TABLE posts(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      source INTEGER UNIQUE,
+      title TEXT NOT NULL, subtitle TEXT NOT NULL, series TEXT NOT NULL,
+      body TEXT NOT NULL, cover TEXT NOT NULL, media TEXT NOT NULL,
+      published TEXT, updated TEXT NOT NULL, revision INTEGER DEFAULT 1
+    );
+    INSERT INTO posts(title,subtitle,series,body,cover,media,published,updated)
+    VALUES('기존 글','','의료를 구조화하다','<p>원문</p>','','[]','2026-12-01T00:00:00.000Z','2026-12-01T00:00:00.000Z');
+    INSERT INTO posts(title,subtitle,series,body,cover,media,published,updated)
+    VALUES('예약 글','','','<p>비공개</p>','','[]','2999-01-01T00:00:00.000Z','2026-12-01T00:00:00.000Z');
+  `);
+  const sql = {
+    exec(q, ...args) {
+      if (!args.length && q.includes(";") && !/^\s*PRAGMA/i.test(q)) {
+        db.exec(q);
+        return { toArray: () => [], one: () => undefined };
+      }
+      const stmt = db.prepare(q);
+      if (/^\s*(SELECT|PRAGMA|INSERT.*RETURNING)/i.test(q)) {
+        const rows = stmt.all(...args);
+        return { toArray: () => rows, one: () => rows[0] };
+      }
+      stmt.run(...args);
+      return { toArray: () => [], one: () => undefined };
+    },
+  };
+  ensureSchema(sql, readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));
+  const migrated = db.prepare("SELECT pinned, related, translations FROM posts WHERE id=1").get();
+  assert.deepEqual(
+    { ...migrated },
+    { pinned: 0, related: "[]", translations: "{}" },
+  );
+  assert.equal(classifyReferrer("https://www.google.com/search?q=jisong"), "google");
+  assert.equal(classifyReferrer("https://chatgpt.com/"), "ai-search");
+  assert.equal(classifyReferrer(""), "direct");
+  assert.equal(
+    recordPostHit(sql, 1, "https://search.naver.com/search.naver", new Date("2026-12-18T00:00:00Z")),
+    true,
+  );
+  assert.equal(
+    recordPostHit(sql, 2, "https://google.com", new Date("2026-12-18T00:00:00Z")),
+    false,
+  );
+  assert.equal(db.prepare("SELECT views FROM post_views WHERE id=1").get().views, 1);
+  assert.equal(
+    db.prepare("SELECT hits FROM referrers WHERE id=1 AND source='naver'").get().hits,
+    1,
+  );
+});
+test("in-app password change updates auth_config, rotates session, and yields when Worker secret changes", async () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));
+  const email = "owner@example.com";
+  const initialKey = "a".repeat(64);
+  const enc = new TextEncoder();
+  async function macFor(keyStr, pw) {
+    const k = await crypto.subtle.importKey(
+      "raw",
+      enc.encode(keyStr),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["sign"],
+    );
+    const sig = new Uint8Array(
+      await crypto.subtle.sign("HMAC", k, enc.encode(JSON.stringify([email, pw]))),
+    );
+    return btoa(String.fromCharCode(...sig));
+  }
+  const env = {
+    AUTH_KEY: initialKey,
+    OWNER_EMAIL: email,
+    PASSWORD_MAC: await macFor(initialKey, "old-pass-123"),
+    store: { attempt: async () => true },
+    DB: {
+      prepare(q) {
+        const stmt = db.prepare(q);
+        const run = (args) => ({
+          first: async () => stmt.get(...args) ?? null,
+          all: async () => {
+            if (/^\s*SELECT/i.test(q)) return { results: stmt.all(...args) };
+            stmt.run(...args);
+            return { results: [] };
+          },
+        });
+        return {
+          bind: (...args) => run(args),
+          all: () => run([]).all(),
+          first: () => run([]).first(),
+        };
+      },
+    },
+  };
+  const badRes = await changePassword(
+    new Request("https://jisong.dev/admin/api/password", {
+      method: "POST",
+      body: JSON.stringify({ currentPassword: "wrong", newPassword: "new-pass-456" }),
+    }),
+    env,
+  );
+  assert.equal(badRes.status, 401);
+
+  const okRes = await changePassword(
+    new Request("https://jisong.dev/admin/api/password", {
+      method: "POST",
+      body: JSON.stringify({ currentPassword: "old-pass-123", newPassword: "new-pass-456" }),
+    }),
+    env,
+  );
+  assert.equal(okRes.status, 200);
+  const cookie = okRes.headers.get("Set-Cookie").split(";")[0];
+  assert.equal(
+    await owner(
+      new Request("https://jisong.dev/admin/", { headers: { Cookie: cookie } }),
+      env,
+    ),
+    true,
+  );
+
+  // Rotating Worker secret externally supersedes in-DB override
+  const cliKey = "b".repeat(64);
+  env.AUTH_KEY = cliKey;
+  env.PASSWORD_MAC = await macFor(cliKey, "cli-reset-789");
+  assert.equal(
+    await owner(
+      new Request("https://jisong.dev/admin/", { headers: { Cookie: cookie } }),
+      env,
+    ),
+    false,
+  );
+});
+test("server draft sync saves, loads, and clears automatically on post save", async () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));
+  const env = {
+    LOCAL_PREVIEW: "1",
+    DB: {
+      prepare(q) {
+        const stmt = db.prepare(q);
+        const exec = (args) => ({
+          first: async () =>
+            /RETURNING|^\s*SELECT/i.test(q) ? (stmt.get(...args) ?? null) : (stmt.run(...args), null),
+          all: async () =>
+            /RETURNING|^\s*SELECT/i.test(q) ? { results: stmt.all(...args) } : (stmt.run(...args), { results: [] }),
+        });
+        return {
+          bind: (...args) => exec(args),
+          all: () => exec([]).all(),
+          first: () => exec([]).first(),
+        };
+      },
+    },
+  };
+  const postReq = (path, body) =>
+    new Request("http://127.0.0.1:8792/admin/" + path, {
+      method: "POST",
+      headers: {
+        Origin: "http://127.0.0.1:8792",
+        "X-Studio": "1",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+    });
+  const saveDraft = await studio(
+    postReq("api/draft", { key: "new", payload: { title: "초안", body: "<p>내용</p>" } }),
+    env,
+  );
+  assert.equal(saveDraft.status, 200);
+  const loaded = await (
+    await studio(new Request("http://127.0.0.1:8792/admin/api/draft-new"), env)
+  ).json();
+  assert.equal(JSON.parse(loaded.draft.payload).title, "초안");
+
+  const savedPost = await studio(
+    postReq("api/save", {
+      title: "발행 글",
+      body: "<p>본문</p>",
+      pinned: true,
+      related: ["work/medicalframe/"],
+      translations: { en: { title: "Published Post", subtitle: "Sub", body: "<p>Body</p>" } },
+    }),
+    env,
+  );
+  assert.equal(savedPost.status, 200);
+  const afterSave = await (
+    await studio(new Request("http://127.0.0.1:8792/admin/api/draft-new"), env)
+  ).json();
+  assert.equal(afterSave.draft, null);
 });

@@ -49,6 +49,24 @@ export default {
       });
     };
     if (path.startsWith("/admin/")) return studio(req, env, ctx);
+    if (path === "/posts/hit" && req.method === "POST") {
+      const allowedOrigin =
+        req.headers.get("Origin") === "https://jisong.dev" ||
+        (env.LOCAL_PREVIEW === "1" && url.hostname === "127.0.0.1");
+      if (!allowedOrigin || Number(req.headers.get("Content-Length")) > 1024) {
+        return new Response(null, { status: 403 });
+      }
+      try {
+        const payload = await req.json();
+        const work = env.store.hit(payload?.id, payload?.ref || "");
+        if (ctx?.waitUntil) ctx.waitUntil(work);
+        else await work;
+      } catch {}
+      return new Response(null, {
+        status: 204,
+        headers: { "Cache-Control": "no-store" },
+      });
+    }
     if (path.startsWith("/posts/media/"))
       return guard(media(env, path, false));
     if (

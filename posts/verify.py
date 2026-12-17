@@ -32,12 +32,13 @@ media=set(m for p in live for m in json.loads(p['media']))
 feed=ET.fromstring(get('/rss.xml'))
 assert {n.text.removeprefix('https://jisong.dev') for n in feed.findall('.//item/link')}==paths
 sitemap=ET.fromstring(get('/sitemap.xml'))
-assert {n.text.removeprefix('https://jisong.dev') for n in sitemap.findall('.//{*}loc') if re.search('/posts/[0-9]',n.text)}==paths
+assert {n.text.removeprefix('https://jisong.dev') for n in sitemap.findall('.//{*}loc') if re.search('^https://jisong\\.dev/posts/[0-9]',n.text)}==paths
+norm=lambda p:re.sub(r'^/(?:en|ja)/','/',p)
 for lang in ('ko','ja','en'):
     index=json.loads(get('/search-'+lang+'.json'))
-    assert {n[0] for n in index if re.match('/posts/[0-9]',n[0])}==paths
+    assert {norm(n[0]) for n in index if re.match('/(?:(?:en|ja)/)?posts/[0-9]',n[0])}==paths
     page=get(('/' if lang=='ko' else '/'+lang+'/')+'posts/').decode()
-    assert set(re.findall('href="(/posts/\\d+/)"',page))==paths
+    assert {norm(p) for p in re.findall('href="(/(?:(?:en|ja)/)?posts/\\d+/)"',page)}==paths
 def check(p):
     path='/posts/%d/'%p['id']
     if path not in paths:
