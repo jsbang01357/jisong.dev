@@ -1,4 +1,5 @@
 import { dimensions } from "./dimensions.js";
+import { recordAttempt } from "./auth.js";
 import { DurableObject } from "cloudflare:workers";
 import schema from "./schema.sql";
 
@@ -48,18 +49,7 @@ export class Journal extends DurableObject {
     return parts.length ? parts.map((p) => p.data) : null;
   }
   attempt(ip) {
-    const now = Date.now();
-    this.sql.exec("DELETE FROM attempts WHERE until<=?", now);
-    const { n } = this.sql.exec("SELECT count(*) n FROM attempts").one();
-    if (n >= 60) return false;
-    const result = this.sql
-      .exec(
-        "INSERT INTO attempts VALUES(?,1,?) ON CONFLICT(ip) DO UPDATE SET tries=tries+1 RETURNING tries",
-        ip,
-        now + 600000,
-      )
-      .one();
-    return result.tries <= 6;
+    return recordAttempt(this.sql, ip);
   }
 }
 export function bindings(env) {

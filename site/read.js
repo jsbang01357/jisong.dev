@@ -23,10 +23,13 @@
       entries.append(...rows.reverse());
       filter();
     };
+    let loaded = false;
     $("#find").oninput = filter;
     $("#find").onfocus = async () => {
+      if (loaded) return;
       const res = await fetch("/search-ko.json");
       if (res.ok) {
+        loaded = true;
         index = Object.fromEntries(
           (await res.json()).map((r) => [r[0], r.join(" ")]),
         );

@@ -74,13 +74,20 @@ async function list() {
   window.onpagehide = null;
   editor?.destroy();
   const posts = await api("list");
-  app.innerHTML = `<a href="/posts/">← 글 보러 가기</a><h1>글 관리</h1><nav><button id="new" class="primary">＋ 새 글 작성</button><input id="archive" type="file" accept=".html" hidden><button id="brunch">브런치 가져오기</button><button id="zip">전체 백업</button><select id="status" aria-label="발행 상태"><option>전체</option><option>임시저장</option><option>예약</option><option>공개</option></select><button id="logout">로그아웃</button></nav><output></output><section></section>`;
+  app.innerHTML = `<a href="/posts/">← 글 보러 가기</a><h1>글 관리</h1><nav><button id="new" class="primary">＋ 새 글 작성</button><input id="archive" type="file" accept=".html" hidden><button id="brunch">브런치 가져오기</button><button id="zip">전체 백업</button><button id="r2">R2 백업</button><select id="status" aria-label="발행 상태"><option>전체</option><option>임시저장</option><option>예약</option><option>공개</option></select><button id="logout">로그아웃</button></nav><output></output><section></section>`;
   $("#logout").onclick = async () => {
     await fetch("/admin/logout", { method: "POST" });
     location.reload();
   };
   $("#new").onclick = () => edit();
   $("#zip").onclick = backup;
+  $("#r2").onclick = async () => {
+    notice("R2 클라우드 백업 중…");
+    const res = await api("backup-r2", {});
+    notice(
+      `R2 백업 완료 · 원고 ${res.posts}편 · 버전 ${res.versions}개 · 이미지 ${res.imagesTotal}개(신규 ${res.imagesUploaded}개)`,
+    );
+  };
   $("#brunch").onclick = () => $("#archive").click();
   $("#archive").onchange = async (ev) => {
     const f = ev.target.files[0];

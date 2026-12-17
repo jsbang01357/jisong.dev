@@ -56,10 +56,18 @@ function listGraph(rows, lang) {
   });
 }
 
+const securityHeaders = {
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+};
 const output = (s, type = "text/html", status = 200) =>
   new Response(s, {
     status,
     headers: {
+      ...securityHeaders,
       "Content-Type": type + "; charset=utf-8",
       "Cache-Control": "no-store",
     },

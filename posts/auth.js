@@ -99,10 +99,16 @@ export async function authenticate(req, env) {
     const form = new URLSearchParams(await req.text());
     const email = (form.get("email") || "").trim().toLowerCase();
     const mac = await sign(env, JSON.stringify([email, form.get("password")]));
-    const expected = Uint8Array.from(atob(env.PASSWORD_MAC), (c) =>
-      c.charCodeAt(0),
-    );
+    let expected;
+    try {
+      expected = Uint8Array.from(atob(env.PASSWORD_MAC.trim()), (c) =>
+        c.charCodeAt(0),
+      );
+    } catch {
+      expected = new Uint8Array(0);
+    }
     if (
+      mac.byteLength !== expected.byteLength ||
       !crypto.subtle.timingSafeEqual(mac, expected) ||
       email !== env.OWNER_EMAIL
     )
@@ -119,4 +125,22 @@ export async function authenticate(req, env) {
   }
   if (await owner(req, env)) return null;
   return req.method === "GET" && u.pathname === "/admin/" ? page() : deny();
+}
+export function recordAttempt(sql, ip, now = Date.now()) {
+  sql.exec("DELETE FROM attempts WHERE until<=?", now);
+  if (!sql.exec("SELECT 1 FROM attempts WHERE ip=?", ip).toArray().length) {
+    const { n } = sql.exec("SELECT count(*) n FROM attempts").one();
+    if (n >= 1024)
+      sql.exec(
+        "DELETE FROM attempts WHERE ip IN (SELECT ip FROM attempts ORDER BY until ASC LIMIT 256)",
+      );
+  }
+  const result = sql
+    .exec(
+      "INSERT INTO attempts VALUES(?,1,?) ON CONFLICT(ip) DO UPDATE SET tries=tries+1 RETURNING tries",
+      ip,
+      now + 600000,
+    )
+    .one();
+  return result.tries <= 6;
 }

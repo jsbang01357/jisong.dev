@@ -1,4 +1,5 @@
 import { authenticate } from "./auth.js";
+import { backupToR2 } from "./backup.js";
 import { asset, clean } from "./content.js";
 const headers = {
   "Cache-Control": "private, no-store",
@@ -6,6 +7,12 @@ const headers = {
   "X-Content-Type-Options": "nosniff",
   "Content-Security-Policy":
     "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+};
+const publicMediaHeaders = {
+  "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
 };
 const reply = (data, status = 200) => Response.json(data, { status, headers });
 export async function media(env, path, admin) {
@@ -15,17 +22,20 @@ export async function media(env, path, admin) {
     !(await env.DB.prepare(
       "SELECT 1 FROM posts WHERE published<=? AND instr(media,?)>0 LIMIT 1",
     )
-      .bind(new Date().toISOString(), path)
+      .bind(new Date().toISOString(), JSON.stringify(path))
       .first())
   )
     return new Response(null, { status: 404 });
   const obj = await env.store.image(path.slice(13));
   if (!obj) return new Response(null, { status: 404 });
   return new Response(new Blob(obj), {
-    headers: { ...headers, "Content-Type": "image/" + path.split(".").pop() },
+    headers: {
+      ...(admin ? headers : publicMediaHeaders),
+      "Content-Type": "image/" + path.split(".").pop(),
+    },
   });
 }
-export async function studio(req, env) {
+export async function studio(req, env, ctx) {
   const gate = await authenticate(req, env);
   if (gate) return gate;
   const url = new URL(req.url),
@@ -103,6 +113,11 @@ export async function studio(req, env) {
     await env.store.saveImage(name, bytes);
     return reply({ url: "/posts/media/" + name });
   }
+  if (path === "api/backup-r2") {
+    if (!env.BACKUP_BUCKET)
+      return reply("R2 백업 버킷이 연결되지 않았습니다.", 503);
+    return reply(await backupToR2(env));
+  }
   if (!["api/import", "api/save"].includes(path)) return reply("없음", 404);
   const p = await req.json();
   if (
@@ -150,6 +165,17 @@ export async function studio(req, env) {
       )
       .bind(...values, p.source)
       .first();
+    if (result?.id && env.BACKUP_BUCKET && ctx?.waitUntil)
+      ctx.waitUntil(
+        backupToR2(env, { quick: true }).catch((err) =>
+          console.error(
+            JSON.stringify({
+              event: "r2_quick_backup_failed",
+              error: String(err),
+            }),
+          ),
+        ),
+      );
     return reply(result || { skipped: true });
   }
   const result = p.id
@@ -165,6 +191,17 @@ export async function studio(req, env) {
         )
         .bind(...values)
         .first();
+  if (result && env.BACKUP_BUCKET && ctx?.waitUntil)
+    ctx.waitUntil(
+      backupToR2(env, { quick: true }).catch((err) =>
+        console.error(
+          JSON.stringify({
+            event: "r2_quick_backup_failed",
+            error: String(err),
+          }),
+        ),
+      ),
+    );
   return result
     ? reply(result)
     : reply("다른 창의 수정 사항이 있습니다. 백업 후 다시 열어 주세요.", 409);
