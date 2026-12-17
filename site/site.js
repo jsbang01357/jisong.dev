@@ -157,7 +157,7 @@ async function openSearch() {
   dialog.showModal();
   input.select();
   if (!entries) {
-    statusLine.innerHTML = '<img width="42" height="42" src="/choonsik.png" alt="">';
+    statusLine.innerHTML = '<img width="42" height="42" src="/choonsik-small.webp" alt="">';
     statusLine.append(japanese ? '読み込み中…' : english ? 'Loading…' : '검색 목록을 불러오는 중입니다.');
     try {
       const response = await fetch(japanese ? '/search-ja.json' : english ? '/search-en.json' : '/search-ko.json');
