@@ -1,0 +1,318 @@
+[hidden] {
+  display: none !important;
+}
+.tools,
+.topics,
+.read-tools,
+.adjacent,
+#studio nav,
+#studio footer,
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.tools {
+  margin: 1.75rem 0 1rem;
+}
+.tools input {
+  flex: 1;
+  min-width: 8rem;
+  width: 100%;
+}
+.tools a {
+  padding: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+:is(.tools, .topics, .reader, #studio) :is(button, input, textarea, select) {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  min-height: 44px;
+  max-width: 100%;
+}
+:is(.topics, .reader, #studio) button {
+  cursor: pointer;
+  font-weight: 600;
+}
+.topics button {
+  border-radius: 2rem;
+  font-size: 0.92rem;
+}
+.topics button[aria-pressed="true"],
+#studio .primary {
+  background: #214fce;
+  color: white;
+}
+.featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+  margin: 2.2rem 0;
+}
+.featured a,
+.entries a {
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.featured img {
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 1rem;
+  background: var(--blue-pale);
+}
+.featured strong {
+  font-size: 1.28rem;
+  line-height: 1.45;
+  display: block;
+}
+.featured small,
+.reader small {
+  color: var(--blue-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.entries a {
+  display: grid;
+  grid-template-columns: 7rem 1fr 1.5rem;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 1.2rem 0;
+  gap: 0.75rem;
+}
+.entries strong {
+  font-size: 1.14rem;
+}
+.entries small,
+.entries time,
+.total,
+.reader header div,
+#studio output {
+  display: block;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.total {
+  margin: 1.75rem 0 0.7rem;
+}
+.entries a:hover,
+.featured a:hover {
+  color: var(--blue-dark);
+}
+.reader,
+#studio {
+  max-width: 720px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.reader header {
+  margin: 3rem 0 1.3rem;
+  word-break: keep-all;
+}
+.reader h1 {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  letter-spacing: -0.04em;
+  line-height: 1.27;
+  margin: 0.6rem 0;
+}
+.reader header p {
+  font-size: 1.18rem;
+  margin-bottom: 1.25rem;
+}
+.read-tools {
+  margin: 1rem 0 2rem;
+}
+.reader img {
+  cursor: zoom-in;
+}
+.cover,
+.prose img {
+  margin: 2rem auto;
+  max-height: 85vh;
+  border-radius: 12px;
+}
+.prose {
+  font-size: clamp(17px, 2vw, 19px);
+  line-height: 1.9;
+  margin: 2rem 0;
+  overflow-wrap: anywhere;
+}
+.prose p {
+  margin: 0 0 0.78em;
+  min-height: 0.6em;
+  white-space: pre-wrap;
+}
+.prose :is(h2, h3) {
+  margin: 2em 0 0.75em;
+  line-height: 1.45;
+}
+.prose pre {
+  overflow: auto;
+  background: var(--blue-pale);
+  padding: 1rem;
+}
+.prose blockquote {
+  margin: 2rem 0;
+  border-left: 3px solid var(--blue);
+  padding-left: 1.25rem;
+}
+.prose hr {
+  margin: 3rem auto;
+  border: none;
+  border-top: 1px solid var(--line);
+  width: 35%;
+}
+.prose figcaption {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.serif .prose {
+  font-family: "AppleMyungjo", "Nanum Myeongjo", serif;
+}
+.reader details {
+  margin: 3rem 0;
+  padding: 1.3rem;
+  background: var(--surface);
+  border-radius: 16px;
+}
+.reader details a {
+  display: block;
+  margin-top: 0.7rem;
+  text-decoration: none;
+}
+.reader [aria-current] {
+  font-weight: 800;
+}
+.adjacent {
+  justify-content: space-between;
+  margin: 2rem 0;
+}
+.focus :is(.sidebar, .topbar) {
+  display: none;
+}
+.focus .site-layout {
+  display: block;
+}
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 50;
+  accent-color: var(--blue);
+  border: none;
+}
+body[data-area="posts"] dialog img {
+  max-height: 90vh;
+  margin: auto;
+}
+#studio {
+  padding: 2rem 1rem 5rem;
+}
+#studio nav,
+#studio footer {
+  margin: 1.25rem 0;
+}
+#studio .line {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0.45rem 0;
+  gap: 1rem;
+  text-align: left;
+}
+#studio .line small {
+  white-space: nowrap;
+  color: var(--muted);
+}
+#studio input[type="text"],
+#studio textarea {
+  width: 100%;
+  margin: 0.3rem 0;
+}
+#studio #title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+#studio .prose,
+#studio textarea {
+  min-height: 42vh;
+  padding: 1rem;
+  background: var(--surface);
+  border-radius: 12px;
+  margin: 0.75rem 0;
+}
+#studio .bar {
+  position: sticky;
+  top: 0;
+  background: var(--background);
+  padding: 0.7rem 0;
+  z-index: 2;
+  gap: 0.25rem;
+}
+#studio .bar button {
+  padding: 0.4rem 0.65rem;
+}
+#studio .mobile {
+  max-width: 390px;
+  margin: auto;
+}
+#studio output {
+  margin-block: 1rem;
+  background: var(--surface);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+@media (max-width: 620px) {
+  .featured {
+    grid-template-columns: 1fr;
+  }
+  .entries a {
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem;
+  }
+  .entries time {
+    grid-column: 1/-1;
+  }
+  .topics {
+    gap: 0.4rem;
+  }
+  .topics button {
+    padding: 0.4rem 0.7rem;
+  }
+  .reader header {
+    margin-top: 2rem;
+  }
+  #studio .line {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+}
+#progress {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+#progress::-webkit-progress-bar {
+  background: transparent;
+}
+#progress::-webkit-progress-value {
+  background: var(--blue);
+}
+#progress::-moz-progress-bar {
+  background: var(--blue);
+}
+#studio .signin {display:grid;gap:1.25rem;max-width:26rem;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:2rem;margin:10vh auto}
+#studio .signin input {display:block;width:100%;margin-top:.4rem}

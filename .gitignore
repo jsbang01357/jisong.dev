@@ -26,3 +26,10 @@ files/
 Thumbs.db
 .claude/
 
+
+node_modules/
+.private/
+.dev.vars
+.wrangler/
+wrangler.preview.json
+wrangler.production.json

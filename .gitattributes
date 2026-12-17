@@ -1,0 +1,2 @@
+# Generated Markdown hard breaks contain two literal spaces before a newline.
+site/studio.js linguist-generated=true whitespace=-blank-at-eol

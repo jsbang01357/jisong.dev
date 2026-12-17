@@ -8,7 +8,7 @@ def navigation(route):
     home = Path('site', prefix.strip('/'), 'index.html').read_text()
     nav = re.search(r'      <nav id="navigation".*?</nav>', home, re.S)[0]
     nav = re.sub(' aria-current="(?:page|location)"', '', nav)
-    current = prefix + 'now/' if route == prefix + 'choonsik/' else route
+    current = prefix + 'posts/' if route in (prefix+'choonsik/',prefix+'now/') else route
     if current != prefix:
         current = prefix + current[len(prefix):].split('/')[0] + '/'
     state = 'page' if current == route else 'location'

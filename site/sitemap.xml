@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jisong.dev/</loc></url>
   <url><loc>https://jisong.dev/now/</loc></url>
+  <url><loc>https://jisong.dev/posts/</loc></url>
   <url><loc>https://jisong.dev/work/</loc></url>
   <url><loc>https://jisong.dev/work/medicalframe/</loc></url>
   <url><loc>https://jisong.dev/research/</loc></url>
@@ -14,6 +15,7 @@
   <url><loc>https://jisong.dev/card/</loc></url>
   <url><loc>https://jisong.dev/en/</loc></url>
   <url><loc>https://jisong.dev/en/now/</loc></url>
+  <url><loc>https://jisong.dev/en/posts/</loc></url>
   <url><loc>https://jisong.dev/en/work/</loc></url>
   <url><loc>https://jisong.dev/en/work/medicalframe/</loc></url>
   <url><loc>https://jisong.dev/en/research/</loc></url>
@@ -26,6 +28,7 @@
   <url><loc>https://jisong.dev/en/card/</loc></url>
   <url><loc>https://jisong.dev/ja/</loc></url>
   <url><loc>https://jisong.dev/ja/now/</loc></url>
+  <url><loc>https://jisong.dev/ja/posts/</loc></url>
   <url><loc>https://jisong.dev/ja/work/</loc></url>
   <url><loc>https://jisong.dev/ja/work/medicalframe/</loc></url>
   <url><loc>https://jisong.dev/ja/research/</loc></url>
