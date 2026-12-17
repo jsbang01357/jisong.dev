@@ -28,6 +28,7 @@
       "/posts/*",
       "/en/posts/*",
       "/ja/posts/*",
+      "/admin",
       "/admin/*",
       "/rss.xml",
       "/sitemap.xml",

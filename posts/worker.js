@@ -48,6 +48,8 @@ export default {
         headers,
       });
     };
+    if (path === "/admin")
+      return Response.redirect(url.origin + "/admin/", 301);
     if (path.startsWith("/admin/")) return studio(req, env, ctx);
     if (path === "/posts/hit" && req.method === "POST") {
       const allowedOrigin =

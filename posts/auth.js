@@ -9,8 +9,16 @@ const headers = {
   "X-Robots-Tag": "noindex",
   "Content-Security-Policy":
     "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
-  "Referrer-Policy": "no-referrer",
+  "Referrer-Policy": "same-origin",
 };
+export function isSameOriginPost(req, u) {
+  const origin = req.headers.get("Origin");
+  if (origin === u.origin) return true;
+  return (
+    (!origin || origin === "null") &&
+    req.headers.get("Sec-Fetch-Site") === "same-origin"
+  );
+}
 function page(status = 200, msg = "") {
   return new Response(
     `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>글 관리 로그인 · 방지송</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/posts.css"><main id="studio"><a href="/posts/">← 전체 글</a><form class="signin" action="/admin/login" method="post"><h1>글 관리</h1><label>이메일<input type="email" name="email" autocomplete="username" required></label><label>비밀번호<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">로그인</button><p role="alert">${msg}</p></form></main></html>`,
@@ -195,7 +203,7 @@ export async function authenticate(req, env) {
   const deny = () => new Response("Forbidden", { status: 403, headers });
   if (local(u, env)) return null;
   if (!enabled(u, env)) return deny();
-  if (req.method === "POST" && req.headers.get("Origin") !== u.origin)
+  if (req.method === "POST" && !isSameOriginPost(req, u))
     return deny();
   if (req.method === "POST" && u.pathname === "/admin/logout") {
     if (token(req)) {

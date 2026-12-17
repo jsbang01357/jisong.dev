@@ -71,6 +71,44 @@ test("login handles malformed PASSWORD_MAC cleanly with 401 instead of 500", asy
     store: { attempt: async () => true },
   });
   assert.equal(res.status, 401);
+
+  // Safari with Referrer-Policy: no-referrer sends Origin: null + Sec-Fetch-Site: same-origin
+  const safariSameOrigin = new Request("https://jisong.dev/admin/login", {
+    method: "POST",
+    headers: {
+      Origin: "null",
+      "Sec-Fetch-Site": "same-origin",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Content-Length": String(body.length),
+    },
+    body,
+  });
+  const safariRes = await authenticate(safariSameOrigin, {
+    AUTH_KEY: "x".repeat(64),
+    OWNER_EMAIL: "owner@example.com",
+    PASSWORD_MAC: "short",
+    store: { attempt: async () => true },
+  });
+  assert.equal(safariRes.status, 401);
+
+  // Cross-site Origin: null must still fail closed with 403
+  const crossSiteNull = new Request("https://jisong.dev/admin/login", {
+    method: "POST",
+    headers: {
+      Origin: "null",
+      "Sec-Fetch-Site": "cross-site",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Content-Length": String(body.length),
+    },
+    body,
+  });
+  const crossRes = await authenticate(crossSiteNull, {
+    AUTH_KEY: "x".repeat(64),
+    OWNER_EMAIL: "owner@example.com",
+    PASSWORD_MAC: "short",
+    store: { attempt: async () => true },
+  });
+  assert.equal(crossRes.status, 403);
 });
 test("public media is indexable and cacheable while unpublished media stays 404 and admin media stays noindex", async () => {
   const pubImg = "/posts/media/" + "a".repeat(64) + ".webp";

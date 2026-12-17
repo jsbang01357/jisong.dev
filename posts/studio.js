@@ -1,4 +1,4 @@
-import { authenticate, changePassword } from "./auth.js";
+import { authenticate, changePassword, isSameOriginPost } from "./auth.js";
 import { backupToR2 } from "./backup.js";
 import { asset, clean } from "./content.js";
 import { PORTFOLIO_WORKS } from "./series.js";
@@ -6,6 +6,7 @@ const headers = {
   "Cache-Control": "private, no-store",
   "X-Robots-Tag": "noindex",
   "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "same-origin",
   "Content-Security-Policy":
     "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
 };
@@ -178,7 +179,7 @@ export async function studio(req, env, ctx) {
   }
   if (
     req.method !== "POST" ||
-    req.headers.get("Origin") !== url.origin ||
+    !isSameOriginPost(req, url) ||
     req.headers.get("X-Studio") !== "1"
   )
     return reply("요청 거부", 403);
