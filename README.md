@@ -4,19 +4,19 @@
 
 ## 운영 인계 · 2026년 12월 13일
 
-**운영 홈페이지는 기본 브랜치 `main`의 [site/](site/)에서 수정한다.** 이전 작업 브랜치 [cloudflare-site](https://github.com/jsbang01357/jisong.dev/tree/cloudflare-site)는 전환 시점의 기록으로 남긴다.
+**운영 홈페이지는 기본 브랜치 `main`의 [site/](site/)와 [posts/](posts/)에서 수정한다.** 이전 작업 브랜치 [cloudflare-site](https://github.com/jsbang01357/jisong.dev/tree/cloudflare-site)는 전환 시점의 기록으로 남긴다.
 
 기존 Streamlit 앱은 [legacy/streamlit/](legacy/streamlit/)에 보관한다. 이전 루트 구조가 필요하면 [legacy-streamlit 브랜치](https://github.com/jsbang01357/jisong.dev/tree/legacy-streamlit)를 별도 작업 폴더에서 사용한다. 예전 Cloud Build 설정은 현행 배포에 사용하지 않는다.
 
-현재 홈페이지는 정적 HTML, CSS, JavaScript로 구성되어 별도 빌드가 필요 없다.
+정적 페이지와 [글 Worker](posts/README.md)를 함께 운영한다. [검색 점검 보고서](SEO-AUDIT.md)에서 검증 기준을 확인한다.
 
 | 항목 | 인계 시점 상태 |
 | --- | --- |
 | 웹 변경 이력 | [최신 커밋](https://github.com/jsbang01357/jisong.dev/commits/main/site/) · [변경 기록](CHANGELOG.md) |
 | 운영 환경 | Cloudflare Worker `jisong-dev-web` · [설정](wrangler.jsonc) |
 | 주소 | [jisong.dev](https://jisong.dev/)는 Worker 경로, [www.jisong.dev](https://www.jisong.dev/)는 사용자 지정 도메인 |
-| 공개 범위 | `site/`만 배포한다. 기존 Pages 원본과 다른 서브도메인은 유지한다. |
-| 자동화 | GitHub 푸시와 운영 배포는 별개다. [자동화 예시](automation/)는 인증을 미뤄 둔 비활성 상태다. |
+| 공개 범위 | `site/`에서 정적 파일을 제공하고 Worker에서 공개 글만 렌더링한다. 기존 Pages 원본과 다른 서브도메인은 유지한다. |
+| 자동화 | GitHub main 푸시로 Cloudflare 자동 배포가 시작된다. Actions는 검증만 수행한다. |
 | 콘텐츠 | 3개 언어 총 60페이지, 프로젝트 29개, 공개 저장소 연결 13개, 저서 3권 |
 
 ## 수정할 곳
@@ -38,6 +38,8 @@ git status -sb
 git switch main
 git fetch origin main
 git rev-list --left-right --count HEAD...origin/main
+python3 scripts/seo.py --check
+python3 scripts/seo_audit.py
 python3 scripts/check.py
 python3 scripts/search_check.py
 node --check site/site.js
@@ -55,11 +57,11 @@ sh scripts/publish.sh
 python3 scripts/search_check.py --live
 ```
 
-배포 후 양쪽 주소에서 변경한 페이지와 정적 파일을 확인한다. 스크립트가 배포 이후 검사에서 실패할 수도 있으므로 재실행 전에 현재 Worker 버전을 확인한다. 문서만 바꿀 때는 GitHub 푸시로 끝낸다.
+배포 후 양쪽 주소에서 변경한 페이지와 정적 파일을 확인한다. 스크립트가 배포 이후 검사에서 실패할 수도 있으므로 재실행 전에 현재 Worker 버전을 확인한다. 문서만 변경한 main 푸시도 자동 배포를 시작할 수 있다.
 
 ## 남은 작업
 
-- 자동 배포는 인증과 권한을 확보한 뒤 [운영 안내](automation/README.md)에 따라 활성화한다.
+- 자동 배포는 Cloudflare에서 관리한다. [운영 안내](automation/README.md)를 따른다.
 - 검색용 HTML과 메타데이터 검사는 통과했다. Google Search Console의 실제 색인과 ‘방지송’ 검색 순위는 미확인이다. 2026년 12월 26일 이후 재측정을 권장한다.
 - 영어·일본어의 장문 소개, 연구 시각화 확장, 별도 디자인 시안 3종 비교는 미완료 항목이다. 현재 공통 디자인은 세 언어에 적용했다.
 - 디자인 보조 스킬은 개발 기기에 설치했다. 사이트 실행과 배포에는 필요하지 않다. 개인 원고, 작업 메모, 인증 파일은 공개 저장소에 추가하지 않는다.

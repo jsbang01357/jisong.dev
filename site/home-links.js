@@ -12,7 +12,7 @@
     for (const [page, ids] of Object.entries(sections)) {
       if (ids.includes(id)) {
         const target = new URL(page + '/', location.href);
-        if (page !== 'sns' && (id !== 'about-faq' || document.documentElement.lang === 'ko')) target.hash = id;
+        if (page !== 'sns') target.hash = id;
         location.replace(target.href);
         return;
       }

@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Selected work | Jisong Bang",
+  "@id": "https://jisong.dev/en/work/#page",
   "url": "https://jisong.dev/en/work/",
   "inLanguage": "en",
+  "name": "Selected work | Jisong Bang",
+  "description": "Explore Jisong Bang’s work in clinical documentation, pharmacokinetic research, software and writing.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,43 @@
     "alternateName": "방지송",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/en/work/#page",
-  "description": "Explore Jisong Bang’s work in clinical documentation, pharmacokinetic research, software and writing.",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "mentions": [
+    {
+      "@id": "https://jisong.dev/research/estroframe/#abstract"
+    },
+    {
+      "@id": "https://jisong.dev/work/bibleframe/#app"
+    },
+    {
+      "@id": "https://jisong.dev/work/cleantext/#app"
+    },
+    {
+      "@id": "https://jisong.dev/work/clinic/#app"
+    },
+    {
+      "@id": "https://medicalframe.ai/#organization"
+    },
+    {
+      "@id": "https://jisong.dev/writing/cnc/#book"
+    }
+  ],
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/en/work/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Portfolio",
+        "item": "https://jisong.dev/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Selected work",
+        "item": "https://jisong.dev/en/work/"
+      }
+    ]
   }
 }</script>
 </head>
@@ -78,7 +116,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>Portfolio</span><span aria-hidden="true">/</span><strong>Selected work</strong></p>
+        <p class="path"><a href="/en/">Portfolio</a><span aria-hidden="true">/</span><strong>Selected work</strong></p>
         <div class="locales desktop" role="group" aria-label="Language"><a href="/work/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/" lang="en" hreflang="en" aria-current="true">EN</a><a href="/ja/work/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
@@ -123,6 +161,14 @@
           <p><a href="/en/writing/cnc/">Explore the book →</a></p></article>
         </div>
         <p class="case-footer"><a href="/en/writing/">Books and workshop outline</a> · <a href="/en/projects/">View all projects</a></p>
+        <section class="about-section" aria-labelledby="about-faq">
+          <h2 id="about-faq">Clinical software and research questions</h2>
+          <div class="panel case-panel">
+            <div><h3>Which parts of clinical documentation can be automated?</h3><p>A draft can group facts from a note. Turning “probably next week” into a confirmed appointment changes the meaning. In MedicalFrame, the clinician can compare the draft with the source before accepting a date. <a href="/en/work/medicalframe/">Review a sample clinical note</a></p></div>
+            <div><h3>What gets lost when lab results become spreadsheet rows?</h3><p>A parser looking only for values and units can drop a narrative finding. CleanText separates the two and keeps the source available to check duplicates and missing units. <a href="/en/work/cleantext/">Try the extraction example</a></p></div>
+            <div><h3>What does the EstroFrame simulation show?</h3><p>The model explores changes in estradiol concentration over time. It cannot determine surgical risk for an individual. The abstract was accepted for an e-poster at AsiaPATH 2026. <a href="/en/research/estroframe/">Read the method and limitations</a></p></div>
+          </div>
+        </section>
       </main>
       <footer class="signoff"><a href="/en/choonsik/"><img src="/choonsik.png" alt="Choonsik" width="40" height="40"></a>Jisong Bang · jisong.dev <a href="/en/cv/">CV</a><a href="#main">Back to top ↑</a></footer>
     </div>

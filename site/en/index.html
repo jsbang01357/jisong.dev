@@ -30,6 +30,10 @@
   "url": "https://jisong.dev/en/",
   "inLanguage": "en",
   "name": "Jisong Bang (방지송) | MedicalFrame Founder & CEO",
+  "description": "Jisong Bang (방지송) is the founder and CEO of MedicalFrame, a medical student at Konkuk University and an engineer. Explore clinical software, research, books and teaching.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "mainEntity": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -42,7 +46,14 @@
       "@type": "Organization",
       "@id": "https://medicalframe.ai/#organization",
       "name": "MedicalFrame",
-      "url": "https://medicalframe.ai/"
+      "url": "https://medicalframe.ai/",
+      "founder": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      }
+    },
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Konkuk University"
     },
     "alumniOf": {
       "@type": "CollegeOrUniversity",
@@ -50,36 +61,19 @@
     },
     "sameAs": [
       "https://brunch.co.kr/@jsbang",
-      "https://www.instagram.com/jisongbang/",
       "https://www.threads.com/@jisongbang",
-      "https://github.com/jsbang01357",
       "https://www.linkedin.com/in/jisongbang/",
-      "https://orcid.org/0009-0001-5671-3814"
+      "https://github.com/jsbang01357",
+      "https://orcid.org/0009-0001-5671-3814",
+      "https://www.instagram.com/jisongbang/"
     ],
     "knowsAbout": [
       "Clinical AI",
       "Pharmacokinetic modeling",
       "Clinical informatics"
-    ]
-  },
-  "description": "Jisong Bang (방지송) is the founder and CEO of MedicalFrame, a medical student at Konkuk University and an engineer. Explore clinical software, research, books and teaching.",
-  "isPartOf": {
-    "@type": "WebSite",
-    "@id": "https://jisong.dev/#website",
-    "url": "https://jisong.dev/",
-    "name": "방지송 · Jisong Bang",
-    "alternateName": [
-      "jisong.dev",
-      "방지송",
-      "Jisong Bang"
     ],
-    "inLanguage": [
-      "ko",
-      "en",
-      "ja"
-    ],
-    "publisher": {
-      "@id": "https://jisong.dev/#jisong-bang"
+    "mainEntityOfPage": {
+      "@id": "https://jisong.dev/#profile"
     }
   }
 }</script>
@@ -93,6 +87,7 @@
   <script src="/clinic.js" defer></script>
   <script src="/home-links.js" defer></script>
   <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Jisong Bang">
+  <link rel="alternate" type="application/ld+json" href="/profile.json" title="Jisong Bang">
 </head>
 <body data-area="">
   <a class="skip" href="#main">Skip to content</a>
@@ -133,7 +128,7 @@
           <header class="profile-identity"><h1 id="profile-name">Hello, I’m Jisong Bang.</h1></header>
           <div class="profile-portrait"><img src="/media/jisong-hero.webp" width="900" height="1125" alt="Jisong Bang" fetchpriority="high"></div>
           <div class="profile-summary"><p class="profile-lead">I study medicine.<br><em>I make things.</em></p><p>I went from civil engineering to medical school. Clinical rotations led to software, a pharmacokinetics class led to a simulator, and working with AI turned into a book.</p>
-          <div class="hero-links"><a href="/en/work/">Selected work →</a><a href="/en/sns/#selected-posts">Essays in Korean →</a></div>
+          <div class="hero-links"><a href="/en/work/">Selected work →</a><a href="/en/posts/">Essays in Korean →</a></div>
           <p class="byline"><a href="/en/work/medicalframe/">Founder, MedicalFrame</a> · <a href="/en/cv/">CV</a> · <a href="/en/contact/">Contact</a></p>
           <p class="byline"><a href="/en/contact/#partner">Collaboration</a> · <a href="/en/contact/#talk">Speaking</a> · <a href="/en/contact/#study">Research</a></p></div>
         </section>

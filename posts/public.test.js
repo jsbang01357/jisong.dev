@@ -1,0 +1,171 @@
+import { test } from "node:test";
+import { DatabaseSync } from "node:sqlite";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { publicPage } from "./public.js";
+
+const root = "https://jisong.dev";
+const first = "2020-01-01T20:30:00.000Z";
+const changed = "2021-01-01T00:00:00.000Z";
+const db = new DatabaseSync(":memory:");
+db.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));
+const title = 'A & B </script><script>alert(1)</script> "$&"';
+const insert = db.prepare(
+  "INSERT INTO posts (title,subtitle,series,body,media,cover,source,published,updated,revision) VALUES(?, '의학', '기록', '<p>A &amp; B</p>', '[]','',?,?,?,?)",
+);
+insert.run(title, 12, first, changed, 1);
+insert.run("수정한 글", null, first, changed, 2);
+insert.run("HIDDEN_DRAFT", null, null, changed, 1);
+insert.run("HIDDEN_SCHEDULED", null, "2999-01-01T00:00:00.000Z", changed, 1);
+
+const env = {
+  ASSETS: {
+    fetch(url) {
+      const path = new URL(url).pathname;
+      return new Response(
+        readFileSync(
+          new URL(
+            "../site" + path + (path.endsWith("/") ? "index.html" : ""),
+            import.meta.url,
+          ),
+        ),
+      );
+    },
+  },
+  DB: {
+    prepare(sql) {
+      const stmt = db.prepare(sql);
+      return {
+        bind(...args) {
+          return {
+            first: () => stmt.get(...args),
+            all: () => ({ results: stmt.all(...args) }),
+          };
+        },
+      };
+    },
+  },
+};
+const fetchPath = (path) =>
+  publicPage(new Request(root + path), env, new URL(path, root));
+async function html(path) {
+  const res = await fetchPath(path);
+  assert.equal(res.status, 200, path);
+  const s = await res.text();
+  assert.doesNotMatch(s, /HIDDEN_|\/posts\/[34]\//);
+  if (path.endsWith(".json")) {
+    assert.match(res.headers.get("content-type"), /^application\/json/);
+    assert(JSON.parse(s).some((r) => r[0] === "/posts/1/" && r[1] === title));
+  } else assert(!s.includes("<script>alert(1)</script>"));
+  return s;
+}
+const graphs = (s) =>
+  [
+    ...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+  ].map((m) => JSON.parse(m[1]));
+
+test("Korean article replaces archive metadata and joins author, website and collection", async () => {
+  const s = await html("/posts/1/");
+  const graph = graphs(s);
+  assert.equal(graph.length, 1);
+  const [article] = graph;
+  assert.equal(article.headline, title);
+  assert.equal(article.description, "의학 · A & B");
+  assert.equal(article.author["@id"], root + "/#jisong-bang");
+  assert.equal(article.isPartOf["@id"], root + "/posts/#page");
+  assert.equal(article.isBasedOn, "https://brunch.co.kr/@jsbang/12");
+  const page = article.mainEntityOfPage;
+  assert.equal(page.mainEntity["@id"], article["@id"]);
+  assert.equal(page.isPartOf["@id"], root + "/#website");
+  assert.deepEqual(
+    page.breadcrumb.itemListElement.map((i) => i.item),
+    ["/", "/posts/", "/posts/1/"].map((x) => root + x),
+  );
+  const head = s.split("</head>")[0];
+  assert.doesNotMatch(head, /hreflang|&amp;amp;/);
+  assert.equal(head.match(/rel="canonical"/g).length, 1);
+  assert(head.includes('rel="canonical" href="' + article.url + '"'));
+  assert.equal(
+    head.match(/<title>(.+?)<\/title>/)[1],
+    head.match(/property="og:title" content="([^"]+)"/)[1],
+  );
+  assert.equal(head.match(/name="twitter:card"/g).length, 1);
+  assert(s.includes("2020-01-02"));
+});
+
+test("metadata and sitemap use publication until first edit, never transfer time", async () => {
+  const sitemap = await html("/sitemap.xml");
+  for (const [id, modified] of [
+    [1, first],
+    [2, changed],
+  ]) {
+    const s = await html("/posts/" + id + "/");
+    const [a] = graphs(s);
+    assert.equal(a.dateModified, modified);
+    assert(
+      s.includes('property="article:published_time" content="' + first + '"'),
+    );
+    assert(
+      s.includes('property="article:modified_time" content="' + modified + '"'),
+    );
+    assert(
+      sitemap.includes(
+        "<loc>" + a.url + "</loc><lastmod>" + modified + "</lastmod>",
+      ),
+    );
+  }
+});
+test("all locale lists reference the same Korean originals and exclude drafts", async () => {
+  for (const prefix of ["/", "/en/", "/ja/"]) {
+    const path = prefix + "posts/";
+    const s = await html(path);
+    const list = graphs(s).find((g) => g["@type"] === "ItemList");
+    assert.equal(list.mainEntityOfPage["@id"], root + path + "#page");
+    assert.equal(list.numberOfItems, 2);
+    assert.deepEqual(
+      list.itemListElement.map((i) => i.url),
+      [2, 1].map((id) => root + "/posts/" + id + "/"),
+    );
+    assert.equal(s.match(/<link rel="alternate" hreflang=/g).length, 4);
+  }
+  for (const path of [
+    "/rss.xml",
+    "/search-en.json",
+    "/search-ja.json",
+    "/search-ko.json",
+  ])
+    await html(path);
+  for (const path of ["/posts/3/", "/posts/4/", "/posts/01/", "/en/posts/1/"])
+    assert.equal((await fetchPath(path)).status, 404);
+  const redirect = await fetchPath("/posts/1?ref=test");
+  assert.equal(redirect.status, 301);
+  assert.equal(redirect.headers.get("Location"), root + "/posts/1/?ref=test");
+});
+
+test("intrinsic image size is optional and only looked up for rendered assets", async () => {
+  const { dimensions, reserveImages } = await import("./dimensions.js");
+  const bytes = (hex) => Uint8Array.from(Buffer.from(hex, "hex")).buffer;
+  assert.deepEqual(
+    dimensions(bytes("89504e470d0a1a0a0000000d494844520000012c00000190")),
+    [300, 400],
+  );
+  assert.deepEqual(
+    dimensions(bytes("ffd8ffe000040000ffc20008080190012c00")),
+    [300, 400],
+  );
+  assert.equal(dimensions(bytes("ffd8ffe000040000ffc2")), undefined);
+  assert.deepEqual(dimensions(bytes("4749463839612c019001")), [300, 400]);
+  const rotated = bytes(
+    "ffd8ffe1001e45786966000049492a00080000000100120103000100000006000000ffc20008080190012c00",
+  );
+  assert.deepEqual(dimensions(rotated), [400, 300]);
+  const key = "c".repeat(64) + ".png";
+  const tag = '<img src="/posts/media/' + key + '" alt="">';
+  const sized = await reserveImages(tag, {
+    imageSizes(names) {
+      assert.deepEqual(names, [key]);
+      return { [key]: [300, 400] };
+    },
+  });
+  assert.match(sized, /width="300" height="400"/);
+});

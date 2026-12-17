@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="診察室を増やしても列が短くならない？">
+  <meta name="description" content="病院経営ゲーム「100万外来チャレンジ」で受付から会計までの流れをたどり、診察室と会計窓口のどちらを増やすと待ち行列が変わるかを試せます。">
   <meta name="theme-color" content="#ffffff">
-  <title>100万外来チャレンジ | バン・ジソン</title>
+  <title>100万外来チャレンジ | Jisong Bang（バン・ジソン）</title>
   <link rel="canonical" href="https://jisong.dev/ja/work/clinic/">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css">
-  <meta property="og:title" content="100万外来チャレンジ | バン・ジソン">
-  <meta property="og:description" content="診察室を増やしても列が短くならない？">
+  <meta property="og:title" content="100万外来チャレンジ | Jisong Bang（バン・ジソン）">
+  <meta property="og:description" content="病院経営ゲーム「100万外来チャレンジ」で受付から会計までの流れをたどり、診察室と会計窓口のどちらを増やすと待ち行列が変わるかを試せます。">
   <meta property="og:site_name" content="방지송 · Jisong Bang">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
@@ -21,7 +21,7 @@
   <meta property="og:image" content="https://jisong.dev/media/share-ja-work-clinic.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="100万外来チャレンジ | バン・ジソン">
+  <meta property="og:image:alt" content="100万外来チャレンジ | Jisong Bang（バン・ジソン）">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="ko" href="https://jisong.dev/work/clinic/">
   <link rel="alternate" hreflang="en" href="https://jisong.dev/en/work/clinic/">
@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "100万外来チャレンジ | バン・ジソン",
+  "@id": "https://jisong.dev/ja/work/clinic/#page",
   "url": "https://jisong.dev/ja/work/clinic/",
   "inLanguage": "ja",
+  "name": "100万外来チャレンジ | Jisong Bang（バン・ジソン）",
+  "description": "病院経営ゲーム「100万外来チャレンジ」で受付から会計までの流れをたどり、診察室と会計窓口のどちらを増やすと待ち行列が変わるかを試せます。",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,42 @@
     "alternateName": "방지송",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/ja/work/clinic/#page",
-  "description": "診察室を増やしても列が短くならない？",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://jisong.dev/work/clinic/#app",
+    "name": "백만 외래 보기",
+    "url": "https://games.jisong.dev/million",
+    "creator": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    },
+    "mainEntityOfPage": {
+      "@id": "https://jisong.dev/work/clinic/#page"
+    },
+    "alternateName": "100万外来チャレンジ"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/ja/work/clinic/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "ポートフォリオ",
+        "item": "https://jisong.dev/ja/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "主な取り組み",
+        "item": "https://jisong.dev/ja/work/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "100万外来チャレンジ",
+        "item": "https://jisong.dev/ja/work/clinic/"
+      }
+    ]
   }
 }</script>
   <link rel="stylesheet" href="/demos.css">
@@ -81,7 +118,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>ポートフォリオ</span><span aria-hidden="true">/</span><strong>100万外来チャレンジ</strong></p>
+        <p class="path"><a href="/ja/">ポートフォリオ</a><span aria-hidden="true">/</span><a href="/ja/work/">主な取り組み</a><span aria-hidden="true">/</span><strong>100万外来チャレンジ</strong></p>
         <div class="locales desktop" role="group" aria-label="言語"><a href="/work/clinic/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/clinic/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/work/clinic/" lang="ja" hreflang="ja" aria-current="true">JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

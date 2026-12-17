@@ -3,7 +3,8 @@
   "type": "module",
   "scripts": {
     "build": "esbuild posts/editor.js --bundle --minify --outfile=site/studio.js",
-    "test": "node --test posts/*.test.js"
+    "test": "node --test posts/*.test.js",
+    "lint": "for f in posts/*.js posts/*.cjs site/*.js scripts/*.cjs; do node --check \"$f\" || exit 1; done && python3 -m compileall -q scripts posts"
   },
   "dependencies": {
     "@tiptap/core": "^3.35.2",

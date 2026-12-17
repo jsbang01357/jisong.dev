@@ -43,7 +43,7 @@ def check(p):
     if path not in paths:
         return missing(path)
     page=get(path).decode()
-    assert p['body'] in page and 'rel="canonical" href="https://jisong.dev'+path+'"' in page
+    assert p['body'] in re.sub(r'(?<=\") width="[0-9]+" height="[0-9]+"', '', page) and 'rel="canonical" href="https://jisong.dev'+path+'"' in page
     data=json.loads(re.search('type="application/ld\\+json">(.*?)</script>',page,re.S)[1])
     assert data['headline']==p['title']
 def check_image(path):

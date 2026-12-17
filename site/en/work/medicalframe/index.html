@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "MedicalFrame case study | Jisong Bang",
+  "@id": "https://jisong.dev/en/work/medicalframe/#page",
   "url": "https://jisong.dev/en/work/medicalframe/",
   "inLanguage": "en",
+  "name": "MedicalFrame case study | Jisong Bang",
+  "description": "How Jisong Bang identified repetitive charting during clinical rotations and helped design the MedicalFrame workflow. Includes a public demo.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,38 @@
     "alternateName": "방지송",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/en/work/medicalframe/#page",
-  "description": "How Jisong Bang identified repetitive charting during clinical rotations and helped design the MedicalFrame workflow. Includes a public demo.",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "mainEntity": {
+    "@type": "Organization",
+    "@id": "https://medicalframe.ai/#organization",
+    "name": "MedicalFrame",
+    "url": "https://medicalframe.ai/",
+    "founder": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    }
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/en/work/medicalframe/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Portfolio",
+        "item": "https://jisong.dev/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Selected work",
+        "item": "https://jisong.dev/en/work/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "MedicalFrame",
+        "item": "https://jisong.dev/en/work/medicalframe/"
+      }
+    ]
   }
 }</script>
   <link rel="stylesheet" href="/demos.css">
@@ -80,7 +113,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>Portfolio</span><span aria-hidden="true">/</span><strong>MedicalFrame</strong></p>
+        <p class="path"><a href="/en/">Portfolio</a><span aria-hidden="true">/</span><a href="/en/work/">Selected work</a><span aria-hidden="true">/</span><strong>MedicalFrame</strong></p>
         <div class="locales desktop" role="group" aria-label="Language"><a href="/work/medicalframe/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/medicalframe/" lang="en" hreflang="en" aria-current="true">EN</a><a href="/ja/work/medicalframe/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

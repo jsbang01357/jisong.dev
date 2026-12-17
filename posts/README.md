@@ -17,7 +17,7 @@ sh posts/preview.sh
 ## 운영
 
 - SQLite Durable Object 하나에 글, 버전, 로그인 세션과 이미지 조각을 저장한다. 이름과 마이그레이션 태그를 보존한다. 공개는 서버 시각 기준이다. 원고와 이미지는 Git에 포함하지 않는다.
-- 일반 배포는 `npm ci` 후 `sh scripts/publish.sh`를 사용한다. `node posts/config.cjs --production`으로 생성한 wrangler.production.json에 Worker 진입점과 저장소 바인딩이 있다. 기본 wrangler.jsonc만 배포하면 글과 관리자 기능이 빠진다.
+- 수동 복구는 `npm ci` 후 `sh scripts/publish.sh`를 사용한다. `node posts/config.cjs --production`으로 생성한 wrangler.production.json에 Worker 진입점과 저장소 바인딩이 있다. 기본 wrangler.jsonc가 운영 설정의 원본이다. main에 푸시하면 Cloudflare가 자동으로 배포하므로 수동 배포를 중복 실행하지 않는다.
 - 최초 계정 등록 및 비밀번호 변경은 빌드·테스트 후 `python3 posts/deploy_login.py`를 실행한다. 입력하는 이메일과 임의 키, HMAC 검증값을 Worker Secrets로 함께 배포한다. 키 교체 시 이전 세션은 무효가 된다. 비밀번호를 명령행 인수나 파일에 넣지 않는다.
 - 관리자 로그인은 https://jisong.dev/admin/ 에서만 허용한다. 세션은 최대 8시간이다. 로그인 실패가 반복되면 10분간 제한될 수 있다. 자동 저장은 로그아웃 뒤에도 브라우저에 남으므로 개인 기기에서만 편집한다.
 - 관리자 화면의 브런치 가져오기는 확인 시 발행일이 지난 글을 즉시 공개한다. 기존 원문 번호는 건너뛴다. 최초 번호는 날짜순으로 생성되고 이후 고정된다.

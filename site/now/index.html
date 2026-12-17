@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "방지송의 근황 | 의학 공부와 MedicalFrame 개발, 집필",
+  "@id": "https://jisong.dev/now/#page",
   "url": "https://jisong.dev/now/",
   "inLanguage": "ko",
+  "name": "방지송의 근황 | 의학 공부와 MedicalFrame 개발, 집필",
+  "description": "방지송이 건국대학교에서 공부하는 의학, MedicalFrame에서 개발하는 진료 기록 도구, AI와 함께 책을 쓴 경험을 소개합니다.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,23 @@
     "alternateName": "Jisong Bang",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/now/#page",
-  "description": "방지송이 건국대학교에서 공부하는 의학, MedicalFrame에서 개발하는 진료 기록 도구, AI와 함께 책을 쓴 경험을 소개합니다.",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/now/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "포트폴리오",
+        "item": "https://jisong.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "요즘",
+        "item": "https://jisong.dev/now/"
+      }
+    ]
   }
 }</script>
 </head>
@@ -78,7 +96,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>요즘</strong></p>
+        <p class="path"><a href="/">포트폴리오</a><span aria-hidden="true">/</span><strong>요즘</strong></p>
         <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/now/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/now/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/now/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

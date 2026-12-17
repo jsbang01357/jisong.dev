@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="More exam rooms, same queue?">
+  <meta name="description" content="Explore patient flow in Million Outpatients, a clinic management game. Compare adding an exam room with expanding checkout capacity in a simplified simulation.">
   <meta name="theme-color" content="#ffffff">
   <title>Million Outpatients | Jisong Bang</title>
   <link rel="canonical" href="https://jisong.dev/en/work/clinic/">
@@ -13,7 +13,7 @@
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="Million Outpatients | Jisong Bang">
-  <meta property="og:description" content="More exam rooms, same queue?">
+  <meta property="og:description" content="Explore patient flow in Million Outpatients, a clinic management game. Compare adding an exam room with expanding checkout capacity in a simplified simulation.">
   <meta property="og:site_name" content="방지송 · Jisong Bang">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Million Outpatients | Jisong Bang",
+  "@id": "https://jisong.dev/en/work/clinic/#page",
   "url": "https://jisong.dev/en/work/clinic/",
   "inLanguage": "en",
+  "name": "Million Outpatients | Jisong Bang",
+  "description": "Explore patient flow in Million Outpatients, a clinic management game. Compare adding an exam room with expanding checkout capacity in a simplified simulation.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,42 @@
     "alternateName": "방지송",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/en/work/clinic/#page",
-  "description": "More exam rooms, same queue?",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://jisong.dev/work/clinic/#app",
+    "name": "백만 외래 보기",
+    "url": "https://games.jisong.dev/million",
+    "creator": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    },
+    "mainEntityOfPage": {
+      "@id": "https://jisong.dev/work/clinic/#page"
+    },
+    "alternateName": "Million Outpatients"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/en/work/clinic/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Portfolio",
+        "item": "https://jisong.dev/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Selected work",
+        "item": "https://jisong.dev/en/work/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Million Outpatients",
+        "item": "https://jisong.dev/en/work/clinic/"
+      }
+    ]
   }
 }</script>
   <link rel="stylesheet" href="/demos.css">
@@ -81,7 +118,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>Portfolio</span><span aria-hidden="true">/</span><strong>Million Outpatients</strong></p>
+        <p class="path"><a href="/en/">Portfolio</a><span aria-hidden="true">/</span><a href="/en/work/">Selected work</a><span aria-hidden="true">/</span><strong>Million Outpatients</strong></p>
         <div class="locales desktop" role="group" aria-label="Language"><a href="/work/clinic/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/clinic/" lang="en" hreflang="en" aria-current="true">EN</a><a href="/ja/work/clinic/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

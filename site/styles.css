@@ -753,3 +753,7 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
 .lunch-break { display:flex; gap:1.4rem; align-items:center; flex-wrap:wrap; margin-top:2.5rem; padding:clamp(1rem,3vw,2rem); border-radius:18px; background:color-mix(in srgb,var(--surface) 84%,#ffac62); }
 .lunch-break > div { flex:1 1 20rem; min-width:0; overflow-wrap:anywhere; }
 .lunch-break > svg { flex:none; }
+
+/* The location trail uses the existing top bar, including long book titles. */
+.path a { color: inherit; white-space: nowrap; text-decoration: none; }
+.path a:hover, .path a:focus-visible { text-decoration: underline; }

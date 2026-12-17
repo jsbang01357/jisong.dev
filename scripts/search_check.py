@@ -52,7 +52,7 @@ def check(url, live):
     assert data['name'] == title and data['description'] == summary, url
     assert data['url'] == url and data['inLanguage'] == lang, url
     assert data['isPartOf']['@id'] == website, url
-    profile = data.get('mainEntity') or data['author']
+    profile = data['mainEntity'] if data['@type'] == 'ProfilePage' else data['author']
     assert profile['@id'] == person and profile['@type'] == 'Person', url
     assert {profile['name'], profile['alternateName']} == {'방지송', 'Jisong Bang'}, url
     return title, summary

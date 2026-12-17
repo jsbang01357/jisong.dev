@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "EstroFrame 약동학 연구 · AsiaPATH 2026 | 방지송",
+  "@id": "https://jisong.dev/research/estroframe/#page",
   "url": "https://jisong.dev/research/estroframe/",
   "inLanguage": "ko",
+  "name": "EstroFrame 약동학 연구 · AsiaPATH 2026 | 방지송",
+  "description": "방지송의 EstroFrame 연구. 수술 전 투약 중단 후 에스트라디올 농도 변화를 모델링한 연구와 AsiaPATH 2026 E-Poster 채택 정보입니다.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,45 @@
     "alternateName": "Jisong Bang",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/research/estroframe/#page",
-  "description": "방지송의 EstroFrame 연구. 수술 전 투약 중단 후 에스트라디올 농도 변화를 모델링한 연구와 AsiaPATH 2026 E-Poster 채택 정보입니다.",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "mainEntity": {
+    "@type": "CreativeWork",
+    "@id": "https://jisong.dev/research/estroframe/#abstract",
+    "name": "Development of a Pharmacokinetic Simulation Framework for Perioperative Estradiol Cessation in Transfeminine Hormone Therapy",
+    "genre": "AsiaPATH 2026 E-Poster abstract",
+    "creator": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    },
+    "url": "https://jisong.dev/research/estroframe/#research-output",
+    "about": {
+      "@type": "SoftwareApplication",
+      "@id": "https://jisong.dev/research/estroframe/#app",
+      "name": "EstroFrame",
+      "url": "https://estroframe.jisong.dev/"
+    }
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/research/estroframe/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "포트폴리오",
+        "item": "https://jisong.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "연구",
+        "item": "https://jisong.dev/research/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "EstroFrame 연구",
+        "item": "https://jisong.dev/research/estroframe/"
+      }
+    ]
   }
 }</script>
   <link rel="stylesheet" href="/demos.css">
@@ -80,7 +120,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>EstroFrame 연구</strong></p>
+        <p class="path"><a href="/">포트폴리오</a><span aria-hidden="true">/</span><a href="/research/">연구</a><span aria-hidden="true">/</span><strong>EstroFrame 연구</strong></p>
         <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/research/estroframe/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/research/estroframe/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/research/estroframe/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

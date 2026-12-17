@@ -30,6 +30,10 @@
   "url": "https://jisong.dev/ja/",
   "inLanguage": "ja",
   "name": "Jisong Bang（방지송）| MedicalFrame創業者・CEO",
+  "description": "Jisong Bang（방지송）はMedicalFrameの創業者・CEOで、建国大学校で医学を学ぶエンジニアです。診療記録の確認ツール、薬物動態の研究、著書と講演を紹介します。",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "mainEntity": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -42,7 +46,14 @@
       "@type": "Organization",
       "@id": "https://medicalframe.ai/#organization",
       "name": "MedicalFrame",
-      "url": "https://medicalframe.ai/"
+      "url": "https://medicalframe.ai/",
+      "founder": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      }
+    },
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Konkuk University"
     },
     "alumniOf": {
       "@type": "CollegeOrUniversity",
@@ -50,36 +61,19 @@
     },
     "sameAs": [
       "https://brunch.co.kr/@jsbang",
-      "https://www.instagram.com/jisongbang/",
       "https://www.threads.com/@jisongbang",
-      "https://github.com/jsbang01357",
       "https://www.linkedin.com/in/jisongbang/",
-      "https://orcid.org/0009-0001-5671-3814"
+      "https://github.com/jsbang01357",
+      "https://orcid.org/0009-0001-5671-3814",
+      "https://www.instagram.com/jisongbang/"
     ],
     "knowsAbout": [
       "医療AI",
       "薬物動態モデリング",
       "医療情報学"
-    ]
-  },
-  "description": "Jisong Bang（방지송）はMedicalFrameの創業者・CEOで、建国大学校で医学を学ぶエンジニアです。診療記録の確認ツール、薬物動態の研究、著書と講演を紹介します。",
-  "isPartOf": {
-    "@type": "WebSite",
-    "@id": "https://jisong.dev/#website",
-    "url": "https://jisong.dev/",
-    "name": "방지송 · Jisong Bang",
-    "alternateName": [
-      "jisong.dev",
-      "방지송",
-      "Jisong Bang"
     ],
-    "inLanguage": [
-      "ko",
-      "en",
-      "ja"
-    ],
-    "publisher": {
-      "@id": "https://jisong.dev/#jisong-bang"
+    "mainEntityOfPage": {
+      "@id": "https://jisong.dev/#profile"
     }
   }
 }</script>
@@ -93,6 +87,7 @@
   <script src="/clinic.js" defer></script>
   <script src="/home-links.js" defer></script>
   <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Jisong Bang">
+  <link rel="alternate" type="application/ld+json" href="/profile.json" title="Jisong Bang">
 </head>
 <body data-area="">
   <a class="skip" href="#main">本文へ</a>
@@ -133,7 +128,7 @@
           <header class="profile-identity"><h1 id="profile-name">こんにちは、Jisong Bangです。</h1></header>
           <div class="profile-portrait"><img src="/media/jisong-hero.webp" width="900" height="1125" alt="Jisong Bang" fetchpriority="high"></div>
           <div class="profile-summary"><p class="profile-lead">医学を学び、<br><em>いろいろ作ります。</em></p><p>土木工学を学んでから医学部に来ました。病院実習でプログラムを、薬物動態の授業でシミュレーターを作り、AIを使っているうちに本も書きました。</p>
-          <div class="hero-links"><a href="/ja/work/">代表作 →</a><a href="/ja/sns/#selected-posts">エッセイ（韓国語） →</a></div>
+          <div class="hero-links"><a href="/ja/work/">代表作 →</a><a href="/ja/posts/">エッセイ（韓国語） →</a></div>
           <p class="byline"><a href="/ja/work/medicalframe/">MedicalFrame 代表</a> · <a href="/ja/cv/">履歴書</a> · <a href="/ja/contact/">連絡</a></p>
           <p class="byline"><a href="/ja/contact/#partner">協業</a> · <a href="/ja/contact/#talk">講演・授業</a> · <a href="/ja/contact/#study">研究</a></p></div>
         </section>

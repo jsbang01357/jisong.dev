@@ -31,28 +31,49 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "name": "방지송 디지털 명함 | MedicalFrame",
+  "@id": "https://jisong.dev/card/#page",
   "url": "https://jisong.dev/card/",
   "inLanguage": "ko",
+  "name": "방지송 디지털 명함 | MedicalFrame",
+  "description": "MedicalFrame 창업자 겸 대표 방지송의 업무용 연락처를 저장하고, 이력서와 LinkedIn, GitHub, ORCID 프로필을 확인하세요.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "mainEntity": {
     "@type": "Person",
-    "name": "방지송",
     "@id": "https://jisong.dev/#jisong-bang",
+    "name": "방지송",
     "alternateName": "Jisong Bang",
     "url": "https://jisong.dev/",
+    "image": "https://jisong.dev/jisong-bang.webp",
     "jobTitle": "창업자 겸 대표",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://medicalframe.ai/#organization",
       "name": "MedicalFrame",
-      "url": "https://medicalframe.ai/"
-    },
-    "image": "https://jisong.dev/jisong-bang.webp"
+      "url": "https://medicalframe.ai/",
+      "founder": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      }
+    }
   },
-  "@id": "https://jisong.dev/card/#page",
-  "description": "MedicalFrame 창업자 겸 대표 방지송의 업무용 연락처를 저장하고, 이력서와 LinkedIn, GitHub, ORCID 프로필을 확인하세요.",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/card/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "포트폴리오",
+        "item": "https://jisong.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "명함",
+        "item": "https://jisong.dev/card/"
+      }
+    ]
   }
 }</script>
   <link rel="stylesheet" href="/home.css">
@@ -88,7 +109,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>명함</strong></p>
+        <p class="path"><a href="/">포트폴리오</a><span aria-hidden="true">/</span><strong>명함</strong></p>
         <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/card/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/card/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/card/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
@@ -102,7 +123,7 @@
             <a class="profile-button" href="/card/jisong-bang.vcf" download><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg>연락처 저장</a>
             <a class="profile-button profile-button-secondary" href="/cv/jisong-bang-ko.pdf" download><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg>이력서 PDF</a>
           </div>
-          <div class="socials"><a href="https://linkedin.com/in/jisongbang">LinkedIn</a><a href="https://github.com/jsbang01357">GitHub</a><a href="https://orcid.org/0009-0001-5671-3814">ORCID</a></div>
+          <div class="socials"><a href="https://www.linkedin.com/in/jisongbang/">LinkedIn</a><a href="https://github.com/jsbang01357">GitHub</a><a href="https://orcid.org/0009-0001-5671-3814">ORCID</a></div>
           <figure><img width="184" height="184" src="/card/ko.png" alt="https://jisong.dev/card/ QR"><figcaption><a href="/card/">jisong.dev/card</a></figcaption></figure>
         </article>
       <section class="media-kit" id="contact" aria-labelledby="bio-title">

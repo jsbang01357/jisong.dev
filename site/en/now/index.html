@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "What I’m working on · Jisong Bang",
+  "@id": "https://jisong.dev/en/now/#page",
   "url": "https://jisong.dev/en/now/",
   "inLanguage": "en",
+  "name": "What I’m working on · Jisong Bang",
+  "description": "Notes from medical school, product development and writing.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,23 @@
     "alternateName": "방지송",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/en/now/#page",
-  "description": "Notes from medical school, product development and writing.",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/en/now/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Portfolio",
+        "item": "https://jisong.dev/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Now",
+        "item": "https://jisong.dev/en/now/"
+      }
+    ]
   }
 }</script>
 </head>
@@ -78,7 +96,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>Portfolio</span><span aria-hidden="true">/</span><strong>Now</strong></p>
+        <p class="path"><a href="/en/">Portfolio</a><span aria-hidden="true">/</span><strong>Now</strong></p>
         <div class="locales desktop" role="group" aria-label="Language"><a href="/now/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/now/" lang="en" hreflang="en" aria-current="true">EN</a><a href="/ja/now/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

@@ -4,6 +4,8 @@
 
 ## 공식 프로필
 
+- [공개 프로필과 작업 연결 정보](https://jisong.dev/profile.json): 홈페이지에 게시한 사실을 JSON-LD로 정리한 자료입니다.
+
 - [방지송 소개](https://jisong.dev/): 대표작 체험, 글, 행사 소개문, 프로필 사진
 - [행사 소개 자료](https://jisong.dev/card/#contact): 한 줄 및 한 문단 소개문, 프로필 사진, 강의안 예시
 - [이력서](https://jisong.dev/cv/): 학력, 창업과 교육 경력, 자격, 기술
@@ -13,10 +15,11 @@
 ## 작업과 근거
 
 - [MedicalFrame](https://jisong.dev/work/medicalframe/): 진료 메모와 초안의 검토 과정, 창업자의 역할
-- [EstroFrame](https://jisong.dev/research/estroframe/): 에스트라디올 약동학 연구와 한계, AsiaPATH 2026 전자 포스터 초록 채택 기록
+- [EstroFrame](https://jisong.dev/research/estroframe/): 에스트라디올 약동학 연구와 한계, AsiaPATH 2026 전자 포스터 초록 채택 기록. 개인의 수술 위험과 투약 시점을 결정하는 모델이 아닙니다.
 - [프로젝트](https://jisong.dev/projects/): 제품과 연구용 시제품, 공개 코드
 - [집필과 강의](https://jisong.dev/writing/): 저서 원문과 워크숍 개요
-- [글과 공개 채널](https://jisong.dev/sns/): 브런치 글, ORCID, GitHub, LinkedIn
+- [방지송의 글](https://jisong.dev/posts/): 한국어 원문과 연재 목록, [RSS](https://jisong.dev/rss.xml)
+- [공개 채널](https://jisong.dev/sns/): 브런치 글, ORCID, GitHub, LinkedIn
 
 ## 제작과 기록
 

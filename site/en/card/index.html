@@ -31,28 +31,49 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "name": "Digital business card · Jisong Bang",
+  "@id": "https://jisong.dev/en/card/#page",
   "url": "https://jisong.dev/en/card/",
   "inLanguage": "en",
+  "name": "Digital business card · Jisong Bang",
+  "description": "Jisong Bang · Founder & CEO, MedicalFrame",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "mainEntity": {
     "@type": "Person",
-    "name": "Jisong Bang",
     "@id": "https://jisong.dev/#jisong-bang",
+    "name": "Jisong Bang",
     "alternateName": "방지송",
     "url": "https://jisong.dev/",
+    "image": "https://jisong.dev/jisong-bang.webp",
     "jobTitle": "Founder & CEO",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://medicalframe.ai/#organization",
       "name": "MedicalFrame",
-      "url": "https://medicalframe.ai/"
-    },
-    "image": "https://jisong.dev/jisong-bang.webp"
+      "url": "https://medicalframe.ai/",
+      "founder": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      }
+    }
   },
-  "@id": "https://jisong.dev/en/card/#page",
-  "description": "Jisong Bang · Founder & CEO, MedicalFrame",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/en/card/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Portfolio",
+        "item": "https://jisong.dev/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Card",
+        "item": "https://jisong.dev/en/card/"
+      }
+    ]
   }
 }</script>
   <link rel="stylesheet" href="/home.css">
@@ -88,7 +109,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>Portfolio</span><span aria-hidden="true">/</span><strong>Card</strong></p>
+        <p class="path"><a href="/en/">Portfolio</a><span aria-hidden="true">/</span><strong>Card</strong></p>
         <div class="locales desktop" role="group" aria-label="Language"><a href="/card/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/card/" lang="en" hreflang="en" aria-current="true">EN</a><a href="/ja/card/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
@@ -102,7 +123,7 @@
             <a class="profile-button" href="/card/jisong-bang.vcf" download><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg>Save contact</a>
             <a class="profile-button profile-button-secondary" href="/cv/jisong-bang-en.pdf" download><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg>CV PDF</a>
           </div>
-          <div class="socials"><a href="https://linkedin.com/in/jisongbang">LinkedIn</a><a href="https://github.com/jsbang01357">GitHub</a><a href="https://orcid.org/0009-0001-5671-3814">ORCID</a></div>
+          <div class="socials"><a href="https://www.linkedin.com/in/jisongbang/">LinkedIn</a><a href="https://github.com/jsbang01357">GitHub</a><a href="https://orcid.org/0009-0001-5671-3814">ORCID</a></div>
           <figure><img width="184" height="184" src="/card/en.png" alt="https://jisong.dev/en/card/ QR"><figcaption><a href="/en/card/">jisong.dev/en/card</a></figcaption></figure>
         </article>
       <section class="media-kit" id="contact" aria-labelledby="bio-title">

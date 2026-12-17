@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "방지송의 책과 강의 | 코니춘·의학과 공학·의료 AI",
+  "@id": "https://jisong.dev/writing/#page",
   "url": "https://jisong.dev/writing/",
   "inLanguage": "ko",
+  "name": "방지송의 책과 강의 | 코니춘·의학과 공학·의료 AI",
+  "description": "방지송이 쓴 《Codex, 니 이름은 이제부터 춘식이야》 등 세 권의 책과 의학·공학·AI 강의 예시를 모았습니다. 한국어 원문과 PDF를 읽을 수 있습니다.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,37 @@
     "alternateName": "Jisong Bang",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/writing/#page",
-  "description": "방지송이 쓴 《Codex, 니 이름은 이제부터 춘식이야》 등 세 권의 책과 의학·공학·AI 강의 예시를 모았습니다. 한국어 원문과 PDF를 읽을 수 있습니다.",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "mentions": [
+    {
+      "@id": "https://medicalframe.ai/#organization"
+    },
+    {
+      "@id": "https://jisong.dev/writing/cnc/#book"
+    },
+    {
+      "@id": "https://jisong.dev/writing/mes/#book"
+    },
+    {
+      "@id": "https://jisong.dev/writing/mhm/#book"
+    }
+  ],
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/writing/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "포트폴리오",
+        "item": "https://jisong.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "집필과 강의",
+        "item": "https://jisong.dev/writing/"
+      }
+    ]
   }
 }</script>
 </head>
@@ -78,7 +110,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>집필과 강의</strong></p>
+        <p class="path"><a href="/">포트폴리오</a><span aria-hidden="true">/</span><strong>집필과 강의</strong></p>
         <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/writing/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/writing/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/writing/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

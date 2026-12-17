@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Where does a sentence fit in a spreadsheet?">
+  <meta name="description" content="See how CleanText separates numeric lab values, units and narrative findings for a spreadsheet, and where missing units require a check against the source.">
   <meta name="theme-color" content="#ffffff">
   <title>CleanText | Jisong Bang</title>
   <link rel="canonical" href="https://jisong.dev/en/work/cleantext/">
@@ -13,7 +13,7 @@
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="CleanText | Jisong Bang">
-  <meta property="og:description" content="Where does a sentence fit in a spreadsheet?">
+  <meta property="og:description" content="See how CleanText separates numeric lab values, units and narrative findings for a spreadsheet, and where missing units require a check against the source.">
   <meta property="og:site_name" content="방지송 · Jisong Bang">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "CleanText | Jisong Bang",
+  "@id": "https://jisong.dev/en/work/cleantext/#page",
   "url": "https://jisong.dev/en/work/cleantext/",
   "inLanguage": "en",
+  "name": "CleanText | Jisong Bang",
+  "description": "See how CleanText separates numeric lab values, units and narrative findings for a spreadsheet, and where missing units require a check against the source.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,41 @@
     "alternateName": "방지송",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/en/work/cleantext/#page",
-  "description": "Where does a sentence fit in a spreadsheet?",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://jisong.dev/work/cleantext/#app",
+    "name": "CleanText",
+    "url": "https://cleantext.jisong.dev/",
+    "creator": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    },
+    "mainEntityOfPage": {
+      "@id": "https://jisong.dev/work/cleantext/#page"
+    }
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/en/work/cleantext/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Portfolio",
+        "item": "https://jisong.dev/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Selected work",
+        "item": "https://jisong.dev/en/work/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "CleanText",
+        "item": "https://jisong.dev/en/work/cleantext/"
+      }
+    ]
   }
 }</script>
   <link rel="stylesheet" href="/demos.css">
@@ -80,7 +116,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>Portfolio</span><span aria-hidden="true">/</span><strong>CleanText</strong></p>
+        <p class="path"><a href="/en/">Portfolio</a><span aria-hidden="true">/</span><a href="/en/work/">Selected work</a><span aria-hidden="true">/</span><strong>CleanText</strong></p>
         <div class="locales desktop" role="group" aria-label="Language"><a href="/work/cleantext/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/cleantext/" lang="en" hreflang="en" aria-current="true">EN</a><a href="/ja/work/cleantext/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

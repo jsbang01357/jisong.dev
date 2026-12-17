@@ -65,6 +65,7 @@
 }
 .featured img {
   width: 100%;
+  height: auto;
   aspect-ratio: 2;
   object-fit: cover;
   border-radius: 18px;
@@ -133,6 +134,8 @@
   margin: 1rem 0 2rem;
 }
 .reader img {
+  width: auto;
+  height: auto;
   cursor: zoom-in;
 }
 .cover,

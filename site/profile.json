@@ -1,0 +1,163 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jisong.dev/#website",
+      "url": "https://jisong.dev/",
+      "name": "방지송 · Jisong Bang",
+      "alternateName": [
+        "jisong.dev",
+        "방지송",
+        "Jisong Bang"
+      ],
+      "inLanguage": [
+        "ko",
+        "en",
+        "ja"
+      ],
+      "publisher": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://jisong.dev/#jisong-bang",
+      "name": "방지송",
+      "alternateName": "Jisong Bang",
+      "url": "https://jisong.dev/",
+      "image": "https://jisong.dev/jisong-bang.webp",
+      "jobTitle": "창업자 겸 대표",
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "https://medicalframe.ai/#organization",
+        "name": "MedicalFrame",
+        "url": "https://medicalframe.ai/",
+        "founder": {
+          "@id": "https://jisong.dev/#jisong-bang"
+        }
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Konkuk University"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Korea University"
+      },
+      "sameAs": [
+        "https://brunch.co.kr/@jsbang",
+        "https://www.threads.com/@jisongbang",
+        "https://www.linkedin.com/in/jisongbang/",
+        "https://github.com/jsbang01357",
+        "https://orcid.org/0009-0001-5671-3814",
+        "https://www.instagram.com/jisongbang/"
+      ],
+      "knowsAbout": [
+        "의료 AI",
+        "약동학 모델링",
+        "임상정보학"
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://jisong.dev/#profile"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://jisong.dev/research/estroframe/#abstract",
+      "name": "Development of a Pharmacokinetic Simulation Framework for Perioperative Estradiol Cessation in Transfeminine Hormone Therapy",
+      "genre": "AsiaPATH 2026 E-Poster abstract",
+      "creator": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      },
+      "url": "https://jisong.dev/research/estroframe/#research-output",
+      "about": {
+        "@type": "SoftwareApplication",
+        "@id": "https://jisong.dev/research/estroframe/#app",
+        "name": "EstroFrame",
+        "url": "https://estroframe.jisong.dev/"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jisong.dev/work/bibleframe/#app",
+      "name": "BibleFrame",
+      "url": "https://bibleframe.jisong.dev/",
+      "creator": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://jisong.dev/work/bibleframe/#page"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jisong.dev/work/cleantext/#app",
+      "name": "CleanText",
+      "url": "https://cleantext.jisong.dev/",
+      "creator": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://jisong.dev/work/cleantext/#page"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jisong.dev/work/clinic/#app",
+      "name": "백만 외래 보기",
+      "url": "https://games.jisong.dev/million",
+      "creator": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://jisong.dev/work/clinic/#page"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://medicalframe.ai/#organization",
+      "name": "MedicalFrame",
+      "url": "https://medicalframe.ai/",
+      "founder": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      }
+    },
+    {
+      "@type": "Book",
+      "@id": "https://jisong.dev/writing/cnc/#book",
+      "name": "Codex, 니 이름은 이제부터 춘식이야",
+      "inLanguage": "ko",
+      "url": "https://jisong.dev/writing/cnc/",
+      "author": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      },
+      "image": "https://jisong.dev/media/cnc-cover.jpg",
+      "sameAs": "https://cnc.jisong.dev/"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://jisong.dev/writing/mes/#book",
+      "name": "의세계에 전생한 공학자는 자꾸 모델을 만든다",
+      "inLanguage": "ko",
+      "url": "https://jisong.dev/writing/mes/",
+      "author": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      },
+      "image": "https://jisong.dev/media/mes-cover.jpg",
+      "sameAs": "https://mes.medicalframe.ai/"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://jisong.dev/writing/mhm/#book",
+      "name": "나는 딴 돈의 절반만 가져가",
+      "inLanguage": "ko",
+      "url": "https://jisong.dev/writing/mhm/",
+      "author": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      },
+      "image": "https://jisong.dev/media/mhm-cover.jpg",
+      "sameAs": "https://mhm.medicalframe.ai/"
+    }
+  ]
+}

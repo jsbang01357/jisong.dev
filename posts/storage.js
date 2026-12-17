@@ -1,3 +1,4 @@
+import { dimensions } from "./dimensions.js";
 import { DurableObject } from "cloudflare:workers";
 import schema from "./schema.sql";
 
@@ -26,6 +27,19 @@ export class Journal extends DurableObject {
           bytes.slice(i, i + chunk).buffer,
         );
     });
+  }
+  imageSizes(names) {
+    const sizes = {};
+    for (const name of names) {
+      const row = this.sql
+        .exec(
+          "SELECT substr(data,1,16384) AS header FROM images WHERE name=? AND offset=0",
+          name,
+        )
+        .toArray()[0];
+      if (row) sizes[name] = dimensions(row.header);
+    }
+    return sizes;
   }
   image(name) {
     const parts = this.sql

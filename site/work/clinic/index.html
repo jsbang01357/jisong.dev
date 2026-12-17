@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="진료실을 늘렸는데 왜 줄이 안 줄지?">
+  <meta name="description" content="병원 경영 게임 백만 외래 보기에서 접수부터 수납까지 대기 줄이 생기는 이유를 살펴봅니다. 진료실과 수납 창구를 늘렸을 때 처리량을 비교해 보세요.">
   <meta name="theme-color" content="#ffffff">
   <title>백만 외래 보기 | 방지송</title>
   <link rel="canonical" href="https://jisong.dev/work/clinic/">
@@ -13,7 +13,7 @@
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="백만 외래 보기 | 방지송">
-  <meta property="og:description" content="진료실을 늘렸는데 왜 줄이 안 줄지?">
+  <meta property="og:description" content="병원 경영 게임 백만 외래 보기에서 접수부터 수납까지 대기 줄이 생기는 이유를 살펴봅니다. 진료실과 수납 창구를 늘렸을 때 처리량을 비교해 보세요.">
   <meta property="og:site_name" content="방지송 · Jisong Bang">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "백만 외래 보기 | 방지송",
+  "@id": "https://jisong.dev/work/clinic/#page",
   "url": "https://jisong.dev/work/clinic/",
   "inLanguage": "ko",
+  "name": "백만 외래 보기 | 방지송",
+  "description": "병원 경영 게임 백만 외래 보기에서 접수부터 수납까지 대기 줄이 생기는 이유를 살펴봅니다. 진료실과 수납 창구를 늘렸을 때 처리량을 비교해 보세요.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,41 @@
     "alternateName": "Jisong Bang",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/work/clinic/#page",
-  "description": "진료실을 늘렸는데 왜 줄이 안 줄지?",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://jisong.dev/work/clinic/#app",
+    "name": "백만 외래 보기",
+    "url": "https://games.jisong.dev/million",
+    "creator": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    },
+    "mainEntityOfPage": {
+      "@id": "https://jisong.dev/work/clinic/#page"
+    }
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/work/clinic/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "포트폴리오",
+        "item": "https://jisong.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "대표 작업",
+        "item": "https://jisong.dev/work/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "백만 외래 보기",
+        "item": "https://jisong.dev/work/clinic/"
+      }
+    ]
   }
 }</script>
   <link rel="stylesheet" href="/demos.css">
@@ -81,7 +117,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>백만 외래 보기</strong></p>
+        <p class="path"><a href="/">포트폴리오</a><span aria-hidden="true">/</span><a href="/work/">대표 작업</a><span aria-hidden="true">/</span><strong>백만 외래 보기</strong></p>
         <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/work/clinic/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/work/clinic/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/work/clinic/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

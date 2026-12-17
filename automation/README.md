@@ -1,5 +1,7 @@
 # jisong.dev 운영
 
+Cloudflare가 GitHub main 변경을 감지해 기본 wrangler.jsonc로 배포한다. 별도의 배포 워크플로를 켜지 않는다. GitHub Actions의 seo.yml은 배포 권한 없이 검사만 한다.
+
 현재 배포 브랜치는 `main`이며 공개 파일은 `site/` 안에 둔다. 두 예시는 비활성 상태다. 기존 Pages 원본과 다른 서브도메인은 건드리지 않는다.
 
 ## 로컬 검사

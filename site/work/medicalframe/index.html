@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "MedicalFrame 의료 AI 제품 개발 사례 | 방지송",
+  "@id": "https://jisong.dev/work/medicalframe/#page",
   "url": "https://jisong.dev/work/medicalframe/",
   "inLanguage": "ko",
+  "name": "MedicalFrame 의료 AI 제품 개발 사례 | 방지송",
+  "description": "MedicalFrame 창업자 방지송이 진료 기록과 반복 입력 문제를 발견한 과정, 제품에서 맡은 역할, HyperFrame 공개 데모를 소개합니다.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,38 @@
     "alternateName": "Jisong Bang",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/work/medicalframe/#page",
-  "description": "MedicalFrame 창업자 방지송이 진료 기록과 반복 입력 문제를 발견한 과정, 제품에서 맡은 역할, HyperFrame 공개 데모를 소개합니다.",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "mainEntity": {
+    "@type": "Organization",
+    "@id": "https://medicalframe.ai/#organization",
+    "name": "MedicalFrame",
+    "url": "https://medicalframe.ai/",
+    "founder": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    }
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/work/medicalframe/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "포트폴리오",
+        "item": "https://jisong.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "대표 작업",
+        "item": "https://jisong.dev/work/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "MedicalFrame",
+        "item": "https://jisong.dev/work/medicalframe/"
+      }
+    ]
   }
 }</script>
   <link rel="stylesheet" href="/demos.css">
@@ -80,7 +113,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>MedicalFrame</strong></p>
+        <p class="path"><a href="/">포트폴리오</a><span aria-hidden="true">/</span><a href="/work/">대표 작업</a><span aria-hidden="true">/</span><strong>MedicalFrame</strong></p>
         <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/work/medicalframe/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/work/medicalframe/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/work/medicalframe/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

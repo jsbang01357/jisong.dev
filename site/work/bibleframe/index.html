@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="한 구절을 찾고, 한 장을 듣는 두 가지 속도">
+  <meta name="description" content="BibleFrame에서 가톨릭 성경 73권의 한국어 기계번역 초안을 구절별로 찾고 장 단위로 듣는 방법과 공개 저장소의 66권 검색판이 어떻게 다른지 설명합니다.">
   <meta name="theme-color" content="#ffffff">
   <title>BibleFrame | 방지송</title>
   <link rel="canonical" href="https://jisong.dev/work/bibleframe/">
@@ -13,7 +13,7 @@
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="BibleFrame | 방지송">
-  <meta property="og:description" content="한 구절을 찾고, 한 장을 듣는 두 가지 속도">
+  <meta property="og:description" content="BibleFrame에서 가톨릭 성경 73권의 한국어 기계번역 초안을 구절별로 찾고 장 단위로 듣는 방법과 공개 저장소의 66권 검색판이 어떻게 다른지 설명합니다.">
   <meta property="og:site_name" content="방지송 · Jisong Bang">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -31,9 +31,14 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "BibleFrame | 방지송",
+  "@id": "https://jisong.dev/work/bibleframe/#page",
   "url": "https://jisong.dev/work/bibleframe/",
   "inLanguage": "ko",
+  "name": "BibleFrame | 방지송",
+  "description": "BibleFrame에서 가톨릭 성경 73권의 한국어 기계번역 초안을 구절별로 찾고 장 단위로 듣는 방법과 공개 저장소의 66권 검색판이 어떻게 다른지 설명합니다.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
   "author": {
     "@type": "Person",
     "@id": "https://jisong.dev/#jisong-bang",
@@ -41,10 +46,41 @@
     "alternateName": "Jisong Bang",
     "url": "https://jisong.dev/"
   },
-  "@id": "https://jisong.dev/work/bibleframe/#page",
-  "description": "한 구절을 찾고, 한 장을 듣는 두 가지 속도",
-  "isPartOf": {
-    "@id": "https://jisong.dev/#website"
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://jisong.dev/work/bibleframe/#app",
+    "name": "BibleFrame",
+    "url": "https://bibleframe.jisong.dev/",
+    "creator": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    },
+    "mainEntityOfPage": {
+      "@id": "https://jisong.dev/work/bibleframe/#page"
+    }
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/work/bibleframe/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "포트폴리오",
+        "item": "https://jisong.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "대표 작업",
+        "item": "https://jisong.dev/work/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "BibleFrame",
+        "item": "https://jisong.dev/work/bibleframe/"
+      }
+    ]
   }
 }</script>
   <link rel="stylesheet" href="/demos.css">
@@ -80,7 +116,7 @@
     </aside>
     <div>
       <header class="topbar">
-        <p class="path"><span>포트폴리오</span><span aria-hidden="true">/</span><strong>BibleFrame</strong></p>
+        <p class="path"><a href="/">포트폴리오</a><span aria-hidden="true">/</span><a href="/work/">대표 작업</a><span aria-hidden="true">/</span><strong>BibleFrame</strong></p>
         <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/work/bibleframe/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/work/bibleframe/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/work/bibleframe/" lang="ja" hreflang="ja" data-switch>JA</a></div>
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>

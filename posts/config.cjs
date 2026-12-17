@@ -1,24 +1,15 @@
 const fs = require("node:fs");
 const config = JSON.parse(fs.readFileSync("wrangler.jsonc"));
 const local = !process.argv.includes("--production");
-Object.assign(config, {
-  main: "posts/worker.js",
-  durable_objects: { bindings: [{ name: "JOURNAL", class_name: "Journal" }] },
-  migrations: [{ tag: "journal-v1", new_sqlite_classes: ["Journal"] }],
-  rules: [{ type: "Text", globs: ["**/*.sql"], fallthrough: true }],
-});
-config.assets.binding = "ASSETS";
-config.assets.run_worker_first = [
-  "/posts/*",
-  "/en/posts/*",
-  "/ja/posts/*",
-  "/admin/*",
-  "/rss.xml",
-  "/sitemap.xml",
-  "/search-ko.json",
-  "/search-en.json",
-  "/search-ja.json",
-];
+if (
+  config.main !== "posts/worker.js" ||
+  !config.durable_objects?.bindings.some(
+    (b) => b.name === "JOURNAL" && b.class_name === "Journal",
+  ) ||
+  config.vars?.LOCAL_PREVIEW
+) {
+  throw Error("Expected the production Journal Worker in wrangler.jsonc");
+}
 if (local) {
   delete config.routes;
   config.vars = { LOCAL_PREVIEW: "1" };
