@@ -757,3 +757,19 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
 /* The location trail uses the existing top bar, including long book titles. */
 .path a { color: inherit; white-space: nowrap; text-decoration: none; }
 .path a:hover, .path a:focus-visible { text-decoration: underline; }
+
+.recent-list { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.75rem; }
+.feed-post-item { display:flex; flex-direction:column; justify-content:center; gap:.25rem; min-height:44px; min-width:0; padding:.85rem 1rem; border:1px solid var(--line); border-radius:12px; background:var(--background); color:var(--ink); text-decoration:none; word-break:keep-all; overflow-wrap:anywhere; }
+:lang(en) .feed-post-item { word-break:normal; }
+:lang(ja) .feed-post-item { line-break:strict; }
+.feed-post-item small { color:var(--blue-dark); font-size:.82rem; font-weight:700; line-height:1.35; }
+.feed-post-item strong { font-size:.98rem; line-height:1.45; }
+.feed-post-item:hover { border-color:var(--blue-dark); color:var(--blue-dark); }
+.work-related-posts { margin-top:1.5rem; padding:1.35rem; }
+.work-related-posts .recent-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.5rem 1rem; margin-bottom:.85rem; }
+.work-related-posts h2 { margin:0; font-size:1.18rem; }
+.work-related-posts .recent-head a { font-size:.92rem; font-weight:700; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+@media(max-width:670px) {
+  .recent-list { grid-template-columns:minmax(0, 1fr); }
+  .work-related-posts { padding:1.05rem; }
+}

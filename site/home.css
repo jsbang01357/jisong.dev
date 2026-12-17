@@ -102,3 +102,6 @@ body #main.about-page {max-width:1190px}
 @media(max-width:370px){
   :lang(en) #main .switch button {padding-inline:.38rem;font-size:.81rem}
 }
+.recent-posts {margin:1.35rem 0 1rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.recent-posts .recent-head {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1rem;margin-bottom:.75rem}
+.recent-posts h3 {margin:0}

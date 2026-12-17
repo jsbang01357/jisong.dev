@@ -230,3 +230,83 @@ addEventListener('scroll', updateProgress, {passive:true});
 addEventListener('resize', updateProgress);
 new ResizeObserver(updateProgress).observe(document.body);
 updateProgress();
+
+const recentBox = document.querySelector('[data-recent-posts]');
+const normalizedRoute = location.pathname
+  .replace(/^\/(en|ja)(?=\/)/, '')
+  .replace(/^\//, '');
+const WORK_ROUTES = new Set([
+  'work/medicalframe/',
+  'work/cleantext/',
+  'work/clinic/',
+  'work/bibleframe/',
+  'research/estroframe/',
+  'writing/mes/',
+  'writing/cnc/',
+  'writing/mhm/',
+]);
+
+if (recentBox || WORK_ROUTES.has(normalizedRoute)) {
+  fetch('/posts/feed.json')
+    .then(r => (r.ok ? r.json() : null))
+    .then(feed => {
+      if (!feed) return;
+      const langKey = japanese ? 'ja' : english ? 'en' : 'ko';
+      const localePrefix = japanese ? '/ja' : english ? '/en' : '';
+      const minText = n => (japanese ? `${n}分` : english ? `${n} min` : `${n}분`);
+      const pinLabel = japanese ? '注目 · ' : english ? 'Featured · ' : '대표 · ';
+
+      function buildPostLink(item) {
+        const tr = langKey !== 'ko' ? item.translations?.[langKey] : null;
+        const a = document.createElement('a');
+        a.className = 'feed-post-item';
+        a.href = tr ? tr.href : item.href;
+        if (!tr && langKey !== 'ko') a.lang = 'ko';
+        const meta = document.createElement('small');
+        meta.textContent = `${item.pinned ? pinLabel : ''}${item.series} · ${item.day} · ${minText(item.minutes)}`;
+        const title = document.createElement('strong');
+        title.textContent = tr ? tr.title : item.title;
+        a.append(meta, title);
+        return a;
+      }
+
+      if (recentBox && feed.recent?.length) {
+        const listEl = recentBox.querySelector('[data-recent-list]');
+        listEl.replaceChildren(...feed.recent.slice(0, 4).map(buildPostLink));
+        recentBox.hidden = false;
+      }
+
+      if (WORK_ROUTES.has(normalizedRoute)) {
+        const items = feed.byWork?.[normalizedRoute];
+        const main = document.querySelector('#main');
+        if (items?.length && main && !main.querySelector('.work-related-posts')) {
+          const sec = document.createElement('section');
+          sec.className = 'panel work-related-posts';
+          const h2 = document.createElement('h2');
+          h2.textContent = japanese
+            ? '関連する記事・エッセイ'
+            : english
+              ? 'Related essays (Korean)'
+              : '함께 읽을 글';
+          const head = document.createElement('div');
+          head.className = 'recent-head';
+          const allLink = document.createElement('a');
+          allLink.href = `${localePrefix}/posts/`;
+          allLink.textContent = japanese
+            ? '記事一覧 →'
+            : english
+              ? 'All posts →'
+              : '전체 글 →';
+          head.append(h2, allLink);
+          const grid = document.createElement('div');
+          grid.className = 'recent-list';
+          grid.append(...items.slice(0, 4).map(buildPostLink));
+          sec.append(head, grid);
+          const footer = main.querySelector('.case-footer');
+          if (footer) main.insertBefore(sec, footer);
+          else main.append(sec);
+        }
+      }
+    })
+    .catch(() => {});
+}

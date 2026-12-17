@@ -20,3 +20,15 @@
 - **Worker 보안·캐시·관측성**: 다중 IP 스캔 시 관리자 본인까지 차단되던 60-IP 전역 잠금 수정, `PASSWORD_MAC` 길이 예외 방어, 공개 글 이미지(`/posts/media/*`)의 `X-Robots-Tag: noindex` 제거 및 에지 캐시 적용(비공개·관리자 경로는 `404`/`noindex` 유지), 동적 공개 응답 보안 헤더 통일, `observability` 활성화 및 `workers_dev: false` 적용.
 - **R2 자동 백업**: 비공개 R2 버킷(`jisong-dev-backups`) 연결, 일일 Cron(`0 18 * * *` UTC = 03:00 KST)·편집 즉시 백업·관리자 `R2 백업` 버튼 구현(일별 90일·매월 1일 영구 보존, 이미지 SHA-256 중복 제거).
 - **정적 이미지 경량화**: `jisong-avatar.webp`(1.9 KB), `choonsik-small.webp`(2.7 KB), `quiet-reflection.webp`(198 KB) 생성 및 미사용 `quiet-sky.jpg` 정리(홈 초기 전송량 약 571 KB, 하위 페이지 약 222 KB 절감).
+
+# P2 글 섹션 고도화 (2026-12-18)
+- [x] 1 DB 무중단 마이그레이션(`pinned`, `related`, `translations`, `drafts`, `post_views`, `referrers`, `daily_views`, `auth_config`) 및 비밀번호 변경·서버 자동저장·조회수/유입 통계 백엔드 구현 + 단위 테스트
+- [x] 2 연재별 독립 페이지(`/posts/series/`, `/en/posts/series/`, `/ja/posts/series/`), 대표 글 상단 고정, 관련 작업 연결, 선택적 영·일 번역 렌더링 및 `/posts/feed.json` 구현 + 단위 테스트
+- [x] 3 관리자 편집기 고도화(비밀번호 변경 UI, 조회수·유입 통계 패널, 서버 자동저장 동기화, 대표 글 고정·관련 작업·영/일 번역 편집) 및 `studio.js` 번들 빌드
+- [x] 4 소개(홈) 페이지 최근 글 자동 연동, 대표작·연구·저서 상세 페이지 관련 글 자동 연결, 세 언어 스타일·모바일 줄바꿈 점검 및 실서비스 배포·검증
+
+## P2 변경 요약 (2026-12-18)
+- **연재 독립 페이지 (`/posts/series/`, `/en/posts/series/`, `/ja/posts/series/`)**: 공개 글이 있는 연재만 자동 집계해 목차·1화부터 읽기·관련 작업·`CollectionPage`+`BreadcrumbList`+`ItemList` JSON-LD 및 사이트맵·4종 `hreflang` 제공.
+- **대표 글 상단 고정 & 선택적 영·일 번역**: `pinned` 설정 시 글 목록 상단 카드 및 피드 최우선 노출, 편집기에서 영어(`en`)·일본어(`ja`) 번역 입력 시에만 `/en/posts/번호/`·`/ja/posts/번호/`와 양방향 `hreflang`·사이트맵 공개(미번역 언어는 가짜 주소 없이 `404` 유지).
+- **포트폴리오 유기적 연결**: `/posts/feed.json`(에지 캐시 5분)을 통해 3개 언어 홈(`/`·`/en/`·`/ja/`)에 최근 글을 자동 표시하고, 대표작·연구·저서 상세 페이지(24곳)와 글 상세 본문 양방향으로 관련 작업·글을 연결.
+- **조회수·유입 통계, 서버 자동저장, 브라우저 비밀번호 변경**: 세션당 1회 비차단 `sendBeacon` 조회·유입 경로 집계 및 관리자 통계 패널, 기기 간 이어쓰기용 `drafts` 서버 자동저장 동기화, 터미널 없이 즉시 적용되는 `/admin/` 내 비밀번호 변경 화면 추가.
