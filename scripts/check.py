@@ -129,6 +129,10 @@ def validate():
         shelf_html = (ROOT / shelf_path.strip('/') / 'index.html').read_text()
         books = len(re.findall(r'data-shelf="(?:books|plans)"', shelf_html))
         assert list(map(int, stats)) == [count, books, archive.count('class="repo-link"')], stats
+        book_group = projects.split('data-project-group="3"', 1)[1].split('</ul>', 1)[0]
+        jackets = re.findall(r'class="jacket"><img src="([^"]+)"', shelf_html)
+        assert len(jackets) == books and re.findall(r'class="book-art" src="([^"]+)"', book_group) == jackets, lang
+        assert 'brunch.co.kr' not in book_group and '/books/#mag-' not in book_group, lang
         index = json.loads((ROOT / f"search-{lang}.json").read_text())
         assert prefix + 'contact/#talk' in shelf.links, lang
         assert shelf.ids == pages['/books/'].ids, lang

@@ -201,7 +201,7 @@
   "/projects/",
   "프로젝트 전체",
   "방지송 포트폴리오",
-  "방지송이 만든 의료 AI 도구, 임상 데이터 분석 도구, 저서와 사진집 등 프로젝트 29개를 분야별로 살펴보고 공개 데모와 GitHub 저장소를 확인하세요."
+  "방지송이 만든 의료 AI 도구, 임상 데이터 분석 도구, 책과 기획, 사진집 등 프로젝트 35개를 분야별로 살펴보고 공개 데모와 GitHub 저장소를 확인하세요."
  ],
  [
   "/projects/#project-medical",
@@ -300,6 +300,60 @@
   "AudioVoiceGrape 공개 코드 · 2026 저장소 개설 이비인후과 음성 처리·분석 도구 앱 열기 (로그인 필요)GitHub"
  ],
  [
+  "/projects/#project-dop",
+  "가능성의 부채",
+  "프로젝트 전체",
+  "Book 01가능성의 부채 가제 · 원고 미리보기 AI로 시간을 아꼈는데 왜 더 바빠졌을까? 할 수 있는 일이 늘수록 쌓이는 부담을 짚어 봅니다. 미리 읽기워크북"
+ ],
+ [
+  "/projects/#project-click",
+  "어떻게 딸깍할 것인가",
+  "프로젝트 전체",
+  "Book 02어떻게 딸깍할 것인가 가제 · 출간 준비 중 도시락에서 밥을 빼 버린 AI 비서. 일은 어디까지 맡기고, 무엇을 직접 확인해야 할까요? 미리 읽기출간 알림"
+ ],
+ [
+  "/projects/#project-mes",
+  "의세계에 전생한 공학자는 자꾸 모델을 만든다",
+  "프로젝트 전체",
+  "Book 03의세계에 전생한 공학자는 자꾸 모델을 만든다 공개본 · 의학과 공학 공학을 공부하다 의대에 왔습니다. 낯선 의학 용어 사이의 관계를 그림과 모델로 풀어 봅니다. 책 사이트GitHub"
+ ],
+ [
+  "/projects/#project-mhm",
+  "나는 딴 돈의 절반만 가져가",
+  "프로젝트 전체",
+  "Book 04나는 딴 돈의 절반만 가져가 공개본 · 의료 소프트웨어 전자의무기록을 그대로 두고도 병원에서 일하는 방식을 바꿀 수 있을까요? 책 사이트GitHub"
+ ],
+ [
+  "/projects/#project-cnc",
+  "Codex, 니 이름은 이제부터 춘식이야",
+  "프로젝트 전체",
+  "Book 05Codex, 니 이름은 이제부터 춘식이야 초기 공개본 · 코니춘 AI에게 춘식이라는 이름을 붙이고 함께 일한 기록입니다. 《어떻게 딸깍할 것인가》의 바탕이 됐습니다. 책 사이트GitHub"
+ ],
+ [
+  "/projects/#project-study-cards",
+  "까먹을 때쯤 찾아뵙겠습니다",
+  "프로젝트 전체",
+  "Book 06까먹을 때쯤 찾아뵙겠습니다 기획 중 · 가제 일본어 단어와 의사 국가시험 오답을 Anki 카드로 만들고 AI와 함께 복습하는 방법을 소개합니다. 기획 보기 →"
+ ],
+ [
+  "/projects/#project-home-ai",
+  "우리 집에 AI가 산다",
+  "프로젝트 전체",
+  "Book 07우리 집에 AI가 산다 기획 중 · 가제 자취방 조명과 센서를 Home Assistant에 연결하고 집 안에서 작동하는 AI로 제어해 봅니다. 기획 보기 →"
+ ],
+ [
+  "/projects/#project-identity",
+  "안 죽고 이름 남기는 법",
+  "프로젝트 전체",
+  "Book 08안 죽고 이름 남기는 법 기획 중 · 가제 내 이름을 검색하면 누가 나올까? 직접 만든 홈페이지와 글이 검색 결과와 AI 답변에 어떻게 쓰이는지 살펴봅니다. 기획 보기 →"
+ ],
+ [
+  "/projects/#project-magic",
+  "마법인 줄 알았는데 공학이었습니다",
+  "프로젝트 전체",
+  "Book 09마법인 줄 알았는데 공학이었습니다 기획 중 · 가제 마법 세계의 왕립병원에 떨어진 공대생과 함께 엑스레이와 MRI의 원리를 알아보는 어린이 과학 동화입니다. 기획 보기 →"
+ ],
+ [
   "/projects/#project-bible",
   "BibleFrame",
   "프로젝트 전체",
@@ -310,24 +364,6 @@
   "StudyFrame",
   "프로젝트 전체",
   "LearningStudyFrame 사이트 공개 의료와 기술을 공부하며 만든 책과 공개 학습 자료 모음 제품 소개"
- ],
- [
-  "/projects/#project-mes",
-  "의세계에 전생한 공학자는 자꾸 모델을 만든다",
-  "프로젝트 전체",
-  "Book 01의세계에 전생한 공학자는 자꾸 모델을 만든다 공개 코드 · 2026 저장소 개설 의대생 엔지니어의 의료 구조화 노트 온라인 책GitHub"
- ],
- [
-  "/projects/#project-cnc",
-  "Codex, 니 이름은 이제부터 춘식이야",
-  "프로젝트 전체",
-  "Book 02Codex, 니 이름은 이제부터 춘식이야 대광서림 · 2027년 2월 발매 예정 AI와 함께 일한 경험을 담은 책 온라인 책GitHub"
- ],
- [
-  "/projects/#project-mhm",
-  "나는 딴 돈의 절반만 가져가",
-  "프로젝트 전체",
-  "Book 03나는 딴 돈의 절반만 가져가 공개 코드 · 2026 저장소 개설 전자의무기록 위에서 바꿀 수 있는 병원 업무와 비용을 다룬 책 온라인 책GitHub"
  ],
  [
   "/projects/#project-cloud",
@@ -387,7 +423,7 @@
   "/projects/#map-title",
   "관심 분야 지도",
   "프로젝트 전체",
-  "관심 분야 지도 JisongBang 의학 연구 공학 지송 책방 사진 의료 AI 의학MedicalFrame →CareFrame → 연구EstroFrame →MalariaFrame → 공학CleanText →CleanEMR → 지송 책방책과 기획 →브런치 매거진 → 사진Quiet Structure →사진집 열기 → 의료 AIHyperFrame →ResearchFrame →"
+  "관심 분야 지도 JisongBang 의학 연구 공학 지송 책방 사진 의료 AI 의학MedicalFrame →CareFrame → 연구EstroFrame →MalariaFrame → 공학CleanText →CleanEMR → 지송 책방책과 기획 →강의 문의 → 사진Quiet Structure →사진집 열기 → 의료 AIHyperFrame →ResearchFrame →"
  ],
  [
   "/research/",

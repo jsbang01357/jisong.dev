@@ -4,8 +4,10 @@
   const items = [...document.querySelectorAll('.shelf-item')];
   const books = document.querySelector('.bookshop > .shelf');
   const magazines = document.querySelector('.magazines');
+  const reader = document.querySelector('.plan-reader');
 
   function renderShelf() {
+    if (reader.open) reader.close();
     const id = location.hash.slice(1);
     const selected = buttons.find(button => button.value === id) || buttons[0];
     const section = selected.value;
@@ -14,7 +16,14 @@
     books.hidden = section === 'brunch';
     magazines.hidden = section === 'books' || section === 'plans';
     // A search result may have been hidden by the previous filter.
-    items.find(item => item.id === id)?.scrollIntoView({block: 'center'});
+    const target = items.find(item => item.id === id);
+    target?.scrollIntoView({block: 'center'});
+    const summary = target?.querySelector('summary');
+    if (summary) {
+      summary.focus({preventScroll: true});
+      if (reader.showModal) showPlan(summary);
+      else summary.parentElement.open = true;
+    }
   }
 
   for (const button of buttons) {
@@ -32,22 +41,25 @@
   window.addEventListener('hashchange', renderShelf);
   renderShelf();
 
+  function showPlan(summary) {
+    const heading = document.createElement('h2');
+    heading.id = 'plan-title';
+    heading.textContent = summary.querySelector('.shelf-title').textContent;
+    const info = document.createElement('div');
+    info.append(summary.querySelector('.edition').cloneNode(true), heading,
+      summary.nextElementSibling.cloneNode(true));
+    reader.querySelector('.plan-body').replaceChildren(summary.querySelector('img').cloneNode(), info);
+    reader.showModal();
+    reader.scrollTop = 0;
+  }
+
   // Preserve the inline details when scripting or modal dialogs are unavailable.
-  const reader = document.querySelector('.plan-reader');
   if (!reader.showModal) return;
   for (const summary of document.querySelectorAll('.shelf-item summary')) {
     summary.setAttribute('aria-haspopup', 'dialog');
     summary.addEventListener('click', event => {
       event.preventDefault();
-      const heading = document.createElement('h2');
-      heading.id = 'plan-title';
-      heading.textContent = summary.querySelector('.shelf-title').textContent;
-      const info = document.createElement('div');
-      info.append(summary.querySelector('.edition').cloneNode(true), heading,
-        summary.nextElementSibling.cloneNode(true));
-      reader.querySelector('.plan-body').replaceChildren(summary.querySelector('img').cloneNode(), info);
-      reader.showModal();
-      reader.scrollTop = 0;
+      showPlan(summary);
     });
   }
   reader.addEventListener('click', event => {

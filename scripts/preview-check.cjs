@@ -53,6 +53,15 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
   await page.waitForURL(root+pre+'projects/#map');
   await page.goto(root+pre+'projects/');
   await page.selectOption('[data-order] select','name');await page.check('#github');assert.equal(await page.locator('.project-card:visible').count(),13);
+  await page.goto(root+pre+'projects/?field=books');
+  assert.equal(await page.locator('.book-cover:visible').count(),9);
+  assert.equal(await page.locator('.project-card:visible').count(),11);
+  await page.check('#github');assert.equal(await page.locator('.project-card:visible').count(),4);
+  await page.uncheck('#github');
+  await page.click('#project-study-cards .book-cover');
+  await page.waitForSelector('.plan-reader[open]');
+  assert.equal(await page.innerText('.plan-reader h2'),await page.innerText('#study .shelf-title'));
+  await page.keyboard.press('Escape');
   const act = key => page.click('[data-action="'+key+'"]');
   const result = () => page.innerText('.feedback');
   for (const [path,actions] of [
@@ -105,6 +114,9 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
   await page.click('[data-search]');
   await page.fill('dialog input','마법인 줄');
   await page.click('.results a[href="'+pre+'books/#magic"]');
+  await page.waitForSelector('.plan-reader[open]');
+  assert.equal(await page.innerText('.plan-reader h2'),await page.innerText('#magic .shelf-title'));
+  await page.keyboard.press('Escape');
   assert(await page.isVisible('#magic'));
 
  }

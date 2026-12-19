@@ -201,7 +201,7 @@
   "/en/projects/",
   "All projects",
   "Jisong Bang",
-  "Explore 29 projects by Jisong Bang in healthcare, research, software, publishing and photography."
+  "Explore 35 projects by Jisong Bang in healthcare, research, software, publishing and photography."
  ],
  [
   "/en/projects/#project-medical",
@@ -300,6 +300,60 @@
   "AudioVoiceGrape Public code · Repository created in 2026 Voice processing and analysis for otolaryngology. Open app (sign-in required)GitHub"
  ],
  [
+  "/en/projects/#project-dop",
+  "The Debt of Possibility",
+  "All projects",
+  "Book 01The Debt of Possibility Working title · Preview Why does saving time with AI leave us busier? A look at the growing cost of all the things we could do. Read previewWorkbook"
+ ],
+ [
+  "/en/projects/#project-click",
+  "How Should We Click?",
+  "All projects",
+  "Book 02How Should We Click? Working title · Forthcoming An AI assistant left rice out of the lunch box. What can we delegate, and what should we double-check? Read previewGet notified"
+ ],
+ [
+  "/en/projects/#project-mes",
+  "An Engineer Reborn in Medicine Keeps Building Models",
+  "All projects",
+  "Book 03An Engineer Reborn in Medicine Keeps Building Models Open book · Medicine An engineer arrives at medical school and starts drawing diagrams to make sense of unfamiliar terms. WebsiteGitHub"
+ ],
+ [
+  "/en/projects/#project-mhm",
+  "I Only Take Half the Winnings",
+  "All projects",
+  "Book 04I Only Take Half the Winnings Open book · Clinical software Can a hospital change how its staff work without replacing its electronic medical record system? WebsiteGitHub"
+ ],
+ [
+  "/en/projects/#project-cnc",
+  "Codex, I’m Calling You Choonsik Now",
+  "All projects",
+  "Book 05Codex, I’m Calling You Choonsik Now Earlier edition · Choonsik The story of naming my AI assistant Choonsik and working together. These notes grew into How Should We Click? WebsiteGitHub"
+ ],
+ [
+  "/en/projects/#project-study-cards",
+  "See You Just Before You Forget",
+  "All projects",
+  "Book 06See You Just Before You Forget Proposal · Working title Turn vocabulary and missed medical exam questions into Anki flashcards, then use AI to refine them. About this book →"
+ ],
+ [
+  "/en/projects/#project-home-ai",
+  "AI Lives in My Apartment",
+  "All projects",
+  "Book 07AI Lives in My Apartment Proposal · Working title Connect lights and sensors to Home Assistant and control them with an AI model running in your apartment. About this book →"
+ ],
+ [
+  "/en/projects/#project-identity",
+  "Making a Name While You’re Still Alive",
+  "All projects",
+  "Book 08Making a Name While You’re Still Alive Proposal · Working title Search for your name, then trace how your website and writing appear in search results and AI answers. About this book →"
+ ],
+ [
+  "/en/projects/#project-magic",
+  "I Thought It Was Magic. It Was Engineering.",
+  "All projects",
+  "Book 09I Thought It Was Magic. It Was Engineering. Proposal · Working title Follow an engineering student into a magical hospital in this children’s story about X-rays and MRI. About this book →"
+ ],
+ [
   "/en/projects/#project-bible",
   "BibleFrame",
   "All projects",
@@ -309,25 +363,7 @@
   "/en/projects/#project-study",
   "StudyFrame",
   "All projects",
-  "LearningStudyFrame Public website Books and open learning materials from my studies in medicine and technology. Overview"
- ],
- [
-  "/en/projects/#project-mes",
-  "An Engineer Reborn in Medicine Keeps Building Models",
-  "All projects",
-  "Book 01An Engineer Reborn in Medicine Keeps Building Models Public code · Repository created in 2026 Notes on structuring medical knowledge from a medical student with an engineering background. Online bookGitHub"
- ],
- [
-  "/en/projects/#project-cnc",
-  "Codex, I’m Calling You Choonsik Now",
-  "All projects",
-  "Book 02Codex, I’m Calling You Choonsik Now 대광서림 · Expected February 2027 A book about what I learned working with AI. Online bookGitHub"
- ],
- [
-  "/en/projects/#project-mhm",
-  "I Only Take Half the Winnings",
-  "All projects",
-  "Book 03I Only Take Half the Winnings Public code · Repository created in 2026 A book about hospital workflows and costs, and what can change without replacing electronic medical records. Online bookGitHub"
+  "LearningStudyFrame Public website Books and learning materials from my studies in medicine and technology. Overview"
  ],
  [
   "/en/projects/#project-cloud",
@@ -387,7 +423,7 @@
   "/en/projects/#map-title",
   "Explore my interests",
   "All projects",
-  "Explore my interests JisongBang Medicine Research Engineering Jisong’s Bookshop Photos Health AI MedicineMedicalFrame →CareFrame → ResearchEstroFrame →MalariaFrame → EngineeringCleanText →CleanEMR → Jisong’s BookshopBooks and plans →Brunch magazines → PhotosQuiet Structure →View gallery → Health AIHyperFrame →ResearchFrame →"
+  "Explore my interests JisongBang Medicine Research Engineering Jisong’s Bookshop Photos Health AI MedicineMedicalFrame →CareFrame → ResearchEstroFrame →MalariaFrame → EngineeringCleanText →CleanEMR → Jisong’s BookshopBooks and plans →Speaking inquiries → PhotosQuiet Structure →View gallery → Health AIHyperFrame →ResearchFrame →"
  ],
  [
   "/en/research/",
