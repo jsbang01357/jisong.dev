@@ -1,0 +1,101 @@
+body[data-area="writing"] { background:var(--surface); }
+.site-layout .bookshop { max-width:1120px; padding-top:clamp(1.5rem,3vw,3rem); overflow-wrap:anywhere; }
+.bookshop:lang(ko), .plan-reader:lang(ko) { word-break:keep-all; }
+.shop-heading, .magazines header { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.shop-heading h1 {
+  font:700 clamp(2.1rem,3.6vw,3.3rem)/1.25 Georgia,"AppleMyungjo","Batang","Yu Mincho",serif;
+  letter-spacing:-.05em;
+}
+.shop-heading p { color:var(--muted); margin-top:.55rem; line-height:1.6; }
+.shop-heading a { color:var(--blue-dark); font-weight:650; text-decoration-thickness:1px; }
+.shop-heading img { width:clamp(6rem,12vw,10rem); flex:none; height:auto; }
+.shelf-filter { display:flex; gap:clamp(.75rem,2.8vw,2.5rem); margin-top:1.15rem; border-bottom:1px solid var(--line); }
+.shelf-filter button {
+  background:none; border:none; border-bottom:3px solid transparent; margin:0 0 -1px; padding:.75rem .1rem;
+  min-height:48px; color:var(--muted); font:inherit; font-weight:650; cursor:pointer;
+}
+.shelf-filter span { font-size:.82em; font-variant-numeric:tabular-nums; margin-left:.12em; }
+.shelf-filter button:hover, .shelf-face:hover .shelf-title { color:var(--blue-dark); }
+.shelf-filter [aria-pressed=true] { color:var(--blue-dark); border-color:currentColor; }
+.shelf {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(2rem,4vw,3.25rem) clamp(1rem,3.1vw,3rem);
+  list-style:none; padding:0; margin:clamp(2.1rem,3.8vw,3.3rem) 0 0;
+}
+.shelf-item { container-type:inline-size; min-width:0; text-align:center; scroll-margin-top:6rem; }
+.shelf-item:target { outline:2px solid var(--blue); outline-offset:.4rem; border-radius:4px; }
+.shelf-face { display:block; text-decoration:none; color:var(--ink); cursor:pointer; list-style:none; }
+.shelf-face::-webkit-details-marker { display:none; }
+.jacket {
+  display:block; position:relative; width:fit-content; height:min(108cqw,21.5rem);
+  margin:0 auto clamp(1.1rem,2vw,1.8rem); border-radius:2px 4px 4px 2px;
+  box-shadow:0 1px 2px #0b17343b, 2px 3px 0 #e6e4dd, 3px 4px 2px #1d212a33,
+    5px 9px 13px -5px #1420373b, 9px 18px 30px -12px #12223b33;
+}
+.jacket img { height:100%; width:auto; border-radius:inherit; }
+.jacket::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #08133014;
+  background:linear-gradient(90deg,#13162333,transparent 1.5%,#ffffff38 2.3%,#0d1b3221 4%,#ffffff12 5.5%,transparent 8%);
+}
+.edition,.original,.subtitle,.shelf-title { display:block; }
+.edition { font-size:.84rem; font-weight:650; color:var(--blue-dark); }
+[data-shelf=plans] .edition { color:#965118; }
+[data-theme=dark] [data-shelf=plans] .edition { color:#ffc485; }
+.shelf-title { font-size:clamp(1.06rem,1.48vw,1.3rem); font-weight:750; line-height:1.4; letter-spacing:-.035em; text-wrap:balance; margin:.32rem auto; }
+.original,.subtitle { font-size:.94rem; line-height:1.55; color:var(--muted); text-wrap:pretty; }
+.original { word-break:keep-all; margin-bottom:.25rem; font-size:.85rem; }
+.shelf-links,.browse-more { display:flex; justify-content:center; gap:0 1.2rem; flex-wrap:wrap; }
+.shelf-links { margin-top:.3rem; }
+.shelf-links a,.plan-link,.browse-more a,.magazines header a {
+  display:inline-flex; min-height:44px; align-items:center; gap:.2em;
+  font-size:.9rem; font-weight:650; color:var(--blue-dark); text-decoration:none;
+}
+.shelf-links a:hover,.browse-more a:hover,.magazines header a:hover,summary:hover .plan-link { text-decoration:underline; }
+.plan-link { margin-top:.3rem; }
+.magazines { border-top:1px solid var(--line); margin-top:clamp(2rem,4vw,4rem); padding-top:2.5rem; scroll-margin-top:25rem; }
+.magazines h2 { font-size:clamp(1.3rem,2vw,1.7rem); letter-spacing:-.035em; }
+.magazines .shelf { margin-top:1.4rem; row-gap:2rem; }
+.magazines .shelf-item { text-align:left; }
+.magazines img { width:100%; height:auto; aspect-ratio:1.8; object-fit:cover; border-radius:4px; margin-bottom:.85rem; }
+.magazines .shelf-title { text-wrap:pretty; }
+.shelf[hidden] + .magazines { margin-top:0; border:none; }
+.browse-more { border-top:1px solid var(--line); padding-top:1.5rem; margin-top:3rem; gap:.3rem 2rem; }
+.plan-copy { text-align:left; }
+.plan-copy p { font-size:1rem; margin:.85rem 0 0; line-height:1.8; }
+.plan-copy p:first-child { color:var(--ink); font-weight:650; }
+.plan-reader { width:min(92vw,48rem); padding:clamp(1.25rem,4vw,2.7rem); }
+.plan-reader form { justify-content:flex-end; margin:-.8rem -.8rem 0 0; }
+.plan-reader button { width:44px; height:44px; background:none; color:var(--ink); font:1.8rem/1 system-ui; border:0; cursor:pointer; }
+.plan-body { display:grid; grid-template-columns:33% minmax(0,1fr); gap:6%; align-items:center; }
+.plan-body img { width:100%; height:auto; box-shadow:0 6px 24px #0b17342b; }
+.plan-body h2 { font-size:clamp(1.3rem,3vw,1.85rem); letter-spacing:-.04em; line-height:1.35; margin-top:.4rem; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .jacket { transition:transform 160ms ease-out; }
+  .shelf-face:hover .jacket,.shelf-face:focus-visible .jacket { transform:translateY(-5px); }
+}
+@media (max-width:680px) {
+  .shelf { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .jacket { height:min(122cqw,18rem); }
+  .shop-heading { gap:.5rem; }
+  .shop-heading p { font-size:.95rem; }
+  .shelf-filter { justify-content:space-between; gap:.3rem; }
+  .shelf-filter button { font-size:.92rem; letter-spacing:-.035em; }
+  .shelf-title { font-size:1.04rem; }
+  .edition,.original,.subtitle { font-size:.84rem; }
+  .shelf-links { column-gap:.65rem; }
+  .plan-link,.shelf-links a { font-size:.85rem; }
+  .plan-body { display:block; }
+  .plan-body img { width:7rem; margin:-2rem auto 1rem; }
+  .browse-more { gap:0 1rem; }
+}
+@media (max-width:460px) {
+  .magazines .shelf { grid-template-columns:1fr; }
+  .shelf-filter span { margin-left:0; }
+  .shop-heading img { width:24%; }
+}
+@media (max-width:370px) {
+  .shelf-filter button { font-size:.84rem; }
+  .shelf-filter span { display:none; }
+  .shelf-links { column-gap:.4rem; }
+}

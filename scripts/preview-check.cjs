@@ -87,11 +87,31 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
   }
   await page.selectOption('[data-mode]','dark');assert.equal(await page.getAttribute('html','data-theme'),'dark');
   await page.goto(root+pre+'writing/');assert.equal(await page.locator('main .book a[href*=".pdf#"]').count(),3);
+  await page.click('.casebar a[href="'+pre+'books/"]');
+  const shelf=page.locator('.shelf-item:visible');
+  assert.equal(await shelf.count(),14);
+  assert.equal(await page.locator('.bookshop > .shelf > li').last().getAttribute('id'),'magic');
+  assert(await page.isVisible('.shop-heading a[href="'+pre+'contact/#talk"]'));
+  for (const [section,total] of [['books',5],['brunch',5],['plans',4],['all',14]]) {
+   await page.click('.shelf-filter button[value="'+section+'"]');
+   await page.waitForSelector('.shelf-filter button[value="'+section+'"][aria-pressed=true]');
+   assert.equal(await shelf.count(),total);
+   assert(await page.locator('.shelf-filter').evaluate(el=>el.getBoundingClientRect().bottom>0));
+  }
+  await page.click('#study summary');
+  assert.equal(await page.innerText('.plan-reader h2'),await page.innerText('#study .shelf-title'));
+  await page.keyboard.press('Escape');
+  assert(await page.isHidden('.plan-reader'));
+  await page.click('[data-search]');
+  await page.fill('dialog input','마법인 줄');
+  await page.click('.results a[href="'+pre+'books/#magic"]');
+  assert(await page.isVisible('#magic'));
 
  }
  await page.setViewportSize({width:1440,height:920});
  await page.goto(root+'/');if(shots)await page.screenshot({path:shots+'/dark.jpg',quality:86});
- assert.equal(await page.locator('.hero-links a').count(),2);
+ assert.equal(await page.locator('.hero-links a').count(),3);
+ assert(await page.isVisible('.hero-links a[href="/books/"]'));
  await page.selectOption('[data-mode]','light');
  for(const pre of ['/','/en/','/ja/']){
   await page.goto(root+pre+'research/');
@@ -118,8 +138,8 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
    }
    assert.equal(await page.locator('.site-nav a:visible').count(),10);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'navigation overflow '+pre+width);
-   await page.click('.site-nav a[href="'+pre+'writing/"]');
-   assert.equal(new URL(page.url()).pathname,pre+'writing/');
+   await page.click('.site-nav a[href="'+pre+'books/"]');
+   assert.equal(new URL(page.url()).pathname,pre+'books/');
    assert.equal(await page.locator('.site-nav [aria-current="page"]').count(),1);
   }
  }

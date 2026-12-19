@@ -26,10 +26,15 @@ def render(lang, route):
     s = sources[path]
     trail = [(prefix, {'ko':'포트폴리오','en':'Portfolio','ja':'ポートフォリオ'}[lang])]
     if route:
-        chunks = route.rstrip('/').split('/')
-        for i in range(len(chunks)):
-            part = prefix + '/'.join(chunks[:i+1]) + '/'
-            trail.append((part,labels[part]))
+        # The bookshop is the parent of the original /writing/ resources and book pages.
+        if route.startswith('writing/'):
+            trail.append((prefix+'books/', labels[prefix+'books/']))
+        else:
+            chunks = route.rstrip('/').split('/')
+            for i in range(1, len(chunks)):
+                part = prefix + '/'.join(chunks[:i]) + '/'
+                trail.append((part,labels[part]))
+        trail.append((path, labels[path]))
         links = [f'<a href="/{p}">{html.escape(name)}</a>' for p,name in trail[:-1]]
         links.append('<strong>'+html.escape(labels[path])+'</strong>')
         crumb = '<p class="path">'+'<span aria-hidden="true">/</span>'.join(links)+'</p>'

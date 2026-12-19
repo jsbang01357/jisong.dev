@@ -36,6 +36,8 @@
 .archive-status { color: var(--blue-dark); font-size: .9rem; font-weight: 700; white-space: nowrap; }
 .archive-grid { display: grid; gap: 2.3rem; margin-top: 1.4rem; }
 .archive h2 { font-size: 1.25rem; letter-spacing: -.035em; margin-bottom: .8rem; }
+.archive [data-project-group] > .small-links { margin: -.45rem 0 .8rem; }
+.archive [data-project-group] > .small-links a { display:inline-flex; align-items:center; min-height:44px; }
 .archive ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.1rem; padding: 0; margin: 0; list-style: none; }
 .project-card { container-type: inline-size; display: flex; flex-direction: column; overflow: hidden; }
 .project-cover {

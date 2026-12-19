@@ -47,7 +47,7 @@ def validate():
              for f in ROOT.rglob("index.html")}
     sitemap = {urlsplit(n.text).path for n in ET.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")}
     assert set(pages) == sitemap
-    assert pages["/"].nav == ["/", "/posts/", "/work/", "/projects/", "/research/", "/writing/", "/sns/", "/cv/", "/contact/", "/card/"]
+    assert pages["/"].nav == ["/", "/posts/", "/work/", "/projects/", "/research/", "/books/", "/sns/", "/cv/", "/contact/", "/card/"]
     pages["/404.html"] = Page(ROOT / "404.html")
     icons = {s.attrib["id"] for s in ET.parse(ROOT / "icons.svg").iterfind(".//{*}symbol")}
     remote = set()
@@ -123,9 +123,20 @@ def validate():
         assert f'/card/{lang}.png' in card and '/card/jisong-bang.vcf' in card
         assert f'/cv/jisong-bang-{lang}.pdf' in card
         stats = re.findall(r'<b>([0-9]+)</b>', projects.split('class="numbers">')[1].split('</div>')[0])
-        books = (ROOT / 'writing/index.html').read_text().count('class="book panel"')
+        prefix = '/' if lang == 'ko' else f'/{lang}/'
+        shelf_path = prefix + 'books/'
+        shelf = pages[shelf_path]
+        shelf_html = (ROOT / shelf_path.strip('/') / 'index.html').read_text()
+        books = len(re.findall(r'data-shelf="(?:books|plans)"', shelf_html))
         assert list(map(int, stats)) == [count, books, archive.count('class="repo-link"')], stats
         index = json.loads((ROOT / f"search-{lang}.json").read_text())
+        assert prefix + 'contact/#talk' in shelf.links, lang
+        assert shelf.ids == pages['/books/'].ids, lang
+        items = re.findall(r'class="shelf-item" id="([^"]+)"', shelf_html)
+        assert items and {shelf_path + '#' + key for key in items} <= {r[0] for r in index}
+        magazines = {u for u in shelf.links if u.startswith('https://brunch.co.kr/magazine/')}
+        assert len(magazines) == shelf_html.count('data-shelf="brunch"')
+        assert magazines and magazines <= pages['/books/'].links
         routes = {route for route in pages if route != '/404.html' and (route.split('/')[1] if route.startswith(('/en/', '/ja/')) else 'ko') == lang}
         assert {row[0] for row in index if '#' not in row[0]} == routes
         for url, title, section, text in index:

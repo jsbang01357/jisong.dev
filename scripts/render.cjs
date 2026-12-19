@@ -22,10 +22,10 @@ async function render(browser, lang) {
       const title = text(document.querySelector('.calling .eyebrow, .landing-heading h1') || document.querySelector('h1'));
       const name = document.querySelector('.wordmark-note').textContent;
       const rows = [[path,title,name,document.querySelector('meta[name=description]').content]];
-      for (const node of document.querySelectorAll('.project-card, .book, .selected-posts li, .profile-credentials, main h2[id], #teaching, #journey, #beyond, #story, .media-kit, .resume')) {
+      for (const node of document.querySelectorAll('.project-card, .book, .shelf-item, .selected-posts li, .profile-credentials, main h2[id], #teaching, #journey, #beyond, #story, .media-kit, .resume')) {
         if (node.matches('h2') && node.closest('#story, .media-kit')) continue;
         const target = node.id ? node : node.closest('[id]');
-        const heading = node.matches('.resume') ? document.querySelector('h1') : node.querySelector('h3,h2,strong,summary') || node;
+        const heading = node.matches('.resume') ? document.querySelector('h1') : node.querySelector('.shelf-title') || node.querySelector('h3,h2,strong,summary') || node;
         const body = node.matches('h2') ? node.parentElement : node;
         rows.push([path+'#'+target.id,text(heading),title,text(body)]);
       }
@@ -35,6 +35,22 @@ async function render(browser, lang) {
     if (process.env.SEARCH_ONLY === "1") continue;
     if (process.env.RENDER_LANGUAGE && lang !== process.env.RENDER_LANGUAGE && data.area !== 'card') continue;
     if (process.env.NEW_ONLY && fs.existsSync('site'+data.image)) continue;
+    if (await page.locator('.bookshop').count()) {
+      // Share the same jackets and heading that appear on the shelf.
+      await page.addStyleTag({content: `
+        body { background:#f5f9ff; }
+        .site-layout { display:block; }
+        .sidebar,.topbar,.shelf-filter,.shop-heading p,.shelf-face > :not(.jacket),.shelf-links { display:none; }
+        .site-layout .bookshop { padding:34px 80px; }
+        .shop-heading h1 { font-size:62px; }
+        .shop-heading h1::after { content:'jisong.dev'; font:500 28px/1 system-ui; margin-left:32px; letter-spacing:0; }
+        .shop-heading img { width:180px; }
+        .shelf { margin-top:23px; }
+        .jacket { height:382px; }
+      `});
+      await page.screenshot({path:'site'+data.image,quality:87});
+      continue;
+    }
     if (data.area === 'cv') {
       await page.pdf({path:'site/cv/jisong-bang-'+lang+'.pdf', preferCSSPageSize:true, tagged:true});
     }

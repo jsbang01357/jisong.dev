@@ -15,7 +15,7 @@
   "/en/#activity-title",
   "Some projects turned into stories.",
   "Hello, I’m Jisong Bang.",
-  "Writing and projects Some projects turned into stories. What gets lost in “sometime next week”?Some words are worth keeping in a clinical note. Check a sample note →Read my essay (Korean) ↗ What happened between two blood tests?Two different curves can pass through the same observations. Compare two curves →Methods and limitations → While Choonsik made the PDFI let Codex handle typesetting and read webcomics. A notification meant it was my turn to check the PDF. Explore the book →Meet Choonsik → All projects →My books →"
+  "Writing and projects Some projects turned into stories. What gets lost in “sometime next week”?Some words are worth keeping in a clinical note. Check a sample note →Read my essay (Korean) ↗ What happened between two blood tests?Two different curves can pass through the same observations. Compare two curves →Methods and limitations → While Choonsik made the PDFI let Codex handle typesetting and read webcomics. A notification meant it was my turn to check the PDF. Explore the book →Meet Choonsik → Recent essaysAll posts →Essay series → All projects →Jisong’s Bookshop →"
  ],
  [
   "/en/#beyond",
@@ -28,6 +28,102 @@
   "Introducing Jisong",
   "Hello, I’m Jisong Bang.",
   "Talks · Interviews · Writing Introducing Jisong Choose a bio for your event or publication. Headshot ↓ 45-minute workshop → Speaking inquiry → CV → One sentence One paragraph Jisong Bang is a medical student and the founder of MedicalFrame, a company building tools for clinical note review.Jisong Bang studied civil engineering at Korea University and now studies medicine at Konkuk University. Repeated paperwork during clinical rotations inspired Jisong to start MedicalFrame. Jisong and the team build tools for comparing AI drafts with original clinical notes, and Jisong writes about the questions that arise along the way. Copy bio"
+ ],
+ [
+  "/en/books/",
+  "Jisong’s Bookshop",
+  "Jisong Bang",
+  "Browse Jisong Bang’s books, working titles and Brunch magazines. Read Korean previews of The Debt of Possibility and How Should We Click?"
+ ],
+ [
+  "/en/books/#dop",
+  "The Debt of Possibility",
+  "Jisong’s Bookshop",
+  "Working title · Preview The Debt of Possibility가능성의 부채 Why abundance keeps us busy Read preview ↗Workbook ↗"
+ ],
+ [
+  "/en/books/#click",
+  "How Should We Click?",
+  "Jisong’s Bookshop",
+  "Working title · Forthcoming How Should We Click?어떻게 딸깍할 것인가 How to delegate work to AI Read preview ↗Get notified ↗"
+ ],
+ [
+  "/en/books/#mes",
+  "An Engineer Reborn in Medicine Keeps Building Models",
+  "Jisong’s Bookshop",
+  "Open book · Medicine An Engineer Reborn in Medicine Keeps Building Models의세계에 전생한 공학자는 자꾸 모델을 만든다 An engineer’s medical school notes Website ↗GitHub ↗"
+ ],
+ [
+  "/en/books/#mhm",
+  "I Only Take Half the Winnings",
+  "Jisong’s Bookshop",
+  "Open book · Clinical software I Only Take Half the Winnings나는 딴 돈의 절반만 가져가 Who pays for clinical software? Website ↗GitHub ↗"
+ ],
+ [
+  "/en/books/#cnc",
+  "Codex, I’m Calling You Choonsik Now",
+  "Jisong’s Bookshop",
+  "Earlier edition · Choonsik Codex, I’m Calling You Choonsik NowCodex, 니 이름은 이제부터 춘식이야 The early work behind How Should We Click? Website ↗GitHub ↗"
+ ],
+ [
+  "/en/books/#study",
+  "See You Just Before You Forget",
+  "Jisong’s Bookshop",
+  "Proposal · Working title See You Just Before You Forget까먹을 때쯤 찾아뵙겠습니다 Spaced repetition with Anki and AI About this book ＋ Should a Japanese word and a missed medical exam question go on the same kind of flashcard? Start with one page of a textbook. Separate what needs an explanation from what needs recall, draft Anki cards with AI, then rewrite the questions you keep missing."
+ ],
+ [
+  "/en/books/#home",
+  "AI Lives in My Apartment",
+  "Jisong’s Bookshop",
+  "Proposal · Working title AI Lives in My Apartment우리 집에 AI가 산다 A smart home with Home Assistant About this book ＋ You get into bed and realize the light is still on. How far can you get with one smart bulb? Connect a lamp and a sensor to Home Assistant, then try voice commands with a local AI model. Decide which actions can run alone and which should wait for permission."
+ ],
+ [
+  "/en/books/#identity",
+  "Making a Name While You’re Still Alive",
+  "Jisong’s Bookshop",
+  "Proposal · Working title Making a Name While You’re Still Alive안 죽고 이름 남기는 법 Your name in search and AI answers About this book ＋ Someone else with your name comes up first in search. Who does AI think you are? Bring your work and writing together on one page. Follow search results and the sources quoted by AI to track down outdated bios and correct them."
+ ],
+ [
+  "/en/books/#magic",
+  "I Thought It Was Magic. It Was Engineering.",
+  "Jisong’s Bookshop",
+  "Proposal · Working title I Thought It Was Magic. It Was Engineering.마법인 줄 알았는데 공학이었습니다 A children’s guide to biomedical engineering About this book ＋ A civil engineering student lands in a royal hospital in a world of magic. A spell that lets you see bones sounds familiar, doesn’t it? Follow the student through the hospital to see how X-rays reveal bones, what an MRI scanner sees and how a surgical team monitors nerve signals."
+ ],
+ [
+  "/en/books/#magazines-title",
+  "Brunch magazines",
+  "Jisong’s Bookshop",
+  "Brunch magazines@jsbang ↗"
+ ],
+ [
+  "/en/books/#mag-mdeet",
+  "I Told Myself I’d Only Apply Once",
+  "Jisong’s Bookshop",
+  "I Told Myself I’d Only Apply Once재수는 없다고 다짐했다 Medical school applications ↗"
+ ],
+ [
+  "/en/books/#mag-study",
+  "Studying Through Structure",
+  "Jisong’s Bookshop",
+  "Studying Through Structure구조로 공부하다 Learning medicine ↗"
+ ],
+ [
+  "/en/books/#mag-medicine",
+  "Structuring Medicine",
+  "Jisong’s Bookshop",
+  "Structuring Medicine의료를 구조화하다 Medicine and engineering ↗"
+ ],
+ [
+  "/en/books/#mag-develop",
+  "Putting Ideas into Code",
+  "Jisong’s Bookshop",
+  "Putting Ideas into Code사고를 구현하다 Software and AI ↗"
+ ],
+ [
+  "/en/books/#mag-exam",
+  "Medical Licensing Exam Diaries",
+  "Jisong’s Bookshop",
+  "Medical Licensing Exam Diaries의사 국가고시 수난기 First post coming soon ↗"
  ],
  [
   "/en/card/",
@@ -291,7 +387,7 @@
   "/en/projects/#map-title",
   "Explore my interests",
   "All projects",
-  "Explore my interests JisongBang Medicine Research Engineering Writing Photos Health AI MedicineMedicalFrame →CareFrame → ResearchEstroFrame →MalariaFrame → EngineeringCleanText →CleanEMR → WritingChoonsik →Brunch → PhotosQuiet Structure →View gallery → Health AIHyperFrame →ResearchFrame →"
+  "Explore my interests JisongBang Medicine Research Engineering Jisong’s Bookshop Photos Health AI MedicineMedicalFrame →CareFrame → ResearchEstroFrame →MalariaFrame → EngineeringCleanText →CleanEMR → Jisong’s BookshopBooks and plans →Brunch magazines → PhotosQuiet Structure →View gallery → Health AIHyperFrame →ResearchFrame →"
  ],
  [
   "/en/research/",
@@ -409,56 +505,56 @@
  ],
  [
   "/en/writing/",
-  "Library · Books and teaching",
+  "Book resources and teaching",
   "Jisong Bang",
   "I write and teach about tools I’ve built and the questions that came up along the way, usually somewhere between medicine and engineering."
  ],
  [
   "/en/writing/#cnc",
   "Codex, I’m Calling You Choonsik Now",
-  "Library · Books and teaching",
-  "Codex, I’m Calling You Choonsik NowThe Korean edition is in preparation with 대광서림 and is scheduled for February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Explore bookRead the opening essay (Korean PDF, p. 6) Book and terms of use"
+  "Book resources and teaching",
+  "Codex, I’m Calling You Choonsik NowThis early edition grew into How Should We Click? (working title), due in Korean from 대광서림 in February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Explore bookRead the opening essay (Korean PDF, p. 6) Preview the new edition"
  ],
  [
   "/en/writing/#mes",
   "An Engineer Reborn in Medicine Keeps Building Models",
-  "Library · Books and teaching",
+  "Book resources and teaching",
   "An Engineer Reborn in Medicine Keeps Building ModelsWhat does medicine look like through an engineer’s eyes?How I used structure and data to make sense of unfamiliar medical concepts. Explore bookRead the prologue (Korean PDF, p. 6) Book and terms of use"
  ],
  [
   "/en/writing/#mhm",
   "I Only Take Half the Winnings",
-  "Library · Books and teaching",
+  "Book resources and teaching",
   "I Only Take Half the WinningsCan a hospital change how work gets done without replacing its electronic medical record system?I explore the responsibilities and costs of building hospital software and the tools that can sit on top of existing systems. Explore bookRead the prologue (Korean PDF, p. 4) Book and terms of use"
  ],
  [
   "/en/writing/#teaching",
   "Talks and workshops",
-  "Library · Books and teaching",
+  "Book resources and teaching",
   "Talks and workshops I have taught math, science and English to over 30 students. In 2019, I taught math in Samsung Dream Class. Sample workshop · Finding gaps in AI-generated clinical notes A proposed 45-minute workshop for medical students and healthcare software developers. The agenda can be adapted to the audience. 10 min · Identify where meaning changes when notes are copied. 20 min · Compare a fictional note with a draft and mark unsupported statements. 15 min · Decide which tasks to automate and create a review checklist. Sample note and draftSpeaking inquiriesMore writing"
  ],
  [
   "/en/writing/#selected-posts-title",
   "Selected reading",
-  "Library · Books and teaching",
+  "Book resources and teaching",
   "Selected reading Keeping Track of My DirectionThe question that followed me from engineering to medicine. How is this put together? Brunch · Korean 0. What It Means to Structure Medical CareHow do we organize clinical uncertainty when symptoms and test results resist neat categories? Brunch · Korean A Book Deal, Business Registration and the Clinical Skills ExamWhat kept me away from Brunch for a month as writing, starting a business and medical school converged. Brunch · Korean"
  ],
  [
   "/en/writing/#post-1",
   "Keeping Track of My Direction",
-  "Library · Books and teaching",
+  "Book resources and teaching",
   "Keeping Track of My DirectionThe question that followed me from engineering to medicine. How is this put together? Brunch · Korean"
  ],
  [
   "/en/writing/#post-18",
   "0. What It Means to Structure Medical Care",
-  "Library · Books and teaching",
+  "Book resources and teaching",
   "0. What It Means to Structure Medical CareHow do we organize clinical uncertainty when symptoms and test results resist neat categories? Brunch · Korean"
  ],
  [
   "/en/writing/#post-55",
   "A Book Deal, Business Registration and the Clinical Skills Exam",
-  "Library · Books and teaching",
+  "Book resources and teaching",
   "A Book Deal, Business Registration and the Clinical Skills ExamWhat kept me away from Brunch for a month as writing, starting a business and medical school converged. Brunch · Korean"
  ],
  [
@@ -469,9 +565,9 @@
  ],
  [
   "/en/writing/cnc/#cnc",
-  "Codex, I’m Calling You Choonsik NowThe Korean edition is in preparation with 대광서림 and is scheduled for February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Read the opening essay (Korean PDF, p. 6) Book and terms of use",
+  "Codex, I’m Calling You Choonsik NowThis early edition grew into How Should We Click? (working title), due in Korean from 대광서림 in February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Read the opening essay (Korean PDF, p. 6) Preview the new edition",
   "Codex, I’m Calling You Choonsik Now",
-  "Codex, I’m Calling You Choonsik NowThe Korean edition is in preparation with 대광서림 and is scheduled for February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Read the opening essay (Korean PDF, p. 6) Book and terms of use"
+  "Codex, I’m Calling You Choonsik NowThis early edition grew into How Should We Click? (working title), due in Korean from 대광서림 in February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Read the opening essay (Korean PDF, p. 6) Preview the new edition"
  ],
  [
   "/en/writing/mes/",
