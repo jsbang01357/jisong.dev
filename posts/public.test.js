@@ -231,3 +231,23 @@ test("series pages, pinned posts, related works, feed.json, and optional EN/JA t
   assert(sitemap.includes("<loc>https://jisong.dev/en/posts/5/</loc>"));
   assert(!sitemap.includes("<loc>https://jisong.dev/ja/posts/5/</loc>"));
 });
+
+test("view counts stay private below the public threshold", async () => {
+  db.prepare("INSERT OR REPLACE INTO post_views(id, views) VALUES(1, 7), (2, 250)").run();
+  const list = await html("/posts/");
+  assert.doesNotMatch(list, /조회 7\b/);
+  assert.match(list, /조회 250/);
+  assert.doesNotMatch(await html("/posts/1/"), /조회 7\b/);
+  assert.match(await html("/posts/2/"), /조회 250/);
+  db.prepare("DELETE FROM post_views").run();
+});
+
+test("descriptions end on a sentence or word boundary", async () => {
+  const { clip } = await import("./public.js");
+  assert.equal(clip("짧은 글", 160), "짧은 글");
+  const long = "첫 문장이다. ".repeat(10) + "2021년 5월에 시험을 봤다";
+  const out = clip(long, 80);
+  assert.ok(out.length <= 80 && out.endsWith("다."), out);
+  const words = "word ".repeat(40);
+  assert.match(clip(words, 50), /word…$/);
+});

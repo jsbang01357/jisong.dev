@@ -47,10 +47,23 @@ function summary(p, lang = "ko") {
     sub && !intro.startsWith(sub) && sub !== titleText
       ? [sub, intro].filter(Boolean).join(" · ")
       : intro;
-  return (description || titleText)
-    .slice(0, 160)
-    .replace(/[\uD800-\uDBFF]$/, "")
-    .trimEnd();
+  return clip(description || titleText, 160);
+}
+
+// Search snippets and AI summaries quote this: end on a sentence, or at least
+// on a word, instead of mid-word ("2021년 5").
+export function clip(s, max) {
+  if (s.length <= max) return s;
+  const head = s.slice(0, max).replace(/[\uD800-\uDBFF]$/, "");
+  const sentence = Math.max(
+    ...[". ", "다. ", "요. ", "! ", "? ", "。", "．"].map((m) => {
+      const i = head.lastIndexOf(m);
+      return i < 0 ? -1 : i + m.trimEnd().length;
+    }),
+  );
+  if (sentence >= max * 0.5) return head.slice(0, sentence).trimEnd();
+  const space = head.lastIndexOf(" ");
+  return (space >= max * 0.5 ? head.slice(0, space) : head).trimEnd() + "…";
 }
 
 function authorNode(lang) {
@@ -99,6 +112,9 @@ const securityHeaders = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "X-Frame-Options": "SAMEORIGIN",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  // Keep in step with site/_headers (Cloudflare injects inline scripts).
+  "Content-Security-Policy":
+    "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
 };
 
 const output = (
@@ -116,6 +132,9 @@ const output = (
     },
   });
 
+// Small counts read as "nobody reads this"; the admin stats panel keeps
+// every number. Show the count publicly only from this threshold.
+export const PUBLIC_VIEWS_MIN = 100;
 const label = (p) => p.series || "에세이";
 const minutes = (p, lang = "ko") => {
   const tr = lang !== "ko" ? postTranslation(p, lang) : null;
@@ -243,7 +262,7 @@ function archive(rows, lang) {
      const langBadge = tr ? `[${lang.toUpperCase()}] ` : "";
      const pinText = p.pinned ? `${copy.pinBadge} · ` : "";
      const viewsText =
-       p.views > 0
+       p.views >= PUBLIC_VIEWS_MIN
          ? lang === "en"
            ? ` · ${p.views} views`
            : ` · ${copy.viewsUnit}${p.views}`
@@ -591,7 +610,7 @@ function detail(shell, p, rows, lang = "ko") {
       rootName: "방지송",
       postsName: "글",
       min: "분",
-      views: p.views > 0 ? ` · 조회 ${p.views}` : "",
+      views: p.views >= PUBLIC_VIEWS_MIN ? ` · 조회 ${p.views}` : "",
       serif: "명조체",
       focus: "집중 읽기",
       copyLink: "링크 복사",
@@ -607,7 +626,7 @@ function detail(shell, p, rows, lang = "ko") {
       rootName: "Jisong Bang",
       postsName: "Posts",
       min: " min read",
-      views: p.views > 0 ? ` · ${p.views} views` : "",
+      views: p.views >= PUBLIC_VIEWS_MIN ? ` · ${p.views} views` : "",
       serif: "Serif",
       focus: "Focus mode",
       copyLink: "Copy link",
@@ -623,7 +642,7 @@ function detail(shell, p, rows, lang = "ko") {
       rootName: "Jisong Bang",
       postsName: "記事",
       min: "分",
-      views: p.views > 0 ? ` · 閲覧 ${p.views}` : "",
+      views: p.views >= PUBLIC_VIEWS_MIN ? ` · 閲覧 ${p.views}` : "",
       serif: "明朝体",
       focus: "集中モード",
       copyLink: "リンクをコピー",

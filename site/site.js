@@ -29,6 +29,23 @@ if (filter) {
   const fields = ['clinical', 'health', 'data', 'books', 'tools', 'creative'];
   filter.hidden = false;
   github.parentElement.hidden = false;
+  // Phones show the first cards of each field; the rest open on request.
+  const compact = matchMedia('(max-width:610px)');
+  const preview = 3;
+  const moreButtons = groups.map(group => {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'archive-more';
+    more.hidden = true;
+    group.querySelector('ul').after(more);
+    more.addEventListener('click', () => {
+      group.dataset.open = 'user';
+      render();
+      group.querySelector(`li:nth-child(${preview + 1}) a`)?.focus();
+    });
+    return more;
+  });
+  compact.addEventListener('change', () => render());
 
   function render() {
     const params = new URLSearchParams(location.search);
@@ -44,7 +61,9 @@ if (filter) {
       button.setAttribute('aria-pressed', String(button.value === (index < 0 ? 'all' : String(index))));
     }
     let count = 0;
-    for (const group of groups) {
+    const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+    let reveal = null;
+    groups.forEach((group, i) => {
       let shown = 0;
       for (const item of group.querySelectorAll('li')) {
         item.hidden = github.checked && !item.querySelector('.repo-link');
@@ -52,7 +71,15 @@ if (filter) {
       }
       group.hidden = !shown || (index >= 0 && Number(group.dataset.projectGroup) !== index);
       if (!group.hidden) count += shown;
-    }
+      const wasOpen = group.classList.contains('open');
+      const open = !compact.matches || index >= 0 || github.checked || group.dataset.open === 'user' || shown <= preview + 1 || Boolean(target && group.contains(target));
+      group.classList.toggle('open', open);
+      if (open && !wasOpen && target && group.contains(target)) reveal = target;
+      const rest = shown - preview;
+      moreButtons[i].hidden = open;
+      moreButtons[i].textContent = japanese ? `残り${rest}件を表示` : english ? `Show ${rest} more` : `${rest}개 더 보기`;
+    });
+    if (reveal) requestAnimationFrame(() => reveal.scrollIntoView());
     matchCount.textContent = japanese ? count + "件のプロジェクト" : english
       ? count + (count === 1 ? ' project' : ' projects')
       : count + '개 프로젝트';
@@ -73,6 +100,7 @@ if (filter) {
   });
   github.addEventListener('change', () => change('github', github.checked ? '1' : ''));
   window.addEventListener('popstate', render);
+  window.addEventListener('hashchange', render);
   render();
 }
 
