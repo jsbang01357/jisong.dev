@@ -1,9 +1,12 @@
+# Cloudflare injects inline bot-detection scripts and a hidden link into HTML,
+# so script-src/style-src stay open; these directives never touch scripts.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
 
 /card/jisong-bang.vcf
   Content-Type: text/vcard; charset=utf-8

@@ -9,6 +9,8 @@
     if (meta) meta.content = root.dataset.theme === 'dark' ? '#101522' : '#ffffff';
   }
   apply();
+  // Lets CSS reserve space for controls that deferred scripts reveal (CLS).
+  root.classList.add('js');
   system.addEventListener('change', apply);
   document.addEventListener('DOMContentLoaded', () => {
     const picker = document.querySelector('[data-mode]');

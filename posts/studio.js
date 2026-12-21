@@ -11,7 +11,7 @@ const headers = {
     "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
 };
 const publicMediaHeaders = {
-  "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+  "Cache-Control": "public, max-age=31536000, immutable",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -233,6 +233,26 @@ export async function studio(req, env, ctx) {
     const name = hash + "." + type;
     await env.store.saveImage(name, bytes);
     return reply({ url: "/posts/media/" + name });
+  }
+  if (path === "api/replace-media") {
+    const d = await req.json();
+    if (!asset.test(d?.from) || !asset.test(d?.to) || d.from === d.to)
+      return reply("이미지 주소 오류", 400);
+    if (!(await env.store.image(d.to.slice("/posts/media/".length))))
+      return reply("새 이미지가 없습니다.", 400);
+    // Re-encoding is not an editorial change: keep dateModified and sitemap
+    // lastmod. An untouched Brunch import (revision 1) derives them from
+    // `published`, so pin `updated` there before revision moves past 1.
+    // Bumping revision keeps the history trigger's (id, revision) unique.
+    const rows = (
+      await db
+        .prepare(
+          "UPDATE posts SET body=replace(body,?1,?2), cover=CASE WHEN cover=?1 THEN ?2 ELSE cover END, media=replace(media,?1,?2), translations=replace(translations,?1,?2), updated=CASE WHEN source IS NOT NULL AND revision=1 THEN COALESCE(published,updated) ELSE updated END, revision=revision+1 WHERE instr(body,?1)>0 OR cover=?1 OR instr(translations,?1)>0 RETURNING id",
+        )
+        .bind(d.from, d.to)
+        .all()
+    ).results;
+    return reply({ posts: rows.length });
   }
   if (path === "api/backup-r2") {
     if (!env.BACKUP_BUCKET)

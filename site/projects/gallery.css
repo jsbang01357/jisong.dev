@@ -149,3 +149,8 @@
   .archive ul { grid-template-columns: minmax(0,1fr); }
   .archive-grid { gap: 1.7rem; }
 }
+.archive-more { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--blue-dark); font: inherit; font-weight: 700; cursor: pointer; }
+@media (max-width: 610px) {
+  /* Before site.js runs, keep the collapsed height so the page does not jump. */
+  .js [data-project-group]:not(.open) li:nth-child(n+4):not(:nth-child(4):last-child) { display: none; }
+}

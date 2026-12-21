@@ -64,3 +64,11 @@
   .lab .memo .highlight+text {font-size:11px}
   .lab .series {font-size:.9rem}
 }
+
+/* Hold the demo's space until demos.js fills it (CLS). Slightly under the
+   measured heights at 320–1440px so the box never shrinks after render. */
+.js [data-demo][hidden]:empty { display:block !important; min-height:clamp(26rem,21rem + 20vw,33rem); }
+.js [data-demo=clean][hidden]:empty { min-height:clamp(26.5rem,22rem + 25vw,36.5rem); }
+.js [data-demo=clinic][hidden]:empty { min-height:clamp(40rem,39rem + 4vw,46rem); }
+.js [data-demo=reader][hidden]:empty { min-height:clamp(21rem,16.5rem + 25vw,31rem); }
+.js [data-demo=curve][hidden]:empty { min-height:clamp(30rem,24.5rem + 33vw,42rem); }

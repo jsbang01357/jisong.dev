@@ -3,6 +3,8 @@ export { Journal } from "./storage.js";
 import { backupToR2 } from "./backup.js";
 import { studio, media } from "./studio.js";
 import { publicPage } from "./public.js";
+import { cachedPublic, purgePublic } from "./edge.js";
+const PURGE_ON = new Set(["save", "import", "replace-media"]);
 let initialBackupChecked = false;
 export default {
   async fetch(req, raw, ctx) {
@@ -50,7 +52,25 @@ export default {
     };
     if (path === "/admin")
       return Response.redirect(url.origin + "/admin/", 301);
-    if (path.startsWith("/admin/")) return studio(req, env, ctx);
+    const edge = {
+      cache: !preview && typeof caches !== "undefined" ? caches.default : null,
+      waitUntil: ctx?.waitUntil?.bind(ctx),
+    };
+    if (path.startsWith("/admin/")) {
+      const res = await studio(req, env, ctx);
+      const action = path.match(/^\/admin\/api\/([a-z-]+)$/)?.[1];
+      if (req.method === "POST" && res.ok && PURGE_ON.has(action) && edge.cache) {
+        const purge = purgePublic(env, "https://jisong.dev", edge.cache).catch(
+          (err) =>
+            console.error(
+              JSON.stringify({ event: "edge_purge_failed", error: String(err) }),
+            ),
+        );
+        if (edge.waitUntil) edge.waitUntil(purge);
+        else await purge;
+      }
+      return res;
+    }
     if (path === "/posts/hit" && req.method === "POST") {
       const allowedOrigin =
         req.headers.get("Origin") === "https://jisong.dev" ||
@@ -76,7 +96,7 @@ export default {
         path,
       )
     )
-      return guard(publicPage(req, env, url));
+      return guard(cachedPublic(req, url, () => publicPage(req, env, url), edge));
     return guard(env.ASSETS.fetch(req));
   },
   async scheduled(_controller, raw, ctx) {

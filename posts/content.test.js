@@ -139,7 +139,7 @@ test("public media is indexable and cacheable while unpublished media stays 404 
   const pubRes = await media(env, pubImg, false);
   assert.equal(pubRes.status, 200);
   assert.equal(pubRes.headers.get("X-Robots-Tag"), null);
-  assert.match(pubRes.headers.get("Cache-Control"), /^public, max-age=3600/);
+  assert.match(pubRes.headers.get("Cache-Control"), /^public, max-age=31536000, immutable$/);
 
   const privRes = await media(env, privImg, false);
   assert.equal(privRes.status, 404);
@@ -420,4 +420,90 @@ test("server draft sync saves, loads, and clears automatically on post save", as
     await studio(new Request("http://127.0.0.1:8792/admin/api/draft-new"), env)
   ).json();
   assert.equal(afterSave.draft, null);
+});
+test("replace-media swaps an image in body, cover, media and translations without touching updated", async () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));
+  const from = "/posts/media/" + "a".repeat(64) + ".png";
+  const to = "/posts/media/" + "b".repeat(64) + ".webp";
+  db.prepare(
+    "INSERT INTO posts(title,subtitle,series,body,cover,media,published,updated,translations) VALUES(?,?,?,?,?,?,?,?,?)",
+  ).run("글", "", "", `<p><img loading="lazy" src="${from}" alt=""></p>`, from, JSON.stringify([from]), "2026-01-01T00:00:00.000Z", "2026-01-02T00:00:00.000Z", JSON.stringify({ en: { title: "T", body: `<img src="${from}">` } }));
+  db.prepare(
+    "INSERT INTO posts(title,subtitle,series,body,cover,media,published,updated) VALUES(?,?,?,?,?,?,?,?)",
+  ).run("무관", "", "", "<p>x</p>", "", "[]", null, "2026-01-02T00:00:00.000Z");
+  const env = {
+    LOCAL_PREVIEW: "1",
+    store: { image: async (name) => (name === to.slice(13) ? [new ArrayBuffer(1)] : null) },
+    DB: {
+      prepare(q) {
+        const stmt = db.prepare(q);
+        const exec = (args) => ({
+          all: async () => ({ results: stmt.all(...args) }),
+          first: async () => stmt.get(...args) ?? null,
+        });
+        return { bind: (...args) => exec(args), all: () => exec([]).all(), first: () => exec([]).first() };
+      },
+    },
+  };
+  const call = (body) =>
+    studio(
+      new Request("http://127.0.0.1:8792/admin/api/replace-media", {
+        method: "POST",
+        headers: { Origin: "http://127.0.0.1:8792", "X-Studio": "1" },
+        body: JSON.stringify(body),
+      }),
+      env,
+    );
+  assert.equal((await call({ from, to: "/posts/media/" + "c".repeat(64) + ".webp" })).status, 400);
+  assert.equal((await call({ from: "/etc/passwd", to })).status, 400);
+  const res = await call({ from, to });
+  assert.deepEqual(await res.json(), { posts: 1 });
+  const row = db.prepare("SELECT * FROM posts WHERE id=1").get();
+  assert.ok(!JSON.stringify(row).includes(from));
+  assert.equal(row.cover, to);
+  assert.equal(row.updated, "2026-01-02T00:00:00.000Z");
+  assert.equal(row.revision, 2);
+  assert.equal((await call({ from, to })).status, 200);
+  assert.equal(db.prepare("SELECT count(*) AS n FROM versions").get().n, 1);
+  db.prepare("INSERT INTO posts(title,subtitle,series,body,cover,media,published,updated,source) VALUES('브런치','','',?,'',?,'2020-01-01T00:00:00.000Z','2026-12-01T00:00:00.000Z',7)").run(`<p><img loading="lazy" src="${to}" alt=""></p>`, JSON.stringify([to]));
+  const next = "/posts/media/" + "d".repeat(64) + ".webp";
+  env.store.image = async () => [new ArrayBuffer(1)];
+  await call({ from: to, to: next });
+  const imported = db.prepare("SELECT updated, revision FROM posts WHERE source=7").get();
+  assert.equal(imported.updated, "2020-01-01T00:00:00.000Z");
+  assert.equal(imported.revision, 2);
+});
+test("edge cache stores 200s, keeps browser headers, skips queries, and purge covers every language", async () => {
+  const { cachedPublic, purgePublic } = await import("./edge.js");
+  const store = new Map();
+  const cache = {
+    match: async (r) => store.get(r.url)?.clone(),
+    put: async (r, res) => store.set(r.url, res),
+    delete: async (r) => store.delete(r.url),
+  };
+  let renders = 0;
+  const render = () => {
+    renders++;
+    return new Response("<p>글</p>", { headers: { "Cache-Control": "no-store", "Content-Type": "text/html" } });
+  };
+  const url = new URL("https://jisong.dev/posts/3/");
+  const first = await cachedPublic(new Request(url), url, render, { cache });
+  const second = await cachedPublic(new Request(url), url, render, { cache });
+  assert.equal(renders, 1);
+  assert.equal(first.headers.get("X-Edge-Cache"), "MISS");
+  assert.equal(second.headers.get("X-Edge-Cache"), "HIT");
+  assert.equal(second.headers.get("Cache-Control"), "no-store");
+  assert.equal(await second.text(), "<p>글</p>");
+  assert.match(store.get(url.href).headers.get("Cache-Control"), /max-age=120/);
+  const q = new URL("https://jisong.dev/posts/3/?x=1");
+  await cachedPublic(new Request(q), q, render, { cache });
+  assert.equal(renders, 2);
+  const missing = new URL("https://jisong.dev/posts/999/");
+  await cachedPublic(new Request(missing), missing, () => new Response("no", { status: 404 }), { cache });
+  assert.equal(store.has(missing.href), false);
+  const env = { DB: { prepare: () => ({ all: async () => ({ results: [{ id: 3, series: "어느 공대생의 의전원 도전기" }] }) }) } };
+  for (const p of ["/en/posts/3/", "/ja/posts/", "/rss.xml"]) store.set("https://jisong.dev" + p, new Response("x"));
+  await purgePublic(env, "https://jisong.dev", cache);
+  assert.equal(store.size, 0);
 });

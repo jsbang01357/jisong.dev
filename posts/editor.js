@@ -103,6 +103,73 @@ async function backup() {
   notice("백업 파일 생성 완료 · 미공개 원고가 포함됩니다.");
 }
 
+// Re-encode large PNG/JPEG uploads as WebP in the browser. GIF keeps its
+// animation, and the original wins whenever WebP is not smaller or the
+// browser cannot encode WebP (older Safari returns PNG from toBlob).
+const MAX_EDGE = 1600;
+export async function optimizeImage(file) {
+  if (!/^image\/(png|jpeg)$/.test(file.type) || file.size < 150 * 1024)
+    return file;
+  try {
+    const bitmap = await createImageBitmap(file, {
+      imageOrientation: "from-image",
+    });
+    const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close?.();
+    const blob = await new Promise((done) =>
+      canvas.toBlob(done, "image/webp", 0.82),
+    );
+    return blob && blob.type === "image/webp" && blob.size < file.size
+      ? blob
+      : file;
+  } catch {
+    return file;
+  }
+}
+
+async function optimizeAll() {
+  if (
+    !confirm(
+      "공개·예약·임시 글의 큰 PNG/JPEG를 WebP로 바꿉니다. 원본 이미지는 지우지 않고, 바뀐 글은 버전 기록에 남습니다. 진행할까요?",
+    )
+  )
+    return;
+  const { posts } = await api("backup");
+  const media = new Set();
+  for (const p of posts) {
+    if (p.cover) media.add(p.cover);
+    for (const text of [p.body, p.translations])
+      for (const m of (text || "").matchAll(
+        /\/posts\/media\/[0-9a-f]{64}\.(?:png|jpeg)/g,
+      ))
+        media.add(m[0]);
+  }
+  const targets = [...media].filter((u) => /\.(png|jpeg)$/.test(u));
+  let done = 0,
+    saved = 0,
+    changed = 0;
+  for (const from of targets) {
+    notice(`이미지 최적화 ${++done} / ${targets.length}`);
+    const r = await fetch(from.replace("/posts/", "/admin/"));
+    if (!r.ok) continue;
+    const original = await r.blob();
+    const file = new File([original], from, { type: original.type });
+    const better = await optimizeImage(file);
+    if (better === file) continue;
+    const { url: to } = await api("image", better);
+    const res = await api("replace-media", { from, to });
+    saved += original.size - better.size;
+    changed += res.posts;
+  }
+  notice(
+    `이미지 최적화 완료 · 대상 ${targets.length}개 · 글 ${changed}곳 갱신 · ${(saved / 1048576).toFixed(1)} MB 절감`,
+  );
+}
+
 const SOURCE_LABEL = {
   direct: "직접 접속",
   "jisong.dev": "내부 페이지 이동",
@@ -123,7 +190,7 @@ async function list() {
   document.onvisibilitychange = null;
   editor?.destroy();
   const posts = await api("list");
-  app.innerHTML = `<a href="/posts/">← 글 보러 가기</a><h1>글 관리</h1><nav><button id="new" class="primary">＋ 새 글 작성</button><input id="archive" type="file" accept=".html" hidden><button id="brunch">브런치 가져오기</button><button id="zip">전체 백업</button><button id="r2">R2 백업</button><button id="stats">조회 통계</button><button id="pw">비밀번호 변경</button><select id="status" aria-label="발행 상태"><option>전체</option><option>임시저장</option><option>예약</option><option>공개</option></select><button id="logout">로그아웃</button></nav><div id="panel" hidden></div><output></output><section></section>`;
+  app.innerHTML = `<a href="/posts/">← 글 보러 가기</a><h1>글 관리</h1><nav><button id="new" class="primary">＋ 새 글 작성</button><input id="archive" type="file" accept=".html" hidden><button id="brunch">브런치 가져오기</button><button id="zip">전체 백업</button><button id="r2">R2 백업</button><button id="optimize">이미지 최적화</button><button id="stats">조회 통계</button><button id="pw">비밀번호 변경</button><select id="status" aria-label="발행 상태"><option>전체</option><option>임시저장</option><option>예약</option><option>공개</option></select><button id="logout">로그아웃</button></nav><div id="panel" hidden></div><output></output><section></section>`;
 
   $("#logout").onclick = async () => {
     await fetch("/admin/logout", { method: "POST" });
@@ -134,6 +201,7 @@ async function list() {
     edit({ draft });
   };
   $("#zip").onclick = backup;
+  $("#optimize").onclick = optimizeAll;
   $("#r2").onclick = async () => {
     notice("R2 클라우드 백업 중…");
     const res = await api("backup-r2", {});
@@ -499,13 +567,21 @@ function edit({ post = {}, history = [], draft = null } = {}) {
   async function upload(f, asCover) {
     uploads++;
     try {
-      const { url } = await api("image", f);
+      const { url } = await api("image", await optimizeImage(f));
       if (asCover) setCover(url);
       else
         editor
           .chain()
           .focus()
-          .setImage({ src: url.replace("/posts/", "/admin/"), alt: "" })
+          .setImage({
+            src: url.replace("/posts/", "/admin/"),
+            // Alt text feeds image search, AI summaries and screen readers.
+            alt:
+              prompt(
+                "이미지 설명(대체 텍스트)을 적어 주세요. 검색과 화면 낭독기에 쓰입니다. 장식용이면 비워 두세요.",
+                "",
+              )?.trim() || "",
+          })
           .run();
       changed();
     } finally {

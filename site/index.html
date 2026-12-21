@@ -108,6 +108,7 @@
   <link rel="stylesheet" href="/home.css">
   <script src="/profile.js" defer></script>
   <script src="/clinic.js" defer></script>
+  <script src="/floor.js" defer></script>
   <script src="/home-links.js" defer></script>
   <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Jisong Bang">
   <link rel="alternate" type="application/ld+json" href="/profile.json" title="Jisong Bang">
@@ -147,20 +148,115 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content about-page journal" tabindex="-1">
-        <section id="about" class="profile panel" aria-labelledby="profile-name">
-          <header class="profile-identity"><h1 id="profile-name">안녕하세요. 방지송입니다.</h1></header>
-          <div class="profile-portrait"><img src="/media/jisong-hero.webp" width="900" height="1125" alt="방지송" fetchpriority="high"></div>
-          <div class="profile-summary"><p class="profile-lead">의학을 공부하고,<br><em>이것저것 만듭니다.</em></p><p>토목공학을 공부하다가 의대에 왔습니다. 병원 실습을 하다가 프로그램을 만들었고, 약동학을 배우다가 시뮬레이터를 만들었습니다. AI를 쓰다 보니 어쩌다 책도 쓰게 됐습니다.</p>
-          <div class="hero-links"><a href="/work/">대표작 보기 →</a><a href="/posts/">글 읽기 →</a><a href="/books/">지송 책방 →</a></div>
-          <p class="byline"><a href="/work/medicalframe/">MedicalFrame 대표</a> · <a href="/cv/">이력서</a> · <a href="/contact/">연락</a></p>
-          <p class="byline"><a href="/contact/#partner">협업 제안</a> · <a href="/contact/#talk">강의 문의</a> · <a href="/contact/#study">연구 문의</a></p></div>
+        <section id="about" class="wayfinding" aria-labelledby="profile-name">
+          <div class="way">
+            <div class="sign">
+              <p class="sign-tags"><span class="sign-chip"><svg class="sign-walker" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14.5" cy="4" r="2.2"/><path d="M9 9.5 13.5 7.5l3 3.2 3.5.6M13.5 7.5 11.6 14l4 3.2V22M11.6 14 8.8 17.6H4.5"/></svg>안내도</span><span class="sign-here"><i aria-hidden="true"></i>현위치 · 1층 로비</span></p>
+              <header class="sign-id"><img class="sign-photo" src="/media/jisong-hero-160.webp" width="160" height="200" alt=""><div><h1 id="profile-name">안녕하세요. 방지송입니다.</h1><p class="sign-role"><a href="/work/medicalframe/">MedicalFrame 대표</a>&nbsp;· 건국대학교 의학 과정 재학</p></div></header>
+              <p class="sign-question">나라면 여기다 뭘 놓을까.</p>
+              <p class="sign-intro">의학을 공부하고, 이것저것 만듭니다. 만든 것들은 방마다 놓아 두었습니다.</p>
+              <p class="sign-byline"><a href="/cv/">이력서</a><span aria-hidden="true">·</span><a href="/contact/">협업·강의·연구 문의</a></p>
+            </div>
+            <figure class="floor">
+              <figcaption class="floor-head"><b>1층 평면도</b><span>축척 1:300 · 치수 단위 mm</span></figcaption>
+              <div class="floor-plan" data-floor>
+                <svg class="floor-svg" viewBox="-50 -60 1300 830" aria-hidden="true" focusable="false">
+<rect class="f-paper" x="40" y="40" width="1120" height="680"/>
+<rect class="f-hall" x="40" y="330" width="1120" height="80"/>
+<rect class="f-lobby" x="40" y="410" width="260" height="310"/>
+<path class="f-grid" d="M40 8V738 M264 8V738 M488 8V738 M712 8V738 M936 8V738 M1160 8V738 M-12 40H1178 M-12 330H1178 M-12 410H1178 M-12 720H1178"/>
+<path class="f-dim" d="M40 -36H1160M40 -44V-28M264 -44V-28M488 -44V-28M712 -44V-28M936 -44V-28M1160 -44V-28"/>
+<g class="f-dimtext"><text x="152" y="-43">6,720</text><text x="376" y="-43">6,720</text><text x="600" y="-43">6,720</text><text x="824" y="-43">6,720</text><text x="1048" y="-43">6,720</text></g>
+<g class="f-bubble"><circle cx="40" cy="-6" r="14"/><circle cx="264" cy="-6" r="14"/><circle cx="488" cy="-6" r="14"/><circle cx="712" cy="-6" r="14"/><circle cx="936" cy="-6" r="14"/><circle cx="1160" cy="-6" r="14"/><circle cx="-26" cy="40" r="14"/><circle cx="-26" cy="330" r="14"/><circle cx="-26" cy="410" r="14"/><circle cx="-26" cy="720" r="14"/></g>
+<g class="f-bubbletext"><text x="40" y="-6">1</text><text x="264" y="-6">2</text><text x="488" y="-6">3</text><text x="712" y="-6">4</text><text x="936" y="-6">5</text><text x="1160" y="-6">6</text><text x="-26" y="40">A</text><text x="-26" y="330">B</text><text x="-26" y="410">C</text><text x="-26" y="720">D</text></g>
+<g class="f-furn">
+<rect x="72" y="130" width="160" height="34" rx="3"/><rect x="72" y="220" width="160" height="34" rx="3"/>
+<rect x="330" y="196" width="96" height="26" rx="4"/>
+<rect x="494" y="60" width="44" height="262"/><path d="M494 74H538 M494 88H538 M494 102H538 M494 116H538 M494 130H538 M494 144H538 M494 158H538 M494 172H538 M494 186H538 M494 200H538 M494 214H538 M494 228H538 M494 242H538 M494 256H538 M494 270H538 M494 284H538 M494 298H538M516 296V96M508 108L516 92 524 108"/>
+<rect x="550" y="62" width="44" height="64"/><path d="M550 62L594 126M594 62L550 126"/>
+<rect x="550" y="140" width="44" height="64"/><path d="M550 140L594 204M594 140L550 204"/>
+<rect x="632" y="130" width="72" height="34" rx="3"/><rect x="732" y="130" width="72" height="34" rx="3"/><rect x="832" y="130" width="72" height="34" rx="3"/>
+<rect x="632" y="220" width="72" height="34" rx="3"/><rect x="732" y="220" width="72" height="34" rx="3"/><rect x="832" y="220" width="72" height="34" rx="3"/>
+<path d="M924 84V250" stroke-width="4"/>
+<rect x="1118" y="58" width="34" height="250" rx="2"/><circle cx="1135" cy="110" r="9"/>
+<rect x="976" y="150" width="108" height="42" rx="3"/><rect x="946" y="268" width="64" height="32" rx="2"/><path d="M1008 158V180M1000 182H1018M1008 162L1018 156"/>
+<rect x="214" y="520" width="78" height="20" rx="3"/><rect x="214" y="556" width="78" height="20" rx="3"/>
+<rect x="230" y="628" width="48" height="30" rx="3"/><path d="M238 636h14M238 644h22"/>
+<circle cx="72" cy="686" r="15"/><circle cx="72" cy="686" r="6"/>
+<path d="M354 522Q394 474 434 522" stroke-width="10" stroke-linecap="round"/>
+<rect x="510" y="490" width="180" height="12"/><rect x="510" y="560" width="180" height="12"/><rect x="510" y="620" width="180" height="12"/><rect x="510" y="676" width="180" height="12"/>
+<path d="M518 490v12 M527 490v12 M536 490v12 M545 490v12 M554 490v12 M563 490v12 M572 490v12 M581 490v12 M590 490v12 M599 490v12 M608 490v12 M617 490v12 M626 490v12 M635 490v12 M644 490v12 M653 490v12 M662 490v12 M671 490v12 M680 490v12 M689 490v12 M518 560v12 M527 560v12 M536 560v12 M545 560v12 M554 560v12 M563 560v12 M572 560v12 M581 560v12 M590 560v12 M599 560v12 M608 560v12 M617 560v12 M626 560v12 M635 560v12 M644 560v12 M653 560v12 M662 560v12 M671 560v12 M680 560v12 M689 560v12 M518 620v12 M527 620v12 M536 620v12 M545 620v12 M554 620v12 M563 620v12 M572 620v12 M581 620v12 M590 620v12 M599 620v12 M608 620v12 M617 620v12 M626 620v12 M635 620v12 M644 620v12 M653 620v12 M662 620v12 M671 620v12 M680 620v12 M689 620v12 M518 676v12 M527 676v12 M536 676v12 M545 676v12 M554 676v12 M563 676v12 M572 676v12 M581 676v12 M590 676v12 M599 676v12 M608 676v12 M617 676v12 M626 676v12 M635 676v12 M644 676v12 M653 676v12 M662 676v12 M671 676v12 M680 676v12 M689 676v12" stroke-width="1.2"/>
+<path d="M762 594L746 640M762 594L778 640M762 594V644"/><rect x="744" y="570" width="36" height="24" rx="3"/><rect x="780" y="576" width="12" height="12" rx="2"/>
+<rect x="820" y="600" width="96" height="40" rx="3"/><circle cx="846" cy="590" r="5"/><circle cx="890" cy="590" r="5"/>
+<rect x="866" y="430" width="56" height="22" rx="4"/>
+<rect x="1112" y="440" width="40" height="264" rx="2"/><path d="M1112 473H1152 M1112 506H1152 M1112 539H1152 M1112 572H1152 M1112 605H1152 M1112 638H1152 M1112 671H1152"/>
+<rect x="968" y="574" width="96" height="56" rx="3"/>
+</g>
+<path class="f-chair" d="M86 120a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M86 174a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M86 210a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M86 264a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M116 120a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M116 174a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M116 210a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M116 264a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M146 120a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M146 174a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M146 210a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M146 264a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M176 120a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M176 174a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M176 210a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M176 264a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M206 120a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M206 174a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M206 210a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M206 264a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M660 178a8 8 0 1 0 16 0a8 8 0 1 0 -16 0 M660 268a8 8 0 1 0 16 0a8 8 0 1 0 -16 0 M760 178a8 8 0 1 0 16 0a8 8 0 1 0 -16 0 M760 268a8 8 0 1 0 16 0a8 8 0 1 0 -16 0 M860 178a8 8 0 1 0 16 0a8 8 0 1 0 -16 0 M860 268a8 8 0 1 0 16 0a8 8 0 1 0 -16 0 M989 206a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M1023 206a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M1057 206a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M983 644a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M1035 644a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/>
+<g class="f-furnfill"><path d="M652 135h32v5h-32zM752 135h32v5h-32zM852 135h32v5h-32zM652 225h32v5h-32zM752 225h32v5h-32zM852 225h32v5h-32z"/><text x="894" y="446">ON AIR</text></g>
+<path class="f-ink" d="M268 130h8v50h-8zM268 210h8v50h-8zM476 130h8v50h-8zM476 210h8v50h-8zM45 486h8v96h-8zM32 32h16v16h-16z M32 322h16v16h-16z M32 402h16v16h-16z M32 712h16v16h-16z M256 32h16v16h-16z M256 322h16v16h-16z M256 402h16v16h-16z M256 712h16v16h-16z M480 32h16v16h-16z M480 322h16v16h-16z M480 402h16v16h-16z M480 712h16v16h-16z M704 32h16v16h-16z M704 322h16v16h-16z M704 402h16v16h-16z M704 712h16v16h-16z M928 32h16v16h-16z M928 322h16v16h-16z M928 402h16v16h-16z M928 712h16v16h-16z M1152 32h16v16h-16z M1152 322h16v16h-16z M1152 402h16v16h-16z M1152 712h16v16h-16z"/>
+<path class="f-wall f-outer" d="M40 40H1160M40 40V720M1160 40V345M1160 395V720M40 720H150M250 720H1160"/>
+<path class="f-wall" d="M40 330H130M170 330H360M400 330H492M540 330H556M588 330H750M790 330H1030M1070 330H1160M40 410H100M270 410H350M430 410H580M620 410H800M840 410H1030M1070 410H1160M264 40V330M488 40V330M544 40V330M600 40V330M936 40V330M300 410V720M488 410V720M712 410V720M936 410V720"/>
+<path class="f-door" d="M130 330V290M130 290A40 40 0 0 1 170 330M360 330V290M360 290A40 40 0 0 1 400 330M750 330V290M750 290A40 40 0 0 1 790 330M1030 330V290M1030 290A40 40 0 0 1 1070 330M580 410V450M580 450A40 40 0 0 0 620 410M800 410V450M800 450A40 40 0 0 0 840 410M1030 410V450M1030 450A40 40 0 0 0 1070 410M150 720V670M150 670A50 50 0 0 1 200 720M250 720V670M250 670A50 50 0 0 0 200 720M1160 345H1210M1210 345A50 50 0 0 1 1160 395"/>
+<path class="f-door" d="M556 330H588" stroke-width="4"/>
+<rect class="f-exit" x="1172" y="312" width="72" height="28" rx="4"/>
+<text class="f-exittext" x="1208" y="326">비상구</text>
+<text class="f-label" x="200" y="752">출입구</text>
+<circle class="f-compass" cx="1212" cy="120" r="22"/><path class="f-ink" d="M1212 100L1222 130 1212 123 1202 130Z"/><text class="f-label" x="1212" y="164">N</text>
+<path class="f-ink" d="M960 742h100v8h-100z"/><rect class="f-scale" x="1060" y="742" width="100" height="8"/>
+<g class="f-small"><text x="960" y="767">0</text><text x="1060" y="767">3</text><text x="1160" y="767">6 m</text></g>
+<g class="f-people f-walk">
+<circle cx="186" cy="712" r="8"><animateMotion dur="3.6s" begin="0.3s" fill="freeze" path="M0 0V-332H-36V-450"/></circle>
+<circle cx="206" cy="712" r="8"><animateMotion dur="4.2s" begin="0.6s" fill="freeze" path="M0 0V-324H394V-177"/></circle>
+<circle cx="196" cy="712" r="8"><animateMotion dur="4.4s" begin="0.2s" fill="freeze" path="M0 0V-350H574V-422H624"/></circle>
+</g>
+<g class="f-people f-still"><circle cx="150" cy="262" r="8"/><circle cx="600" cy="535" r="8"/><circle cx="820" cy="290" r="8"/></g>
+<circle class="f-staff" cx="394" cy="548" r="8"/>
+<g class="route is-drawn">
+<path class="route-line" d="M200 640 L200 370 L380 370 L380 250" pathLength="1"/>
+<path class="route-ants" d="M200 640 L200 370 L380 370 L380 250" pathLength="1"/>
+<circle class="route-end" cx="380" cy="250" r="14"/>
+</g>
+<circle class="f-pulse" cx="200" cy="640" r="12"/>
+<circle class="f-here" cx="200" cy="640" r="11"/>
+<text class="f-heretext" x="182" y="628">현위치</text>
+</svg>
+                <a class="room" href="#story" data-room="intro" data-route="M200 640 L200 540 L62 540"><b>로비</b> <span>소개</span></a>
+                <a class="room" href="/posts/" data-room="writing" data-route="M200 640 L200 370 L150 370 L150 192"><b>열람실</b> <span>글</span></a>
+                <a class="room" href="/work/" data-room="work" data-route="M200 640 L200 370 L380 370 L380 250" data-active=""><b>전시실</b> <span>대표작</span></a>
+                <a class="room" href="/projects/" data-room="projects" data-route="M200 640 L200 370 L770 370 L770 196"><b>작업실</b> <span>프로젝트</span></a>
+                <a class="room" href="/research/" data-room="research" data-route="M200 640 L200 370 L1050 370 L1050 236"><b>연구실</b> <span>연구</span></a>
+                <a class="room" href="/books/" data-room="books" data-route="M200 640 L200 370 L600 370 L600 530"><b>서가</b> <span>지송 책방</span></a>
+                <a class="room" href="/sns/" data-room="channel" data-route="M200 640 L200 370 L820 370 L820 530"><b>방송실</b> <span>채널</span></a>
+                <a class="room" href="/cv/" data-room="cv" data-route="M200 640 L200 370 L1050 370 L1050 520"><b>기록실</b> <span>이력서</span></a>
+                <a class="room" href="/contact/" data-room="contact" data-route="M200 640 L200 370 L390 370 L390 456"><b>안내</b> <span>연락</span></a>
+                <a class="room room-small" href="/card/" data-room="card" data-route="M200 640 L250 640"><b>명함대</b> <span>명함</span></a>
+              </div>
+              <div class="floor-foot"><ul class="floor-key" aria-hidden="true"><li><svg width="16" height="16" viewBox="0 0 16 16"><circle class="k-here" cx="8" cy="8" r="6"/></svg>현위치</li><li><svg width="26" height="16" viewBox="0 0 26 16"><path class="k-route" d="M3 8H23"/></svg>안내 경로</li><li><svg width="16" height="16" viewBox="0 0 16 16"><circle class="k-ink" cx="8" cy="8" r="5"/></svg>방문객</li><li><svg width="16" height="16" viewBox="0 0 16 16"><rect class="k-ink" x="3" y="3" width="10" height="10"/></svg>기둥</li><li><svg width="26" height="16" viewBox="0 0 26 16"><path class="k-grid" d="M2 8H24"/></svg>구조 그리드</li></ul><p>방을 가리키면 현위치에서 가는 길이 보이고, 누르면 들어갑니다.</p></div>
+            </figure>
+            <div class="plate" data-plate>
+              <p class="plate-label">목적지</p>
+              <div class="plate-stops">
+                <div class="plate-stop" data-for="intro"><div class="plate-head"><p class="plate-name"><strong>로비</strong> <span>소개</span></p><p class="plate-walk">현위치에서 7m · 걸어서 약 6초</p></div><div class="plate-body"><p class="plate-desc">토목공학을 공부하다가 의대에 왔습니다. 병원 실습을 하다가 프로그램을 만들었습니다.</p><p class="plate-meta">지금 계신 곳</p></div><a class="plate-go" href="#story">이야기 이어 읽기 ↓</a></div>
+                <div class="plate-stop" data-for="writing"><div class="plate-head"><p class="plate-name"><strong>열람실</strong> <span>글</span></p><p class="plate-walk">현위치에서 15m · 걸어서 약 12초</p></div><div class="plate-body"><p class="plate-desc">브런치에 쓴 에세이와 연재를 모았습니다. 《재수는 없다고 다짐했다》도 여기서 읽을 수 있습니다.</p><p class="plate-meta">에세이 · 연재 · 브런치</p></div><a class="plate-go" href="/posts/">글 읽기 →</a></div>
+                <div class="plate-stop" data-for="work" data-active=""><div class="plate-head"><p class="plate-name"><strong>전시실</strong> <span>대표작</span></p><p class="plate-walk">현위치에서 17m · 걸어서 약 14초</p></div><div class="plate-body"><p class="plate-desc">MedicalFrame, EstroFrame, 백만 외래 보기처럼 오래 붙든 작업을 걸어 두었습니다.</p><p class="plate-meta">사례 · 공개 데모 · 자주 묻는 질문</p></div><a class="plate-go" href="/work/">대표작 보기 →</a></div>
+                <div class="plate-stop" data-for="projects"><div class="plate-head"><p class="plate-name"><strong>작업실</strong> <span>프로젝트</span></p><p class="plate-walk">현위치에서 30m · 걸어서 약 25초</p></div><div class="plate-body"><p class="plate-desc">병원과 연구, 건강과 생활, 의료 데이터, 책, 게임과 사진까지 만든 것을 펼쳐 두었습니다.</p><p class="plate-meta">분야별 필터 · GitHub 공개 코드</p></div><a class="plate-go" href="/projects/">프로젝트 보기 →</a></div>
+                <div class="plate-stop" data-for="research"><div class="plate-head"><p class="plate-name"><strong>연구실</strong> <span>연구</span></p><p class="plate-walk">현위치에서 38m · 걸어서 약 31초</p></div><div class="plate-body"><p class="plate-desc">수술 전 에스트라디올 투약을 멈춘 뒤의 농도 변화를 약동학 모델로 살폈습니다.</p><p class="plate-meta">AsiaPATH 2026 · E-Poster 초록 채택</p></div><a class="plate-go" href="/research/">연구 보기 →</a></div>
+                <div class="plate-stop" data-for="books"><div class="plate-head"><p class="plate-name"><strong>서가</strong> <span>지송 책방</span></p><p class="plate-walk">현위치에서 25m · 걸어서 약 21초</p></div><div class="plate-body"><p class="plate-desc">《가능성의 부채》, 《어떻게 딸깍할 것인가》처럼 의학과 개발, AI 이야기를 책으로 묶습니다.</p><p class="plate-meta">책 · 기획 · 브런치 매거진</p></div><a class="plate-go" href="/books/">책방 둘러보기 →</a></div>
+                <div class="plate-stop" data-for="channel"><div class="plate-head"><p class="plate-name"><strong>방송실</strong> <span>채널</span></p><p class="plate-walk">현위치에서 32m · 걸어서 약 26초</p></div><div class="plate-body"><p class="plate-desc">브런치에는 긴 글을, 쓰레드에는 짧은 생각을, LinkedIn에는 창업과 연구 소식을 올립니다.</p><p class="plate-meta">브런치 · 쓰레드 · LinkedIn · GitHub</p></div><a class="plate-go" href="/sns/">채널 보기 →</a></div>
+                <div class="plate-stop" data-for="cv"><div class="plate-head"><p class="plate-name"><strong>기록실</strong> <span>이력서</span></p><p class="plate-walk">현위치에서 38m · 걸어서 약 32초</p></div><div class="plate-body"><p class="plate-desc">고려대 건축사회환경공학 공학사부터 건국대 의학 과정, MedicalFrame 창업까지의 기록입니다.</p><p class="plate-meta">PDF 다운로드 · 인쇄</p></div><a class="plate-go" href="/cv/">이력서 보기 →</a></div>
+                <div class="plate-stop" data-for="contact"><div class="plate-head"><p class="plate-name"><strong>안내</strong> <span>연락</span></p><p class="plate-walk">현위치에서 16m · 걸어서 약 14초</p></div><div class="plate-body"><p class="plate-desc">연구, 강의, 협업 문의를 받습니다. 어떤 일을 함께하고 싶은지 먼저 알려 주세요.</p><p class="plate-meta">me@jisong.dev</p></div><a class="plate-go" href="/contact/">문의하기 →</a></div>
+                <div class="plate-stop" data-for="card"><div class="plate-head"><p class="plate-name"><strong>명함대</strong> <span>명함</span></p><p class="plate-walk">현위치에서 2m · 걸어서 약 2초</p></div><div class="plate-body"><p class="plate-desc">연락처와 링크를 한 장에 담았습니다. 연락처 저장 버튼으로 주소록에 바로 넣을 수 있습니다.</p><p class="plate-meta">jisong.dev/card</p></div><a class="plate-go" href="/card/">명함 받기 →</a></div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="story" aria-labelledby="question">
           <div class="preface">
             <p class="folio-label">공학에서 의학으로　 /　백만 외래 보기</p>
-            <h2 id="question">나라면 여기다 뭘 놓을까.</h2>
-            <p>공대생 때는 버거킹에 가면 벽에 붙은 피난안내도를 들여다봤습니다. 의대에 와서는 아예 병원 경영 게임을 만들었습니다.</p>
+            <h2 id="question">공대생 때는 피난안내도를 들여다봤습니다.</h2>
+            <p>버거킹에 가면 벽에 붙은 평면도부터 봤습니다. 의대에 와서는 아예 병원 경영 게임을 만들었습니다.</p>
           </div>
           <div class="choose">
             <h3>딱 한 곳만 늘릴 수 있다면요?</h3>
@@ -201,10 +297,10 @@
         <p>그날 아침 해를 보던 저한테 지금은 이렇게 말해주고 싶습니다.</p>
         <blockquote>어떻게든 될 테니까, 너무 걱정하지 마.</blockquote>
         <small>《재수는 없다고 다짐했다》 · 어느 건축공학도의 의전원 입시기 · 12편 구성</small>
-        <h3>그리고 가끔은 용사가 됩니다.</h3><img class="cover" src="/media/mes-cover.jpg" loading="lazy" alt="" width="200" height="300">
+        <h3>그리고 가끔은 용사가 됩니다.</h3><img class="cover" src="/media/mes-cover.jpg" srcset="/media/mes-cover-300.webp 300w, /media/mes-cover.jpg 400w" sizes="144px" loading="lazy" alt="" width="200" height="300">
         <p>의학을 공부하러 간 공학도 이야기는 마법진으로 시작합니다. 거기 적힌 고대어는 HbA1c, eGFR, UACR. 처음 의학 용어를 접했을 때의 기분을 설명하기에 꽤 적절했습니다.</p>
         <a href="/writing/mes/">《의세계에 전생한 공학자는 자꾸 모델을 만든다》 ↗</a>
-        <h3>춘식이가 PDF를 만드는 동안</h3><img class="cover" src="/media/cnc-cover.jpg" loading="lazy" alt="" width="200" height="300">
+        <h3>춘식이가 PDF를 만드는 동안</h3><img class="cover" src="/media/cnc-cover.jpg" srcset="/media/cnc-cover-300.webp 300w, /media/cnc-cover.jpg 400w" sizes="144px" loading="lazy" alt="" width="200" height="300">
         <p>예전에 책을 만들 때는 워드에서 한 줄을 고치면 뒤쪽 페이지가 줄줄이 밀렸습니다. 이번에는 조판을 Codex에 맡기고 웹툰을 봤습니다. 알림이 오면 웹툰을 잠깐 멈추고 PDF를 읽고, 이상한 곳을 적어 다시 맡겼습니다.</p>
         <p>그리고 다시 웹툰을 봤습니다.</p>
         <p>제가 춘식이라고 부르는 AI와 이렇게 일합니다. 원고를 고치면서 어디까지 맡겨도 될지 고민했던 얘기도 책에 담았습니다.</p>
@@ -215,17 +311,17 @@
           <h2 id="activity-title">만들다 보니 글도 썼습니다.</h2>
           <div class="row">
             <svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#medical"/></svg>
-            <div><h3>‘다음 주쯤’에서 ‘쯤’을 지우면?</h3><p>진료 메모를 정리할 때 굳이 남겨 둬야 하는 말이 있습니다.</p></div>
+            <div><p class="room-tag">전시실 · 대표작</p><h3>‘다음 주쯤’에서 ‘쯤’을 지우면?</h3><p>진료 메모를 정리할 때 굳이 남겨 둬야 하는 말이 있습니다.</p></div>
             <div class="pair-link"><a href="/work/medicalframe/#review">가상 메모 대조하기 →</a><a href="https://brunch.co.kr/@jsbang/18">의료를 구조화한다는 것 ↗</a></div>
           </div>
           <div class="row">
             <svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#estro"/></svg>
-            <div><h3>혈액검사 두 번 사이에는 무슨 일이 있었을까?</h3><p>같은 두 점을 지나는 곡선을 두 개 그려 봤습니다.</p></div>
+            <div><p class="room-tag">연구실 · 연구</p><h3>혈액검사 두 번 사이에는 무슨 일이 있었을까?</h3><p>같은 두 점을 지나는 곡선을 두 개 그려 봤습니다.</p></div>
             <div class="pair-link"><a href="/research/estroframe/#curve">가상 곡선 비교하기 →</a><a href="/research/estroframe/">연구 방법과 한계 →</a></div>
           </div>
           <div class="row">
-            <img src="/media/cnc-cover.jpg" width="58" height="87" loading="lazy" alt="">
-            <div><h3>춘식이가 PDF를 만드는 동안</h3><p>조판을 Codex에 맡기고 웹툰을 봤습니다. 알림이 오면 웹툰을 잠깐 멈추고 PDF를 읽었습니다.</p></div>
+            <img src="/media/cnc-cover.jpg" srcset="/media/cnc-cover-300.webp 300w, /media/cnc-cover.jpg 400w" sizes="144px" width="58" height="87" loading="lazy" alt="">
+            <div><p class="room-tag">서가 · 지송 책방</p><h3>춘식이가 PDF를 만드는 동안</h3><p>조판을 Codex에 맡기고 웹툰을 봤습니다. 알림이 오면 웹툰을 잠깐 멈추고 PDF를 읽었습니다.</p></div>
             <div class="pair-link"><a href="/writing/cnc/">책 살펴보기 →</a><a href="/choonsik/">춘식이는 누구냐면요 →</a></div>
           </div>
           <div class="recent-posts" data-recent-posts hidden>
@@ -262,6 +358,18 @@
             <button hidden id="grab" data-success="복사했어요." data-manual="선택한 문장을 복사해 주세요.">소개문 복사</button>
             <span role="status" id="copied"></span>
           </div>
+        </section>
+        <section class="overview">
+          <h2>건축물 개요</h2>
+          <p>공대에서 기초를 놓고, 의대에서 층을 올리는 중입니다.</p>
+          <dl>
+            <div><dt>건물명</dt><dd>jisong.dev</dd></div>
+            <div><dt>용도</dt><dd>포트폴리오 · 열람실 · 작업실</dd></div>
+            <div><dt>구조</dt><dd>토목공학 기초 위에 의학을 올린 복합 구조</dd></div>
+            <div><dt>기초</dt><dd>2022 고려대학교 건축사회환경공학 공학사</dd></div>
+            <div><dt>증축</dt><dd>2026 MedicalFrame 창업 · AsiaPATH 초록 채택</dd></div>
+            <div><dt>관리</dt><dd>방지송 · <a href="mailto:me@jisong.dev">me@jisong.dev</a></dd></div>
+          </dl>
         </section>
       </main>
       <footer class="signoff"><a href="/choonsik/"><img src="/choonsik-small.webp" alt="춘식이" width="40" height="40"></a>방지송 · jisong.dev <a href="/cv/">이력서</a><a href="#main">맨 위로 ↑</a></footer>
