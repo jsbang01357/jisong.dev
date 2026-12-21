@@ -10,6 +10,13 @@
 
 정적 페이지와 [글 Worker](posts/README.md)를 함께 운영한다. [검색 점검 보고서](SEO-AUDIT.md)에서 검증 기준을 확인한다.
 
+글 Worker(`/posts/`, `/admin/`)가 제공하는 기능:
+
+- 연재별 독립 페이지(`/posts/series/`, 영·일 경로 포함), 대표 글 상단 고정, 번역을 입력한 글만 `/en/posts/번호/`·`/ja/posts/번호/`로 공개
+- `/posts/feed.json`으로 세 언어 홈에 최근 글을 띄우고, 대표작·연구·저서 상세 페이지와 글을 서로 연결
+- 관리자 편집기: 브런치 가져오기, 예약 발행, 서버 자동저장(기기 간 이어쓰기), 조회수·유입 통계, 브라우저에서 비밀번호 변경
+- 비공개 R2 버킷 `jisong-dev-backups`에 매일 03:00(KST) 스냅샷과 이미지 증분 백업
+
 | 항목 | 인계 시점 상태 |
 | --- | --- |
 | 웹 변경 이력 | [최신 커밋](https://github.com/jsbang01357/jisong.dev/commits/main/site/) · [변경 기록](CHANGELOG.md) |
@@ -18,6 +25,7 @@
 | 공개 범위 | `site/`에서 정적 파일을 제공하고 Worker에서 공개 글만 렌더링한다. 기존 Pages 원본과 다른 서브도메인은 유지한다. |
 | 자동화 | GitHub main 푸시로 Cloudflare 자동 배포가 시작된다. Actions는 검증만 수행한다. |
 | 콘텐츠 | 3개 언어 정적 페이지 63개, 프로젝트 35개, 공개 저장소 연결 13개, 책·기획 9종, 브런치 매거진 5종 |
+| 글 저장소 | SQLite Durable Object(글·버전·세션·이미지) + R2 일일 백업 |
 
 ## 수정할 곳
 
@@ -29,6 +37,7 @@
 | 지송 책방 | [한국어](site/books/index.html) · [영어](site/en/books/index.html) · [일본어](site/ja/books/index.html). 표지와 순서, 항목 ID를 세 언어에서 맞춘다. 기획작은 가제와 소개만 싣고 원고는 올리지 않는다. [책 자료와 강의안](site/writing/index.html)의 기존 주소를 유지한다. |
 | 책과 지식 | [프로젝트](site/projects/index.html)의 도서 카드는 책방의 책·기획 순서와 표지를 따른다. 기획작은 책방의 해당 소개로 연결하고 매거진은 제외한다. |
 | 이력서와 명함 | [이력서](site/cv/)의 언어별 HTML과 PDF, [명함](site/card/)의 QR 및 연락처를 대조한다. |
+| 글 기능 | [공개 렌더링](posts/public.js), [연재](posts/series.js), [편집기](posts/editor.js)·[관리자 화면](posts/studio.js), [인증](posts/auth.js), [백업](posts/backup.js). 운영 방법은 [글 운영](posts/README.md). |
 | 검색과 공유 | [한국어](site/search-ko.json) · [영어](site/search-en.json) · [일본어](site/search-ja.json) 색인은 Playwright와 Chrome 환경에서 `SEARCH_ONLY=1 node scripts/render.cjs`로 갱신한다. 새 경로는 `python3 scripts/seo.py`로 메타데이터와 [사이트맵](site/sitemap.xml)을 맞추고 `NEW_ONLY=1 node scripts/render.cjs`로 빠진 공유 이미지를 만든다. |
 
 ## 다음 작업 순서
