@@ -145,7 +145,7 @@
         "@id": "https://jisong.dev/#jisong-bang"
       },
       "image": "https://jisong.dev/media/mes-cover.jpg",
-      "sameAs": "https://mes.medicalframe.ai/"
+      "sameAs": "https://mes.jisong.dev/"
     },
     {
       "@type": "Book",
@@ -157,7 +157,7 @@
         "@id": "https://jisong.dev/#jisong-bang"
       },
       "image": "https://jisong.dev/media/mhm-cover.jpg",
-      "sameAs": "https://mhm.medicalframe.ai/"
+      "sameAs": "https://mhm.jisong.dev/"
     }
   ]
 }
