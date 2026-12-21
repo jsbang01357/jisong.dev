@@ -26,10 +26,14 @@ def visit(item):
 def response(path, base):
     if not base:
         return (site / path / "index.html" if not path or path.endswith("/") else site / path).read_text()
-    res = subprocess.run(["curl", "-fsS", "--max-time", "25", "--retry", "2", "-w", "\n%{http_code}",
-                          base+path], capture_output=True, check=True)
-    source, status = res.stdout.decode().rsplit("\n", 1)
-    assert status == "200", (path,status)
+    # Report the status and any Cloudflare challenge instead of a bare curl exit code.
+    res = subprocess.run(["curl", "-sS", "--max-time", "25", "--retry", "2",
+                          "-w", "\n%{http_code} %header{cf-mitigated}", base+path], capture_output=True)
+    source, _, meta = res.stdout.decode(errors="replace").rpartition("\n")
+    status, _, mitigated = meta.partition(" ")
+    if res.returncode or status != "200":
+        detail = f"cf-mitigated: {mitigated}" if mitigated else res.stderr.decode().strip() or ' '.join(source[:300].split())[:160]
+        raise SystemExit(f"{base+path}: HTTP {status or '-'} ({detail})")
     return source
 
 
