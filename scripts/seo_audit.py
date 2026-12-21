@@ -23,6 +23,10 @@ def visit(item):
             yield from visit(child)
 
 
+class Challenged(Exception):
+    """Cloudflare answered with a bot challenge, so the page itself was never checked."""
+
+
 def response(path, base):
     if not base:
         return (site / path / "index.html" if not path or path.endswith("/") else site / path).read_text()
@@ -32,6 +36,8 @@ def response(path, base):
     source, _, meta = res.stdout.decode(errors="replace").rpartition("\n")
     status, _, mitigated = meta.partition(" ")
     if res.returncode or status != "200":
+        if mitigated == "challenge":
+            raise Challenged(f"{base+path}: HTTP {status} (cf-mitigated: challenge)")
         detail = f"cf-mitigated: {mitigated}" if mitigated else res.stderr.decode().strip() or ' '.join(source[:300].split())[:160]
         raise SystemExit(f"{base+path}: HTTP {status or '-'} ({detail})")
     return source
@@ -123,6 +129,14 @@ def audit(base):
 if __name__ == '__main__':
     opts=argparse.ArgumentParser()
     opts.add_argument('--base',default='')
+    # Scheduled CI runs from data-centre addresses that Cloudflare may challenge;
+    # a challenge means the audit could not run, not that the site is broken.
+    opts.add_argument('--warn-on-challenge',action='store_true')
     args=opts.parse_args()
     assert not args.base or args.base==ROOT or re.fullmatch(r'http://127.0.0.1:\d+/',args.base)
-    audit(args.base)
+    try:
+        audit(args.base)
+    except Challenged as error:
+        if not args.warn_on_challenge:
+            raise SystemExit(str(error))
+        print(f"::warning title=Cloudflare challenge::{error}. Live audit skipped.")
