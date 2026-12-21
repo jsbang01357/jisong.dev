@@ -254,7 +254,7 @@ def hero(lang):
           <div class="way">
             <div class="sign">
               <p class="sign-tags"><span class="sign-chip">{walker}{t["tag"]}</span><span class="sign-here"><i aria-hidden="true"></i>{t["here"]}</span></p>
-              <header class="sign-id"><img class="sign-photo" src="/media/jisong-hero-160.webp" width="160" height="200" alt=""><div><h1 id="profile-name">{t["h1"]}</h1><p class="sign-role">{t["role"]}</p></div></header>
+              <header class="sign-id"><img class="sign-photo" src="/media/jisong-hero-480.webp" srcset="/media/jisong-hero-480.webp 480w, /media/jisong-hero.webp 900w" sizes="(min-width: 1160px) 400px, 100vw" width="900" height="1125" fetchpriority="high" alt=""><div><h1 id="profile-name">{t["h1"]}</h1><p class="sign-role">{t["role"]}</p></div></header>
               <p class="sign-question">{t["question"]}</p>
               <p class="sign-intro">{t["intro"]}</p>
               <p class="sign-byline">{t["byline"]}</p>
