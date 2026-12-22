@@ -1,6 +1,6 @@
 # jisong.dev 사이트맵
 
-2026년 12월 19일 정적 사이트맵 기준. 한국어·영어·일본어 각 21개로 총 63개다. 개별 글과 연재는 Worker가 추가한다. 아래는 한국어 경로이며 영어는 `/en/`, 일본어는 `/ja/` 아래에서 같은 구조를 제공한다.
+2026년 12월 22일 정적 사이트맵 기준. 한국어·영어·일본어 각 22개로 총 66개다. 개별 글과 연재는 Worker가 추가한다. 아래는 한국어 경로이며 영어는 `/en/`, 일본어는 `/ja/` 아래에서 같은 구조를 제공한다.
 
 ```mermaid
 flowchart LR
@@ -25,6 +25,7 @@ flowchart LR
     Library --> CNC["코니춘 /writing/cnc/"]
     Library --> MES["의세계 /writing/mes/"]
     Library --> MHM["나는 딴 돈의 절반만 가져가 /writing/mhm/"]
+    Library --> KMLE["KMLE 정리본 /writing/kmle/"]
     classDef demo fill:#e7f2ff,stroke:#0066e6,color:#10233f
     class Medical,Clean,Clinic,Bible,Estro demo
 ```

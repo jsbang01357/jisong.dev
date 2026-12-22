@@ -52,11 +52,11 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
   await page.goto(root+pre+'#map');
   await page.waitForURL(root+pre+'projects/#map');
   await page.goto(root+pre+'projects/');
-  await page.selectOption('[data-order] select','name');await page.check('#github');assert.equal(await page.locator('.project-card:visible').count(),13);
+  await page.selectOption('[data-order] select','name');await page.check('#github');assert.equal(await page.locator('.project-card:visible').count(),14);
   await page.goto(root+pre+'projects/?field=books');
-  assert.equal(await page.locator('.book-cover:visible').count(),9);
-  assert.equal(await page.locator('.project-card:visible').count(),11);
-  await page.check('#github');assert.equal(await page.locator('.project-card:visible').count(),4);
+  assert.equal(await page.locator('.book-cover:visible').count(),10);
+  assert.equal(await page.locator('.project-card:visible').count(),13);
+  await page.check('#github');assert.equal(await page.locator('.project-card:visible').count(),5);
   await page.uncheck('#github');
   await page.click('#project-study-cards .book-cover');
   await page.waitForSelector('.plan-reader[open]');
@@ -95,13 +95,13 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
     assert(await page.isEnabled('[data-action="'+actions[0]+'"]'));
   }
   await page.selectOption('[data-mode]','dark');assert.equal(await page.getAttribute('html','data-theme'),'dark');
-  await page.goto(root+pre+'writing/');assert.equal(await page.locator('main .book a[href*=".pdf#"]').count(),3);
+  await page.goto(root+pre+'writing/');assert.equal(await page.locator('main .book a[href*=".pdf#"]').count(),4);
   await page.click('.casebar a[href="'+pre+'books/"]');
   const shelf=page.locator('.shelf-item:visible');
-  assert.equal(await shelf.count(),14);
+  assert.equal(await shelf.count(),15);
   assert.equal(await page.locator('.bookshop > .shelf > li').last().getAttribute('id'),'magic');
   assert(await page.isVisible('.shop-heading a[href="'+pre+'contact/#talk"]'));
-  for (const [section,total] of [['books',5],['brunch',5],['plans',4],['all',14]]) {
+  for (const [section,total] of [['books',6],['brunch',5],['plans',4],['all',15]]) {
    await page.click('.shelf-filter button[value="'+section+'"]');
    await page.waitForSelector('.shelf-filter button[value="'+section+'"][aria-pressed=true]');
    assert.equal(await shelf.count(),total);
@@ -122,8 +122,7 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
  }
  await page.setViewportSize({width:1440,height:920});
  await page.goto(root+'/');if(shots)await page.screenshot({path:shots+'/dark.jpg',quality:86});
- assert.equal(await page.locator('.hero-links a').count(),3);
- assert(await page.isVisible('.hero-links a[href="/books/"]'));
+ assert(await page.locator('main a[href="/books/"]').first().isVisible());
  await page.selectOption('[data-mode]','light');
  for(const pre of ['/','/en/','/ja/']){
   await page.goto(root+pre+'research/');

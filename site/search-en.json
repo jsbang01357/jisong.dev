@@ -66,6 +66,12 @@
   "Earlier edition · Choonsik Codex, I’m Calling You Choonsik NowCodex, 니 이름은 이제부터 춘식이야 The early work behind How Should We Click? Website ↗GitHub ↗"
  ],
  [
+  "/en/books/#kmle",
+  "KMLE Study Notes",
+  "Jisong’s Bookshop",
+  "Open book · Licensing exam KMLE Study NotesKMLE 정리본 Tables and flowcharts for 17 subjects Read online ↗PDF ↗"
+ ],
+ [
   "/en/books/#study",
   "See You Just Before You Forget",
   "Jisong’s Bookshop",
@@ -201,7 +207,7 @@
   "/en/projects/",
   "All projects",
   "Jisong Bang",
-  "Explore 36 projects by Jisong Bang in healthcare, research, software, publishing and photography."
+  "Explore 37 projects by Jisong Bang in healthcare, research, software, publishing and photography."
  ],
  [
   "/en/projects/#project-medical",
@@ -330,28 +336,34 @@
   "Book 05Codex, I’m Calling You Choonsik Now Earlier edition · Choonsik The story of naming my AI assistant Choonsik and working together. These notes grew into How Should We Click? WebsiteGitHub"
  ],
  [
+  "/en/projects/#project-kmle",
+  "KMLE Study Notes",
+  "All projects",
+  "Book 06KMLE Study Notes Open book · Licensing exam Seventeen licensing exam subjects in tables and flowcharts, with answers you can hide online. In Korean. Read onlinePDF"
+ ],
+ [
   "/en/projects/#project-study-cards",
   "See You Just Before You Forget",
   "All projects",
-  "Book 06See You Just Before You Forget Proposal · Working title Turn vocabulary and missed medical exam questions into Anki flashcards, then use AI to refine them. About this book →"
+  "Book 07See You Just Before You Forget Proposal · Working title Turn vocabulary and missed medical exam questions into Anki flashcards, then use AI to refine them. About this book →"
  ],
  [
   "/en/projects/#project-home-ai",
   "AI Lives in My Apartment",
   "All projects",
-  "Book 07AI Lives in My Apartment Proposal · Working title Connect lights and sensors to Home Assistant and control them with an AI model running in your apartment. About this book →"
+  "Book 08AI Lives in My Apartment Proposal · Working title Connect lights and sensors to Home Assistant and control them with an AI model running in your apartment. About this book →"
  ],
  [
   "/en/projects/#project-identity",
   "Making a Name While You’re Still Alive",
   "All projects",
-  "Book 08Making a Name While You’re Still Alive Proposal · Working title Search for your name, then trace how your website and writing appear in search results and AI answers. About this book →"
+  "Book 09Making a Name While You’re Still Alive Proposal · Working title Search for your name, then trace how your website and writing appear in search results and AI answers. About this book →"
  ],
  [
   "/en/projects/#project-magic",
   "I Thought It Was Magic. It Was Engineering.",
   "All projects",
-  "Book 09I Thought It Was Magic. It Was Engineering. Proposal · Working title Follow an engineering student into a magical hospital in this children’s story about X-rays and MRI. About this book →"
+  "Book 10I Thought It Was Magic. It Was Engineering. Proposal · Working title Follow an engineering student into a magical hospital in this children’s story about X-rays and MRI. About this book →"
  ],
  [
   "/en/projects/#project-bible",
@@ -570,6 +582,12 @@
   "I Only Take Half the WinningsCan a hospital change how work gets done without replacing its electronic medical record system?I explore the responsibilities and costs of building hospital software and the tools that can sit on top of existing systems. Explore bookRead the prologue (Korean PDF, p. 4) Book and terms of use"
  ],
  [
+  "/en/writing/#kmle",
+  "KMLE Study Notes",
+  "Book resources and teaching",
+  "KMLE Study NotesHow short can the notes get when only the must-know answers stay?What I memorized with Anki for the Korean Medical Licensing Examination (KMLE), rebuilt as tables and flowcharts across 17 subjects. Explore bookStart with cardiology (Korean PDF, p. 3) Hide the answers and study online"
+ ],
+ [
   "/en/writing/#teaching",
   "Talks and workshops",
   "Book resources and teaching",
@@ -610,6 +628,18 @@
   "Codex, I’m Calling You Choonsik NowThis early edition grew into How Should We Click? (working title), due in Korean from 대광서림 in February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Read the opening essay (Korean PDF, p. 5) Preview the new edition",
   "Codex, I’m Calling You Choonsik Now",
   "Codex, I’m Calling You Choonsik NowThis early edition grew into How Should We Click? (working title), due in Korean from 대광서림 in February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Read the opening essay (Korean PDF, p. 5) Preview the new edition"
+ ],
+ [
+  "/en/writing/kmle/",
+  "KMLE Study Notes",
+  "Jisong Bang",
+  "Jisong Bang’s Korean-language study notes for the Korean Medical Licensing Examination, with tables and flowcharts for 17 subjects. Read online or as a PDF."
+ ],
+ [
+  "/en/writing/kmle/#kmle",
+  "KMLE Study NotesHow short can the notes get when only the must-know answers stay?What I memorized with Anki for the Korean Medical Licensing Examination (KMLE), rebuilt as tables and flowcharts across 17 subjects. Start with cardiology (Korean PDF, p. 3) Hide the answers and study online",
+  "KMLE Study Notes",
+  "KMLE Study NotesHow short can the notes get when only the must-know answers stay?What I memorized with Anki for the Korean Medical Licensing Examination (KMLE), rebuilt as tables and flowcharts across 17 subjects. Start with cardiology (Korean PDF, p. 3) Hide the answers and study online"
  ],
  [
   "/en/writing/mes/",

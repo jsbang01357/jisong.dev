@@ -272,6 +272,7 @@ const WORK_ROUTES = new Set([
   'writing/mes/',
   'writing/cnc/',
   'writing/mhm/',
+  'writing/kmle/',
 ]);
 
 if (recentBox || WORK_ROUTES.has(normalizedRoute)) {

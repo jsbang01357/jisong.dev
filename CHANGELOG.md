@@ -4,6 +4,11 @@
 
 홈페이지를 복구한 이후 `cloudflare-site`에서 시작해 기본 브랜치 `main`으로 이어진 내용을 날짜별로 기록한다. 커밋 번호는 각 변경을 확인할 때 사용한다.
 
+## 2026-12-22 · KMLE 정리본 추가
+
+- 의사 국가시험 17과목 요약 노트 《KMLE 정리본》을 [지송 책방](https://jisong.dev/books/#kmle)과 책 자료, 프로젝트에 세 언어로 넣고 소개 페이지 [/writing/kmle/](https://jisong.dev/writing/kmle/)를 만들었다. 본문과 PDF는 [kmle.jisong.dev](https://kmle.jisong.dev/)에 있으며 GitHub 저장소는 없다.
+- 정적 페이지는 66개, 프로젝트는 37개, 책·기획은 10종이 됐다.
+
 ## 2026-12-22 · bookframe 추가
 
 - [책과 지식](https://jisong.dev/projects/?field=books)에 책 조판 도구 [bookframe](https://github.com/jsbang01357/bookframe) 카드를 세 언어로 넣었다. 웹앱은 따로 운영하지 않아 공개 저장소로만 연결한다.

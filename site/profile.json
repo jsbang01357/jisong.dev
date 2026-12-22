@@ -137,6 +137,18 @@
     },
     {
       "@type": "Book",
+      "@id": "https://jisong.dev/writing/kmle/#book",
+      "name": "KMLE 정리본",
+      "inLanguage": "ko",
+      "url": "https://jisong.dev/writing/kmle/",
+      "author": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      },
+      "image": "https://jisong.dev/media/kmle-cover.jpg",
+      "sameAs": "https://kmle.jisong.dev/"
+    },
+    {
+      "@type": "Book",
       "@id": "https://jisong.dev/writing/mes/#book",
       "name": "의세계에 전생한 공학자는 자꾸 모델을 만든다",
       "inLanguage": "ko",
