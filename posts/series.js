@@ -25,19 +25,19 @@ export const PORTFOLIO_WORKS = {
     ja: { title: "EstroFrame 研究", kind: "研究" },
   },
   "writing/mes/": {
-    ko: { title: "《의학 세계에 전생한 공학도는 모델을 만든다》", kind: "저서" },
-    en: { title: "An Engineer Reborn in Medicine Builds Models", kind: "Book" },
+    ko: { title: "《의세계에 전생한 공학자는 자꾸 모델을 만든다》", kind: "저서" },
+    en: { title: "An Engineer Reborn in Medicine Keeps Building Models", kind: "Book" },
     ja: { title: "『医学の世界に転生したエンジニアはモデルを作り続ける』", kind: "著書" },
   },
   "writing/cnc/": {
     ko: { title: "《Codex, 니 이름은 이제부터 춘식이야》", kind: "저서" },
-    en: { title: "Codex, Your Name Is Choonsik From Now On", kind: "Book" },
-    ja: { title: "『Codex、今日から君の名前はチュンシクだ』", kind: "著書" },
+    en: { title: "Codex, I’m Calling You Choonsik Now", kind: "Book" },
+    ja: { title: "『Codex、今日から君はチュンシクだ』", kind: "著書" },
   },
   "writing/mhm/": {
-    ko: { title: "《의학사의 순간들》", kind: "저서" },
-    en: { title: "Moments in Medical History", kind: "Book" },
-    ja: { title: "『医学史の瞬間』", kind: "著書" },
+    ko: { title: "《나는 딴 돈의 절반만 가져가》", kind: "저서" },
+    en: { title: "I Only Take Half the Winnings", kind: "Book" },
+    ja: { title: "『私は勝ち分の半分だけを受け取る』", kind: "著書" },
   },
 };
 
