@@ -16,6 +16,7 @@
 [data-project="emr"] { --from: #a9c7ff; --to: #96ebed; --fg: #102e58; }
 [data-project="voice"] { --from: #e6bbff; --to: #ffa4dc; --fg: #54215a; }
 [data-project="bible"] { --from: #29221a; --to: #624829; --fg: #ffe3a8; }
+[data-project="bookframe"] { --from: #f7f1e6; --to: #e5b8a4; --fg: #5a1f12; }
 [data-project="study"] { --from: #ffd089; --to: #ffa648; --fg: #502504; }
 [data-project="dop"] { --from: #0b2048; --to: #39569a; --fg: #fff9e9; }
 [data-project="click"] { --from: #432411; --to: #9b632c; --fg: #fff0d1; }

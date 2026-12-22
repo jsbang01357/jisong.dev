@@ -131,6 +131,10 @@
     <path d="M60 35Q36 20 12 28v68q24-8 48 6 24-14 48-6V28Q84 20 60 35v67" fill="currentColor" fill-opacity=".13"/>
     <path d="M36 44v29M25 54h22M74 55l22-4M74 68l22-4M74 81l22-4"/>
   </symbol>
+  <symbol id="bookframe" viewBox="0 0 120 120">
+    <path d="M30 24h60v72H30Z" fill="currentColor" fill-opacity=".13"/>
+    <path d="M30 6v10M90 6v10M30 104v10M90 104v10M12 24h10M98 24h10M12 96h10M98 96h10M42 42h22M42 58h36M42 68h36M42 78h24"/>
+  </symbol>
   <symbol id="study" viewBox="0 0 120 120">
     <path d="M7 42 60 14l53 28-53 27Z" fill="currentColor" fill-opacity=".2"/>
     <path d="M26 53v27q34 28 68 0V53M108 45v40M103 92h10l-5-7Z"/>

@@ -201,7 +201,7 @@
   "/ja/projects/",
   "プロジェクト一覧",
   "Jisong Bang",
-  "医療AI、研究、執筆、写真など35件のプロジェクトを紹介します。"
+  "医療AI、研究、執筆、写真など36件のプロジェクトを紹介します。"
  ],
  [
   "/ja/projects/#project-medical",
@@ -358,6 +358,12 @@
   "BibleFrame",
   "プロジェクト一覧",
   "聖書BibleFrame コード公開 · 2026年にリポジトリ開設 韓国語の聖書を検索し、章ごとに聴けます。公開アプリは73書、公開リポジトリは66書を収録しています。 制作の背景サイトGitHub"
+ ],
+ [
+  "/ja/projects/#project-bookframe",
+  "bookframe",
+  "プロジェクト一覧",
+  "組版bookframe コード公開 · 2026年にリポジトリ開設 原稿と画像から、画面用と印刷用の本のPDFを作る組版ツールです。 GitHub"
  ],
  [
   "/ja/projects/#project-study",

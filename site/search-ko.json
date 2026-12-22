@@ -201,7 +201,7 @@
   "/projects/",
   "프로젝트 전체",
   "방지송 포트폴리오",
-  "방지송이 만든 의료 AI 도구, 임상 데이터 분석 도구, 책과 기획, 사진집 등 프로젝트 35개를 분야별로 살펴보고 공개 데모와 GitHub 저장소를 확인하세요."
+  "방지송이 만든 의료 AI 도구, 임상 데이터 분석 도구, 책과 기획, 사진집 등 프로젝트 36개를 분야별로 살펴보고 공개 데모와 GitHub 저장소를 확인하세요."
  ],
  [
   "/projects/#project-medical",
@@ -358,6 +358,12 @@
   "BibleFrame",
   "프로젝트 전체",
   "ScriptureBibleFrame 공개 코드 · 2026 저장소 개설 구절 검색과 장별 오디오를 함께 담은 한국어 성경 프로젝트. 공개 앱 73권, 저장소 66권 제작 이야기사이트GitHub"
+ ],
+ [
+  "/projects/#project-bookframe",
+  "bookframe",
+  "프로젝트 전체",
+  "Typesettingbookframe 공개 코드 · 2026 저장소 개설 원고와 그림을 넣으면 화면용과 인쇄용 책 PDF를 만드는 조판 도구 GitHub"
  ],
  [
   "/projects/#project-study",

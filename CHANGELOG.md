@@ -4,6 +4,11 @@
 
 홈페이지를 복구한 이후 `cloudflare-site`에서 시작해 기본 브랜치 `main`으로 이어진 내용을 날짜별로 기록한다. 커밋 번호는 각 변경을 확인할 때 사용한다.
 
+## 2026-12-22 · bookframe 추가
+
+- [책과 지식](https://jisong.dev/projects/?field=books)에 책 조판 도구 [bookframe](https://github.com/jsbang01357/bookframe) 카드를 세 언어로 넣었다. 웹앱은 따로 운영하지 않아 공개 저장소로만 연결한다.
+- 프로젝트는 36개, 공개 코드 연결은 14개가 됐다.
+
 ## 2026-12-22 · VoiceGrape 주소 이전
 
 - VoiceGrape 앱 링크를 `voicegrape.streamlit.app`에서 [voicegrape.jisong.dev](https://voicegrape.jisong.dev/)로 바꾸고, 세 언어에서 Streamlit 시절의 "로그인 필요" 안내를 뺐다.

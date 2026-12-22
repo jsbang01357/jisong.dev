@@ -201,7 +201,7 @@
   "/en/projects/",
   "All projects",
   "Jisong Bang",
-  "Explore 35 projects by Jisong Bang in healthcare, research, software, publishing and photography."
+  "Explore 36 projects by Jisong Bang in healthcare, research, software, publishing and photography."
  ],
  [
   "/en/projects/#project-medical",
@@ -358,6 +358,12 @@
   "BibleFrame",
   "All projects",
   "ScriptureBibleFrame Public code · Repository created in 2026 Search Korean Bible passages and listen by chapter. The public app covers 73 books and the repository covers 66. Inside the projectWebsiteGitHub"
+ ],
+ [
+  "/en/projects/#project-bookframe",
+  "bookframe",
+  "All projects",
+  "Typesettingbookframe Public code · Repository created in 2026 A typesetting tool that turns manuscripts and images into book PDFs for screen and print. GitHub"
  ],
  [
   "/en/projects/#project-study",
