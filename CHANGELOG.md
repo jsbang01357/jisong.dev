@@ -4,6 +4,11 @@
 
 홈페이지를 복구한 이후 `cloudflare-site`에서 시작해 기본 브랜치 `main`으로 이어진 내용을 날짜별로 기록한다. 커밋 번호는 각 변경을 확인할 때 사용한다.
 
+## 2026-12-22 · VoiceGrape 주소 이전
+
+- VoiceGrape 앱 링크를 `voicegrape.streamlit.app`에서 [voicegrape.jisong.dev](https://voicegrape.jisong.dev/)로 바꾸고, 세 언어에서 Streamlit 시절의 "로그인 필요" 안내를 뺐다.
+- NeuroFrame과 VoiceGrape 저장소 링크를 옛 `MedicalFrame` 조직 주소에서 `jsbang01357`로 바꿨다.
+
 ## 2026-12-21 · AndroFrame 주소 이전
 
 - AndroFrame 앱 링크를 `androframe.streamlit.app`에서 [androframe.jisong.dev](https://androframe.jisong.dev/)로 바꿨다. Cloudflare Workers로 옮겨 로그인 없이 바로 열리므로 세 언어에서 "로그인 필요" 안내를 뺐다.
