@@ -8,6 +8,7 @@
 
 - VoiceGrape 앱 링크를 `voicegrape.streamlit.app`에서 [voicegrape.jisong.dev](https://voicegrape.jisong.dev/)로 바꾸고, 세 언어에서 Streamlit 시절의 "로그인 필요" 안내를 뺐다.
 - NeuroFrame과 VoiceGrape 저장소 링크를 옛 `MedicalFrame` 조직 주소에서 `jsbang01357`로 바꿨다.
+- 글 7편(15, 16, 17, 22, 24, 26, 27번)의 Streamlit 주소를 `*.jisong.dev`로 바꾸고, 비공개 저장소라 404가 나던 GitHub 링크를 "비공개 저장소" 표기로 바꾼다. 배포 후 한 번만 실행되며 이전 본문은 관리자 화면의 버전 기록에 남는다.
 
 ## 2026-12-21 · AndroFrame 주소 이전
 

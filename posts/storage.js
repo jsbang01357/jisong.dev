@@ -1,5 +1,6 @@
 import { dimensions } from "./dimensions.js";
 import { recordAttempt } from "./auth.js";
+import { applyLinkFixes } from "./link-fixes.js";
 import { ensureSchema, recordPostHit } from "./migrate.js";
 import { DurableObject } from "cloudflare:workers";
 import schema from "./schema.sql";
@@ -9,6 +10,16 @@ export class Journal extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     ensureSchema(this.sql, schema);
+    // A failed text edit must not take the journal down; it retries next start.
+    try {
+      const posts = applyLinkFixes(this.sql);
+      if (posts.length)
+        console.log(JSON.stringify({ event: "link_fixes_applied", posts }));
+    } catch (err) {
+      console.error(
+        JSON.stringify({ event: "link_fixes_failed", error: String(err) }),
+      );
+    }
   }
   query(sql, args) {
     return this.sql.exec(sql, ...args).toArray();
