@@ -109,8 +109,8 @@ def validate():
         assert home.count('data-option=') == 3
         arcade = "https://games.jisong.dev/"
         clinic = (ROOT / (lang if lang != 'ko' else '') / 'work/clinic/index.html').read_text()
-        assert f'href="{arcade}"' in projects and f'href="{arcade}lunch"' in home, lang
-        for key, route in (("game", "million"), ("lunch", "lunch")):
+        assert f'href="{arcade}"' in projects and f'href="{arcade}"' in home, lang
+        for key, route in (("game", "million"), ("lunch", "lunch"), ("antibiotics", "antibiotics"), ("lights-on", "lights-on")):
             game_card = projects.split(f'id="project-{key}"', 1)[1].split("</li>", 1)[0]
             link = f'href="{arcade}{route}"'
             assert link in game_card and link in clinic, (lang, route)

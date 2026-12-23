@@ -25,6 +25,6 @@
 ## 제작과 기록
 
 - [CleanText](https://jisong.dev/work/cleantext/)
-- [지송 오락실](https://games.jisong.dev/): [백만 외래 보기](https://games.jisong.dev/million)는 병원 경영 게임, [점심을 지켜라!](https://games.jisong.dev/lunch)는 90초 동안 22명의 수납을 마치는 타임어택입니다. [외래 체험과 게임 소개](https://jisong.dev/work/clinic/)
+- [지송 오락실](https://games.jisong.dev/): 병원을 무대로 한 게임 4편. [백만 외래 보기](https://games.jisong.dev/million)는 작은 내과를 12층 종합병원으로 키우는 3D 경영 게임, [점심을 지켜라!](https://games.jisong.dev/lunch)는 다섯 단계 타임어택, [항생제 키우기](https://games.jisong.dev/antibiotics)는 균에 맞는 항생제를 고르는 공부용 디펜스, [불 켜진 의원](https://games.jisong.dev/lights-on)은 하루에 환자 1만 명을 보는 이야기 게임입니다. [외래 체험과 게임 소개](https://jisong.dev/work/clinic/)
 - [BibleFrame](https://jisong.dev/work/bibleframe/)
 - [춘식이와의 작업](https://jisong.dev/choonsik/)

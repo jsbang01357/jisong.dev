@@ -9,7 +9,7 @@
   "/en/#story",
   "I used to study evacuation maps.",
   "Hello, I’m Jisong Bang.",
-  "From engineering to medicine / Million Outpatients I used to study evacuation maps. As an engineering student, I would stare at the floor plan on the wall at Burger King. In medical school I built a game about running a clinic. What would you expand first? Ten people have arrived. In an hour the clinic can see eight people and check out four. As is +1 exam room +1 checkout Four people went home. Where are the other six waiting? Explore Million Outpatients →Save Your Lunch! ↗ One hour later10 patients Waiting2 Checkout queue4 Home4 Game example. Staff wear white."
+  "From engineering to medicine / Million Outpatients I used to study evacuation maps. As an engineering student, I would stare at the floor plan on the wall at Burger King. In medical school I built a game about running a clinic. What would you expand first? Ten people have arrived. In an hour the clinic can see eight people and check out four. As is +1 exam room +1 checkout Four people went home. Where are the other six waiting? Explore Million Outpatients →Play four games at Jisong Games ↗ One hour later10 patients Waiting2 Checkout queue4 Home4 Game example. Staff wear white."
  ],
  [
   "/en/#activity-title",
@@ -207,7 +207,7 @@
   "/en/projects/",
   "All projects",
   "Jisong Bang",
-  "Explore 37 projects by Jisong Bang in healthcare, research, software, publishing and photography."
+  "Explore 39 projects by Jisong Bang in healthcare, research, software, publishing and photography."
  ],
  [
   "/en/projects/#project-medical",
@@ -411,13 +411,25 @@
   "/en/projects/#project-game",
   "Million Outpatients",
   "All projects",
-  "GameMillion Outpatients Public website · Built in 2026 I built a management game where you grow a small clinic into a general hospital. All costs and fees are fictional. Inside the projectOpen"
+  "GameMillion Outpatients Public website · Built in 2026 A 3D management game that grows a small clinic into a 12-story hospital. All costs and fees are fictional. Inside the projectOpen"
  ],
  [
   "/en/projects/#project-lunch",
   "Save Your Lunch!",
   "All projects",
-  "Time attackSave Your Lunch! Public website · Built in 2026 90 seconds until lunch, 22 patients to check out. Move the doctor to the longest queue to help the team. Play"
+  "Time attackSave Your Lunch! Public website · Built in 2026 Five stages from Monday to Saturday. Send the doctor to the longest line, check everyone out before lunch and collect side dishes. Play"
+ ],
+ [
+  "/en/projects/#project-antibiotics",
+  "Antibiotic Defense",
+  "All projects",
+  "Study gameAntibiotic Defense Public website · Built in 2026 Pick the antibiotic that fits each incoming microbe. Lean on broad-spectrum drugs and resistance builds up. Features 29 pathogens. Play"
+ ],
+ [
+  "/en/projects/#project-lights-on",
+  "Lights On",
+  "All projects",
+  "Story gameLights On Public website · Built in 2026 A clinic opens before dawn and sees 10,000 patients in one day. Work fast, or hear each story to the end. Play"
  ],
  [
   "/en/projects/#project-photo",
@@ -435,7 +447,7 @@
   "/en/projects/#sites-title",
   "Explore sites",
   "All projects",
-  "Explore sites Health and research CareFrameTry a simulated intake EstroFrameExplore a pharmacokinetic model MalariaFrameExplore a malaria guide RIHP Policy FinderFind health policy publications Tools and resources CleanTextOrganize clinical text NeuroFramePlan around shift work BibleFrameSearch and listen to scripture jCloudPersonal files and notes Games and photography Jisong GamesClinic management and a 90-second challenge Quiet StructureA study of light and space"
+  "Explore sites Health and research CareFrameTry a simulated intake EstroFrameExplore a pharmacokinetic model MalariaFrameExplore a malaria guide RIHP Policy FinderFind health policy publications Tools and resources CleanTextOrganize clinical text NeuroFramePlan around shift work BibleFrameSearch and listen to scripture jCloudPersonal files and notes Games and photography Jisong GamesFour games set in a hospital Quiet StructureA study of light and space"
  ],
  [
   "/en/projects/#map-title",
@@ -532,6 +544,12 @@
   "Million Outpatients",
   "Jisong Bang",
   "Explore patient flow in Million Outpatients, a clinic management game. Compare adding an exam room with expanding checkout capacity in a simplified simulation."
+ ],
+ [
+  "/en/work/clinic/#arcade-title",
+  "Jisong Games",
+  "Million Outpatients",
+  "Jisong Games Four games set in clinics and hospitals. No sign-in needed. ManagementMillion Outpatients ↗A 3D management game that grows a small clinic into a 12-story hospital. All costs and fees are fictional. Time attackSave Your Lunch! ↗Five stages from Monday to Saturday. Send the doctor to the longest line, check everyone out before lunch and collect side dishes. Study defenseAntibiotic Defense ↗Pick the antibiotic that fits each incoming microbe. Lean on broad-spectrum drugs and resistance builds up. Features 29 pathogens. StoryLights On ↗A clinic opens before dawn and sees 10,000 patients in one day. Work fast, or hear each story to the end. See all of Jisong Games ↗"
  ],
  [
   "/en/work/medicalframe/",

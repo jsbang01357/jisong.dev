@@ -196,4 +196,25 @@
       <path d="M84 20v15l11 5M78 6h12" fill="none" stroke-width="5"/>
     </g>
   </symbol>
+  <symbol id="antibiotics" viewBox="0 0 120 120">
+    <g stroke="#241a4d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#9a63ef" d="M72 24a14 14 0 0 1 25 5 14 14 0 0 1 9 24 14 14 0 0 1-15 21 14 14 0 0 1-23-2 14 14 0 0 1-14-20 14 14 0 0 1 3-24 14 14 0 0 1 15-4Z"/>
+      <path fill="#ffcc4d" d="m69 20-3-15 9 7 7-10 7 10 9-6-3 15Z"/>
+      <path d="m66 37 10 4m20-4-10 4" fill="none"/>
+      <g stroke="none" fill="#241a4d"><circle cx="74" cy="47" r="3.6"/><circle cx="88" cy="47" r="3.6"/></g>
+      <path fill="#7a1f47" d="M75 57h13l-6 8Z"/>
+      <g transform="rotate(-32 39 86)"><rect x="8" y="72" width="62" height="28" rx="14" fill="#fff6dc"/><path fill="#ff6b4f" d="M39 72H22a14 14 0 0 0 0 28h17Z"/><path stroke="#fff" d="M21 80h9"/></g>
+    </g>
+  </symbol>
+  <symbol id="lights-on" viewBox="0 0 120 120">
+    <g stroke="#111c47" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="16" y="30" width="88" height="86" fill="#3c4b86"/>
+      <path fill="#2fae8c" d="M8 17h104l-5 15H13Z"/>
+      <rect x="25" y="40" width="70" height="48" fill="#ffe7a3"/>
+      <path fill="#fff" d="M52 45h16v14H52z"/><path stroke="#ef6a55" stroke-width="4" d="M60 48v8m-4-4h8"/>
+      <path fill="#fff" d="M29 88q0-13 11-13t11 13Z"/><circle cx="40" cy="67" r="9" fill="#ffd9b5"/><path fill="#1d1c3a" d="M31 66q1-11 10-10 8 0 8 9-9-4-18 1Z"/>
+      <path fill="#d2577f" d="M69 88q0-13 11-13t11 13Z"/><circle cx="80" cy="67" r="9" fill="#ffd9b5"/><path fill="#eef1fb" d="M71 66q1-11 9-11 9 0 9 11-9-6-18 0Z"/>
+      <path fill="#26336b" d="M3 118q0-15 12-15t12 15ZM27 118q0-15 12-15t12 15ZM69 118q0-15 12-15t12 15ZM93 118q0-15 12-15t12 15Z"/><g fill="#ffd9b5"><circle cx="15" cy="99" r="7"/><circle cx="39" cy="99" r="7"/><circle cx="81" cy="99" r="7"/><circle cx="105" cy="99" r="7"/></g>
+    </g>
+  </symbol>
 </svg>

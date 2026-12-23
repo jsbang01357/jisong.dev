@@ -34,6 +34,8 @@
 [data-project="playlist"] { --from: #a72e47; --to: #ca344b; --fg: #ffffff; }
 [data-project="lunch"] { --from: #fff3cd; --to: #ffbb90; --fg: #652914; }
 [data-project="game"] { --from: #fff4ca; --to: #b8e4b5; --fg: #143e34; }
+[data-project="antibiotics"] { --from: #4a35a8; --to: #8d6bf0; --fg: #ffffff; }
+[data-project="lights-on"] { --from: #141d4d; --to: #3d4f97; --fg: #fff0c2; }
 [data-project="photo"] { --from: #241956; --to: #6652b1; --fg: #ffffff; }
 [data-project="aqua"] { --from: #042330; --to: #075866; --fg: #cffff3; }
 
