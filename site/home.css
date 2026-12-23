@@ -169,7 +169,7 @@ body #main.about-page {max-width:1190px}
 .room[data-active] {background:color-mix(in srgb,var(--plan-route) 14%,transparent);border-color:var(--plan-route)}
 .room:focus-visible {outline-offset:2px}
 .room-small b {display:none}
-.room-small {padding:2px 3px;white-space:nowrap}
+.room-small {min-width:24px;min-height:24px;padding:2px 3px;white-space:nowrap}
 .room-small span {color:var(--plan-ink);font-size:clamp(11px,1.5cqw,16px);font-weight:820}
 /* Narrow plans: the card stand keeps its name for screen readers only, and
    English rooms show the menu name, which is what visitors look for. */
