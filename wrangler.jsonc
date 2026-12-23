@@ -52,6 +52,16 @@
       "bucket_name": "jisong-dev-backups"
     }
   ],
+  "previews": {
+    "durable_objects": {
+      "bindings": [
+        {
+          "name": "JOURNAL",
+          "class_name": "Journal"
+        }
+      ]
+    }
+  },
   "triggers": {
     "crons": [
       "0 18 * * *"
