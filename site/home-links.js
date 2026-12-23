@@ -2,8 +2,7 @@
 (() => {
   const sections = {
     projects: ['sites','sites-title','map','map-title','topic-health','topic-scope','topic-code','topic-pen','topic-camera','topic-tools'],
-    cv: ['education-title','study-title','credentials'],
-    now: ['journey'],
+    cv: ['education-title','study-title','credentials','journey'],
     sns: ['profile-links-title','public-links-title'],
     work: ['about-faq']
   };

@@ -12,10 +12,16 @@
   "From engineering to medicine / Million Outpatients I used to study evacuation maps. As an engineering student, I would stare at the floor plan on the wall at Burger King. In medical school I built a game about running a clinic. What would you expand first? Ten people have arrived. In an hour the clinic can see eight people and check out four. As is +1 exam room +1 checkout Four people went home. Where are the other six waiting? Explore Million Outpatients →Play four games at Jisong Games ↗ One hour later10 patients Waiting2 Checkout queue4 Home4 Game example. Staff wear white."
  ],
  [
+  "/en/#now-title",
+  "What I’m working on",
+  "Hello, I’m Jisong Bang.",
+  "Updated 12 December 2026 What I’m working on At MedicalFrame, my team and I build tools to turn notes into drafts that clinicians can check against the source. I’m studying medicine at Konkuk University and expect to graduate in February 2027. Recent essaysAll posts →Essay series →"
+ ],
+ [
   "/en/#activity-title",
   "Some projects turned into stories.",
   "Hello, I’m Jisong Bang.",
-  "Writing and projects Some projects turned into stories. Gallery · WorkWhat gets lost in “sometime next week”?Some words are worth keeping in a clinical note. Check a sample note →Read my essay (Korean) ↗ Lab · ResearchWhat happened between two blood tests?Two different curves can pass through the same observations. Compare two curves →Methods and limitations → Shelves · BookshopWhile Choonsik made the PDFI let Codex handle typesetting and read webcomics. A notification meant it was my turn to check the PDF. Explore the book →Meet Choonsik → Recent essaysAll posts →Essay series → All projects →Jisong’s Bookshop →"
+  "Writing and projects Some projects turned into stories. Gallery · WorkWhat gets lost in “sometime next week”?Some words are worth keeping in a clinical note. Check a sample note →Read my essay (Korean) ↗ Lab · ResearchWhat happened between two blood tests?Two different curves can pass through the same observations. Compare two curves →Methods and limitations → Shelves · BookshopWhile Choonsik made the PDFI let Codex handle typesetting and read webcomics. A notification meant it was my turn to check the PDF. Explore the book →Meet Choonsik → All projects →Jisong’s Bookshop →"
  ],
  [
   "/en/#beyond",
@@ -135,7 +141,7 @@
   "/en/card/#contact",
   "Introducing Jisong",
   "Digital business card",
-  "Talks · Interviews · Writing Introducing Jisong Choose a bio for your event or publication. Headshot ↓ 45-minute workshop → Speaking inquiry → CV → One sentence One paragraph Jisong Bang is a medical student and the founder of MedicalFrame, a company building tools for clinical note review.Jisong Bang studied civil engineering at Korea University and now studies medicine at Konkuk University. Repeated paperwork during clinical rotations inspired Jisong to start MedicalFrame. Jisong and the team build tools for comparing AI drafts with original clinical notes, and Jisong writes about the questions that arise along the way. Copy bio"
+  "Talks · Interviews · Writing Introducing Jisong Choose a bio for your event or publication. Headshot ↓ Sample sessions → Speaking inquiry → CV → One sentence One paragraph Jisong Bang is a medical student and the founder of MedicalFrame, a company building tools for clinical note review.Jisong Bang studied civil engineering at Korea University and now studies medicine at Konkuk University. Repeated paperwork during clinical rotations inspired Jisong to start MedicalFrame. Jisong and the team build tools for comparing AI drafts with original clinical notes, and Jisong writes about the questions that arise along the way. Copy bio"
  ],
  [
   "/en/choonsik/",
@@ -153,7 +159,7 @@
   "/en/contact/#teaching",
   "Talks and workshops",
   "Contact",
-  "Talks and workshops I have taught math, science and English to over 30 students. In 2019, I taught math in Samsung Dream Class. Sample workshop · Finding gaps in AI-generated clinical notes A proposed 45-minute workshop for medical students and healthcare software developers. The agenda can be adapted to the audience. 10 min · Identify where meaning changes when notes are copied. 20 min · Compare a fictional note with a draft and mark unsupported statements. 15 min · Decide which tasks to automate and create a review checklist. Sample note and draft"
+  "Talks and workshops I have taught math, science and English to over 30 students. In 2019, I taught math in Samsung Dream Class. Here are three sample sessions. The length and exercises can be adapted to the audience. Vibe coding basics · 1 hour A 60-minute talk for people who have never coded. We watch a small tool being built, and everyone leaves with a written request and a checklist for a tool of their own. Bring something to write with. 10 min · Ask for the same tool in two different ways and compare the results. 15 min · Write a request: who uses it, when, what goes in and what comes out. 15 min · Watch a lunch-picker web page being built and fixed one change at a time. 10 min · Try blank fields and foods someone can’t eat to find what breaks. 10 min · Decide what never to enter, such as passwords or personal data, then finish your request and checklist. Vibe coding hands-on · 2 hours A 120-minute session where each person builds a small web tool. Bring a laptop and an AI coding tool account set up in advance. We use made-up data only. You leave with a web page that opens on your own laptop and a checklist for testing it. 10 min · Try a finished example and choose one feature to build. 15 min · Write a request covering inputs, results and what the tool must not do. 30 min · Build the first screen and open it on your laptop. 10 min · Break. 20 min · Save a working version, then add one feature. 20 min · Swap with a neighbor, test against the checklist and fix errors. 15 min · Show your tool and list what to check before making it public. Finding gaps in AI-generated clinical notes · 45 minutes A 45-minute workshop for medical students and healthcare software developers. 10 min · Identify where meaning changes when notes are copied. 20 min · Compare a fictional note with a draft and mark unsupported statements. 15 min · Decide which tasks to automate and create a review checklist. Sample note and draft"
  ],
  [
   "/en/cv/",
@@ -186,15 +192,9 @@
   "Skills & Credentials LanguagesKorean (native), English (native/bilingual proficiency, TOEFL iBT 110, New TEPS 550), Japanese (professional working proficiency, JLPT N1) ClinicalKorean Advanced Life Support (KALS) Provider FocusHealthcare AX, AI workflow design, clinical informatics, technical communication, software prototyping DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker MembershipMember of Mensa Korea Knowledge managementObsidian"
  ],
  [
-  "/en/now/",
-  "What I’m working on",
-  "Jisong Bang",
-  "Notes from medical school, product development and writing."
- ],
- [
-  "/en/now/#journey",
+  "/en/cv/#journey",
   "From engineering to medicine",
-  "What I’m working on",
+  "CV",
   "From engineering to medicine2019I studied civil engineering as a visiting student at George Washington University.2022I graduated early from Korea University with a degree in Civil, Environmental and Architectural Engineering.MedicineI went from drawing spaces in CAD to mapping the path of a clinical note at Konkuk University. That work led to MedicalFrame.2026AsiaPATH accepted my EstroFrame abstract for an e-poster. I also wrote three books on medicine and software."
  ],
  [
@@ -442,12 +442,6 @@
   "AquaBiotech website",
   "All projects",
   "AquacultureAquaBiotech website Public website I organized research by species and aquaculture technique with links to relevant papers and patents. Website"
- ],
- [
-  "/en/projects/#map-title",
-  "Explore my interests",
-  "All projects",
-  "Explore my interests JisongBang Medicine Research Engineering Jisong’s Bookshop Photos Health AI MedicineMedicalFrame →CareFrame → ResearchEstroFrame →MalariaFrame → EngineeringCleanText →CleanEMR → Jisong’s BookshopBooks and plans →Speaking inquiries → PhotosQuiet Structure →View gallery → Health AIHyperFrame →ResearchFrame →"
  ],
  [
   "/en/research/",
