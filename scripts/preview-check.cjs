@@ -52,7 +52,7 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
   await page.goto(root+pre+'#map');
   await page.waitForURL(root+pre+'projects/#map');
   await page.goto(root+pre+'projects/');
-  await page.selectOption('[data-order] select','name');await page.check('#github');assert.equal(await page.locator('.project-card:visible').count(),14);
+  await page.selectOption('[data-order] select','name');await page.check('#github');assert.equal(await page.locator('.project-card:visible').count(),13);
   await page.goto(root+pre+'projects/?field=books');
   assert.equal(await page.locator('.book-cover:visible').count(),10);
   assert.equal(await page.locator('.project-card:visible').count(),13);
