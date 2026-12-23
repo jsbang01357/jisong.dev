@@ -36,6 +36,18 @@ export function clean(html) {
   }
   return parseDocument(html).children.map(render).join("");
 }
+// 저장된 본문은 그대로 두고, 화면에 낼 때만 제목 단계를 맞춘다.
+// 글 제목이 h1이므로 본문 제목은 h2부터 한 단계씩 내려가야 한다. 모양은 원래 태그를 따른다.
+export function outline(html) {
+  const open = [];
+  return html.replace(/<h([2-6])>([\s\S]*?)<\/h\1>/g, (whole, n, inner) => {
+    if (!inner.replace(/<(?!img)[^>]*>|&nbsp;|\s/g, "")) return "<p>" + inner + "</p>";
+    while (open.length && open.at(-1) >= +n) open.pop();
+    open.push(+n);
+    const level = open.length + 1;
+    return level === +n ? whole : `<h${n} aria-level="${level}">${inner}</h${n}>`;
+  });
+}
 export const plain = (s) =>
   s
     .replace(/<[^>]+>/g, " ")
