@@ -105,7 +105,6 @@ def validate():
     for lang in ('ko', 'en', 'ja'):
         home = (ROOT / (lang if lang != 'ko' else '') / 'index.html').read_text()
         projects = (ROOT / (lang if lang != 'ko' else '') / 'projects/index.html').read_text()
-        assert projects.count('aria-controls="topic-') == 6
         assert home.count('data-option=') == 3
         arcade = "https://games.jisong.dev/"
         clinic = (ROOT / (lang if lang != 'ko' else '') / 'work/clinic/index.html').read_text()

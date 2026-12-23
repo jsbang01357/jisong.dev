@@ -24,7 +24,7 @@
 | 주소 | [jisong.dev](https://jisong.dev/)는 Worker 경로, [www.jisong.dev](https://www.jisong.dev/)는 사용자 지정 도메인 |
 | 공개 범위 | `site/`에서 정적 파일을 제공하고 Worker에서 공개 글만 렌더링한다. 기존 Pages 원본과 다른 서브도메인은 유지한다. |
 | 자동화 | GitHub main 푸시로 Cloudflare 자동 배포가 시작된다. Actions는 검증만 수행한다. |
-| 콘텐츠 | 3개 언어 정적 페이지 63개, 프로젝트 39개, 공개 저장소 연결 13개, 책·기획 10종, 브런치 매거진 5종 |
+| 콘텐츠 | 3개 언어 정적 페이지 60개, 프로젝트 39개, 공개 저장소 연결 13개, 책·기획 10종, 브런치 매거진 5종 |
 | 글 저장소 | SQLite Durable Object(글·버전·세션·이미지) + R2 일일 백업 |
 
 ## 수정할 곳
