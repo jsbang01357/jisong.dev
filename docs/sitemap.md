@@ -1,6 +1,6 @@
 # jisong.dev 사이트맵
 
-2026년 12월 22일 정적 사이트맵 기준. 한국어·영어·일본어 각 22개로 총 66개다. 개별 글과 연재는 Worker가 추가한다. 아래는 한국어 경로이며 영어는 `/en/`, 일본어는 `/ja/` 아래에서 같은 구조를 제공한다.
+2026년 12월 23일 정적 사이트맵 기준. 한국어·영어·일본어 각 21개로 총 63개다. 개별 글과 연재는 Worker가 추가한다. 아래는 한국어 경로이며 영어는 `/en/`, 일본어는 `/ja/` 아래에서 같은 구조를 제공한다.
 
 ```mermaid
 flowchart LR
@@ -11,7 +11,6 @@ flowchart LR
     Home --> Projects["프로젝트 /projects/"]
     Home --> Research["연구 /research/"]
     Home --> Library["지송 책방 /books/"]
-    Library --> Materials["책 자료와 강의안 /writing/"]
     Home --> Social["채널 /sns/"]
     Home --> CV["이력서 /cv/"]
     Home --> Contact["연락 /contact/"]

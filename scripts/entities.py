@@ -23,7 +23,7 @@ TOPICS = {
 APP = {'work/cleantext/': 'https://cleantext.jisong.dev/',
        'work/bibleframe/': 'https://bibleframe.jisong.dev/',
        'work/clinic/': 'https://games.jisong.dev/million'}
-COLLECTIONS = {'posts/', 'work/', 'projects/', 'research/', 'writing/', 'books/', 'sns/'}
+COLLECTIONS = {'posts/', 'work/', 'projects/', 'research/', 'books/', 'sns/'}
 JSON_LD = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
 
 
@@ -59,7 +59,7 @@ def work(route, main):
     author = {'@id': PERSON}
     if route == 'work/medicalframe/':
         return COMPANY
-    if route.startswith('writing/') and route != 'writing/':
+    if route.startswith('writing/'):
         return {'@type': 'Book', '@id': base+'#book', 'name': name, 'inLanguage': 'ko',
                 'url': base, 'author': author, 'image': ROOT + extract(r'<img src="/([^"]+)"', main),
                 'sameAs': extract(r'href="(https://[^"/]+/)"', main)}
@@ -107,7 +107,7 @@ def graph(lang, route, src, works, trail):
                 data['mainEntity']['alternateName'] = local
     if route == 'projects/':
         data['mainEntity'] = listing(src, url)
-    if route in ('work/', 'writing/', 'books/', 'research/'):
+    if route in ('work/', 'books/', 'research/'):
         data['mentions'] = [{'@id': w['@id']} for r,w in works.items() if '/'+PREFIX[lang]+r+'"' in src.split('<main')[1]]
     if route:
         data['breadcrumb'] = {'@type': 'BreadcrumbList', '@id': url+'#breadcrumb',

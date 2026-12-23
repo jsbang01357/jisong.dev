@@ -1,4 +1,10 @@
 (() => {
+  // The old /writing/ page redirects here and the browser keeps its fragment.
+  const moved = {'#teaching': '../contact/#teaching', '#selected-posts': '../posts/#selected-posts'}[location.hash];
+  if (moved) {
+    location.replace(new URL(moved, location.href));
+    return;
+  }
   const controls = document.querySelector('.shelf-filter');
   const buttons = [...controls.querySelectorAll('button')];
   const items = [...document.querySelectorAll('.shelf-item')];

@@ -353,7 +353,7 @@
             <button class="filter-button" type="button" value="4" aria-pressed="false">개인 도구</button>
             <button class="filter-button" type="button" value="5" aria-pressed="false">게임·사진·웹</button>
         </div>
-        <div class="routes"><a href="#map">관심 분야 지도</a><a href="#sites">사이트 바로가기</a></div>
+        <div class="routes"><a href="#map">관심 분야 지도</a></div>
         <div class="archive-tools"><label hidden data-order>분야 내 정렬 <select><option value="">추천순</option><option value="name">이름순</option></select></label>
           <label class="only-code" hidden><input type="checkbox" id="github"> GitHub 공개만 보기</label>
           <p class="archive-status" data-project-count role="status">39개 프로젝트</p>
@@ -749,7 +749,10 @@
               </ul>
             </div>
             <div data-project-group="5">
-              <h2>게임·사진·웹</h2>
+              <div class="book-heading">
+                <h2>게임·사진·웹</h2>
+                <a href="https://games.jisong.dev/">지송 오락실 ↗</a>
+              </div>
               <ul>
                 <li class="project-card panel" data-project="game" id="project-game">
                   <div class="project-cover">
@@ -823,36 +826,6 @@
           <div class="archive-note"><img src="/choonsik-small.webp" alt="춘식이" width="40" height="40" loading="lazy"><p>의료 관련 앱은 연구·교육용 프로토타입입니다. 실제 진료나 의료 판단에는 사용하지 마세요.</p></div>
         </div>
       <div class="numbers"><a href="/projects/"><b>39</b> 프로젝트</a><a href="/books/"><b>10</b> 책·기획</a><a href="/projects/?github=1"><b>13</b> 공개 코드 연결</a></div>
-        <section class="about-section" id="sites" aria-labelledby="sites-title">
-          <h2 id="sites-title">사이트 바로가기</h2>
-          <div class="activity-grid">
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>의료와 연구</h3>
-              <ul>
-                <li><a href="https://careframe.jisong.dev/"><span>CareFrame<small>가상 증상으로 문진 기록 만들기</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://estroframe.jisong.dev/"><span>EstroFrame<small>약동학 시뮬레이션</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://malaria.jisong.dev/"><span>MalariaFrame<small>말라리아 지침 탐색</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://rihp.jisong.dev/"><span>RIHP Policy Finder<small>의료정책 발간물과 원문 검색</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#tools"/></svg>도구와 자료</h3>
-              <ul>
-                <li><a href="https://cleantext.jisong.dev/"><span>CleanText<small>진료 기록 텍스트 정리</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://neuroframe.jisong.dev/"><span>NeuroFrame<small>집중 리듬과 교대 일정 관리</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://bibleframe.jisong.dev/"><span>BibleFrame<small>성경 구절 검색과 듣기</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://cloud.jisong.dev/"><span>jCloud<small>파일과 메모 관리 · 개인용</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#camera"/></svg>게임과 사진</h3>
-              <ul>
-                <li><a href="https://games.jisong.dev/"><span>지송 오락실<small>병원을 무대로 한 게임 4편</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://photo.jisong.dev/"><span>Quiet Structure<small>빛과 공간을 담은 사진집</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-          </div>
-        </section>
         <section class="about-section" id="map"><h2 id="map-title">관심 분야 지도</h2>
 <div class="atlas panel"><div class="orbit"><span>Jisong<br>Bang</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 12 84 31 84 69 50 88 16 69 16 31Z M50 12V88M16 31 84 69M16 69 84 31"/></svg>
 <button type="button" aria-controls="topic-health" aria-pressed="true"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>의학</button>

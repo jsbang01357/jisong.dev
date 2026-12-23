@@ -353,7 +353,7 @@
             <button class="filter-button" type="button" value="4" aria-pressed="false">Personal tools</button>
             <button class="filter-button" type="button" value="5" aria-pressed="false">Games, photography and web</button>
         </div>
-        <div class="routes"><a href="#map">Interest map</a><a href="#sites">Site directory</a></div>
+        <div class="routes"><a href="#map">Interest map</a></div>
         <div class="archive-tools"><label hidden data-order>Sort within groups <select><option value="">Featured</option><option value="name">Name</option></select></label>
           <label class="only-code" hidden><input type="checkbox" id="github"> Only projects with public GitHub repositories</label>
           <p class="archive-status" data-project-count role="status">39 projects</p>
@@ -749,7 +749,10 @@
               </ul>
             </div>
             <div data-project-group="5">
-              <h2>Games, photography and web</h2>
+              <div class="book-heading">
+                <h2>Games, photography and web</h2>
+                <a href="https://games.jisong.dev/">Jisong Games ↗</a>
+              </div>
               <ul>
                 <li class="project-card panel" data-project="game" id="project-game">
                   <div class="project-cover">
@@ -823,36 +826,6 @@
           <div class="archive-note"><img src="/choonsik-small.webp" alt="Choonsik" width="40" height="40" loading="lazy"><p>The medical apps are prototypes for research and education. Do not use them for patient care or clinical decisions.</p></div>
         </div>
       <div class="numbers"><a href="/en/projects/"><b>39</b> Projects</a><a href="/en/books/"><b>10</b> Books &amp; plans</a><a href="/en/projects/?github=1"><b>13</b> With code</a></div>
-        <section class="about-section" id="sites" aria-labelledby="sites-title">
-          <h2 id="sites-title">Explore sites</h2>
-          <div class="activity-grid">
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>Health and research</h3>
-              <ul>
-                <li><a href="https://careframe.jisong.dev/"><span>CareFrame<small>Try a simulated intake</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://estroframe.jisong.dev/"><span>EstroFrame<small>Explore a pharmacokinetic model</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://malaria.jisong.dev/"><span>MalariaFrame<small>Explore a malaria guide</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://rihp.jisong.dev/"><span>RIHP Policy Finder<small>Find health policy publications</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#tools"/></svg>Tools and resources</h3>
-              <ul>
-                <li><a href="https://cleantext.jisong.dev/"><span>CleanText<small>Organize clinical text</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://neuroframe.jisong.dev/"><span>NeuroFrame<small>Plan around shift work</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://bibleframe.jisong.dev/"><span>BibleFrame<small>Search and listen to scripture</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://cloud.jisong.dev/"><span>jCloud<small>Personal files and notes</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#camera"/></svg>Games and photography</h3>
-              <ul>
-                <li><a href="https://games.jisong.dev/"><span>Jisong Games<small>Four games set in a hospital</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://photo.jisong.dev/"><span>Quiet Structure<small>A study of light and space</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-          </div>
-        </section>
         <section class="about-section" id="map"><h2 id="map-title">Explore my interests</h2>
 <div class="atlas panel"><div class="orbit"><span>Jisong<br>Bang</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 12 84 31 84 69 50 88 16 69 16 31Z M50 12V88M16 31 84 69M16 69 84 31"/></svg>
 <button type="button" aria-controls="topic-health" aria-pressed="true"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>Medicine</button>

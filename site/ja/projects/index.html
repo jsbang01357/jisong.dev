@@ -353,7 +353,7 @@
             <button class="filter-button" type="button" value="4" aria-pressed="false">個人用ツール</button>
             <button class="filter-button" type="button" value="5" aria-pressed="false">ゲーム・写真・ウェブ</button>
         </div>
-        <div class="routes"><a href="#map">関心分野マップ</a><a href="#sites">サイト一覧</a></div>
+        <div class="routes"><a href="#map">関心分野マップ</a></div>
         <div class="archive-tools"><label hidden data-order>分野内の並び順 <select><option value="">おすすめ</option><option value="name">名前順</option></select></label>
           <label class="only-code" hidden><input type="checkbox" id="github"> GitHubでコードを公開しているものだけ表示</label>
           <p class="archive-status" data-project-count role="status">39件のプロジェクト</p>
@@ -749,7 +749,10 @@
               </ul>
             </div>
             <div data-project-group="5">
-              <h2>ゲーム・写真・ウェブ</h2>
+              <div class="book-heading">
+                <h2>ゲーム・写真・ウェブ</h2>
+                <a href="https://games.jisong.dev/">ジソンのゲーム広場 ↗</a>
+              </div>
               <ul>
                 <li class="project-card panel" data-project="game" id="project-game">
                   <div class="project-cover">
@@ -823,36 +826,6 @@
           <div class="archive-note"><img src="/choonsik-small.webp" alt="Choonsik" width="40" height="40" loading="lazy"><p>医療アプリは研究・教育用の試作品です。実際の診療や臨床判断には使用しないでください。</p></div>
         </div>
       <div class="numbers"><a href="/ja/projects/"><b>39</b> プロジェクト</a><a href="/ja/books/"><b>10</b> 本と企画</a><a href="/ja/projects/?github=1"><b>13</b> コード公開</a></div>
-        <section class="about-section" id="sites" aria-labelledby="sites-title">
-          <h2 id="sites-title">サイト一覧</h2>
-          <div class="activity-grid">
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>医療と研究</h3>
-              <ul>
-                <li><a href="https://careframe.jisong.dev/"><span>CareFrame<small>模擬問診を試す</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://estroframe.jisong.dev/"><span>EstroFrame<small>薬物動態モデルを見る</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://malaria.jisong.dev/"><span>MalariaFrame<small>マラリアのガイドを見る</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://rihp.jisong.dev/"><span>RIHP Policy Finder<small>医療政策の文献を探す</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#tools"/></svg>ツールと資料</h3>
-              <ul>
-                <li><a href="https://cleantext.jisong.dev/"><span>CleanText<small>診療記録を整理する</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://neuroframe.jisong.dev/"><span>NeuroFrame<small>シフト勤務の計画を立てる</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://bibleframe.jisong.dev/"><span>BibleFrame<small>聖書を検索して聴く</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://cloud.jisong.dev/"><span>jCloud<small>個人用のファイルとメモ</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-            <div class="site-group panel">
-              <h3><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#camera"/></svg>ゲームと写真</h3>
-              <ul>
-                <li><a href="https://games.jisong.dev/"><span>ジソンのゲーム広場<small>病院が舞台のゲーム4本</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-                <li><a href="https://photo.jisong.dev/"><span>Quiet Structure<small>光と空間の写真集</small></span><svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></li>
-              </ul>
-            </div>
-          </div>
-        </section>
         <section class="about-section" id="map"><h2 id="map-title">関心分野マップ</h2>
 <div class="atlas panel"><div class="orbit"><span>Jisong<br>Bang</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 12 84 31 84 69 50 88 16 69 16 31Z M50 12V88M16 31 84 69M16 69 84 31"/></svg>
 <button type="button" aria-controls="topic-health" aria-pressed="true"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#health"/></svg>医学</button>

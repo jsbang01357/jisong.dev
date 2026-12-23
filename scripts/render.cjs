@@ -22,8 +22,8 @@ async function render(browser, lang) {
       const title = text(document.querySelector('.calling .eyebrow, .landing-heading h1') || document.querySelector('h1'));
       const name = document.querySelector('.wordmark-note').textContent;
       const rows = [[path,title,name,document.querySelector('meta[name=description]').content]];
-      for (const node of document.querySelectorAll('.project-card, .book, .shelf-item, .selected-posts li, .profile-credentials, main h2[id], #teaching, #journey, #beyond, #story, .media-kit, .resume')) {
-        if (node.matches('h2') && node.closest('#story, .media-kit')) continue;
+      for (const node of document.querySelectorAll('.project-card, .book, .shelf-item, .profile-credentials, main h2[id], #teaching, #journey, #beyond, #story, .media-kit, .resume')) {
+        if (node.matches('h2') && node.closest('#story, .media-kit, .selected-posts')) continue;
         const target = node.id ? node : node.closest('[id]');
         const heading = node.matches('.resume') ? document.querySelector('h1') : node.querySelector('.shelf-title') || node.querySelector('h3,h2,strong,summary') || node;
         const body = node.matches('h2') ? node.parentElement : node;
