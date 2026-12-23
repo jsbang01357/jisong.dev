@@ -24,7 +24,7 @@
 | 주소 | [jisong.dev](https://jisong.dev/)는 Worker 경로, [www.jisong.dev](https://www.jisong.dev/)는 사용자 지정 도메인 |
 | 공개 범위 | `site/`에서 정적 파일을 제공하고 Worker에서 공개 글만 렌더링한다. 기존 Pages 원본과 다른 서브도메인은 유지한다. |
 | 자동화 | GitHub main 푸시로 Cloudflare 자동 배포가 시작된다. Actions는 검증만 수행한다. |
-| 콘텐츠 | 3개 언어 정적 페이지 66개, 프로젝트 39개, 공개 저장소 연결 13개, 책·기획 10종, 브런치 매거진 5종 |
+| 콘텐츠 | 3개 언어 정적 페이지 63개, 프로젝트 39개, 공개 저장소 연결 13개, 책·기획 10종, 브런치 매거진 5종 |
 | 글 저장소 | SQLite Durable Object(글·버전·세션·이미지) + R2 일일 백업 |
 
 ## 수정할 곳
@@ -34,7 +34,7 @@
 | 소개와 대표작 | [한국어](site/index.html) · [영어](site/en/index.html) · [일본어](site/ja/index.html). 긴 에세이, 도서 표지와 사진집은 한국어 홈에만 추가했다. |
 | 공통 UI | [공통 CSS](site/styles.css), [한국어 홈 CSS](site/home.css), [아이콘](site/icons.svg), [검색과 메뉴](site/site.js), [화면 테마](site/theme.js). 먼저 [디자인 규칙](DESIGN.md)을 읽는다. |
 | 프로젝트 | [목록](site/projects/index.html), [카드 스타일](site/projects/gallery.css), [삽화](site/media/projects.svg). 세 언어의 프로젝트 ID와 홈 집계, 필터, 저장소 링크를 함께 확인한다. |
-| 지송 책방 | [한국어](site/books/index.html) · [영어](site/en/books/index.html) · [일본어](site/ja/books/index.html). 표지와 순서, 항목 ID를 세 언어에서 맞춘다. 기획작은 가제와 소개만 싣고 원고는 올리지 않는다. [책 자료와 강의안](site/writing/index.html)의 기존 주소를 유지한다. |
+| 지송 책방 | [한국어](site/books/index.html) · [영어](site/en/books/index.html) · [일본어](site/ja/books/index.html). 표지와 순서, 항목 ID를 세 언어에서 맞춘다. 기획작은 가제와 소개만 싣고 원고는 올리지 않는다. 옛 책 자료 주소 `/writing/`은 [_redirects](site/_redirects)로 책방에 넘기고, 강의안은 [연락](site/contact/index.html)에 둔다. |
 | 책과 지식 | [프로젝트](site/projects/index.html)의 도서 카드는 책방의 책·기획 순서와 표지를 따른다. 기획작은 책방의 해당 소개로 연결하고 매거진은 제외한다. |
 | 이력서와 명함 | [이력서](site/cv/)의 언어별 HTML과 PDF, [명함](site/card/)의 QR 및 연락처를 대조한다. |
 | 글 기능 | [공개 렌더링](posts/public.js), [연재](posts/series.js), [편집기](posts/editor.js)·[관리자 화면](posts/studio.js), [인증](posts/auth.js), [백업](posts/backup.js). 운영 방법은 [글 운영](posts/README.md). |

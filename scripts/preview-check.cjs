@@ -26,7 +26,7 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
    });
    if(flags.length)problems.push([w,url,flags]);
    if(shots && (w===1440||w===390)){
-    let key=['/','/writing/','/work/clinic/','/choonsik/','/research/estroframe/','/writing/cnc/','/projects/','/research/','/work/'].indexOf(url.slice(root.length));
+    let key=['/','/books/','/work/clinic/','/choonsik/','/research/estroframe/','/writing/cnc/','/projects/','/research/','/work/'].indexOf(url.slice(root.length));
     if(key!==-1)await page.screenshot({path:shots+'/'+['home','library','game','choonsik','curve','book','projects','research','work'][key]+'-'+w+'.jpg',quality:80});
    }
   }
@@ -41,7 +41,7 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
     assert.deepEqual((await page.locator('#clinic-drawing strong').allTextContents()).map(n=>parseInt(n)),expected);
     await page.waitForFunction(()=>[...document.querySelectorAll('.ward use')].every(el=>el.getBBox().width>0) && document.querySelector('.ward').getBBox().width>500);
   }
-  for (const path of ['', 'card/']) {
+  for (const path of ['card/']) {
     await page.goto(root+pre+path);
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.bioCopied=t}}));
     for(const id of ['long','short']){
@@ -95,8 +95,8 @@ const {chromium}=require('playwright'), fs=require('node:fs'), assert=require('n
     assert(await page.isEnabled('[data-action="'+actions[0]+'"]'));
   }
   await page.selectOption('[data-mode]','dark');assert.equal(await page.getAttribute('html','data-theme'),'dark');
-  await page.goto(root+pre+'writing/');assert.equal(await page.locator('main .book a[href*=".pdf#"]').count(),4);
-  await page.click('.casebar a[href="'+pre+'books/"]');
+  await page.goto(root+pre+'books/#teaching');await page.waitForURL(root+pre+'contact/#teaching');assert(await page.isVisible('#teaching'));
+  await page.goto(root+pre+'books/');
   const shelf=page.locator('.shelf-item:visible');
   assert.equal(await shelf.count(),15);
   assert.equal(await page.locator('.bookshop > .shelf > li').last().getAttribute('id'),'magic');

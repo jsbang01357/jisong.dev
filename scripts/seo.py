@@ -26,7 +26,7 @@ def render(lang, route):
     s = sources[path]
     trail = [(prefix, {'ko':'포트폴리오','en':'Portfolio','ja':'ポートフォリオ'}[lang])]
     if route:
-        # The bookshop is the parent of the original /writing/ resources and book pages.
+        # The bookshop is the parent of the book pages under /writing/.
         if route.startswith('writing/'):
             trail.append((prefix+'books/', labels[prefix+'books/']))
         else:

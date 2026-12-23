@@ -226,13 +226,8 @@ function archive(rows, lang) {
 
   const seriesGroups = groupSeries(rows);
   const pinnedRows = rows.filter((p) => p.pinned);
-  const featuredRows = pinnedRows.length
-    ? pinnedRows.slice(0, 4)
-    : rows
-        .filter(
-          (p, i) => p.cover && rows.findIndex((r) => r.cover === p.cover) === i,
-        )
-        .slice(0, 2);
+  // The page shell already lists selected posts. Unpinned recent posts would repeat the first rows.
+  const featuredRows = pinnedRows.slice(0, 4);
 
   const orderedRows = pinnedRows.length
     ? [...pinnedRows, ...rows.filter((p) => !p.pinned)]

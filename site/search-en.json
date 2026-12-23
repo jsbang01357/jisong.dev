@@ -24,12 +24,6 @@
   "Photography / Quiet Structure I follow lines with my camera, too. Where does a building end and its reflection begin? How much space does a person take up in the frame? I ended up naming the collection Quiet Structure. Open the collection ↗"
  ],
  [
-  "/en/#contact",
-  "Introducing Jisong",
-  "Hello, I’m Jisong Bang.",
-  "Talks · Interviews · Writing Introducing Jisong Choose a bio for your event or publication. Headshot ↓ 45-minute workshop → Speaking inquiry → CV → One sentence One paragraph Jisong Bang is a medical student and the founder of MedicalFrame, a company building tools for clinical note review.Jisong Bang studied civil engineering at Korea University and now studies medicine at Konkuk University. Repeated paperwork during clinical rotations inspired Jisong to start MedicalFrame. Jisong and the team build tools for comparing AI drafts with original clinical notes, and Jisong writes about the questions that arise along the way. Copy bio"
- ],
- [
   "/en/books/",
   "Jisong’s Bookshop",
   "Jisong Bang",
@@ -156,6 +150,12 @@
   "Contact Jisong Bang about research, speaking or collaboration at me@jisong.dev."
  ],
  [
+  "/en/contact/#teaching",
+  "Talks and workshops",
+  "Contact",
+  "Talks and workshops I have taught math, science and English to over 30 students. In 2019, I taught math in Samsung Dream Class. Sample workshop · Finding gaps in AI-generated clinical notes A proposed 45-minute workshop for medical students and healthcare software developers. The agenda can be adapted to the audience. 10 min · Identify where meaning changes when notes are copied. 20 min · Compare a fictional note with a draft and mark unsupported statements. 15 min · Decide which tasks to automate and create a review checklist. Sample note and draft"
+ ],
+ [
   "/en/cv/",
   "CV",
   "Jisong Bang",
@@ -165,7 +165,7 @@
   "/en/cv/#main",
   "CV",
   "CV",
-  "Jisong BangSeoul, South Korea · jisong@medicalframe.ai · linkedin.com/in/jisongbang · jisong.dev Profile Physician-in-training, engineer, and founder working across healthcare, AI, and workflow transformation. Experience in AI product prototyping, clinical workflow analysis, and teaching/facilitation. Interested in Healthcare AX consulting and practical AI adoption. Experience MedicalFrameSeoul, KoreaFounder & CEOJun 2026–Present Founded a healthcare technology company building AI-native tools for clinical information structuring, summarization, and workflow automation. Lead product strategy, software prototyping, customer discovery, partnerships, and early business development across healthcare organizations. Translate clinical and operational problems into practical AI workflows and prototypes while preserving clinician control. Teaching & Facilitation Selected Teaching Experience Taught 30+ students through individualized tutoring in mathematics, science, and English; adapted explanations and study plans to learner level and goals. Led science classes of 10+ students at MS Math & Science Academy and a mathematics class through Samsung Dream Class (Summer 2019), building experience in group facilitation and learner guidance. Delivered one-on-one instruction through QANDA (Mathpresso) / E-Chapters; developed a repeatable ability to translate complex concepts into clear, practical frameworks. Education Konkuk University School of MedicineSeoul, KoreaM.D. Candidate · Top-ranked entrantExpected Feb 2027 Korea UniversitySeoul, KoreaB.Eng., Civil, Architectural & Environmental Engineering (ABEEK-accredited) · Great Honor · Early graduation · Two-year full scholarshipFeb 2022 The George Washington UniversityWashington, DCVisiting Coursework, Civil EngineeringAug–Dec 2019 Selected Projects & Research EstroFrame — Computational framework for estradiol pharmacokinetic modeling and retrospective validation. Clinical Informatics / MedicalFrame — AI-assisted clinical workflow structuring, summarization, and healthcare systems engineering. Skills & Credentials LanguagesKorean (native), English (native/bilingual proficiency, TOEFL iBT 110, New TEPS 550), Japanese (professional working proficiency, JLPT N1) ClinicalKorean Advanced Life Support (KALS) Provider FocusHealthcare AX, AI workflow design, clinical informatics, technical communication, software prototyping DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker MembershipMember of Mensa Korea Knowledge managementObsidian"
+  "Jisong BangSeoul, South Korea · jisong@medicalframe.ai · linkedin.com/in/jisongbang · jisong.dev Profile Physician-in-training, engineer, and founder working across healthcare, AI, and workflow transformation. Experience in AI product prototyping, clinical workflow analysis, and teaching/facilitation. Interested in Healthcare AX consulting and practical AI adoption. Experience MedicalFrameSeoul, KoreaFounder & CEOJun 2026–Present Founded a healthcare technology company building AI-native tools for clinical information structuring, summarization, and workflow automation. Lead product strategy, software prototyping, customer discovery, partnerships, and early business development across healthcare organizations. Translate clinical and operational problems into practical AI workflows and prototypes while preserving clinician control. Teaching & Facilitation Selected Teaching Experience Taught 30+ students through individualized tutoring in mathematics, science, and English; adapted explanations and study plans to learner level and goals. Led science classes of 10+ students at MS Math & Science Academy and a mathematics class through Samsung Dream Class (Summer 2019), building experience in group facilitation and learner guidance. Delivered one-on-one instruction through QANDA (Mathpresso) / E-Chapters; developed a repeatable ability to translate complex concepts into clear, practical frameworks. Education Konkuk University School of MedicineSeoul, KoreaM.D. Candidate · Top-ranked entrantExpected Feb 2027 Korea UniversitySeoul, KoreaB.Eng., Civil, Architectural & Environmental Engineering (ABEEK-accredited) · Great Honor · Early graduation · Two-year full scholarshipFeb 2022 The George Washington UniversityWashington, DCVisiting Coursework, Civil EngineeringAug–Dec 2019 Selected Projects & Research EstroFrame — Computational framework for estradiol pharmacokinetic modeling and retrospective validation. Abstract accepted for an e-poster, AsiaPATH 2026. Clinical Informatics / MedicalFrame — AI-assisted clinical workflow structuring, summarization, and healthcare systems engineering. Skills & Credentials LanguagesKorean (native), English (native/bilingual proficiency, TOEFL iBT 110, New TEPS 550), Japanese (professional working proficiency, JLPT N1) ClinicalKorean Advanced Life Support (KALS) Provider FocusHealthcare AX, AI workflow design, clinical informatics, technical communication, software prototyping DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker MembershipMember of Mensa Korea Knowledge managementObsidian"
  ],
  [
   "/en/cv/#education-title",
@@ -174,16 +174,16 @@
   "Education Konkuk University School of MedicineSeoul, KoreaM.D. Candidate · Top-ranked entrantExpected Feb 2027 Korea UniversitySeoul, KoreaB.Eng., Civil, Architectural & Environmental Engineering (ABEEK-accredited) · Great Honor · Early graduation · Two-year full scholarshipFeb 2022 The George Washington UniversityWashington, DCVisiting Coursework, Civil EngineeringAug–Dec 2019"
  ],
  [
+  "/en/cv/#study-title",
+  "Selected Projects & Research",
+  "CV",
+  "Selected Projects & Research EstroFrame — Computational framework for estradiol pharmacokinetic modeling and retrospective validation. Abstract accepted for an e-poster, AsiaPATH 2026. Clinical Informatics / MedicalFrame — AI-assisted clinical workflow structuring, summarization, and healthcare systems engineering."
+ ],
+ [
   "/en/cv/#credentials",
   "Skills & Credentials",
   "CV",
   "Skills & Credentials LanguagesKorean (native), English (native/bilingual proficiency, TOEFL iBT 110, New TEPS 550), Japanese (professional working proficiency, JLPT N1) ClinicalKorean Advanced Life Support (KALS) Provider FocusHealthcare AX, AI workflow design, clinical informatics, technical communication, software prototyping DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker MembershipMember of Mensa Korea Knowledge managementObsidian"
- ],
- [
-  "/en/cv/#study-title",
-  "Research and teaching",
-  "CV",
-  "Research and teaching 2026AsiaPATH 2026My abstract on simulating estradiol pharmacokinetics was accepted for an e-poster.Research question and sources 2019Samsung Dream ClassI taught mathematics in the summer program."
  ],
  [
   "/en/now/",
@@ -444,12 +444,6 @@
   "AquacultureAquaBiotech website Public website I organized research by species and aquaculture technique with links to relevant papers and patents. Website"
  ],
  [
-  "/en/projects/#sites-title",
-  "Explore sites",
-  "All projects",
-  "Explore sites Health and research CareFrameTry a simulated intake EstroFrameExplore a pharmacokinetic model MalariaFrameExplore a malaria guide RIHP Policy FinderFind health policy publications Tools and resources CleanTextOrganize clinical text NeuroFramePlan around shift work BibleFrameSearch and listen to scripture jCloudPersonal files and notes Games and photography Jisong GamesFour games set in a hospital Quiet StructureA study of light and space"
- ],
- [
   "/en/projects/#map-title",
   "Explore my interests",
   "All projects",
@@ -490,30 +484,6 @@
   "Profiles",
   "Jisong Bang",
   "Find Jisong Bang on Brunch, Instagram, Threads, GitHub, LinkedIn and ORCID."
- ],
- [
-  "/en/sns/#selected-posts-title",
-  "Selected reading",
-  "Profiles",
-  "Selected reading Keeping Track of My DirectionThe question that followed me from engineering to medicine. How is this put together? Brunch · Korean 0. What It Means to Structure Medical CareHow do we organize clinical uncertainty when symptoms and test results resist neat categories? Brunch · Korean A Book Deal, Business Registration and the Clinical Skills ExamWhat kept me away from Brunch for a month as writing, starting a business and medical school converged. Brunch · Korean"
- ],
- [
-  "/en/sns/#post-1",
-  "Keeping Track of My Direction",
-  "Profiles",
-  "Keeping Track of My DirectionThe question that followed me from engineering to medicine. How is this put together? Brunch · Korean"
- ],
- [
-  "/en/sns/#post-18",
-  "0. What It Means to Structure Medical Care",
-  "Profiles",
-  "0. What It Means to Structure Medical CareHow do we organize clinical uncertainty when symptoms and test results resist neat categories? Brunch · Korean"
- ],
- [
-  "/en/sns/#post-55",
-  "A Book Deal, Business Registration and the Clinical Skills Exam",
-  "Profiles",
-  "A Book Deal, Business Registration and the Clinical Skills ExamWhat kept me away from Brunch for a month as writing, starting a business and medical school converged. Brunch · Korean"
  ],
  [
   "/en/work/",
@@ -574,66 +544,6 @@
   "The workflow",
   "MedicalFrame",
   "The workflow HyperFrame brings our medical AI tools together. HyperEMR supports organizing and reviewing records. HyperSOAP turns visit notes into SOAP drafts. The public demo uses synthetic data. Open public demoMedicalFrame website"
- ],
- [
-  "/en/writing/",
-  "Book resources and teaching",
-  "Jisong Bang",
-  "I write and teach about tools I’ve built and the questions that came up along the way, usually somewhere between medicine and engineering."
- ],
- [
-  "/en/writing/#cnc",
-  "Codex, I’m Calling You Choonsik Now",
-  "Book resources and teaching",
-  "Codex, I’m Calling You Choonsik NowThis early edition grew into How Should We Click? (working title), due in Korean from 대광서림 in February 2027.How much can you delegate with a simple “Do it for me”?I wrote about my own trial and error, including how much of the work of checking plausible AI output against original sources I could delegate. Explore bookRead the opening essay (Korean PDF, p. 5) Preview the new edition"
- ],
- [
-  "/en/writing/#mes",
-  "An Engineer Reborn in Medicine Keeps Building Models",
-  "Book resources and teaching",
-  "An Engineer Reborn in Medicine Keeps Building ModelsWhat does medicine look like through an engineer’s eyes?How I used structure and data to make sense of unfamiliar medical concepts. Explore bookRead the prologue (Korean PDF, p. 6) Book and terms of use"
- ],
- [
-  "/en/writing/#mhm",
-  "I Only Take Half the Winnings",
-  "Book resources and teaching",
-  "I Only Take Half the WinningsCan a hospital change how work gets done without replacing its electronic medical record system?I explore the responsibilities and costs of building hospital software and the tools that can sit on top of existing systems. Explore bookRead the prologue (Korean PDF, p. 4) Book and terms of use"
- ],
- [
-  "/en/writing/#kmle",
-  "KMLE Study Notes",
-  "Book resources and teaching",
-  "KMLE Study NotesHow short can the notes get when only the must-know answers stay?What I memorized with Anki for the Korean Medical Licensing Examination (KMLE), rebuilt as tables and flowcharts across 17 subjects. Explore bookStart with cardiology (Korean PDF, p. 3) Hide the answers and study online"
- ],
- [
-  "/en/writing/#teaching",
-  "Talks and workshops",
-  "Book resources and teaching",
-  "Talks and workshops I have taught math, science and English to over 30 students. In 2019, I taught math in Samsung Dream Class. Sample workshop · Finding gaps in AI-generated clinical notes A proposed 45-minute workshop for medical students and healthcare software developers. The agenda can be adapted to the audience. 10 min · Identify where meaning changes when notes are copied. 20 min · Compare a fictional note with a draft and mark unsupported statements. 15 min · Decide which tasks to automate and create a review checklist. Sample note and draftSpeaking inquiriesMore writing"
- ],
- [
-  "/en/writing/#selected-posts-title",
-  "Selected reading",
-  "Book resources and teaching",
-  "Selected reading Keeping Track of My DirectionThe question that followed me from engineering to medicine. How is this put together? Brunch · Korean 0. What It Means to Structure Medical CareHow do we organize clinical uncertainty when symptoms and test results resist neat categories? Brunch · Korean A Book Deal, Business Registration and the Clinical Skills ExamWhat kept me away from Brunch for a month as writing, starting a business and medical school converged. Brunch · Korean"
- ],
- [
-  "/en/writing/#post-1",
-  "Keeping Track of My Direction",
-  "Book resources and teaching",
-  "Keeping Track of My DirectionThe question that followed me from engineering to medicine. How is this put together? Brunch · Korean"
- ],
- [
-  "/en/writing/#post-18",
-  "0. What It Means to Structure Medical Care",
-  "Book resources and teaching",
-  "0. What It Means to Structure Medical CareHow do we organize clinical uncertainty when symptoms and test results resist neat categories? Brunch · Korean"
- ],
- [
-  "/en/writing/#post-55",
-  "A Book Deal, Business Registration and the Clinical Skills Exam",
-  "Book resources and teaching",
-  "A Book Deal, Business Registration and the Clinical Skills ExamWhat kept me away from Brunch for a month as writing, starting a business and medical school converged. Brunch · Korean"
  ],
  [
   "/en/writing/cnc/",
