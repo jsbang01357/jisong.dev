@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
-import { clean } from "./content.js";
+import { clean, outline } from "./content.js";
 import {
   authenticate,
   changePassword,
@@ -506,4 +506,11 @@ test("edge cache stores 200s, keeps browser headers, skips queries, and purge co
   for (const p of ["/en/posts/3/", "/ja/posts/", "/rss.xml"]) store.set("https://jisong.dev" + p, new Response("x"));
   await purgePublic(env, "https://jisong.dev", cache);
   assert.equal(store.size, 0);
+});
+
+test("article headings start at h2, never skip a level, and drop empty ones", () => {
+  assert.equal(outline("<h3>가</h3><p>글</p><h3>나</h3>"), '<h3 aria-level="2">가</h3><p>글</p><h3 aria-level="2">나</h3>');
+  assert.equal(outline("<h2>가</h2><h3>나</h3><h2>다</h2>"), "<h2>가</h2><h3>나</h3><h2>다</h2>");
+  assert.equal(outline("<h2>가</h2><h4>나</h4>"), '<h2>가</h2><h4 aria-level="3">나</h4>');
+  assert.equal(outline("<h3><br></h3>"), "<p><br></p>");
 });

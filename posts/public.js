@@ -1,5 +1,5 @@
 import { reserveImages } from "./dimensions.js";
-import { esc as e, plain } from "./content.js";
+import { esc as e, outline, plain } from "./content.js";
 import {
   PORTFOLIO_WORKS,
   postTranslation,
@@ -413,7 +413,7 @@ function renderSeriesIndex(shell, groups, lang) {
     .map((g) => {
       const m = seriesMeta(g.name, lang);
       const firstPost = g.chronological[0];
-      return `<article class="series-card">${g.cover ? `<a class="series-thumb" href="${path}${g.slug}/"><img src="${g.cover}" alt=""></a>` : ""}<div class="series-body"><small>${g.posts.length}${copy.unit} · ${g.totalMinutes}${copy.min}</small><h2><a href="${path}${g.slug}/">${e(m.title)}</a></h2>${lang !== "ko" && m.title !== m.koName ? `<p class="series-ko" lang="ko">${e(m.koName)}</p>` : ""}<p>${e(m.summary)}</p><div class="casebar"><a href="${path}${g.slug}/">${copy.h1} 목차 →</a>${firstPost ? `<a href="${postHref(firstPost, lang)}">${copy.start}</a>` : ""}</div></div></article>`;
+      return `<article class="series-card">${g.cover ? `<a class="series-thumb" href="${path}${g.slug}/" tabindex="-1" aria-hidden="true"><img src="${g.cover}" alt=""></a>` : ""}<div class="series-body"><small>${g.posts.length}${copy.unit} · ${g.totalMinutes}${copy.min}</small><h2><a href="${path}${g.slug}/">${e(m.title)}</a></h2>${lang !== "ko" && m.title !== m.koName ? `<p class="series-ko" lang="ko">${e(m.koName)}</p>` : ""}<p>${e(m.summary)}</p><div class="casebar"><a href="${path}${g.slug}/">${copy.h1} 목차 →</a>${firstPost ? `<a href="${postHref(firstPost, lang)}">${copy.start}</a>` : ""}</div></div></article>`;
     })
     .join("");
 
@@ -739,12 +739,12 @@ function detail(shell, p, rows, lang = "ko") {
 
   const article = `<article class="reader" data-post-id="${p.id}"><a href="${PREFIX[lang]}/posts/">${copy.back}</a><header>${seriesHeader}<h1>${e(headline)}</h1><p>${e(sub)}</p><div><a rel="author" href="${homePath}">${authorLabel}</a> · <time datetime="${p.published}">${day(p)}</time> · ${minutes(p, lang)}${copy.min}${e(copy.views)}</div>${langBar}</header>
  <div class="read-tools"><button id="font">${copy.serif}</button><button id="focus">${copy.focus}</button><button id="copy">${copy.copyLink}</button></div>
- ${p.cover ? '<img class="cover" fetchpriority="high" src="' + p.cover + '" alt="' + e(headline) + copy.coverAlt + '">' : ""}<div class="prose">${bodyHtml}</div>
+ ${p.cover ? '<img class="cover" fetchpriority="high" src="' + p.cover + '" alt="' + e(headline) + copy.coverAlt + '">' : ""}<div class="prose">${outline(bodyHtml)}</div>
  ${p.source ? '<a href="https://brunch.co.kr/@jsbang/' + p.source + '">' + copy.brunch + "</a>" : ""}
  ${relatedHtml}
  ${
    series.length
-     ? `<details open><summary><a href="${PREFIX[lang]}/posts/series/${sMeta.slug}/">${e(sMeta.title)}</a> · ${series.length}${copy.seriesCount}</summary>${series
+     ? `<details open><summary>${e(sMeta.title)} · ${series.length}${copy.seriesCount}</summary>${series
          .map((r) => {
            const rTr = lang !== "ko" ? postTranslation(r, lang) : null;
            return `<a href="${postHref(r, lang)}" ${r === p ? 'aria-current="page"' : ""}>${e(rTr ? rTr.title : r.title)}</a>`;
