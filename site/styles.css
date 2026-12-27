@@ -1388,12 +1388,13 @@ html { scroll-padding-top:84px; }
     border-right: 0;
     border-bottom: 1px solid var(--line);
     padding: .6rem .8rem;
+    gap: .45rem;
   }
   .brand-mark { width: 44px; height: 44px; }
   .site-nav a { min-height: 48px; }
   .locales.mobile { padding: 0; border-radius: var(--radius-sm); }
-  .locales.mobile a { border-radius: 6px; padding: 0 .48rem; }
+  .locales.mobile a { border-radius: 6px; padding: 0 .42rem; }
 }
 @media (max-width: 520px) {
-  .sidebar { padding: .6rem .5rem; }
+  .sidebar { padding: .6rem .5rem; gap: .25rem; }
 }
