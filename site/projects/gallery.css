@@ -106,7 +106,7 @@
   clip-path: polygon(0 85%, 66% calc(100% - 9.3cqw), 100% 94%, 100% 100%, 0 100%);
 }
 :is([data-project="bible"], [data-project="rihp"]) .project-cover h3 { font-family: Georgia, serif; }
-.project-topic { display: block; font-size: clamp(.65rem,3.45cqw,.89rem); letter-spacing: .14em; font-weight: 720; text-transform: uppercase; margin-bottom: 1.25cqw; }
+.project-topic { display: block; font-size: clamp(.75rem,3.45cqw,.89rem); letter-spacing: .14em; font-weight: 720; text-transform: uppercase; margin-bottom: 1.25cqw; }
 .project-card h3 { line-height: 1.16; letter-spacing: -.045em; font-size: 7.65cqw; font-weight: 800; overflow-wrap: anywhere; word-break: keep-all; text-wrap: balance; }
 .project-card h3 span { font-size: .72em; letter-spacing: -.025em; }
 .project-card:has(.book-art) h3 { font-size: 5.8cqw; line-height: 1.25; }
@@ -158,3 +158,5 @@
   /* Before site.js runs, keep the collapsed height so the page does not jump. */
   .js [data-project-group]:not(.open) li:nth-child(n+4):not(:nth-child(4):last-child) { display: none; }
 }
+[data-theme=dark] .project-cover { border-bottom: 1px solid #ffffff16; }
+[data-theme=dark] .project-card { box-shadow: inset 0 1px 0 #ffffff0a; }

@@ -112,3 +112,9 @@ d765a5f · 책과 지식에 표지 카드 9장과 학습 도구 2개를 배치�
 - [x] Phase 2: `/projects/` 구조 유지, `/work/`(KO/EN/JA) 4대 플래그십(`MedicalFrame`, `EstroFrame`, `CleanText`, `jisong.dev`) 재편 및 실제 코드베이스·합성 검증·아키텍처 SVG·보안 경계·포스트모텀 기반 상세 페이지 12종 고도화/신설 (`/work/jisong-dev/` KO/EN/JA + OG 공유 이미지 + 검색 인덱스)
 - [x] Phase 3: R2 사전 전체 백업 후 라이브 DO 대표 엔지니어링 글 4편(`#16`, `#18`, `#22`, `#23`) 상단 고정 + 영문·일문 전문 번역 등록 + 오탈자 4건(`#7`, `#11`, `#16`, `#31`) 수정
 - [x] Phase 4: `320·390·768·1440px` 48개 뷰포트·SVG 텍스트 클리핑·라이트/다크 전수 검증, 로컬 테스트/SEO/링크/검색 통과, 배포 및 라이브 검증 완료
+
+# EstroFrame 논문 업데이트 · UI/UX Pro Max 디자인 개선 · Bateman 시뮬레이터 재구축 (2026-12-27)
+- [x] EstroFrame 13쪽 인실리코 타당성 논문 PDF(`site/research/estroframe/estroframe-in-silico-manuscript.pdf`) 및 Figure 1–3 WebP·Eq. (1)–(3)·Table 1–2·Section 4.1 6대 한계 KO/EN/JA 반영 (`fded306`)
+- [x] `site/demos.js`·`site/demos.css`: 기존 단순 2점 곡선 가설 체험을 폐기하고, 논문 동결 소스(`paper/source/data.py`·`analysis.py`) 기반 1-구획 Bateman + Newton-Raphson(`k_a`) + 5개 투약 경로(Oral·Sublingual·EV·EEn·EC) + 수술 전 투약 중단 `<50 pg/mL` 도달 시점 + Eq. (3) 전역/제형별 보정(`k`) 인터랙티브 시뮬레이터로 전면 재구축 (KO/EN/JA + `/research/` 티저 카드 연동)
+- [x] UI/UX Pro Max P1–P4 적용: 모바일 언어 전환기 `44×44px` 정렬·평면도 `명함대` 히트 영역 확장·사이드바 하단 링크 여유·전역 포커스/앵커 오프셋(`scroll-padding-top: 84px`), 장문 행폭 `44em` 및 최소 폰트 `>= 12px`, 홈 다크 모드 `.sign` 코발트 네이비 조율·연구 영역 보라 시맨틱 토큰(`--area-accent`), `/work/` 4번 카드(`jisong.dev`) 16:9 엣지 아키텍처 SVG 추가·모바일 3열 `.spec-strip`·4대 케이스 스터디 상단 빠른 점프 바(`.case-toc`)·`/cv/` 섹션 리듬 및 PDF 3종 재생성
+- [x] Playwright 54개 조합(9개 페이지 × 라이트/다크 × `1440/390/320px`) 재계측 `0 issues`, Bateman 시뮬레이터 5개 경로 동작 및 라이트/다크 육안 검증, 로컬/라이브 전체 게이트 통과 및 배포 완료

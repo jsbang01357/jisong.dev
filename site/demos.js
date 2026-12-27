@@ -58,59 +58,320 @@
   }
 
   function curve() {
-    start(t('같은 두 점, 다른 예측','Two points, two predictions','同じ2点、異なる予測'),
-      '<p>'+t('양 끝값은 115와 15입니다. 직선 A의 중간값은 65입니다.','The endpoints are 115 and 15. Line A passes through 65 halfway.','両端は115と15。直線Aの中間値は65です。')+'</p>'+
-      `<svg class="plot" viewBox="0 0 360 186" aria-hidden="true">
-        <defs><linearGradient id="gap" x2="0" y2="1">
-          <stop stop-color="#9d74ec" stop-opacity=".5"/><stop offset="1" stop-color="#9184e5" stop-opacity=".05"/>
-        </linearGradient></defs>
-        <path d="M20 35H340M20 85H340M20 135H340M100 14V150M180 14V150M260 14V150"
-              stroke="currentColor" opacity=".14" fill="none"/>
-        <path d="M20 12V150H340" fill="none" stroke="currentColor" opacity=".55"/>
-        <path data-gap fill="url(#gap)"/>
-        <path d="M20 35L340 135" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/>
-        <g fill="currentColor"><text x="29" y="27">115</text><text x="321" y="121">15</text>
-          <text x="20" y="174">${t('상대 시간','Relative time','相対時間')} →</text>
-          <text x="174" y="174">½</text>
-          <circle cx="20" cy="35" r="4"/><circle cx="340" cy="135" r="4"/>
-          <circle cx="180" cy="85" r="3.5"/></g>
-        <g data-model opacity="0"><path fill="none" stroke="var(--violet)" stroke-width="3"/>
-          <circle fill="var(--violet)" stroke="var(--surface)" stroke-width="1.5" r="5" cx="180"/></g>
-        <g data-point opacity="0"><path d="M180 60L188 68L180 76L172 68Z" fill="#ffb546" stroke="#98490c" stroke-width="1.5"/>
-          <text x="192" y="62" fill="currentColor">82</text></g>
-      </svg>
-      <div class="series"><span>A　65</span><span data-b hidden></span>
-      <span data-observed hidden>${t('관찰','Observed','観測')}　82</span></div>`+
-      button('compare',t('다른 가정 겹치기','Overlay model B','モデルBを重ねる'))+
-      '<div hidden><label>'+t('실선 B 중간값','Solid B midpoint','実線Bの中間値')+' <output></output><input type="range" min="25" max="105" value="90"></label>'+
-      button('reveal',t('중간 관찰값 공개','Reveal observation','観測値を見る'))+'</div>'+
-      '<small>'+t('단위 없는 가상 예시입니다. 임상 자료나 EstroFrame 계산값이 아닙니다.','Unitless illustration. No clinical data or EstroFrame output.','単位のない例。臨床データやEstroFrameの計算結果ではありません。')+'</small>');
-    const input=find('input');
-    let first;
-    function update() {
-      const value=input.valueAsNumber,y=150-value;
-      find('output').value=value;
-      const line='M20 35 Q180 '+(2*y-85)+' 340 135';
-      find('[data-model] path').setAttribute('d',line);
-      find('[data-gap]').setAttribute('d',line+'Z');
-      find('[data-b]').hidden=false;
-      find('[data-b]').textContent='B　'+value;
-      find('[data-model] circle').setAttribute('cy',y);
-      say(first===undefined?t('중간값 차이 ','Midpoint gap ','中間値の差 ')+Math.abs(value-65):
-        t('관찰값 82 · 절대 오차','Observed 82 · Absolute error','観測値82 · 絶対誤差')+' A 17 / B '+Math.abs(first-82)+
-        t(' · 조정 후 B ',' · Adjusted B ',' · 調整後B ')+Math.abs(value-82)+
-        t(' — 이 지점만 비교할 수 있습니다.',' — Evidence at this point only.',' — この点だけの比較です。'));
+    // Frozen manuscript 1-compartment Bateman model (Eq. 1-3) & Table 2 subgroup parameters
+    // Reference profile: 60 kg, 170 cm, 22% body fat, age 25, AST/ALT 20 U/L
+    const GLOBAL_K = 0.954;
+    const ROUTES = {
+      oral: {
+        label: t('경구 Oral', 'Oral', '経口 Oral'),
+        sub: '2 mg BID',
+        drug: 'Estradiol Valerate (Progynova)',
+        route: 'Oral',
+        tHalf: 14.0, tPeak: 6.0, f: 0.05, ef: 0.76, vdConst: 12.0,
+        dose: 2.0, minDose: 1.0, maxDose: 6.0, step: 0.5,
+        interval: 0.5, warmup: 10, days: 10, stopDefault: 4, stopMin: 2, stopMax: 7,
+        mae: 75.12, kRoute: 0.901, labs: 118, persons: 49
+      },
+      sublingual: {
+        label: t('설하 Sublingual', 'Sublingual', '舌下 Sublingual'),
+        sub: '1 mg TID',
+        drug: 'Sublingual Estradiol (Estrofem)',
+        route: 'Sublingual',
+        tHalf: 12.0, tPeak: 1.0, f: 0.25, ef: 1.0, vdConst: 12.0,
+        dose: 1.0, minDose: 0.5, maxDose: 3.0, step: 0.5,
+        interval: 1 / 3, warmup: 10, days: 10, stopDefault: 4, stopMin: 2, stopMax: 7,
+        mae: 254.11, kRoute: 0.963, labs: 21, persons: 9
+      },
+      ev: {
+        label: t('주사 EV', 'Inj. EV', '注射 EV'),
+        sub: '5 mg / 14d',
+        drug: 'Estradiol Valerate (Progynon Depot)',
+        route: 'Injection',
+        tHalf: 72.0, tPeak: 36.0, f: 1.0, ef: 0.76, vdConst: 117.0,
+        dose: 5.0, minDose: 2.0, maxDose: 15.0, step: 1.0,
+        interval: 14.0, warmup: 42, days: 42, stopDefault: 14, stopMin: 7, stopMax: 28,
+        mae: 87.51, kRoute: 0.767, labs: 83, persons: 31
+      },
+      een: {
+        label: t('주사 EEn', 'Inj. EEn', '注射 EEn'),
+        sub: '5 mg / 10d',
+        drug: 'Estradiol Enanthate',
+        route: 'Injection',
+        tHalf: 144.0, tPeak: 72.0, f: 1.0, ef: 0.72, vdConst: 117.0,
+        dose: 5.0, minDose: 2.0, maxDose: 15.0, step: 1.0,
+        interval: 10.0, warmup: 50, days: 42, stopDefault: 14, stopMin: 7, stopMax: 28,
+        mae: 186.62, kRoute: 1.155, labs: 33, persons: 15
+      },
+      ec: {
+        label: t('주사 EC', 'Inj. EC', '注射 EC'),
+        sub: '4 mg / 14d',
+        drug: 'Estradiol Cypionate',
+        route: 'Injection',
+        tHalf: 240.0, tPeak: 96.0, f: 1.0, ef: 0.70, vdConst: 117.0,
+        dose: 4.0, minDose: 2.0, maxDose: 10.0, step: 1.0,
+        interval: 14.0, warmup: 70, days: 42, stopDefault: 14, stopMin: 7, stopMax: 28,
+        mae: 89.70, kRoute: 0.895, labs: 42, persons: 16
+      }
+    };
+
+    function solveKaNewton(tPeak, ke) {
+      if (tPeak <= 0) return 100.0;
+      let ka = 1.0 / (tPeak / 2.5);
+      if (ka <= ke) ka = ke * 2.0;
+      for (let i = 0; i < 15; i++) {
+        if (ka <= 1e-5) ka = 1e-5;
+        const fVal = tPeak * (ka - ke) - (Math.log(ka) - Math.log(ke));
+        const fPrime = tPeak - (1.0 / ka);
+        if (Math.abs(fPrime) < 1e-7) break;
+        const delta = fVal / fPrime;
+        ka -= delta;
+        if (Math.abs(delta) < 1e-5) break;
+      }
+      if (ka <= ke) ka = ke + 0.01;
+      return ka;
     }
-    input.oninput=update;
-    action('compare').onclick=()=>{
-      action('compare').hidden=true;input.closest('div').hidden=false;
-      find('[data-model]').setAttribute('opacity',1);update();input.focus();
-    };
-    action('reveal').onclick=()=>{
-      find('[data-observed]').hidden=false;
-      first=input.valueAsNumber;find('[data-point]').setAttribute('opacity',1);
-      action('reveal').disabled=true;update();input.focus();
-    };
+
+    function simulate(cfg, dose, stopDay) {
+      const weight = 60.0, height = 170.0;
+      const bmi = weight / ((height / 100) ** 2);
+      const bmiMod = Math.min(1.3, Math.max(0.9, 1.0 + (bmi - 22.0) * 0.01));
+      const vd = weight * cfg.vdConst * bmiMod;
+      const ke = Math.LN2 / cfg.tHalf;
+      const ka = solveKaNewton(cfg.tPeak, ke);
+      const effDoseNg = dose * cfg.f * cfg.ef * 1e6;
+      const coeff = (effDoseNg * ka) / (vd * (ka - ke));
+
+      const totalHours = (cfg.warmup + cfg.days) * 24;
+      const warmupHours = cfg.warmup * 24;
+      const stopHour = stopDay > 0 ? warmupHours + stopDay * 24 : Infinity;
+      const intervalH = cfg.interval * 24;
+      const doseTimes = [];
+      for (let dt = 0; dt < totalHours; dt += intervalH) {
+        if (dt <= stopHour + 1e-6) doseTimes.push(dt);
+      }
+      const lastDoseHour = doseTimes.length ? doseTimes[doseTimes.length - 1] : 0;
+
+      const steps = 280;
+      const pts = [];
+      let peakSS = 0, troughSS = Infinity, maxY = 220;
+      let washoutDay = null;
+      const ssStart = warmupHours;
+      const ssEnd = warmupHours + Math.min(cfg.interval, cfg.days) * 24;
+
+      for (let i = 0; i <= steps; i++) {
+        const h = warmupHours + (i / steps) * (cfg.days * 24);
+        let c = 0;
+        for (let j = 0; j < doseTimes.length; j++) {
+          const dt = h - doseTimes[j];
+          if (dt < 0) break;
+          const v = coeff * (Math.exp(-ke * dt) - Math.exp(-ka * dt));
+          if (v > 0) c += v;
+        }
+        const day = (h - warmupHours) / 24;
+        pts.push({ day, c });
+        if (c > maxY) maxY = c;
+        if (h >= ssStart && h <= ssEnd + 1e-6) {
+          if (c > peakSS) peakSS = c;
+          if (c < troughSS) troughSS = c;
+        }
+        if (stopDay > 0 && washoutDay === null && h > lastDoseHour && c < 50) {
+          washoutDay = (h - lastDoseHour) / 24;
+        }
+      }
+      if (!isFinite(troughSS)) troughSS = 0;
+      return { pts, ka, ke, peakSS, troughSS, maxY, lastDoseDay: (lastDoseHour - warmupHours) / 24, washoutDay };
+    }
+
+    const keys = Object.keys(ROUTES);
+    let state = { key: 'ev', dose: ROUTES.ev.dose, stopDay: ROUTES.ev.stopDefault, cal: 'none' };
+
+    start(
+      t('논문 기반 1-구획 Bateman 약동학 시뮬레이터', 'Paper-Grounded 1-Compartment Bateman PK Simulator', '論文ベース 1コンパートメント Bateman 薬物動態シミュレータ'),
+      '<p class="pk-desc">' + t(
+        '논문 Eq. (1)–(3)과 <code>paper/source/data.py</code>의 5개 제형 파라미터를 브라우저에서 직접 계산합니다. 제형·용량·수술 전 투약 중단일·Table 2 보정 계수(k)에 따른 농도 곡선과 50 pg/mL 도달 시점을 비교해 보세요.',
+        'Runs the frozen manuscript 1-compartment Bateman model (Eq. 1–3) and 5 route parameters from <code>paper/source/data.py</code> live in the browser. Compare steady-state profiles, pre-op washout to 50 pg/mL, and Table 2 calibration overlays.',
+        '論文 Eq. (1)–(3)と<code>paper/source/data.py</code>の5製剤パラメータをブラウザ内で直接計算します。製剤・用量・術前中止日・Table 2の補正係数(k)による推移と50 pg/mL到達を比較できます。'
+      ) + '</p>' +
+      '<div class="pk-tabs" role="group" aria-label="' + t('투약 제형 선택', 'Select formulation', '製剤を選択') + '">' +
+        keys.map(k => '<button type="button" data-route="' + k + '" aria-pressed="' + String(k === state.key) + '"><strong>' + ROUTES[k].label + '</strong><span>' + ROUTES[k].sub + '</span></button>').join('') +
+      '</div>' +
+      '<svg class="plot pk-plot" viewBox="0 0 640 278" role="img" aria-label="' + t('EstroFrame 1-구획 Bateman 에스트라디올 농도-시간 곡선', 'EstroFrame 1-compartment Bateman estradiol concentration-time curve', 'EstroFrame 1コンパートメントBatemanエストラジオール濃度曲線') + '"></svg>' +
+      '<div class="pk-legend">' +
+        '<span class="pk-leg-main">' + t('보정 전 Bateman (k = 1.000)', 'Uncalibrated Bateman (k = 1.000)', '補正前 Bateman (k = 1.000)') + '</span>' +
+        '<span class="pk-leg-cal" hidden></span>' +
+        '<span class="pk-leg-band">' + t('100–200 pg/mL 참고 구간', '100–200 pg/mL ref. band', '100–200 pg/mL 参考帯') + '</span>' +
+        '<span class="pk-leg-preop">' + t('50 pg/mL 중단 참고선', '50 pg/mL washout line', '50 pg/mL 中止参考線') + '</span>' +
+      '</div>' +
+      '<div class="pk-kpis" aria-label="' + t('실시간 약동학 계산값', 'Computed pharmacokinetic metrics', 'リアルタイム薬物動態指標') + '">' +
+        '<div class="pk-kpi"><small>' + t('Newton-Raphson 해법 (Eq. 2)', 'Newton-Raphson (Eq. 2)', 'Newton-Raphson (Eq. 2)') + '</small><strong data-out="kake">–</strong><span data-out="thalf">–</span></div>' +
+        '<div class="pk-kpi"><small>' + t('정상상태 최고 / 최저', 'Steady-State Peak / Trough', '定常状態 Peak / Trough') + '</small><strong data-out="ss">–</strong><span data-out="drug">–</span></div>' +
+        '<div class="pk-kpi"><small>' + t('중단 후 <50 pg/mL 도달', 'Washout to <50 pg/mL', '中止後 <50 pg/mL 到達') + '</small><strong data-out="wash">–</strong><span data-out="stopnote">–</span></div>' +
+        '<div class="pk-kpi"><small>' + t('논문 Table 2 (합성 코호트)', 'Paper Table 2 (Synthetic)', '論文 Table 2 (合成コホート)') + '</small><strong data-out="mae">–</strong><span data-out="cohort">–</span></div>' +
+      '</div>' +
+      '<div class="pk-controls">' +
+        '<label class="pk-slider"><span>' + t('1회 용량', 'Dose per admin', '1回用量') + ' <output data-out="dose"></output></span><input type="range" data-input="dose"></label>' +
+        '<label class="pk-slider"><span>' + t('수술 전 투약 중단', 'Pre-op cessation', '術前の投与中止') + ' <output data-out="stop"></output></span><input type="range" data-input="stop"></label>' +
+      '</div>' +
+      '<div class="pk-cal" role="group" aria-label="' + t('Eq. 3 보정 곡선 비교', 'Eq. 3 calibration overlay', 'Eq. 3 補正曲線比較') + '">' +
+        '<span class="pk-cal-label">' + t('Eq. 3 보정 겹치기', 'Eq. 3 Calibration', 'Eq. 3 補正比較') + '</span>' +
+        '<button type="button" data-cal="none" aria-pressed="true">' + t('없음 (k=1.000)', 'None (k=1.000)', 'なし (k=1.000)') + '</button>' +
+        '<button type="button" data-cal="global" aria-pressed="false">' + t('전역 (k=0.954)', 'Global (k=0.954)', '全体 (k=0.954)') + '</button>' +
+        '<button type="button" data-cal="route" aria-pressed="false" data-out="calbtn">' + t('제형별 k', 'Formulation k', '製剤別 k') + '</button>' +
+      '</div>' +
+      '<small class="pk-note">' + t(
+        '기준 조건: 60 kg · 170 cm · 체지방 22% · 정상상태 선행 워밍업 후 시뮬레이션. 논문 Section 4.1의 한계대로 인실리코 기술 시연이며 개인 용량·수술 중단 기간 결정에 사용할 수 없습니다.',
+        'Reference profile: 60 kg · 170 cm · 22% body fat after steady-state warm-up. As stated in Section 4.1 of the manuscript, this is an in silico technical illustration and must not be used for individual dosing or perioperative medical decisions.',
+        '基準条件: 60 kg・170 cm・体脂肪22%（定常状態ウォームアップ後）。論文Section 4.1の通りインシリコ技術デモであり、個人の用量や術前休薬判断には使用できません。'
+      ) + '</small>'
+    );
+
+    const doseEl = find('[data-input="dose"]');
+    const stopEl = find('[data-input="stop"]');
+    const svgEl = find('.pk-plot');
+
+    function syncInputs() {
+      const cfg = ROUTES[state.key];
+      doseEl.min = cfg.minDose;
+      doseEl.max = cfg.maxDose;
+      doseEl.step = cfg.step;
+      doseEl.value = state.dose;
+      stopEl.min = 0;
+      stopEl.max = cfg.stopMax;
+      stopEl.step = 1;
+      stopEl.value = state.stopDay;
+      find('[data-out="calbtn"]').textContent = t('제형별', 'Route', '製剤別') + ' (k=' + cfg.kRoute.toFixed(3) + ')';
+    }
+
+    function render() {
+      const cfg = ROUTES[state.key];
+      const sim = simulate(cfg, state.dose, state.stopDay);
+      const kFactor = state.cal === 'global' ? GLOBAL_K : (state.cal === 'route' ? cfg.kRoute : 1.0);
+      const showCal = state.cal !== 'none';
+
+      // Nice Y-axis scale
+      const rawMax = Math.max(sim.maxY * Math.max(1, kFactor), 220);
+      const yStep = rawMax > 700 ? 200 : rawMax > 360 ? 100 : 50;
+      const yMax = Math.ceil(rawMax / yStep) * yStep;
+
+      const pad = { l: 54, r: 18, t: 18, b: 42 };
+      const W = 640 - pad.l - pad.r;
+      const H = 278 - pad.t - pad.b;
+      const xOf = d => pad.l + (d / cfg.days) * W;
+      const yOf = c => pad.t + H - (Math.min(c, yMax) / yMax) * H;
+
+      let grid = '';
+      for (let y = 0; y <= yMax; y += yStep) {
+        const py = yOf(y).toFixed(1);
+        grid += '<line x1="' + pad.l + '" y1="' + py + '" x2="' + (pad.l + W) + '" y2="' + py + '" class="pk-grid"/>' +
+          '<text x="' + (pad.l - 8) + '" y="' + (Number(py) + 4) + '" text-anchor="end" class="pk-axis-label">' + y + '</text>';
+      }
+      const xTickStep = cfg.days <= 12 ? 2 : 7;
+      for (let d = 0; d <= cfg.days; d += xTickStep) {
+        const px = xOf(d).toFixed(1);
+        grid += '<line x1="' + px + '" y1="' + pad.t + '" x2="' + px + '" y2="' + (pad.t + H) + '" class="pk-grid"/>' +
+          '<text x="' + px + '" y="' + (pad.t + H + 18) + '" text-anchor="middle" class="pk-axis-label">D' + d + '</text>';
+      }
+
+      const bandTop = yOf(200).toFixed(1);
+      const bandH = (yOf(100) - yOf(200)).toFixed(1);
+      const y50 = yOf(50).toFixed(1);
+
+      const mainPath = sim.pts.map((p, i) => (i ? 'L' : 'M') + xOf(p.day).toFixed(1) + ' ' + yOf(p.c).toFixed(1)).join(' ');
+      const calPath = showCal
+        ? sim.pts.map((p, i) => (i ? 'L' : 'M') + xOf(p.day).toFixed(1) + ' ' + yOf(p.c * kFactor).toFixed(1)).join(' ')
+        : '';
+
+      let markers = '';
+      if (state.stopDay > 0) {
+        const sx = xOf(sim.lastDoseDay).toFixed(1);
+        markers += '<line x1="' + sx + '" y1="' + pad.t + '" x2="' + sx + '" y2="' + (pad.t + H) + '" class="pk-stop-line"/>' +
+          '<text x="' + (Number(sx) + 5) + '" y="' + (pad.t + 13) + '" class="pk-stop-text">' + t('마지막 투여', 'Last dose', '最終投与') + ' (D' + sim.lastDoseDay.toFixed(0) + ')</text>';
+        if (sim.washoutDay !== null) {
+          const wx = xOf(sim.lastDoseDay + sim.washoutDay).toFixed(1);
+          markers += '<circle cx="' + wx + '" cy="' + y50 + '" r="5" class="pk-wash-dot"/>';
+        }
+      }
+
+      svgEl.innerHTML =
+        '<rect x="' + pad.l + '" y="' + bandTop + '" width="' + W + '" height="' + bandH + '" class="pk-ref-band"/>' +
+        grid +
+        '<line x1="' + pad.l + '" y1="' + y50 + '" x2="' + (pad.l + W) + '" y2="' + y50 + '" class="pk-preop-line"/>' +
+        '<line x1="' + pad.l + '" y1="' + pad.t + '" x2="' + pad.l + '" y2="' + (pad.t + H) + '" class="pk-axis"/>' +
+        '<line x1="' + pad.l + '" y1="' + (pad.t + H) + '" x2="' + (pad.l + W) + '" y2="' + (pad.t + H) + '" class="pk-axis"/>' +
+        markers +
+        (showCal ? '<path d="' + calPath + '" class="pk-line-cal"/>' : '') +
+        '<path d="' + mainPath + '" class="pk-line-main"/>' +
+        '<text x="' + (pad.l + W / 2) + '" y="272" text-anchor="middle" class="pk-axis-title">' + t('시뮬레이션 일수 (정상상태 기준, Days)', 'Simulation Window at Steady State (Days)', 'シミュレーション日数（定常状態, Days）') + '</text>' +
+        '<text x="14" y="' + (pad.t + H / 2) + '" text-anchor="middle" transform="rotate(-90 14 ' + (pad.t + H / 2) + ')" class="pk-axis-title">E2 (pg/mL)</text>';
+
+      // Update outputs
+      const intervalLabel = cfg.interval < 1 ? ('q' + Math.round(cfg.interval * 24) + 'h') : ('q' + cfg.interval + 'd');
+      find('[data-out="dose"]').textContent = state.dose.toFixed(cfg.step < 1 ? 1 : 0) + ' mg (' + intervalLabel + ')';
+      find('[data-out="stop"]').textContent = state.stopDay === 0
+        ? t('연속 투여', 'Continuous', '継続投与')
+        : t('Day ' + state.stopDay + ' 이후 중단', 'Stop after Day ' + state.stopDay, 'Day ' + state.stopDay + ' で中止');
+
+      find('[data-out="kake"]').textContent = sim.ka.toFixed(4) + ' / ' + sim.ke.toFixed(4) + ' h⁻¹';
+      find('[data-out="thalf"]').textContent = 't½ ' + cfg.tHalf + 'h · Tmax ' + cfg.tPeak + 'h · F=' + cfg.f;
+      find('[data-out="ss"]').textContent = Math.round(sim.peakSS) + ' / ' + Math.round(sim.troughSS) + ' pg/mL';
+      find('[data-out="drug"]').textContent = cfg.drug;
+
+      if (state.stopDay === 0) {
+        find('[data-out="wash"]').textContent = t('연속 투여', 'Continuous', '継続中');
+        find('[data-out="stopnote"]').textContent = t('중단 슬라이더를 올려 비교', 'Slide cessation > 0 to inspect', '中止スライダーで比較');
+      } else if (sim.washoutDay !== null) {
+        find('[data-out="wash"]').textContent = '+' + sim.washoutDay.toFixed(1) + t('일', ' d', '日');
+        find('[data-out="stopnote"]').textContent = t('마지막 투여 후 50 pg/mL 미만', 'After last dose to <50 pg/mL', '最終投与から50 pg/mL未満');
+      } else {
+        find('[data-out="wash"]').textContent = '>' + (cfg.days - sim.lastDoseDay).toFixed(0) + t('일', ' d', '日');
+        find('[data-out="stopnote"]').textContent = t('표시 구간 내 50 pg/mL 이상 유지', 'Remains ≥50 pg/mL in window', '表示期間中は50 pg/mL以上');
+      }
+
+      find('[data-out="mae"]').textContent = 'MAE ' + cfg.mae.toFixed(1) + ' · k=' + cfg.kRoute.toFixed(3);
+      find('[data-out="cohort"]').textContent = cfg.persons + t('명 · ', ' persons · ', '名 · ') + cfg.labs + t('건 채혈', ' draws', '件採血');
+
+      const calLeg = find('.pk-leg-cal');
+      calLeg.hidden = !showCal;
+      if (showCal) {
+        calLeg.textContent = (state.cal === 'global' ? t('전역 보정', 'Global cal.', '全体補正') : t('제형별 보정', 'Route cal.', '製剤別補正')) + ' (k = ' + kFactor.toFixed(3) + ')';
+      }
+
+      say(
+        cfg.label + ' ' + state.dose + ' mg (' + intervalLabel + ') · ' +
+        t('정상상태 ', 'Steady-state ', '定常状態 ') + Math.round(sim.peakSS) + '–' + Math.round(sim.troughSS) + ' pg/mL' +
+        (state.stopDay > 0
+          ? (sim.washoutDay !== null
+            ? t(' · 마지막 투여 후 약 ' + sim.washoutDay.toFixed(1) + '일째 50 pg/mL 미만 도달.', ' · Crosses <50 pg/mL ~' + sim.washoutDay.toFixed(1) + ' days after last dose.', ' · 最終投与から約' + sim.washoutDay.toFixed(1) + '日で50 pg/mL未満。')
+            : t(' · 표시 구간 끝까지 50 pg/mL 이상 유지.', ' · Stays ≥50 pg/mL through the plotted window.', ' · 表示期間終了まで50 pg/mL以上を維持。'))
+          : t(' · 연속 투여 시뮬레이션.', ' · Continuous dosing profile.', ' · 継続投与シミュレーション。'))
+      );
+    }
+
+    box.querySelectorAll('[data-route]').forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.route;
+        state.key = k;
+        state.dose = ROUTES[k].dose;
+        state.stopDay = state.stopDay === 0 ? 0 : ROUTES[k].stopDefault;
+        box.querySelectorAll('[data-route]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.route === k)));
+        syncInputs();
+        render();
+      };
+    });
+
+    box.querySelectorAll('[data-cal]').forEach(btn => {
+      btn.onclick = () => {
+        state.cal = btn.dataset.cal;
+        box.querySelectorAll('[data-cal]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cal === state.cal)));
+        render();
+      };
+    });
+
+    doseEl.oninput = () => { state.dose = doseEl.valueAsNumber; render(); };
+    stopEl.oninput = () => { state.stopDay = stopEl.valueAsNumber; render(); };
+
+    syncInputs();
+    render();
   }
 
   function clean() {

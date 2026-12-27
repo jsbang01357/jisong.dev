@@ -103,8 +103,11 @@ body #main.about-page {max-width:1190px}
 #main #about.wayfinding {display:block;padding:clamp(1rem,2.4vw,2rem) 0 clamp(1.6rem,3.4vw,2.6rem);container:way/inline-size;
   --sign:#0056bc;--plan-bg:var(--background);--plan-paper:#fff;--plan-hall:#e8f0fb;--plan-lobby:#f3f7fd;--plan-grid:#b2c4dc;--plan-dim:#5a6f8c;
   --plan-furn:#8b9eb8;--plan-chair:#cbd7e6;--plan-ink:var(--ink);--plan-route:var(--blue);--plan-ant:#fff;--plan-here:#e5322d;--plan-here-text:#c42722;--plan-exit:#0b7a4b}
-[data-theme=dark] #main #about.wayfinding {--sign:#1c4ea8;--plan-paper:#1b2438;--plan-hall:#233150;--plan-lobby:#1f2a43;--plan-grid:#3a4b69;--plan-dim:#94a7c5;
+[data-theme=dark] #main #about.wayfinding {--sign:#103c7d;--plan-paper:#1b2438;--plan-hall:#233150;--plan-lobby:#1f2a43;--plan-grid:#3a4b69;--plan-dim:#94a7c5;
   --plan-furn:#6f85a7;--plan-chair:#34445f;--plan-ant:#0f1626;--plan-here:#ff6159;--plan-here-text:#ff8d86}
+[data-theme=dark] #main #about.wayfinding .sign {border:1px solid #2558a8;box-shadow:inset 0 1px 0 #ffffff14}
+[data-theme=dark] #main #about.wayfinding .sign-photo {border:1px solid #ffffff26;filter:brightness(.95) contrast(1.02)}
+[data-theme=dark] #main #about.wayfinding .sign-chip {background:#eaf2ff;color:#0e3570}
 .way {display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 .sign {display:flex;flex-direction:column;gap:1rem;padding:clamp(1.25rem,3.4vw,2.1rem);border-radius:22px;background:var(--sign);color:#fff}
 .sign a,.sign a:hover {color:#fff}
@@ -167,13 +170,14 @@ body #main.about-page {max-width:1190px}
 .room {position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:.12em;padding:.75cqw .85cqw;border:2px solid transparent;border-radius:6px;color:var(--plan-ink);line-height:1.15;text-decoration:none;overflow-wrap:normal}
 .room b,.room span {text-shadow:0 0 2px var(--plan-paper),0 0 3px var(--plan-paper)}
 .room b {font-size:13px;font-size:clamp(12px,1.75cqw,18px);font-weight:820}
-.room span {color:var(--muted);font-size:11px;font-size:clamp(11px,1.3cqw,14px);font-weight:650}
+.room span {color:var(--muted);font-size:12px;font-size:clamp(12px,1.35cqw,14px);font-weight:650}
 .room:hover {color:var(--plan-ink);background:color-mix(in srgb,var(--plan-ink) 6%,transparent);border-color:color-mix(in srgb,var(--plan-ink) 28%,transparent)}
 .room[data-active] {background:color-mix(in srgb,var(--plan-route) 14%,transparent);border-color:var(--plan-route)}
 .room:focus-visible {outline-offset:2px}
 .room-small b {display:none}
-.room-small {min-width:24px;min-height:24px;padding:2px 3px;white-space:nowrap}
-.room-small span {color:var(--plan-ink);font-size:clamp(11px,1.5cqw,16px);font-weight:820}
+.room-small {z-index:2;min-width:24px;min-height:24px;padding:2px 3px;white-space:nowrap}
+.room-small::after {content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.room-small span {color:var(--plan-ink);font-size:clamp(12px,1.5cqw,16px);font-weight:820}
 /* Narrow plans: the card stand keeps its name for screen readers only, and
    English rooms show the menu name, which is what visitors look for. */
 @container (max-width:520px) {.room-small span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
