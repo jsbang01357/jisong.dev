@@ -71,8 +71,17 @@ def work(route, main):
         return {'@type': 'CreativeWork', '@id': base+'#abstract',
                 'name': extract(r'<p lang="en">(Development of a .*?)</p>', main),
                 'genre': 'AsiaPATH 2026 E-Poster abstract', 'creator': author,
-                'url': base+'#research-output', 'about': {'@type': 'SoftwareApplication',
-                    '@id': base+'#app', 'name': 'EstroFrame', 'url': 'https://estroframe.jisong.dev/'}}
+                'url': base+'#research-output',
+                'about': {'@type': 'SoftwareApplication',
+                    '@id': base+'#app', 'name': 'EstroFrame', 'url': 'https://estroframe.jisong.dev/'},
+                'subjectOf': {'@type': 'ScholarlyArticle', '@id': base+'#manuscript',
+                    'name': extract(r'<h3 class="paper-title"[^>]*>(.*?)</h3>', main),
+                    'author': author, 'datePublished': '2026-12-27',
+                    'identifier': 'https://doi.org/10.5281/zenodo.25673703',
+                    'sameAs': 'https://doi.org/10.5281/zenodo.25673703',
+                    'url': base+'#manuscript',
+                    'encoding': {'@type': 'MediaObject', 'encodingFormat': 'application/pdf',
+                                 'contentUrl': base+'estroframe-in-silico-manuscript.pdf'}}}
     return None
 
 

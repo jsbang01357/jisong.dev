@@ -76,6 +76,23 @@
         "@id": "https://jisong.dev/research/estroframe/#app",
         "name": "EstroFrame",
         "url": "https://estroframe.jisong.dev/"
+      },
+      "subjectOf": {
+        "@type": "ScholarlyArticle",
+        "@id": "https://jisong.dev/research/estroframe/#manuscript",
+        "name": "EstroFrame: An Open, Literature-Informed Pharmacokinetic Framework for Simulating Serum Estradiol in Feminizing Gender-Affirming Hormone Therapy – An In Silico Feasibility Study Using a Synthetic Cohort",
+        "author": {
+          "@id": "https://jisong.dev/#jisong-bang"
+        },
+        "datePublished": "2026-12-27",
+        "identifier": "https://doi.org/10.5281/zenodo.25673703",
+        "sameAs": "https://doi.org/10.5281/zenodo.25673703",
+        "url": "https://jisong.dev/research/estroframe/#manuscript",
+        "encoding": {
+          "@type": "MediaObject",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://jisong.dev/research/estroframe/estroframe-in-silico-manuscript.pdf"
+        }
       }
     },
     {

@@ -15,7 +15,7 @@
 ## 대표 엔지니어링 사례 (4대 플래그십)
 
 - [MedicalFrame](https://jisong.dev/work/medicalframe/): OpenEMR 비파괴 사이드카 아키텍처, 결정론적 파서·HyperSOAP 합성 검증(각 200/200), Companion 보안 설계, 현시점 안전장치와 병원 실도입 전 필수 통제 구분.
-- [EstroFrame](https://jisong.dev/research/estroframe/): 에스트라디올 약동학 시뮬레이션(1-구획 Bateman·Newton-Raphson·선형 중첩), 120명·297건 합성 코호트 인실리코 타당성 논문([PDF 13쪽](https://jisong.dev/research/estroframe/estroframe-in-silico-manuscript.pdf), MAE 105.7→102.3 pg/mL, r=0.745), React+FastAPI v2.0 및 AsiaPATH 2026 E-Poster 초록 채택 기록. 기술적 타당성 연구이며 개인의 수술 위험과 투약 시점을 결정하는 모델이 아닙니다.
+- [EstroFrame](https://jisong.dev/research/estroframe/): 에스트라디올 약동학 시뮬레이션(1-구획 Bateman·Newton-Raphson·선형 중첩), 120명·297건 합성 코호트 인실리코 타당성 프리프린트([DOI: 10.5281/zenodo.25673703](https://doi.org/10.5281/zenodo.25673703), [PDF 13쪽](https://jisong.dev/research/estroframe/estroframe-in-silico-manuscript.pdf), MAE 105.7→102.3 pg/mL, r=0.745), React+FastAPI v2.0 및 AsiaPATH 2026 E-Poster 초록 채택 기록. 기술적 타당성 연구이며 개인의 수술 위험과 투약 시점을 결정하는 모델이 아닙니다.
 - [CleanText](https://jisong.dev/work/cleantext/): Cloudflare Workers 정적 SPA와 `CSP: connect-src 'none'`으로 브라우저 외부 전송을 차단한 4-Way 결정론적 EMR 검사표 파서·텍스트 정규화·비식별화 도구.
 - [jisong.dev 아키텍처](https://jisong.dev/work/jisong-dev/): Zero-framework 정적 포트폴리오, Cloudflare Workers + SQLite Durable Object CMS, R2 SHA-256 중복제거 자동 백업, Safari 인증 장애·전역 잠금 DoS 포스트모텀.
 
