@@ -31,24 +31,17 @@
     el.addEventListener('focus', () => show(el));
   }
 
-  // Pure entrance stage on desktop home: reveal sidebar & topbar once scrolled past hero.
+  // Smooth jump from the full-bleed hero curtain into the story & navigation area.
   const hero = document.querySelector('#about.wayfinding');
   if (hero && document.body.dataset.area === '') {
-    const syncChrome = () => {
-      const threshold = Math.max(220, hero.offsetHeight * 0.42);
-      document.body.classList.toggle('home-scrolled', window.scrollY > threshold);
-    };
-    syncChrome();
-    window.addEventListener('scroll', syncChrome, { passive: true });
-    window.addEventListener('resize', syncChrome, { passive: true });
-
     const scrollBtn = hero.querySelector('.hero-scroll a');
     const storyEl = document.getElementById('story');
     if (scrollBtn && storyEl) {
       scrollBtn.addEventListener('click', (ev) => {
         ev.preventDefault();
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        storyEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        const targetY = window.innerWidth >= 940 ? hero.offsetHeight : storyEl.getBoundingClientRect().top + window.scrollY - 64;
+        window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
       });
     }
   }

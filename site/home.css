@@ -541,7 +541,7 @@ body #main.about-page {max-width:1190px}
 }
 #main #about.wayfinding .floor-foot { font-size: .8rem; }
 
-/* Dock .plate directly above .floor with zero gap; pure full-bleed entrance stage on desktop */
+/* Dock .plate directly above .floor with zero gap; opaque full-bleed curtain stage on desktop */
 @media (min-width: 940px) {
   .js body[data-area=""] .site-layout {
     display: block;
@@ -550,51 +550,43 @@ body #main.about-page {max-width:1190px}
     position: fixed;
     inset: 0 auto 0 0;
     width: 220px;
-    z-index: 30;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(-18px);
-    transition: opacity 260ms cubic-bezier(.2, 0, 0, 1), transform 260ms cubic-bezier(.2, 0, 0, 1);
+    z-index: 10;
   }
   .js body[data-area=""] .topbar {
     position: fixed;
     inset: 0 0 auto 220px;
-    z-index: 25;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-14px);
-    transition: opacity 260ms cubic-bezier(.2, 0, 0, 1), transform 260ms cubic-bezier(.2, 0, 0, 1);
+    z-index: 15;
   }
-  .js body[data-area=""].home-scrolled .sidebar,
-  .js body[data-area=""] .sidebar:focus-within {
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
-  }
-  .js body[data-area=""].home-scrolled .topbar,
+  .js body[data-area=""] .sidebar:focus-within,
   .js body[data-area=""] .topbar:focus-within {
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
+    z-index: 40;
   }
+  .js body[data-area=""] #main.about-page,
   .js body[data-area=""] .site-layout .content.about-page {
     max-width: none;
     padding: 0;
   }
   .js body[data-area=""] #main #about.wayfinding {
-    max-width: 1360px;
-    margin-inline: auto;
+    position: relative;
+    z-index: 30;
+    width: 100%;
+    max-width: none;
     min-height: 100dvh;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding: clamp(1.5rem, 3.2vh, 2.75rem) clamp(1.75rem, 4vw, 3.5rem) 1.25rem;
   }
   .js body[data-area=""] #main #about.wayfinding .way {
-    margin-block: auto;
+    width: 100%;
+    max-width: 1280px;
+    margin: auto;
   }
   .js body[data-area=""] #main > :not(#about) {
-    margin-left: 220px;
+    margin-left: max(220px, calc(220px + (100% - 220px - 1180px) / 2));
+    margin-right: max(0px, calc((100% - 220px - 1180px) / 2));
     max-width: 1180px;
     padding-inline: clamp(1.75rem, 3.5vw, 3rem);
   }
@@ -603,16 +595,13 @@ body #main.about-page {max-width:1190px}
     margin-bottom: 1.8rem;
   }
   .js body[data-area=""] #main > #story {
+    border-top: 0;
     scroll-margin-top: 64px;
     padding-top: clamp(3rem, 5vw, 4.5rem);
   }
-  .js body[data-area=""].home-scrolled .hero-scroll {
-    opacity: 0;
-    pointer-events: none;
-  }
   .js body[data-area=""] #main > section.overview:not(#about) {
-    margin-left: calc(220px + clamp(1.75rem, 3.5vw, 3rem));
-    margin-right: clamp(1.75rem, 3.5vw, 3rem);
+    margin-left: calc(max(220px, calc(220px + (100% - 220px - 1180px) / 2)) + clamp(1.75rem, 3.5vw, 3rem));
+    margin-right: calc(max(0px, calc((100% - 220px - 1180px) / 2)) + clamp(1.75rem, 3.5vw, 3rem));
     max-width: calc(1180px - 2 * clamp(1.75rem, 3.5vw, 3rem));
   }
   .js body[data-area=""] .signoff {
