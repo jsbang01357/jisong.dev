@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Edge architecture and production postmortems for jisong.dev: zero-framework static portfolio, Cloudflare Worker + SQLite Durable Object CMS, R2 backups, and SEO CI.">
+  <meta name="theme-color" content="#ffffff">
+  <title>jisong.dev Edge Architecture &amp; Postmortems | Jisong Bang</title>
+  <link rel="canonical" href="https://jisong.dev/en/work/jisong-dev/">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:title" content="jisong.dev Edge Architecture &amp; Postmortems | Jisong Bang">
+  <meta property="og:description" content="Edge architecture and production postmortems for jisong.dev: zero-framework static portfolio, Cloudflare Worker + SQLite Durable Object CMS, R2 backups, and SEO CI.">
+  <meta property="og:site_name" content="방지송 · Jisong Bang">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://jisong.dev/en/work/jisong-dev/">
+  <meta property="og:image" content="https://jisong.dev/media/share-en-work-jisong-dev.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="jisong.dev Edge Architecture &amp; Postmortems | Jisong Bang">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="ko" href="https://jisong.dev/work/jisong-dev/">
+  <link rel="alternate" hreflang="en" href="https://jisong.dev/en/work/jisong-dev/">
+  <link rel="alternate" hreflang="ja" href="https://jisong.dev/ja/work/jisong-dev/">
+  <link rel="alternate" hreflang="x-default" href="https://jisong.dev/work/jisong-dev/">
+  <script src="/site.js" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://jisong.dev/en/work/jisong-dev/#page",
+  "url": "https://jisong.dev/en/work/jisong-dev/",
+  "inLanguage": "en",
+  "name": "jisong.dev Edge Architecture & Postmortems | Jisong Bang",
+  "description": "Edge architecture and production postmortems for jisong.dev: zero-framework static portfolio, Cloudflare Worker + SQLite Durable Object CMS, R2 backups, and SEO CI.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://jisong.dev/#jisong-bang",
+    "name": "Jisong Bang",
+    "alternateName": "방지송",
+    "url": "https://jisong.dev/"
+  },
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://jisong.dev/work/jisong-dev/#app",
+    "name": "jisong.dev",
+    "url": "https://jisong.dev/",
+    "creator": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    },
+    "mainEntityOfPage": {
+      "@id": "https://jisong.dev/work/jisong-dev/#page"
+    }
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/en/work/jisong-dev/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Portfolio",
+        "item": "https://jisong.dev/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Selected work",
+        "item": "https://jisong.dev/en/work/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "jisong.dev",
+        "item": "https://jisong.dev/en/work/jisong-dev/"
+      }
+    ]
+  }
+}</script>
+</head>
+<body data-area="work">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <a class="brand" href="/en/">
+        <img class="brand-mark" src="/choonsik-small.webp" width="56" height="56" alt="">
+        <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">Jisong Bang</span></span>
+      </a>
+      <div class="locales mobile" role="group" aria-label="Language"><a href="/work/jisong-dev/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/jisong-dev/" lang="en" hreflang="en" aria-current="true">EN</a><a href="/ja/work/jisong-dev/" lang="ja" hreflang="ja" data-switch>JA</a></div>
+      <div class="utilities">
+        <button data-search aria-label="Search site · ⌘ K" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg><span>⌘ K</span></button>
+        <select data-mode aria-label="Color scheme" hidden><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </div>
+      <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#menu"/></svg><span>Menu</span></button>
+      <nav id="navigation" class="site-nav" aria-label="Site menu">
+        <a href="/en/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>About</span></a>
+        <a href="/en/posts/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg><span>Posts</span></a>
+        <a href="/en/work/" aria-current="location"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>Work</span></a>
+        <a href="/en/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>Projects</span></a>
+        <a href="/en/research/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg><span>Research</span></a>
+        <a href="/en/books/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>Jisong’s Bookshop</span></a>
+        <a href="/en/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>Social</span></a>
+        <a href="/en/cv/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg><span>CV</span></a>
+        <a href="/en/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>Contact</span></a>
+        <a href="/en/card/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#badge"/></svg><span>Card</span></a>
+      </nav>
+      <div class="sidebar-contact"><a href="/en/cv/"><img src="/jisong-avatar.webp" width="34" height="34" alt="">Jisong Bang</a><a href="https://github.com/jsbang01357"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a><a href="https://orcid.org/0009-0001-5671-3814"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>ORCID</a><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
+    </aside>
+    <div>
+      <header class="topbar">
+        <p class="path"><a href="/en/">Portfolio</a><span aria-hidden="true">/</span><a href="/en/work/">Selected work</a><span aria-hidden="true">/</span><strong>jisong.dev</strong></p>
+        <div class="locales desktop" role="group" aria-label="Language"><a href="/work/jisong-dev/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/jisong-dev/" lang="en" hreflang="en" aria-current="true">EN</a><a href="/ja/work/jisong-dev/" lang="ja" hreflang="ja" data-switch>JA</a></div>
+        <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        <header class="landing-heading"><h1>jisong.dev</h1><span>Selected Work · Edge Architecture</span></header>
+        <p class="page-intro">How this portfolio runs without a frontend framework on a single Cloudflare Worker, SQLite Durable Object CMS, SHA-256-deduped R2 backups, and 13 Python verification scripts—plus three real production postmortems.</p>
+        <article class="case-panel panel">
+          <div class="eng-kpis" aria-label="Core architecture metrics">
+            <div class="eng-kpi"><strong>0 Frameworks</strong><span>Static frontend</span><small>68 HTML · 1.9K CSS · 5.4K JS</small></div>
+            <div class="eng-kpi"><strong>1 Worker + DO</strong><span>Edge CMS runtime</span><small>SQLite Durable Object (Journal)</small></div>
+            <div class="eng-kpi"><strong>SHA-256 R2</strong><span>Incremental backups</span><small>Daily 03:00 KST · 90d + monthly</small></div>
+            <div class="eng-kpi"><strong>13 CI Scripts</strong><span>Integrity checks</span><small>Links · JSON-LD · Search · Audit</small></div>
+          </div>
+
+          <section aria-labelledby="jd-arch">
+            <h2 id="jd-arch">System architecture</h2>
+            <p>The original Streamlit container (<code>legacy/streamlit/</code>) suffered from cold starts and poor search indexing. I replaced it with a zero-framework static asset tree (<code>site/</code>) paired with a single Cloudflare Worker (<code>jisong-dev-web</code>) that handles dynamic publishing, admin auth, and feeds. Git stores only public static pages and code; scheduled manuscripts, private images, sessions, and view counters live in a SQLite Durable Object so automated deployments never overwrite editorial data.</p>
+            <figure class="arch-figure">
+              <svg viewBox="0 0 820 270" role="img" aria-label="jisong.dev edge architecture diagram showing Browser requests entering Cloudflare Worker, routing to Static ASSETS or SQLite Durable Object Journal, with daily SHA-256 backups to R2 and Python CI build gates.">
+                <rect class="arch-box" x="16" y="92" width="132" height="72" rx="10"/>
+                <text class="arch-title" x="82" y="122" text-anchor="middle">Browser / Bot</text>
+                <text class="arch-sub" x="82" y="144" text-anchor="middle">HTTPS · KO/EN/JA</text>
+
+                <rect class="arch-box-accent" x="188" y="80" width="166" height="96" rx="10"/>
+                <text class="arch-accent-text" x="271" y="108" text-anchor="middle">Cloudflare Worker</text>
+                <text class="arch-title" x="271" y="129" text-anchor="middle">posts/worker.js</text>
+                <text class="arch-sub" x="271" y="150" text-anchor="middle">run_worker_first + CSP</text>
+
+                <rect class="arch-box" x="406" y="20" width="178" height="68" rx="10"/>
+                <text class="arch-title" x="495" y="48" text-anchor="middle">Static ASSETS</text>
+                <text class="arch-sub" x="495" y="69" text-anchor="middle">site/ (68 pages · WebP)</text>
+
+                <rect class="arch-box-accent" x="406" y="110" width="178" height="78" rx="10"/>
+                <text class="arch-accent-text" x="495" y="136" text-anchor="middle">SQLite Durable Object</text>
+                <text class="arch-title" x="495" y="156" text-anchor="middle">Journal (CMS + Auth)</text>
+                <text class="arch-sub" x="495" y="175" text-anchor="middle">posts · media · drafts · stats</text>
+
+                <rect class="arch-box" x="626" y="110" width="178" height="78" rx="10"/>
+                <text class="arch-title" x="715" y="138" text-anchor="middle">R2 Backup Bucket</text>
+                <text class="arch-sub" x="715" y="157" text-anchor="middle">jisong-dev-backups</text>
+                <text class="arch-sub" x="715" y="175" text-anchor="middle">Cron 0 18 * * * · SHA-256</text>
+
+                <rect class="arch-box-muted" x="406" y="206" width="398" height="48" rx="10"/>
+                <text class="arch-title" x="605" y="228" text-anchor="middle">Build &amp; Verification Gate (Workers Builds)</text>
+                <text class="arch-sub" x="605" y="245" text-anchor="middle">npm test · esbuild studio · seo.py --check · check.py · search_check.py</text>
+
+                <path class="arch-arrow" d="M148 128 H188"/>
+                <path class="arch-arrow" d="M354 106 L406 54"/>
+                <path class="arch-arrow" d="M354 148 H406"/>
+                <path class="arch-arrow" d="M584 149 H626"/>
+              </svg>
+              <figcaption>Static pages serve directly from edge assets; only <code>/posts/*</code>, <code>/admin/*</code>, <code>/sitemap.xml</code>, <code>/rss.xml</code>, and <code>/search-*.json</code> execute Worker code first.</figcaption>
+            </figure>
+          </section>
+
+          <section aria-labelledby="jd-tradeoffs">
+            <h2 id="jd-tradeoffs">Architectural trade-offs</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>Area</th><th>Chosen design</th><th>Rejected alternative &amp; rationale</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Static layer</strong></td>
+                    <td>Plain HTML/CSS/JS + <code>scripts/navigation.py</code> &amp; <code>seo.py</code></td>
+                    <td>Avoided SPA/Next.js runtime overhead and dependency churn for a reading-first portfolio.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Editorial store</strong></td>
+                    <td>SQLite Durable Object (<code>Journal</code>)</td>
+                    <td>Git markdown complicates scheduled publishing and private-image isolation. A single DO provides strong consistency and strict <code>404</code> gating for unpublished media.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Durability</strong></td>
+                    <td>R2 daily snapshots + <code>SHA-256</code> image deduplication</td>
+                    <td>Because manuscripts live outside Git, backup gaps mean permanent loss. Automated daily 03:00 KST cron + post-save incremental sync closes that risk.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Trilingual SEO</strong></td>
+                    <td>Deterministic Python generator for <code>@graph</code> JSON-LD, <code>hreflang</code>, and <code>sitemap.xml</code></td>
+                    <td>Manual metadata drifts across 60+ KO/EN/JA pages; CI fails the build on any stale metadata or broken anchor.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="jd-postmortems">
+            <h2 id="jd-postmortems">Production postmortems</h2>
+            <div class="postmortem-grid">
+              <div class="postmortem-card">
+                <p class="postmortem-meta">POSTMORTEM 01 · AUTH / WEBKIT</p>
+                <h3>Safari <code>403 Forbidden</code> on <code>POST /admin/login</code></h3>
+                <dl>
+                  <dt>Root cause</dt>
+                  <dd>Login succeeded in Chrome and curl but failed with <code>403</code> in Safari. Cloudflare Workers Observability traces revealed that <code>Referrer-Policy: no-referrer</code> on <code>/admin/</code> caused WebKit to send <code>Origin: null</code> alongside <code>Sec-Fetch-Site: same-origin</code> on form submission, tripping the strict <code>Origin !== url.origin</code> check.</dd>
+                  <dt>Resolution &amp; regression guard</dt>
+                  <dd>Switched <code>/admin/</code> to <code>Referrer-Policy: same-origin</code>, added <code>isSameOriginPost(req, url)</code> accepting <code>Sec-Fetch-Site: same-origin</code> when <code>Origin</code> is <code>"null"</code> while still rejecting <code>cross-site</code> with <code>403</code>, added a <code>301</code> redirect for <code>/admin</code>, and locked both in <code>posts/content.test.js</code>.</dd>
+                </dl>
+              </div>
+              <div class="postmortem-card">
+                <p class="postmortem-meta">POSTMORTEM 02 · SECURITY / DOS</p>
+                <h3>60-IP global lockout DoS &amp; cross-runtime constant-time MAC</h3>
+                <dl>
+                  <dt>Root cause</dt>
+                  <dd>An early global cap of 60 distinct IPs in <code>recordAttempt</code> meant an external scanner could lock out the site owner simply by probing from 60 IPs. Separately, Workers-only <code>crypto.subtle.timingSafeEqual</code> crashed local Node 22 unit tests.</dd>
+                  <dt>Resolution</dt>
+                  <dd>Scoped lockouts to 6 failures per IP with a 1,024-row cap and oldest-256 eviction, and implemented <code>timingSafeEqualBytes</code> with native Workers support plus a constant-time XOR fallback for Node.</dd>
+                </dl>
+              </div>
+              <div class="postmortem-card">
+                <p class="postmortem-meta">POSTMORTEM 03 · PERFORMANCE / SEO</p>
+                <h3>Public media indexing &amp; 571 KB homepage payload reduction</h3>
+                <dl>
+                  <dt>Root cause</dt>
+                  <dd>Published post images under <code>/posts/media/*</code> carried <code>X-Robots-Tag: noindex</code> and <code>private, no-store</code>, blocking search indexing and edge caching, while a 34px sidebar avatar downloaded a 144 KB file.</dd>
+                  <dt>Resolution</dt>
+                  <dd>Switched published media to <code>public, max-age=3600, stale-while-revalidate=86400</code> while preserving <code>404</code> isolation for unpublished media; split dedicated WebP thumbnails (1.9 KB avatar, 2.7 KB Choonsik, 198 KB photobook) saving ~571 KB on the homepage and ~222 KB on subpages.</dd>
+                </dl>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="jd-code">
+            <h2 id="jd-code">Selected implementation</h2>
+            <div class="code-block">
+              <div class="code-block-head"><span>posts/auth.js · Safari-safe CSRF / Origin guard</span><span>Cloudflare Workers + Node 22</span></div>
+              <pre><code>export function isSameOriginPost(req, url) {
+  const origin = req.headers.get("Origin");
+  if (origin &amp;&amp; origin !== "null") return origin === url.origin;
+  const fetchSite = req.headers.get("Sec-Fetch-Site");
+  if (fetchSite) return fetchSite === "same-origin";
+  const referer = req.headers.get("Referer");
+  if (referer) {
+    try { return new URL(referer).origin === url.origin; } catch { return false; }
+  }
+  return false;
+}</code></pre>
+            </div>
+            <div class="profile-actions">
+              <a class="profile-button" href="https://github.com/jsbang01357/jisong.dev">View repository on GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+              <a class="profile-button profile-button-secondary" href="/en/posts/">Visit live Posts section →</a>
+            </div>
+          </section>
+        </article>
+        <p class="case-footer"><a href="/en/work/">Back to selected work</a></p>
+      </main>
+      <footer class="signoff"><a href="/en/choonsik/"><img src="/choonsik-small.webp" alt="Choonsik" width="40" height="40"></a>Jisong Bang · jisong.dev <a href="/en/cv/">CV</a><a href="#main">Back to top ↑</a></footer>
+    </div>
+  </div>
+</body>
+</html>

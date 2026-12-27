@@ -171,7 +171,7 @@
   "/en/cv/#main",
   "CV",
   "CV",
-  "Jisong BangSeoul, South Korea · jisong@medicalframe.ai · linkedin.com/in/jisongbang · jisong.dev Profile Physician-in-training, engineer, and founder working across healthcare, AI, and workflow transformation. Experience in AI product prototyping, clinical workflow analysis, and teaching/facilitation. Interested in Healthcare AX consulting and practical AI adoption. Experience MedicalFrameSeoul, KoreaFounder & CEOJun 2026–Present Founded a healthcare technology company building AI-native tools for clinical information structuring, summarization, and workflow automation. Lead product strategy, software prototyping, customer discovery, partnerships, and early business development across healthcare organizations. Translate clinical and operational problems into practical AI workflows and prototypes while preserving clinician control. Teaching & Facilitation Selected Teaching Experience Taught 30+ students through individualized tutoring in mathematics, science, and English; adapted explanations and study plans to learner level and goals. Led science classes of 10+ students at MS Math & Science Academy and a mathematics class through Samsung Dream Class (Summer 2019), building experience in group facilitation and learner guidance. Delivered one-on-one instruction through QANDA (Mathpresso) / E-Chapters; developed a repeatable ability to translate complex concepts into clear, practical frameworks. Education Konkuk University School of MedicineSeoul, KoreaM.D. Candidate · Top-ranked entrantExpected Feb 2027 Korea UniversitySeoul, KoreaB.Eng., Civil, Architectural & Environmental Engineering (ABEEK-accredited) · Great Honor · Early graduation · Two-year full scholarshipFeb 2022 The George Washington UniversityWashington, DCVisiting Coursework, Civil EngineeringAug–Dec 2019 Selected Projects & Research EstroFrame — Computational framework for estradiol pharmacokinetic modeling and retrospective validation. Abstract accepted for an e-poster, AsiaPATH 2026. Clinical Informatics / MedicalFrame — AI-assisted clinical workflow structuring, summarization, and healthcare systems engineering. Skills & Credentials LanguagesKorean (native), English (native/bilingual proficiency, TOEFL iBT 110, New TEPS 550), Japanese (professional working proficiency, JLPT N1) ClinicalKorean Advanced Life Support (KALS) Provider FocusHealthcare AX, AI workflow design, clinical informatics, technical communication, software prototyping DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker MembershipMember of Mensa Korea Knowledge managementObsidian"
+  "Jisong BangSeoul, South Korea · jisong@medicalframe.ai · linkedin.com/in/jisongbang · jisong.dev Profile Physician-in-training, engineer, and founder working across healthcare, AI, and workflow transformation. Experience in AI product prototyping, clinical workflow analysis, and teaching/facilitation. Interested in Healthcare AX consulting and practical AI adoption. Experience MedicalFrameSeoul, KoreaFounder & CEOJun 2026–Present Founded a healthcare technology company building AI-native tools for clinical information structuring, summarization, and workflow automation. Lead product strategy, software prototyping, customer discovery, partnerships, and early business development across healthcare organizations. Translate clinical and operational problems into practical AI workflows and prototypes while preserving clinician control. Teaching & Facilitation Selected Teaching Experience Taught 30+ students through individualized tutoring in mathematics, science, and English; adapted explanations and study plans to learner level and goals. Led science classes of 10+ students at MS Math & Science Academy and a mathematics class through Samsung Dream Class (Summer 2019), building experience in group facilitation and learner guidance. Delivered one-on-one instruction through QANDA (Mathpresso) / E-Chapters; developed a repeatable ability to translate complex concepts into clear, practical frameworks. Education Konkuk University School of MedicineSeoul, KoreaM.D. Candidate · Top-ranked entrantExpected Feb 2027 Korea UniversitySeoul, KoreaB.Eng., Civil, Architectural & Environmental Engineering (ABEEK-accredited) · Great Honor · Early graduation · Two-year full scholarshipFeb 2022 The George Washington UniversityWashington, DCVisiting Coursework, Civil EngineeringAug–Dec 2019 Selected Projects & Research MedicalFrame / HyperFrame — Local-first OpenEMR sidecar architecture, deterministic parser and HyperSOAP synthetic benchmarks (200/200 each), and Passkey/Keystore-backed mobile Companion workflow. EstroFrame — Estradiol pharmacokinetic simulation (1-compartment Bateman, 2-compartment exploratory, reverse calibration) rewritten to React + FastAPI with 5 golden-case regression oracles (AsiaPATH 2026 E-Poster). CleanText v3.0 — Zero-backend Cloudflare Workers SPA enforcing CSP: connect-src 'none' for 4-way deterministic lab parsing, text normalization, and client-side de-identification. jisong.dev — Zero-framework static portfolio + Cloudflare Workers · SQLite Durable Object CMS · SHA-256-deduped R2 backups · trilingual SEO audit pipeline. Skills & Credentials LanguagesKorean (native), English (native/bilingual proficiency, TOEFL iBT 110, New TEPS 550), Japanese (professional working proficiency, JLPT N1) ClinicalKorean Advanced Life Support (KALS) Provider FocusHealthcare AX, AI workflow design, clinical informatics, systems architecture, technical communication DevelopmentPython, TypeScript, JavaScript, React, FastAPI, Cloudflare Workers · Durable Objects · R2, SQLite, Docker, Google Cloud, Flutter/Dart, Streamlit MembershipMember of Mensa Korea Knowledge managementObsidian"
  ],
  [
   "/en/cv/#education-title",
@@ -183,19 +183,19 @@
   "/en/cv/#study-title",
   "Selected Projects & Research",
   "CV",
-  "Selected Projects & Research EstroFrame — Computational framework for estradiol pharmacokinetic modeling and retrospective validation. Abstract accepted for an e-poster, AsiaPATH 2026. Clinical Informatics / MedicalFrame — AI-assisted clinical workflow structuring, summarization, and healthcare systems engineering."
+  "Selected Projects & Research MedicalFrame / HyperFrame — Local-first OpenEMR sidecar architecture, deterministic parser and HyperSOAP synthetic benchmarks (200/200 each), and Passkey/Keystore-backed mobile Companion workflow. EstroFrame — Estradiol pharmacokinetic simulation (1-compartment Bateman, 2-compartment exploratory, reverse calibration) rewritten to React + FastAPI with 5 golden-case regression oracles (AsiaPATH 2026 E-Poster). CleanText v3.0 — Zero-backend Cloudflare Workers SPA enforcing CSP: connect-src 'none' for 4-way deterministic lab parsing, text normalization, and client-side de-identification. jisong.dev — Zero-framework static portfolio + Cloudflare Workers · SQLite Durable Object CMS · SHA-256-deduped R2 backups · trilingual SEO audit pipeline."
  ],
  [
   "/en/cv/#credentials",
   "Skills & Credentials",
   "CV",
-  "Skills & Credentials LanguagesKorean (native), English (native/bilingual proficiency, TOEFL iBT 110, New TEPS 550), Japanese (professional working proficiency, JLPT N1) ClinicalKorean Advanced Life Support (KALS) Provider FocusHealthcare AX, AI workflow design, clinical informatics, technical communication, software prototyping DevelopmentPython, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker MembershipMember of Mensa Korea Knowledge managementObsidian"
+  "Skills & Credentials LanguagesKorean (native), English (native/bilingual proficiency, TOEFL iBT 110, New TEPS 550), Japanese (professional working proficiency, JLPT N1) ClinicalKorean Advanced Life Support (KALS) Provider FocusHealthcare AX, AI workflow design, clinical informatics, systems architecture, technical communication DevelopmentPython, TypeScript, JavaScript, React, FastAPI, Cloudflare Workers · Durable Objects · R2, SQLite, Docker, Google Cloud, Flutter/Dart, Streamlit MembershipMember of Mensa Korea Knowledge managementObsidian"
  ],
  [
   "/en/cv/#journey",
   "From engineering to medicine",
   "CV",
-  "From engineering to medicine2019I studied civil engineering as a visiting student at George Washington University.2022I graduated early from Korea University with a degree in Civil, Environmental and Architectural Engineering.MedicineI went from drawing spaces in CAD to mapping the path of a clinical note at Konkuk University. That work led to MedicalFrame.2026AsiaPATH accepted my EstroFrame abstract for an e-poster. I also wrote three books on medicine and software."
+  "From engineering to medicine2019I studied civil engineering as a visiting student at George Washington University.2022I graduated early from Korea University with a degree in Civil, Environmental and Architectural Engineering.MedicineI went from drawing spaces in CAD to mapping the path of a clinical note at Konkuk University. That work led to MedicalFrame.2026AsiaPATH accepted my EstroFrame abstract for an e-poster. I have written six books and manuscripts on medicine and software."
  ],
  [
   "/en/posts/",
@@ -463,9 +463,9 @@
  ],
  [
   "/en/research/estroframe/#research-method",
-  "Method and my role",
+  "Method and v2.0 engineering architecture",
   "EstroFrame research",
-  "Method and my role Research question in class → Simulation design → Abstract accepted in 2026 I chose a pharmacokinetic simulation to compare concentrations over time after dosing stops. The results depend on the assumptions in the model. This study cannot determine an individual’s surgical risk or when to stop medication."
+  "Method and v2.0 engineering architecture PK research question → Streamlit oracle → React + FastAPI rewrite under golden-case regression → AsiaPATH 2026 abstract I chose pharmacokinetic simulation to compare concentration trajectories over time after dosing stops. Keeping the original legacy/streamlit/ implementation as a numerical oracle, v2.0 rebuilds the platform on FastAPI (6,915 LOC Python) + React/TypeScript (5,896 LOC). FastAPI serves frontend/dist same-origin across Cloud Run + Cloudflare Proxy alongside an offline PyInstaller macOS .app bundle. 5 Golden CasesNumerical oraclesZero drift vs. legacy Streamlit 11 pytestBackend test suitedrug_db · simulation · validation · report 90-Case CohortIn silico sampleMAE · RMSE · Bias · MedAE Web + macOSMulti-target deployCloud Run · Proxy · PyInstaller .app React + TypeScript Simulator · Surgery · Safety Calibration · Report (PDF/ICS) FastAPI Core (backend/app) HormoneAnalyzer (pk.py) 1-Comp Bateman + Superposition calibration.py · metrics.py Exploratory Research pk2c.py (2-Comp) 90-case in silico cohort Outputs Korean PDF · HTML ICS · Project JSON Numerical Parity Gate (reference/golden_cases/ + pytest) EV 10mg q14d · EV 5mg q7d · EC 5mg q7d · Oral 2mg daily · Stop/Resume Surgery vs legacy/streamlit/ Same-origin FastAPI + React architecture verified against 5 ~110 KB trajectory JSON golden cases from the legacy Python engine. Engine layerKey filesImplementation details Primary PK backend/app/core/pk.py (204 LOC) HormoneAnalyzer — 1-compartment open model, Bateman equation, multi-dose superposition, formulation database (drug_db.py) Calibration backend/app/core/calibration.py (72 LOC) Simple and weighted reverse calibration from observed labs (calculate_calibration_factor, calculate_weighted_calibration_factor) Evaluation Metrics backend/app/core/metrics.py (69 LOC) Trajectory summaries (peak, trough, average, max_slope, fluctuation) and error metrics (rmse, mae, bias, median_absolute_error) Exploratory & Parity pk2c.py · reference/golden_cases/ Exploratory 2-compartment model and 5 canonical dosing/cessation golden-case regression fixtures What the model supports Comparing relative washout trajectories across formulations, intervals, and cessation timing Exploring parameter sensitivity via weighted calibration against observed lab values Reproducible retrospective evaluation schema with a 90-case in silico sample cohort Explicit clinical boundaries Results depend heavily on model assumptions; it cannot determine individual surgical risk or stopping intervals Research and educational framework—not a medical device or automated clinical decision tool Remote auth and direct EMR write-back are intentionally excluded from scope"
  ],
  [
   "/en/research/estroframe/#research-output",
@@ -504,6 +504,30 @@
   "See how CleanText separates numeric lab values, units and narrative findings for a spreadsheet, and where missing units require a check against the source."
  ],
  [
+  "/en/work/cleantext/#ct-demo",
+  "Interactive extraction example",
+  "CleanText",
+  "Interactive extraction example Real EMR lab dumps mix numeric values, qualitative tags, and narrative findings. A naive value-and-unit splitter silently drops sentences, so CleanText classifies every line into four buckets first and keeps the source visible. Interactive example↺ ResetWhat shifted in the table? A 3.2 mg ValueUnitRange 3.2Note mg 2026-01-01 Test A 3.2 mg Test B Positive Note No changeParse sampleNumeric · 0 unparsedTestResultUnitRangeTest A3.2–mgNoteNo change––Qualitative · Test B → PositiveCheck against sourceCorrect the table Missing units and duplicate entries cannot be verified from a table alone; unparsed lines stay isolated for source comparison."
+ ],
+ [
+  "/en/work/cleantext/#ct-arch",
+  "Why we deleted the Python backend in v3.0",
+  "CleanText",
+  "Why we deleted the Python backend in v3.0 Earlier versions ran on Streamlit and Cloud Run with Python parsers and openpyxl. While fast to prototype, sending pasted hospital text to any remote server created unnecessary legal and operational exposure. In v3.0 we removed the backend entirely—serving only static React 18 + TypeScript + ExcelJS assets from Cloudflare Workers. Cloudflare Workers Static dist/ only No POST / No API Browser Sandbox (CSP: connect-src 'none'; form-action 'none') deidentifier.ts 154 LOC · Rule masking labParser.ts 593 LOC · 4-Way parser textCleaner.ts 294 LOC · 7-stage SOAP excelExporter.ts 307 LOC · .xlsx / TSV Structural privacy: once static assets load, all parsing, de-identification, and Excel generation happen strictly inside browser memory. public/_headers · Browser-enforced zero egressCloudflare Workers Assets /* Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests Referrer-Policy: no-referrer"
+ ],
+ [
+  "/en/work/cleantext/#ct-modules",
+  "Deterministic core modules",
+  "CleanText",
+  "Deterministic core modules ModuleSizeResponsibility src/core/labParser.ts 593 LOC parseLabText() — splits multi-timestamp lab panels into rows (quantitative), qualRows (qualitative/semi-quant), reportLines, and unparsedLines src/core/textCleaner.ts 294 LOC 7-stage normalization: fullwidth spaces, line classification, whitespace rules, block/SOAP headers, problem lists (#A, #1), and special markers src/core/deidentifier.ts 154 LOC Optional pre-parse regex/rule masking for names, dates, and IDs with explicit RemovedCounts summary src/core/excelExporter.ts 307 LOC Client-side .xlsx workbook and TSV generation via ExcelJS, covered by regression tests in test/run-tests.ts"
+ ],
+ [
+  "/en/work/cleantext/#ct-not-built",
+  "What we explicitly chose not to build",
+  "CleanText",
+  "What we explicitly chose not to build In scope Separating quantitative labs from qualitative/semi-quantitative tokens (Trace, 1+~3+, cells/HPF) Preserving uncertain lines in unparsedLines instead of silently dropping them Zero-server static hosting for zero egress risk and near-zero maintenance overhead Intentionally out of scope Forcing endoscopy, radiology, or pathology narrative reports into spreadsheet cells (routed to Text Cleaner instead) Automated clinical abnormal/normal verdicts on ambiguous qualitative ranges Cloud storage, user accounts, or external LLM API calls Open CleanText Read MedicalFrame case study →"
+ ],
+ [
   "/en/work/clinic/",
   "Million Outpatients",
   "Jisong Bang",
@@ -514,6 +538,36 @@
   "Jisong Games",
   "Million Outpatients",
   "Jisong Games Four games set in clinics and hospitals. No sign-in needed. ManagementMillion Outpatients ↗A 3D management game that grows a small clinic into a 12-story hospital. All costs and fees are fictional. Time attackSave Your Lunch! ↗Five stages from Monday to Saturday. Send the doctor to the longest line, check everyone out before lunch and collect side dishes. Study defenseAntibiotic Defense ↗Pick the antibiotic that fits each incoming microbe. Lean on broad-spectrum drugs and resistance builds up. Features 29 pathogens. StoryLights On ↗A clinic opens before dawn and sees 10,000 patients in one day. Work fast, or hear each story to the end. See all of Jisong Games ↗"
+ ],
+ [
+  "/en/work/jisong-dev/",
+  "jisong.dev",
+  "Jisong Bang",
+  "Edge architecture and production postmortems for jisong.dev: zero-framework static portfolio, Cloudflare Worker + SQLite Durable Object CMS, R2 backups, and SEO CI."
+ ],
+ [
+  "/en/work/jisong-dev/#jd-arch",
+  "System architecture",
+  "jisong.dev",
+  "System architecture The original Streamlit container (legacy/streamlit/) suffered from cold starts and poor search indexing. I replaced it with a zero-framework static asset tree (site/) paired with a single Cloudflare Worker (jisong-dev-web) that handles dynamic publishing, admin auth, and feeds. Git stores only public static pages and code; scheduled manuscripts, private images, sessions, and view counters live in a SQLite Durable Object so automated deployments never overwrite editorial data. Browser / Bot HTTPS · KO/EN/JA Cloudflare Worker posts/worker.js run_worker_first + CSP Static ASSETS site/ (68 pages · WebP) SQLite Durable Object Journal (CMS + Auth) posts · media · drafts · stats R2 Backup Bucket jisong-dev-backups Cron 0 18 * * * · SHA-256 Build & Verification Gate (Workers Builds) npm test · esbuild studio · seo.py --check · check.py · search_check.py Static pages serve directly from edge assets; only /posts/*, /admin/*, /sitemap.xml, /rss.xml, and /search-*.json execute Worker code first."
+ ],
+ [
+  "/en/work/jisong-dev/#jd-tradeoffs",
+  "Architectural trade-offs",
+  "jisong.dev",
+  "Architectural trade-offs AreaChosen designRejected alternative & rationale Static layer Plain HTML/CSS/JS + scripts/navigation.py & seo.py Avoided SPA/Next.js runtime overhead and dependency churn for a reading-first portfolio. Editorial store SQLite Durable Object (Journal) Git markdown complicates scheduled publishing and private-image isolation. A single DO provides strong consistency and strict 404 gating for unpublished media. Durability R2 daily snapshots + SHA-256 image deduplication Because manuscripts live outside Git, backup gaps mean permanent loss. Automated daily 03:00 KST cron + post-save incremental sync closes that risk. Trilingual SEO Deterministic Python generator for @graph JSON-LD, hreflang, and sitemap.xml Manual metadata drifts across 60+ KO/EN/JA pages; CI fails the build on any stale metadata or broken anchor."
+ ],
+ [
+  "/en/work/jisong-dev/#jd-postmortems",
+  "Production postmortems",
+  "jisong.dev",
+  "Production postmortems POSTMORTEM 01 · AUTH / WEBKIT Safari 403 Forbidden on POST /admin/login Root cause Login succeeded in Chrome and curl but failed with 403 in Safari. Cloudflare Workers Observability traces revealed that Referrer-Policy: no-referrer on /admin/ caused WebKit to send Origin: null alongside Sec-Fetch-Site: same-origin on form submission, tripping the strict Origin !== url.origin check. Resolution & regression guard Switched /admin/ to Referrer-Policy: same-origin, added isSameOriginPost(req, url) accepting Sec-Fetch-Site: same-origin when Origin is \"null\" while still rejecting cross-site with 403, added a 301 redirect for /admin, and locked both in posts/content.test.js. POSTMORTEM 02 · SECURITY / DOS 60-IP global lockout DoS & cross-runtime constant-time MAC Root cause An early global cap of 60 distinct IPs in recordAttempt meant an external scanner could lock out the site owner simply by probing from 60 IPs. Separately, Workers-only crypto.subtle.timingSafeEqual crashed local Node 22 unit tests. Resolution Scoped lockouts to 6 failures per IP with a 1,024-row cap and oldest-256 eviction, and implemented timingSafeEqualBytes with native Workers support plus a constant-time XOR fallback for Node. POSTMORTEM 03 · PERFORMANCE / SEO Public media indexing & 571 KB homepage payload reduction Root cause Published post images under /posts/media/* carried X-Robots-Tag: noindex and private, no-store, blocking search indexing and edge caching, while a 34px sidebar avatar downloaded a 144 KB file. Resolution Switched published media to public, max-age=3600, stale-while-revalidate=86400 while preserving 404 isolation for unpublished media; split dedicated WebP thumbnails (1.9 KB avatar, 2.7 KB Choonsik, 198 KB photobook) saving ~571 KB on the homepage and ~222 KB on subpages."
+ ],
+ [
+  "/en/work/jisong-dev/#jd-code",
+  "Selected implementation",
+  "jisong.dev",
+  "Selected implementation posts/auth.js · Safari-safe CSRF / Origin guardCloudflare Workers + Node 22 export function isSameOriginPost(req, url) { const origin = req.headers.get(\"Origin\"); if (origin && origin !== \"null\") return origin === url.origin; const fetchSite = req.headers.get(\"Sec-Fetch-Site\"); if (fetchSite) return fetchSite === \"same-origin\"; const referer = req.headers.get(\"Referer\"); if (referer) { try { return new URL(referer).origin === url.origin; } catch { return false; } } return false; } View repository on GitHub Visit live Posts section →"
  ],
  [
   "/en/work/medicalframe/",
@@ -535,9 +589,21 @@
  ],
  [
   "/en/work/medicalframe/#result-title",
-  "The workflow",
+  "System architecture and module boundaries",
   "MedicalFrame",
-  "The workflow HyperFrame brings our medical AI tools together. HyperEMR supports organizing and reviewing records. HyperSOAP turns visit notes into SOAP drafts. The public demo uses synthetic data. Open public demoMedicalFrame website"
+  "System architecture and module boundaries Instead of rewriting an entire hospital EMR from scratch, we built a local-first sidecar beside OpenEMR. User-facing product names (HyperFrame, HyperEMR, HyperSOAP, HyperRAG, Companion) evolve independently from internal Python packages, /api/* routes, and X-HyperFrame-* headers to preserve backward compatibility. 200 / 200Parser synthetic benchsummary · lab · med recall 1.000 200 / 200HyperSOAP synthetic bench0 unexpected blocking flags 15 FilesOpenEMR sidecar moduleappend-only · 0 destructive SQL Passkey+AESCompanion securityAndroid Keystore · 5m 1-time pair OpenEMR (Read-only) Encounter Context · O/A HyperEMR Sidecar (FastAPI) Deterministic Core + HyperSOAP De-ID · Lab/Med Parser · S/P Merge Safety Blocking Flags Clinician Review Gate Source Diff · Review Sign-off Append-only Export note_sha256 · idempotent HyperFrame Companion (Flutter + Pigeon) Credential Manager Passkey · Keystore AES-256-GCM 5m 1-time pair · synthetic summary only HyperRAG (Haystack · Provenance-first) Policy-aware retrieval · Citation provenance Zero provider/HMAC keys in mobile client Non-destructive pipeline: read-only OpenEMR ingestion → deterministic structuring → clinician sign-off → hashed, idempotent append-only export. Open public demoMedicalFrame website"
+ ],
+ [
+  "/en/work/medicalframe/#mf-bench",
+  "Synthetic regression benchmarks & OpenEMR contract",
+  "MedicalFrame",
+  "Synthetic regression benchmarks & OpenEMR contract All benchmark numbers below come from synthetic regression suites—never real patient charts. They guard deterministic parsing and safety flags against code regressions and do not establish clinical accuracy or time savings. Verification suiteCorpus / artifactResultWhat it verifies Parser Validation 200 synthetic encounters (8 edge axes) 200 / 200 (1.000) summary_field_recall, required_lab_recall, required_med_class_recall, unparsed manual-review routing, multi-visit carry-forward HyperSOAP Validation 200 synthetic encounters 200 / 200 (1.000) section_term_recall 1.000, safety_flag_recall 1.000, blocking flags for medication/order/procedure actions, 0 unexpected blocks OpenEMR Module Package oe-module-hyperframe (15 files) 9 / 9 markers manual_copy_required, append_only_contract, idempotency_key, note_sha256, no_destructive_database_sql, read_only_source_collection Audit Shipping Rehearsal Local rehearsal JSONL log Verified Hash-chain verification (last_hash) and audit schema v1 manifest ready for central collector ingestion"
+ ],
+ [
+  "/en/work/medicalframe/#mf-security",
+  "Security boundary: implemented vs. required before hospital production",
+  "MedicalFrame",
+  "Security boundary: implemented vs. required before hospital production Per SECURITY.md, public demos must never receive real PHI. Below is the explicit line between implemented safeguards and pre-production hospital controls. Implemented safeguards Deterministic local parsing by default; external LLM calls disabled unless configured Browser-side direct-identifier (PHI) pattern detection; EXIF stripping & IndexedDB isolation for photos Optional FastAPI shared-secret gate (HYPERFRAME_SHARED_SECRET) Clinician review signature metadata and note_sha256 before export Zero AI provider keys or gateway HMAC secrets embedded in mobile clients Required before hospital PHI production Institutional SSO / RBAC enforcement Central append-only audit storage with retention governance Encrypted server-side persistence inside approved on-prem networks Automated OpenEMR write-back (currently gated behind manual copy/review) Formal clinical validation cohort under institutional review"
  ],
  [
   "/en/writing/cnc/",

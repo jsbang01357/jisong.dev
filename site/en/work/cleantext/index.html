@@ -121,7 +121,133 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <div class="folio"><div class="folio-head"><div><h1>CleanText</h1><h2>Where does a sentence fit in a spreadsheet?</h2></div><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#clean"/></svg></div><p>A long comment between two numbers can vanish when splitting values and units. CleanText separates results by kind first.</p><section class="experiment lab" id="clean" data-demo="clean" hidden></section><p>Missing units and repeated labels still require a check against the source.</p><a class="profile-button" href="https://cleantext.jisong.dev/">CleanText ↗</a></div>
+        <header class="landing-heading"><h1>CleanText</h1><span>Selected Work · Zero-Backend EMR Parser v3.0</span></header>
+        <p class="page-intro">Instead of promising “we never store your clinical notes,” CleanText enforces <code>CSP: connect-src 'none'</code> in HTTP headers so pasted EMR text cannot leave the browser at all.</p>
+        <article class="case-panel panel">
+          <div class="eng-kpis" aria-label="CleanText v3.0 key metrics">
+            <div class="eng-kpi"><strong>connect-src none</strong><span>Browser-enforced lock</span><small>public/_headers CSP policy</small></div>
+            <div class="eng-kpi"><strong>1,569 LOC</strong><span>TypeScript core</span><small>5 deterministic modules in src/core/</small></div>
+            <div class="eng-kpi"><strong>4-Way Split</strong><span>Conservative routing</span><small>Quant · Qual · Report · Unparsed</small></div>
+            <div class="eng-kpi"><strong>0 Backend</strong><span>Cloudflare Workers SPA</span><small>Migrated off Streamlit / Cloud Run</small></div>
+          </div>
+
+          <section aria-labelledby="ct-demo">
+            <h2 id="ct-demo">Interactive extraction example</h2>
+            <p>Real EMR lab dumps mix numeric values, qualitative tags, and narrative findings. A naive value-and-unit splitter silently drops sentences, so CleanText classifies every line into four buckets first and keeps the source visible.</p>
+            <section class="experiment lab" id="clean" data-demo="clean" hidden></section>
+            <p class="caption">Missing units and duplicate entries cannot be verified from a table alone; unparsed lines stay isolated for source comparison.</p>
+          </section>
+
+          <section aria-labelledby="ct-arch">
+            <h2 id="ct-arch">Why we deleted the Python backend in v3.0</h2>
+            <p>Earlier versions ran on Streamlit and Cloud Run with Python parsers and openpyxl. While fast to prototype, sending pasted hospital text to any remote server created unnecessary legal and operational exposure. In v3.0 we removed the backend entirely—serving only static React 18 + TypeScript + ExcelJS assets from Cloudflare Workers.</p>
+            <figure class="arch-figure">
+              <svg viewBox="0 0 820 240" role="img" aria-label="CleanText v3.0 zero-backend architecture diagram: Cloudflare Workers serves static assets only; inside the browser sandbox under connect-src none, deidentifier.ts, labParser.ts, textCleaner.ts, and excelExporter.ts run locally.">
+                <rect class="arch-box-muted" x="16" y="76" width="154" height="80" rx="10"/>
+                <text class="arch-title" x="93" y="106" text-anchor="middle">Cloudflare Workers</text>
+                <text class="arch-sub" x="93" y="126" text-anchor="middle">Static dist/ only</text>
+                <text class="arch-sub" x="93" y="144" text-anchor="middle">No POST / No API</text>
+
+                <rect class="arch-box-accent" x="210" y="16" width="594" height="208" rx="12"/>
+                <text class="arch-accent-text" x="232" y="42">Browser Sandbox (CSP: connect-src 'none'; form-action 'none')</text>
+
+                <rect class="arch-box" x="232" y="62" width="156" height="66" rx="8"/>
+                <text class="arch-title" x="310" y="88" text-anchor="middle">deidentifier.ts</text>
+                <text class="arch-sub" x="310" y="108" text-anchor="middle">154 LOC · Rule masking</text>
+
+                <rect class="arch-box" x="424" y="62" width="174" height="66" rx="8"/>
+                <text class="arch-title" x="511" y="88" text-anchor="middle">labParser.ts</text>
+                <text class="arch-sub" x="511" y="108" text-anchor="middle">593 LOC · 4-Way parser</text>
+
+                <rect class="arch-box" x="424" y="142" width="174" height="64" rx="8"/>
+                <text class="arch-title" x="511" y="168" text-anchor="middle">textCleaner.ts</text>
+                <text class="arch-sub" x="511" y="188" text-anchor="middle">294 LOC · 7-stage SOAP</text>
+
+                <rect class="arch-box" x="634" y="100" width="150" height="68" rx="8"/>
+                <text class="arch-title" x="709" y="128" text-anchor="middle">excelExporter.ts</text>
+                <text class="arch-sub" x="709" y="148" text-anchor="middle">307 LOC · .xlsx / TSV</text>
+
+                <path class="arch-arrow-muted" d="M170 116 H210"/>
+                <path class="arch-arrow" d="M388 95 H424"/>
+                <path class="arch-arrow" d="M388 108 L424 166"/>
+                <path class="arch-arrow" d="M598 95 L634 124"/>
+                <path class="arch-arrow" d="M598 174 L634 146"/>
+              </svg>
+              <figcaption>Structural privacy: once static assets load, all parsing, de-identification, and Excel generation happen strictly inside browser memory.</figcaption>
+            </figure>
+
+            <div class="code-block">
+              <div class="code-block-head"><span>public/_headers · Browser-enforced zero egress</span><span>Cloudflare Workers Assets</span></div>
+              <pre><code>/*
+  Content-Security-Policy: default-src 'self'; script-src 'self';
+    style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;
+    font-src 'self'; connect-src 'none'; worker-src 'self' blob:;
+    object-src 'none'; base-uri 'self'; form-action 'none';
+    frame-ancestors 'none'; upgrade-insecure-requests
+  Referrer-Policy: no-referrer</code></pre>
+            </div>
+          </section>
+
+          <section aria-labelledby="ct-modules">
+            <h2 id="ct-modules">Deterministic core modules</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>Module</th><th>Size</th><th>Responsibility</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>src/core/labParser.ts</code></td>
+                    <td class="num">593 LOC</td>
+                    <td><code>parseLabText()</code> — splits multi-timestamp lab panels into <code>rows</code> (quantitative), <code>qualRows</code> (qualitative/semi-quant), <code>reportLines</code>, and <code>unparsedLines</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>src/core/textCleaner.ts</code></td>
+                    <td class="num">294 LOC</td>
+                    <td>7-stage normalization: fullwidth spaces, line classification, whitespace rules, block/SOAP headers, problem lists (<code>#A</code>, <code>#1</code>), and special markers</td>
+                  </tr>
+                  <tr>
+                    <td><code>src/core/deidentifier.ts</code></td>
+                    <td class="num">154 LOC</td>
+                    <td>Optional pre-parse regex/rule masking for names, dates, and IDs with explicit <code>RemovedCounts</code> summary</td>
+                  </tr>
+                  <tr>
+                    <td><code>src/core/excelExporter.ts</code></td>
+                    <td class="num">307 LOC</td>
+                    <td>Client-side <code>.xlsx</code> workbook and TSV generation via <code>ExcelJS</code>, covered by regression tests in <code>test/run-tests.ts</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="ct-not-built">
+            <h2 id="ct-not-built">What we explicitly chose not to build</h2>
+            <div class="boundary-grid">
+              <div class="boundary-card safe">
+                <h3>In scope</h3>
+                <ul>
+                  <li>Separating quantitative labs from qualitative/semi-quantitative tokens (<code>Trace</code>, <code>1+~3+</code>, <code>cells/HPF</code>)</li>
+                  <li>Preserving uncertain lines in <code>unparsedLines</code> instead of silently dropping them</li>
+                  <li>Zero-server static hosting for zero egress risk and near-zero maintenance overhead</li>
+                </ul>
+              </div>
+              <div class="boundary-card limit">
+                <h3>Intentionally out of scope</h3>
+                <ul>
+                  <li>Forcing endoscopy, radiology, or pathology narrative reports into spreadsheet cells (routed to <code>Text Cleaner</code> instead)</li>
+                  <li>Automated clinical abnormal/normal verdicts on ambiguous qualitative ranges</li>
+                  <li>Cloud storage, user accounts, or external LLM API calls</li>
+                </ul>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <a class="profile-button" href="https://cleantext.jisong.dev/">Open CleanText<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+              <a class="profile-button profile-button-secondary" href="/en/work/medicalframe/">Read MedicalFrame case study →</a>
+            </div>
+          </section>
+        </article>
+        <p class="case-footer"><a href="/en/work/">Back to selected work</a></p>
       </main>
       <footer class="signoff"><a href="/en/choonsik/"><img src="/choonsik-small.webp" alt="Choonsik" width="40" height="40"></a>Jisong Bang · jisong.dev <a href="/en/cv/">CV</a><a href="#main">Back to top ↑</a></footer>
     </div>

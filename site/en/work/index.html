@@ -60,6 +60,9 @@
       "@id": "https://jisong.dev/work/clinic/#app"
     },
     {
+      "@id": "https://jisong.dev/work/jisong-dev/#app"
+    },
+    {
       "@id": "https://medicalframe.ai/#organization"
     },
     {
@@ -121,32 +124,59 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <header class="landing-heading"><h1>Selected work</h1></header>
-        <article class="feature-case panel">
-          <div>
-            <p class="work-kicker">MedicalFrame</p>
-            <h2>Reviewing draft clinical notes</h2>
-            <p>During clinical rotations I saw the same information being typed over and over. As founder, I decide which tasks to address first and work with the team to turn clinical input into drafts that clinicians can check.</p>
-            <div class="profile-actions"><a class="profile-button" href="/en/work/medicalframe/">Read the MedicalFrame case study</a></div>
-          </div>
-          <figure class="case-figure">
-            <a href="/en/work/medicalframe/"><img src="/hyperframe-public-demo.webp" width="1440" height="750" alt="HyperFrame workspace and entry point to the HyperEMR public demo" loading="lazy"></a>
-            <figcaption>HyperFrame public demo</figcaption>
-          </figure>
-        </article>
-        <article class="feature-case panel research-feature">
-          <div><p class="work-kicker">EstroFrame · AsiaPATH 2026</p>
-          <h2>How do concentrations change after dosing stops?</h2>
-          <p>I turned a question from a pharmacokinetics class into a simulation. Here is what the model can explain and what remains unknown.</p>
-          <div class="profile-actions"><a class="profile-button" href="/en/research/estroframe/">Research</a><a href="https://estroframe.jisong.dev/">Open app<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></div>
-          <img class="thumb" src="/media/estro.jpg" width="1200" height="630" alt=""></article>
+        <header class="landing-heading"><h1>Selected work</h1><span>4 Flagship Engineering Cases</span></header>
+        <p class="work-lead">Four systems documented down to real source architecture, synthetic regression benchmarks, security boundaries, and production postmortems. Browse all 39 tools and prototypes in <a href="/en/projects/">Projects</a>.</p>
+        <section class="flagship-grid" aria-label="Four flagship engineering case studies">
+          <article class="flagship-card">
+            <div class="flagship-top"><span class="flagship-index">01 · CLINICAL AI SIDECAR</span><span class="flagship-badge">Synthetic Bench 200/200</span></div>
+            <h2><a href="/en/work/medicalframe/">MedicalFrame · HyperFrame</a></h2>
+            <p class="flagship-thesis">A local-first clinical AI sidecar built beside OpenEMR rather than rewriting the hospital EMR—combining deterministic parsing, HyperSOAP review gates, and signed export boundaries.</p>
+            <figure class="flagship-media"><a href="/en/work/medicalframe/"><img src="/hyperframe-public-demo.webp" width="1440" height="750" alt="HyperFrame workspace and entry point to the HyperEMR public demo"></a></figure>
+            <dl class="spec-strip">
+              <div><dt>Parser / SOAP</dt><dd>200/200 pass</dd></div>
+              <div><dt>EMR Contract</dt><dd>Append-only</dd></div>
+              <div><dt>Mobile Auth</dt><dd>Passkey · AES</dd></div>
+            </dl>
+            <div class="flagship-actions"><a class="profile-button" href="/en/work/medicalframe/">Read case study →</a><a href="https://hyperframe.medicalframe.ai/">Public demo<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </article>
+          <article class="flagship-card">
+            <div class="flagship-top"><span class="flagship-index">02 · PK SIMULATION ENGINE</span><span class="flagship-badge">AsiaPATH 2026 E-Poster</span></div>
+            <h2><a href="/en/research/estroframe/">EstroFrame v2.0</a></h2>
+            <p class="flagship-thesis">Perioperative estradiol pharmacokinetic modeling (1- and 2-compartment + reverse calibration) rebuilt from Streamlit to React + FastAPI under 5 golden-case numerical regression oracles.</p>
+            <figure class="flagship-media"><a href="/en/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" alt="EstroFrame pharmacokinetic simulation preview"></a></figure>
+            <dl class="spec-strip">
+              <div><dt>Parity Oracles</dt><dd>5 Golden Cases</dd></div>
+              <div><dt>Stack</dt><dd>FastAPI · React</dd></div>
+              <div><dt>Targets</dt><dd>Web · macOS</dd></div>
+            </dl>
+            <div class="flagship-actions"><a class="profile-button" href="/en/research/estroframe/">Read case study →</a><a href="https://estroframe.jisong.dev/">Open app<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </article>
+          <article class="flagship-card">
+            <div class="flagship-top"><span class="flagship-index">03 · ZERO-BACKEND PARSER</span><span class="flagship-badge">CSP connect-src 'none'</span></div>
+            <h2><a href="/en/work/cleantext/">CleanText v3.0</a></h2>
+            <p class="flagship-thesis">Instead of promising “we don’t store your data,” CleanText enforces <code>connect-src 'none'</code> in HTTP CSP headers and splits messy EMR dumps into 4 deterministic buckets inside the browser.</p>
+            <figure class="flagship-media"><a href="/en/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" alt="CleanText lab table converter and text cleaner preview"></a></figure>
+            <dl class="spec-strip">
+              <div><dt>Network Lock</dt><dd>connect-src none</dd></div>
+              <div><dt>Core Engine</dt><dd>1,569 LOC TS</dd></div>
+              <div><dt>Outputs</dt><dd>4-Way · .xlsx</dd></div>
+            </dl>
+            <div class="flagship-actions"><a class="profile-button" href="/en/work/cleantext/">Read case study →</a><a href="https://cleantext.jisong.dev/">Open app<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </article>
+          <article class="flagship-card">
+            <div class="flagship-top"><span class="flagship-index">04 · EDGE ARCHITECTURE</span><span class="flagship-badge">Production · Zero-Framework</span></div>
+            <h2><a href="/en/work/jisong-dev/">jisong.dev</a></h2>
+            <p class="flagship-thesis">Zero-framework static portfolio unified with a Cloudflare Worker + SQLite Durable Object CMS, SHA-256-deduped R2 backups, trilingual SEO CI, and production auth/DoS postmortems.</p>
+            <dl class="spec-strip">
+              <div><dt>Runtime</dt><dd>Workers · DO · R2</dd></div>
+              <div><dt>Backups</dt><dd>SHA-256 · Daily</dd></div>
+              <div><dt>Verification</dt><dd>13 Python CI</dd></div>
+            </dl>
+            <div class="flagship-actions"><a class="profile-button" href="/en/work/jisong-dev/">Architecture &amp; postmortems →</a><a href="https://github.com/jsbang01357/jisong.dev">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </article>
+        </section>
         <h2 class="other-heading">More work</h2>
-        <div class="work-grid more-work"><article class="work illustrated"><div class="game-image"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#game"/></svg></div><h2><a href="/en/work/clinic/">Million Outpatients</a></h2><p>What happens when a busy clinic adds rooms but checkout is already at capacity?</p><p><a href="/en/work/clinic/">Try the simulation →</a></p><p><a href="https://games.jisong.dev/">Jisong Games · 4 games ↗</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/clean.jpg" width="1200" height="630" alt="">
-            <p class="work-kicker"><span class="tile-mark green" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg></span>Medical data · Tool</p>
-            <h2><a href="https://cleantext.jisong.dev/">CleanText<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h2>
-            <p>I built a tool to extract and organize text from clinical records. Users need to check the results against the source.</p>
-          <p><a href="/en/work/cleantext/">Explore the project →</a></p></article>
+        <div class="work-grid more-work"><article class="work illustrated"><div class="game-image"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#game"/></svg></div><h2><a href="/en/work/clinic/">Million Outpatients</a></h2><p>What happens when a busy clinic adds rooms but checkout is already at capacity?</p><p><a href="/en/work/clinic/">Try the simulation →</a></p><p><a href="https://games.jisong.dev/lunch">Save Your Lunch! · 90s ↗</a></p></article>
           <article class="work illustrated"><img class="thumb" src="/media/bible.jpg" width="1200" height="630" alt="">
             <p class="work-kicker"><span class="tile-mark purple" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg></span>Bible · Search and audio</p>
             <h2><a href="https://bibleframe.jisong.dev/">BibleFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h2>

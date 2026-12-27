@@ -60,6 +60,9 @@
       "@id": "https://jisong.dev/work/clinic/#app"
     },
     {
+      "@id": "https://jisong.dev/work/jisong-dev/#app"
+    },
+    {
       "@id": "https://medicalframe.ai/#organization"
     },
     {
@@ -121,32 +124,59 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <header class="landing-heading"><h1>主な取り組み</h1></header>
-        <article class="feature-case panel">
-          <div>
-            <p class="work-kicker">MedicalFrame</p>
-            <h2>診療記録の下書きを確認する</h2>
-            <p>臨床実習で同じ情報が繰り返し入力されるのを見ました。創業者として優先順位を決め、診療情報から医療者が確認できる下書きを作る仕組みをチームで開発しています。</p>
-            <div class="profile-actions"><a class="profile-button" href="/ja/work/medicalframe/">MedicalFrameの事例を読む</a></div>
-          </div>
-          <figure class="case-figure">
-            <a href="/ja/work/medicalframe/"><img src="/hyperframe-public-demo.webp" width="1440" height="750" alt="HyperFrameの作業画面とHyperEMRのデモへの入口" loading="lazy"></a>
-            <figcaption>HyperFrame公開デモ</figcaption>
-          </figure>
-        </article>
-        <article class="feature-case panel research-feature">
-          <div><p class="work-kicker">EstroFrame · AsiaPATH 2026</p>
-          <h2>投与を中止すると濃度はどう変わるのか</h2>
-          <p>授業の問いをシミュレーションにしました。モデルからわかること、まだわからないことをまとめています。</p>
-          <div class="profile-actions"><a class="profile-button" href="/ja/research/estroframe/">研究</a><a href="https://estroframe.jisong.dev/">アプリを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div></div>
-          <img class="thumb" src="/media/estro.jpg" width="1200" height="630" alt=""></article>
+        <header class="landing-heading"><h1>主な取り組み</h1><span>4大エンジニアリング事例</span></header>
+        <p class="work-lead">実際のコードベース・回帰ベンチマーク・セキュリティ境界・運用ポストモーテムまで検証できる4つの主要システムをまとめました。全39件の試作・ツール一覧は<a href="/ja/projects/">プロジェクト</a>にあります。</p>
+        <section class="flagship-grid" aria-label="4大エンジニアリング事例">
+          <article class="flagship-card">
+            <div class="flagship-top"><span class="flagship-index">01 · CLINICAL AI SIDECAR</span><span class="flagship-badge">合成ベンチ 200/200</span></div>
+            <h2><a href="/ja/work/medicalframe/">MedicalFrame · HyperFrame</a></h2>
+            <p class="flagship-thesis">既存EMRを丸ごと作り直すのではなく、OpenEMRの隣で非破壊サイドカーとして動作し、決定論的パース・HyperSOAP下書き・医師の確認署名境界を守る臨床AI環境です。</p>
+            <figure class="flagship-media"><a href="/ja/work/medicalframe/"><img src="/hyperframe-public-demo.webp" width="1440" height="750" alt="HyperFrameの作業画面とHyperEMRのデモへの入口"></a></figure>
+            <dl class="spec-strip">
+              <div><dt>合成パーサ/SOAP</dt><dd>200/200 合格</dd></div>
+              <div><dt>EMR契約</dt><dd>Append-only</dd></div>
+              <div><dt>モバイル認証</dt><dd>Passkey · AES</dd></div>
+            </dl>
+            <div class="flagship-actions"><a class="profile-button" href="/ja/work/medicalframe/">ケーススタディを読む →</a><a href="https://hyperframe.medicalframe.ai/">公開デモ<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </article>
+          <article class="flagship-card">
+            <div class="flagship-top"><span class="flagship-index">02 · PK SIMULATION ENGINE</span><span class="flagship-badge">AsiaPATH 2026 採択</span></div>
+            <h2><a href="/ja/research/estroframe/">EstroFrame v2.0</a></h2>
+            <p class="flagship-thesis">術前のエストラジオール投与中止後の濃度推移を1・2コンパートメントモデルと逆較正で解析し、5件のゴールデンケース回帰検証のもとReact+FastAPIへ再構築した研究基盤です。</p>
+            <figure class="flagship-media"><a href="/ja/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" alt="EstroFrame薬物動態シミュレーション画面"></a></figure>
+            <dl class="spec-strip">
+              <div><dt>回帰オラクル</dt><dd>5 Golden Cases</dd></div>
+              <div><dt>構成</dt><dd>FastAPI · React</dd></div>
+              <div><dt>配布形態</dt><dd>Web · macOS</dd></div>
+            </dl>
+            <div class="flagship-actions"><a class="profile-button" href="/ja/research/estroframe/">ケーススタディを読む →</a><a href="https://estroframe.jisong.dev/">アプリを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </article>
+          <article class="flagship-card">
+            <div class="flagship-top"><span class="flagship-index">03 · ZERO-BACKEND PARSER</span><span class="flagship-badge">CSP connect-src 'none'</span></div>
+            <h2><a href="/ja/work/cleantext/">CleanText v3.0</a></h2>
+            <p class="flagship-thesis">「保存しません」という約束ではなくブラウザCSPで外部送信そのものを遮断し、定量・定性・所見・未分類の4系統へEMRテキストを決定論的に分解します。</p>
+            <figure class="flagship-media"><a href="/ja/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" alt="CleanText検査表変換とテキスト整形画面"></a></figure>
+            <dl class="spec-strip">
+              <div><dt>通信遮断</dt><dd>connect-src none</dd></div>
+              <div><dt>コア実装</dt><dd>1,569 LOC TS</dd></div>
+              <div><dt>出力</dt><dd>4分類 · .xlsx</dd></div>
+            </dl>
+            <div class="flagship-actions"><a class="profile-button" href="/ja/work/cleantext/">ケーススタディを読む →</a><a href="https://cleantext.jisong.dev/">アプリを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </article>
+          <article class="flagship-card">
+            <div class="flagship-top"><span class="flagship-index">04 · EDGE ARCHITECTURE</span><span class="flagship-badge">Production · Zero-Framework</span></div>
+            <h2><a href="/ja/work/jisong-dev/">jisong.dev</a></h2>
+            <p class="flagship-thesis">フレームワークなしの静的HTMLとCloudflare Worker＋SQLite Durable Object CMS、R2重複排除バックアップ、3言語SEO CIを統合運用し、Safari認証障害とロックアウトDoSを解決した設計記です。</p>
+            <dl class="spec-strip">
+              <div><dt>ランタイム</dt><dd>Workers · DO · R2</dd></div>
+              <div><dt>バックアップ</dt><dd>SHA-256 · 毎日</dd></div>
+              <div><dt>検証CI</dt><dd>13 Python検証</dd></div>
+            </dl>
+            <div class="flagship-actions"><a class="profile-button" href="/ja/work/jisong-dev/">設計とポストモーテム →</a><a href="https://github.com/jsbang01357/jisong.dev">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </article>
+        </section>
         <h2 class="other-heading">関連する取り組み</h2>
-        <div class="work-grid more-work"><article class="work illustrated"><div class="game-image"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#game"/></svg></div><h2><a href="/ja/work/clinic/">100万外来チャレンジ</a></h2><p>会計が混んでいるのに診察室を増やしたら？</p><p><a href="/ja/work/clinic/">処理能力を試す →</a></p><p><a href="https://games.jisong.dev/">ジソンのゲーム広場 · 4本 ↗</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/clean.jpg" width="1200" height="630" alt="">
-            <p class="work-kicker"><span class="tile-mark green" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg></span>医療データ · ツール</p>
-            <h2><a href="https://cleantext.jisong.dev/">CleanText<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h2>
-            <p>診療記録から必要なテキストを抽出して整理するツールを作りました。結果は原文と照合してください。</p>
-          <p><a href="/ja/work/cleantext/">制作の過程 →</a></p></article>
+        <div class="work-grid more-work"><article class="work illustrated"><div class="game-image"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#game"/></svg></div><h2><a href="/ja/work/clinic/">100万外来チャレンジ</a></h2><p>会計が混んでいるのに診察室を増やしたら？</p><p><a href="/ja/work/clinic/">処理能力を試す →</a></p><p><a href="https://games.jisong.dev/lunch">お昼休みを守れ！ · 90s ↗</a></p></article>
           <article class="work illustrated"><img class="thumb" src="/media/bible.jpg" width="1200" height="630" alt="">
             <p class="work-kicker"><span class="tile-mark purple" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg></span>聖書 · 検索と音声</p>
             <h2><a href="https://bibleframe.jisong.dev/">BibleFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h2>

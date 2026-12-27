@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zero-framework 정적 포트폴리오와 Cloudflare Workers, SQLite Durable Object CMS, R2 중복제거 백업, 운영 포스트모텀을 정리한 jisong.dev 아키텍처 사례입니다.">
+  <meta name="theme-color" content="#ffffff">
+  <title>jisong.dev 엣지 아키텍처 및 포스트모텀 | 방지송</title>
+  <link rel="canonical" href="https://jisong.dev/work/jisong-dev/">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:title" content="jisong.dev 엣지 아키텍처 및 포스트모텀 | 방지송">
+  <meta property="og:description" content="Zero-framework 정적 포트폴리오와 Cloudflare Workers, SQLite Durable Object CMS, R2 중복제거 백업, 운영 포스트모텀을 정리한 jisong.dev 아키텍처 사례입니다.">
+  <meta property="og:site_name" content="방지송 · Jisong Bang">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://jisong.dev/work/jisong-dev/">
+  <meta property="og:image" content="https://jisong.dev/media/share-ko-work-jisong-dev.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="jisong.dev 엣지 아키텍처 및 포스트모텀 | 방지송">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="ko" href="https://jisong.dev/work/jisong-dev/">
+  <link rel="alternate" hreflang="en" href="https://jisong.dev/en/work/jisong-dev/">
+  <link rel="alternate" hreflang="ja" href="https://jisong.dev/ja/work/jisong-dev/">
+  <link rel="alternate" hreflang="x-default" href="https://jisong.dev/work/jisong-dev/">
+  <script src="/site.js" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://jisong.dev/work/jisong-dev/#page",
+  "url": "https://jisong.dev/work/jisong-dev/",
+  "inLanguage": "ko",
+  "name": "jisong.dev 엣지 아키텍처 및 포스트모텀 | 방지송",
+  "description": "Zero-framework 정적 포트폴리오와 Cloudflare Workers, SQLite Durable Object CMS, R2 중복제거 백업, 운영 포스트모텀을 정리한 jisong.dev 아키텍처 사례입니다.",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://jisong.dev/#jisong-bang",
+    "name": "방지송",
+    "alternateName": "Jisong Bang",
+    "url": "https://jisong.dev/"
+  },
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://jisong.dev/work/jisong-dev/#app",
+    "name": "jisong.dev",
+    "url": "https://jisong.dev/",
+    "creator": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    },
+    "mainEntityOfPage": {
+      "@id": "https://jisong.dev/work/jisong-dev/#page"
+    }
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/work/jisong-dev/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "포트폴리오",
+        "item": "https://jisong.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "대표 작업",
+        "item": "https://jisong.dev/work/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "jisong.dev",
+        "item": "https://jisong.dev/work/jisong-dev/"
+      }
+    ]
+  }
+}</script>
+</head>
+<body data-area="work">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/choonsik-small.webp" width="56" height="56" alt="">
+        <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">방지송 포트폴리오</span></span>
+      </a>
+      <div class="locales mobile" role="group" aria-label="언어 선택"><a href="/work/jisong-dev/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/work/jisong-dev/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/work/jisong-dev/" lang="ja" hreflang="ja" data-switch>JA</a></div>
+      <div class="utilities">
+        <button data-search aria-label="사이트 검색 · ⌘ K" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg><span>⌘ K</span></button>
+        <select data-mode aria-label="화면 테마" hidden><option value="auto">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select>
+      </div>
+      <button class="menu" aria-label="메뉴" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#menu"/></svg><span>메뉴</span></button>
+      <nav id="navigation" class="site-nav" aria-label="페이지 메뉴">
+        <a href="/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>소개</span></a>
+        <a href="/posts/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg><span>글</span></a>
+        <a href="/work/" aria-current="location"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>대표작</span></a>
+        <a href="/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>프로젝트</span></a>
+        <a href="/research/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg><span>연구</span></a>
+        <a href="/books/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>지송 책방</span></a>
+        <a href="/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>채널</span></a>
+        <a href="/cv/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg><span>이력서</span></a>
+        <a href="/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>연락</span></a>
+        <a href="/card/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#badge"/></svg><span>명함</span></a>
+      </nav>
+      <div class="sidebar-contact"><a href="/cv/"><img src="/jisong-avatar.webp" width="34" height="34" alt="">방지송</a><a href="https://github.com/jsbang01357"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a><a href="https://orcid.org/0009-0001-5671-3814"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>ORCID</a><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
+    </aside>
+    <div>
+      <header class="topbar">
+        <p class="path"><a href="/">포트폴리오</a><span aria-hidden="true">/</span><a href="/work/">대표 작업</a><span aria-hidden="true">/</span><strong>jisong.dev</strong></p>
+        <div class="locales desktop" role="group" aria-label="언어 선택"><a href="/work/jisong-dev/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/work/jisong-dev/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/work/jisong-dev/" lang="ja" hreflang="ja" data-switch>JA</a></div>
+        <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        <header class="landing-heading"><h1>jisong.dev</h1><span>대표작 · 엣지 아키텍처</span></header>
+        <p class="page-intro">프레임워크 없이 정적 HTML과 단일 Cloudflare Worker · SQLite Durable Object CMS · R2 증분 백업 · Python CI를 통합 운영하며 실제 운영 장애를 해결한 기록입니다.</p>
+        <article class="case-panel panel">
+          <div class="eng-kpis" aria-label="핵심 아키텍처 지표">
+            <div class="eng-kpi"><strong>0 Frameworks</strong><span>정적 프런트엔드</span><small>68 HTML · 1.9K CSS · 5.4K JS</small></div>
+            <div class="eng-kpi"><strong>1 Worker + DO</strong><span>단일 엣지 CMS</span><small>SQLite Durable Object (Journal)</small></div>
+            <div class="eng-kpi"><strong>SHA-256 R2</strong><span>자동 증분 백업</span><small>매일 03:00 KST · 90일+월간 영구</small></div>
+            <div class="eng-kpi"><strong>13 CI Scripts</strong><span>정적·SEO 무결성</span><small>링크·스키마·검색·감사 자동 검증</small></div>
+          </div>
+
+          <section aria-labelledby="jd-arch">
+            <h2 id="jd-arch">시스템 아키텍처</h2>
+            <p>초기 Streamlit 컨테이너(<code>legacy/streamlit/</code>)는 콜드 스타트와 검색 색인 한계가 뚜렷했습니다. 이를 완전히 걷어내고, 정적 포트폴리오 자산(<code>site/</code>)과 동적 글·관리자 시스템(<code>posts/</code>)을 단일 Cloudflare Worker(<code>jisong-dev-web</code>) 위에 통합했습니다. Git 저장소에는 공개 페이지와 코드만 두고, 예약 원고·비공개 이미지·세션·조회 통계는 SQLite Durable Object에 격리해 자동 배포가 일어나도 원고가 덮어씌워지지 않게 설계했습니다.</p>
+            <figure class="arch-figure">
+              <svg viewBox="0 0 820 270" role="img" aria-label="jisong.dev 엣지 아키텍처 다이어그램: 브라우저 요청이 Cloudflare Edge Redirect를 거쳐 정적 ASSETS 또는 Worker run_worker_first로 분기되고, SQLite Durable Object Journal과 R2 백업 버킷으로 연결됩니다.">
+                <rect class="arch-box" x="16" y="92" width="132" height="72" rx="10"/>
+                <text class="arch-title" x="82" y="122" text-anchor="middle">Browser / Bot</text>
+                <text class="arch-sub" x="82" y="144" text-anchor="middle">HTTPS · KO/EN/JA</text>
+
+                <rect class="arch-box-accent" x="188" y="80" width="166" height="96" rx="10"/>
+                <text class="arch-accent-text" x="271" y="108" text-anchor="middle">Cloudflare Worker</text>
+                <text class="arch-title" x="271" y="129" text-anchor="middle">posts/worker.js</text>
+                <text class="arch-sub" x="271" y="150" text-anchor="middle">run_worker_first + CSP</text>
+
+                <rect class="arch-box" x="406" y="20" width="178" height="68" rx="10"/>
+                <text class="arch-title" x="495" y="48" text-anchor="middle">Static ASSETS</text>
+                <text class="arch-sub" x="495" y="69" text-anchor="middle">site/ (68 pages · WebP)</text>
+
+                <rect class="arch-box-accent" x="406" y="110" width="178" height="78" rx="10"/>
+                <text class="arch-accent-text" x="495" y="136" text-anchor="middle">SQLite Durable Object</text>
+                <text class="arch-title" x="495" y="156" text-anchor="middle">Journal (CMS + Auth)</text>
+                <text class="arch-sub" x="495" y="175" text-anchor="middle">posts · media · drafts · stats</text>
+
+                <rect class="arch-box" x="626" y="110" width="178" height="78" rx="10"/>
+                <text class="arch-title" x="715" y="138" text-anchor="middle">R2 Backup Bucket</text>
+                <text class="arch-sub" x="715" y="157" text-anchor="middle">jisong-dev-backups</text>
+                <text class="arch-sub" x="715" y="175" text-anchor="middle">Cron 0 18 * * * · SHA-256</text>
+
+                <rect class="arch-box-muted" x="406" y="206" width="398" height="48" rx="10"/>
+                <text class="arch-title" x="605" y="228" text-anchor="middle">Build &amp; Verification Gate (Workers Builds)</text>
+                <text class="arch-sub" x="605" y="245" text-anchor="middle">npm test · esbuild studio · seo.py --check · check.py · search_check.py</text>
+
+                <path class="arch-arrow" d="M148 128 H188"/>
+                <path class="arch-arrow" d="M354 106 L406 54"/>
+                <path class="arch-arrow" d="M354 148 H406"/>
+                <path class="arch-arrow" d="M584 149 H626"/>
+              </svg>
+              <figcaption>정적 자산은 엣지 캐시에서 즉시 응답하고, <code>/posts/*</code>·<code>/admin/*</code>·<code>/sitemap.xml</code>·<code>/rss.xml</code>·<code>/search-*.json</code>만 Worker가 선행 처리합니다.</figcaption>
+            </figure>
+          </section>
+
+          <section aria-labelledby="jd-tradeoffs">
+            <h2 id="jd-tradeoffs">핵심 설계 결정과 트레이드오프</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>설계 영역</th><th>선택한 구조</th><th>버린 대안과 이유</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>정적 페이지 계층</strong></td>
+                    <td>프레임워크 없는 정적 HTML + <code>scripts/navigation.py</code>·<code>seo.py</code> 검증</td>
+                    <td>Next.js/SPA 번들은 읽기 중심 포트폴리오에 런타임 비용과 의존성 드리프트만 늘림. JS 번들 없이 즉시 렌더링.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>콘텐츠 저장소</strong></td>
+                    <td>SQLite Durable Object (<code>Journal</code>)</td>
+                    <td>Git 마크다운은 예약 발행·비공개 이미지 격리·모바일 즉시 수정에 불리. DO 단일 인스턴스로 강한 일관성과 <code>404</code> 비공개 차단 확보.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>데이터 보존</strong></td>
+                    <td>R2 <code>snapshots/YYYY-MM-DD/</code> + 미디어 <code>SHA-256</code> 중복제거</td>
+                    <td>원고가 Git에 없으므로 스냅샷 누락이 곧 데이터 손실. 매일 03:00 KST 자동 백업과 저장 직후 증분 백업으로 이중화.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>SEO·검색 동기화</strong></td>
+                    <td><code>scripts/seo.py</code>로 <code>@graph</code> JSON-LD·<code>hreflang</code>·<code>sitemap.xml</code> 생성</td>
+                    <td>수동 메타 관리는 3개 국어 60+ 페이지에서 반드시 어긋남. 빌드 게이트에서 어긋나면 즉시 실패하도록 고정.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="jd-postmortems">
+            <h2 id="jd-postmortems">실전 운영 포스트모텀</h2>
+            <p>개인 사이트라도 인증·캐시·브라우저 호환성 경계에서는 프로덕션과 똑같은 장애가 발생합니다. 실제 라이브 운영 중 잡아내고 회귀 테스트로 고정한 3건의 기록입니다.</p>
+            <div class="postmortem-grid">
+              <div class="postmortem-card">
+                <p class="postmortem-meta">POSTMORTEM 01 · AUTH / WEBKIT</p>
+                <h3>Safari 관리자 로그인 <code>403 Forbidden</code> 장애</h3>
+                <dl>
+                  <dt>증상 및 원인 확정</dt>
+                  <dd>Chrome/curl에서는 정상 로그인되던 <code>POST /admin/login</code>이 Safari(WebKit)에서만 <code>403</code>을 반환. Cloudflare Workers Observability Ray 트레이스로 확인한 결과, <code>/admin/</code> 응답 헤더의 <code>Referrer-Policy: no-referrer</code> 때문에 WebKit이 폼 제출 시 <code>Origin: null</code>과 <code>Sec-Fetch-Site: same-origin</code>을 전송해 엄격한 <code>Origin !== url.origin</code> 검사에 걸림.</dd>
+                  <dt>해결 및 회귀 방지</dt>
+                  <dd>관리자 페이지 헤더를 <code>Referrer-Policy: same-origin</code>으로 변경하고, <code>isSameOriginPost(req, url)</code>가 <code>Origin: null</code>/누락 상황에서도 <code>Sec-Fetch-Site: same-origin</code>을 검증하되 <code>cross-site</code>는 무조건 <code>403</code>으로 차단하도록 보강. <code>/admin</code>(트레일링 슬래시 없음)도 <code>301</code> 리디렉션 추가 후 <code>posts/content.test.js</code> 단위 테스트 고정.</dd>
+                </dl>
+              </div>
+              <div class="postmortem-card">
+                <p class="postmortem-meta">POSTMORTEM 02 · SECURITY / DOS</p>
+                <h3>로그인 실패 기록 60-IP 전역 잠금 취약점 및 런타임 호환성</h3>
+                <dl>
+                  <dt>증상 및 원인</dt>
+                  <dd>초기 <code>recordAttempt</code>가 전체 IP 수 60개 상한에 도달하면 모든 요청을 차단해, 외부 스캐너가 서로 다른 IP로 60회만 두드려도 소유자 본인까지 잠기는 DoS 가능성이 있었음. 또한 Workers 전용 <code>crypto.subtle.timingSafeEqual</code>은 Node 22 로컬 테스트에서 실행 불가.</dd>
+                  <dt>해결</dt>
+                  <dd>IP당 6회 잠금으로 격리하고 테이블 상한을 1,024행(초과 시 오래된 256행 축출)으로 변경. MAC 비교는 Workers 네이티브 <code>timingSafeEqual</code>과 Node 상수 시간 XOR 폴백을 모두 지원하는 <code>timingSafeEqualBytes</code>로 통일.</dd>
+                </dl>
+              </div>
+              <div class="postmortem-card">
+                <p class="postmortem-meta">POSTMORTEM 03 · PERFORMANCE / SEO</p>
+                <h3>공개 미디어 <code>noindex</code> 제거 및 정적 자산 571 KB 절감</h3>
+                <dl>
+                  <dt>증상 및 원인</dt>
+                  <dd>공개 글 이미지(<code>/posts/media/*</code>)에 일괄 <code>X-Robots-Tag: noindex</code>와 <code>Cache-Control: private, no-store</code>가 붙어 검색 색인과 엣지 캐시가 막혀 있었고, 사이드바 34px 아바타가 144 KB 원본을 그대로 내려받고 있었음.</dd>
+                  <dt>해결</dt>
+                  <dd>공개 글 이미지는 <code>public, max-age=3600, stale-while-revalidate=86400</code>으로 열고, 예약/비공개 글 이미지는 여전히 <code>404</code>로 격리. 아바타(1.9 KB)·춘식이(2.7 KB)·사진집(198 KB) 전용 WebP를 분리해 홈 전송량을 약 571 KB, 하위 페이지를 약 222 KB 줄임.</dd>
+                </dl>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="jd-code">
+            <h2 id="jd-code">핵심 구현 발췌</h2>
+            <div class="code-block">
+              <div class="code-block-head"><span>posts/auth.js · Safari-safe CSRF/Origin 검사</span><span>Cloudflare Workers + Node 22</span></div>
+              <pre><code>export function isSameOriginPost(req, url) {
+  const origin = req.headers.get("Origin");
+  if (origin &amp;&amp; origin !== "null") return origin === url.origin;
+  const fetchSite = req.headers.get("Sec-Fetch-Site");
+  if (fetchSite) return fetchSite === "same-origin";
+  const referer = req.headers.get("Referer");
+  if (referer) {
+    try { return new URL(referer).origin === url.origin; } catch { return false; }
+  }
+  return false;
+}</code></pre>
+            </div>
+            <div class="profile-actions">
+              <a class="profile-button" href="https://github.com/jsbang01357/jisong.dev">GitHub 저장소 보기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+              <a class="profile-button profile-button-secondary" href="/posts/">실제 운영 중인 글 섹션 →</a>
+            </div>
+          </section>
+        </article>
+        <p class="case-footer"><a href="/work/">대표 작업 목록</a></p>
+      </main>
+      <footer class="signoff"><a href="/choonsik/"><img src="/choonsik-small.webp" alt="춘식이" width="40" height="40"></a>방지송 · jisong.dev <a href="/cv/">이력서</a><a href="#main">맨 위로 ↑</a></footer>
+    </div>
+  </div>
+</body>
+</html>

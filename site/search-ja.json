@@ -171,7 +171,7 @@
   "/ja/cv/#main",
   "履歴書",
   "履歴書",
-  "Jisong Bang韓国・ソウル · jisong@medicalframe.ai · linkedin.com/in/jisongbang · jisong.dev 自己紹介 医学を学びながら、エンジニア兼起業家として医療現場の業務改善に取り組んでいます。AI製品の試作、診療業務の分析、授業の運営を経験し、医療機関でのAI導入支援やコンサルティングに関心があります。 職歴 MedicalFrame韓国・ソウル創業者・CEO2026年6月〜現在 臨床情報の構造化・要約と業務の自動化に取り組む医療技術企業を設立しました。 製品戦略の策定と試作を主導し、医療機関のニーズ調査、提携、初期の事業開発を担当しています。 診療や運営上の課題を分析し、医療者が判断の主体であり続けられるようにAIを使った業務手順と試作品を設計しています。 教育・ファシリテーション 主な指導経験 30名以上に数学・理科・英語を個別指導し、生徒の理解度と目標に合わせて説明や学習計画を調整しました。 MS Math & Science Academyで10名以上の理科クラスを、2019年夏にはSamsung Dream Classで数学の授業を担当しました。 QANDA（Mathpresso）とE-Chaptersの個別指導で、複雑な概念を実践しやすい手順に分けて説明しました。 学歴 建国大学校 医学課程韓国・ソウル医学課程在学中・首席入学2027年2月卒業予定 高麗大学校韓国・ソウル工学士（土木・建築・環境工学、ABEEK認定課程）・最優等・早期卒業・2年間の全額奨学金2022年2月 ジョージ・ワシントン大学米国ワシントンD.C.訪問学生として土木工学を履修2019年8月〜12月 主なプロジェクトと研究 EstroFrame — エストラジオールの薬物動態モデリングと後ろ向き検証のための計算基盤。研究の抄録はAsiaPATH 2026の電子ポスターに採択されました。 医療情報学 / MedicalFrame — AIを活用した診療業務の構造化・要約と医療システム工学。 スキル・資格 言語韓国語（母語）、英語（母語相当、TOEFL iBT 110、New TEPS 550）、日本語（業務レベル、JLPT N1） 臨床Korean Advanced Life Support (KALS) Provider 専門分野医療分野のAI活用、AI業務設計、医療情報学、技術コミュニケーション、ソフトウェアの試作 開発Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker 所属Mensa Korea 正会員 知識管理Obsidian"
+  "Jisong Bang韓国・ソウル · jisong@medicalframe.ai · linkedin.com/in/jisongbang · jisong.dev 自己紹介 医学を学びながら、エンジニア兼起業家として医療現場の業務改善に取り組んでいます。AI製品の試作、診療業務の分析、授業の運営を経験し、医療機関でのAI導入支援やコンサルティングに関心があります。 職歴 MedicalFrame韓国・ソウル創業者・CEO2026年6月〜現在 臨床情報の構造化・要約と業務の自動化に取り組む医療技術企業を設立しました。 製品戦略の策定と試作を主導し、医療機関のニーズ調査、提携、初期の事業開発を担当しています。 診療や運営上の課題を分析し、医療者が判断の主体であり続けられるようにAIを使った業務手順と試作品を設計しています。 教育・ファシリテーション 主な指導経験 30名以上に数学・理科・英語を個別指導し、生徒の理解度と目標に合わせて説明や学習計画を調整しました。 MS Math & Science Academyで10名以上の理科クラスを、2019年夏にはSamsung Dream Classで数学の授業を担当しました。 QANDA（Mathpresso）とE-Chaptersの個別指導で、複雑な概念を実践しやすい手順に分けて説明しました。 学歴 建国大学校 医学課程韓国・ソウル医学課程在学中・首席入学2027年2月卒業予定 高麗大学校韓国・ソウル工学士（土木・建築・環境工学、ABEEK認定課程）・最優等・早期卒業・2年間の全額奨学金2022年2月 ジョージ・ワシントン大学米国ワシントンD.C.訪問学生として土木工学を履修2019年8月〜12月 主なプロジェクトと研究 MedicalFrame / HyperFrame — OpenEMR非破壊サイドカー設計、決定論的パーサ・HyperSOAP合成ベンチマーク（各200/200件合格）、Passkey・Keystore連携モバイル設計。 EstroFrame — エストラジオール薬物動態シミュレーション（1コンパートメントBateman・2コンパートメント探索・逆較正）のReact+FastAPI再構築とゴールデンケース回帰検証（AsiaPATH 2026電子ポスター採択）。 CleanText v3.0 — ブラウザ強制無送信（CSP: connect-src 'none'）のCloudflare Workers静的SPAによる4分類検査パーサ・テキスト正規化・仮名化ツール。 jisong.dev — ゼロフレームワーク静的サイト＋Cloudflare Workers・SQLite Durable Object CMS・R2重複排除バックアップ・3言語SEO検証基盤。 スキル・資格 言語韓国語（母語）、英語（母語相当、TOEFL iBT 110、New TEPS 550）、日本語（業務レベル、JLPT N1） 臨床Korean Advanced Life Support (KALS) Provider 専門分野医療分野のAI活用、AI業務設計、医療情報学、システムアーキテクチャ、技術コミュニケーション 開発Python, TypeScript, JavaScript, React, FastAPI, Cloudflare Workers · Durable Objects · R2, SQLite, Docker, Google Cloud, Flutter/Dart, Streamlit 所属Mensa Korea 正会員 知識管理Obsidian"
  ],
  [
   "/ja/cv/#education-title",
@@ -183,19 +183,19 @@
   "/ja/cv/#study-title",
   "主なプロジェクトと研究",
   "履歴書",
-  "主なプロジェクトと研究 EstroFrame — エストラジオールの薬物動態モデリングと後ろ向き検証のための計算基盤。研究の抄録はAsiaPATH 2026の電子ポスターに採択されました。 医療情報学 / MedicalFrame — AIを活用した診療業務の構造化・要約と医療システム工学。"
+  "主なプロジェクトと研究 MedicalFrame / HyperFrame — OpenEMR非破壊サイドカー設計、決定論的パーサ・HyperSOAP合成ベンチマーク（各200/200件合格）、Passkey・Keystore連携モバイル設計。 EstroFrame — エストラジオール薬物動態シミュレーション（1コンパートメントBateman・2コンパートメント探索・逆較正）のReact+FastAPI再構築とゴールデンケース回帰検証（AsiaPATH 2026電子ポスター採択）。 CleanText v3.0 — ブラウザ強制無送信（CSP: connect-src 'none'）のCloudflare Workers静的SPAによる4分類検査パーサ・テキスト正規化・仮名化ツール。 jisong.dev — ゼロフレームワーク静的サイト＋Cloudflare Workers・SQLite Durable Object CMS・R2重複排除バックアップ・3言語SEO検証基盤。"
  ],
  [
   "/ja/cv/#credentials",
   "スキル・資格",
   "履歴書",
-  "スキル・資格 言語韓国語（母語）、英語（母語相当、TOEFL iBT 110、New TEPS 550）、日本語（業務レベル、JLPT N1） 臨床Korean Advanced Life Support (KALS) Provider 専門分野医療分野のAI活用、AI業務設計、医療情報学、技術コミュニケーション、ソフトウェアの試作 開発Python, TypeScript, JavaScript, Streamlit, SQLite, Google Cloud, Docker 所属Mensa Korea 正会員 知識管理Obsidian"
+  "スキル・資格 言語韓国語（母語）、英語（母語相当、TOEFL iBT 110、New TEPS 550）、日本語（業務レベル、JLPT N1） 臨床Korean Advanced Life Support (KALS) Provider 専門分野医療分野のAI活用、AI業務設計、医療情報学、システムアーキテクチャ、技術コミュニケーション 開発Python, TypeScript, JavaScript, React, FastAPI, Cloudflare Workers · Durable Objects · R2, SQLite, Docker, Google Cloud, Flutter/Dart, Streamlit 所属Mensa Korea 正会員 知識管理Obsidian"
  ],
  [
   "/ja/cv/#journey",
   "工学から医学へ",
   "履歴書",
-  "工学から医学へ2019ジョージ・ワシントン大学で訪問学生として土木工学を学びました。2022高麗大学校で土木・建築・環境工学を専攻し、早期卒業しました。医学へCADで空間を描いていた私が、建国大学校の臨床実習で診療記録の流れを描くようになりました。そこからMedicalFrameが生まれました。2026EstroFrameの抄録がAsiaPATHの電子ポスターに採択されました。医学とソフトウェアについて本を3冊書きました。"
+  "工学から医学へ2019ジョージ・ワシントン大学で訪問学生として土木工学を学びました。2022高麗大学校で土木・建築・環境工学を専攻し、早期卒業しました。医学へCADで空間を描いていた私が、建国大学校の臨床実習で診療記録の流れを描くようになりました。そこからMedicalFrameが生まれました。2026EstroFrameの抄録がAsiaPATHの電子ポスターに採択されました。医学とソフトウェアについて6冊の書籍・原稿を執筆しています。"
  ],
  [
   "/ja/posts/",
@@ -463,9 +463,9 @@
  ],
  [
   "/ja/research/estroframe/#research-method",
-  "研究方法と担当範囲",
+  "研究方法とv2.0システム構成",
   "EstroFrameの研究",
-  "研究方法と担当範囲 授業での問い → シミュレーション設計 → 2026年に抄録採択 投与中止後の濃度の推移を比較するため、薬物動態シミュレーションを選びました。結果はモデルの仮定に依存します。この研究から個人の手術リスクや休薬時期を判断することはできません。"
+  "研究方法とv2.0システム構成 薬物動態の問い → Streamlit基準実装 → ゴールデンケース回帰下のReact+FastAPI再構築 → AsiaPATH 2026採択 投与中止後の濃度推移を比較するため、既存のlegacy/streamlit/を数値検証オラクルとして保持したまま、v2.0でFastAPI（6,915 LOC）＋React/TypeScript（5,896 LOC）へ再構築しました。FastAPIがfrontend/distを同一オリジン配信し、Cloud Run＋Cloudflare Proxyおよびオフライン環境向けPyInstaller macOS .appバンドルに対応しています。 5 Golden Cases数値回帰オラクルlegacy Streamlitとの一致検証 11 pytestバックエンド自動テストdrug_db・simulation・validation・report 90-Case Cohortインシリコ検証サンプルMAE・RMSE・Bias・MedAE Web + macOSマルチターゲット配布Cloud Run・Proxy・PyInstaller .app React + TypeScript Simulator · Surgery · Safety Calibration · Report (PDF/ICS) FastAPI Core (backend/app) HormoneAnalyzer (pk.py) 1-Comp Bateman + Superposition calibration.py · metrics.py Exploratory Research pk2c.py (2-Comp) 90-case in silico cohort Outputs Korean PDF · HTML ICS · Project JSON Numerical Parity Gate (reference/golden_cases/ + pytest) EV 10mg q14d · EV 5mg q7d · EC 5mg q7d · Oral 2mg daily · Stop/Resume Surgery vs legacy/streamlit/ 同一オリジンFastAPI＋React構成へ刷新しつつ、5件のゴールデンケースJSONで旧実装との数値一致を自動検証します。 エンジン層主要ファイル実装内容 Primary PK backend/app/core/pk.py (204 LOC) HormoneAnalyzer — 1コンパートメントBateman式・反復投与の重ね合わせ・製剤DB（drug_db.py） Calibration backend/app/core/calibration.py (72 LOC) 実測血中濃度からの単純・重み付き逆較正（calculate_calibration_factor等） Evaluation Metrics backend/app/core/metrics.py (69 LOC) 曲線指標（peak・trough・max_slope・fluctuation）および誤差指標（rmse・mae・bias・median_absolute_error） Exploratory & Parity pk2c.py · reference/golden_cases/ 2コンパートメント探索モデルと5つの標準投与/休薬シナリオの回帰比較 モデルが扱う範囲 製剤・投与間隔・休薬タイミングの違いによる相対的な濃度推移の比較 実測値入力による重み付き較正とパラメータ感度探索 再現可能なCSVスキーマと90件サンプルに基づく後ろ向き検証基盤 明確な臨床上の限界 モデルの仮定に強く依存するため、個人の手術リスクや休薬時期は決定できない 医療機器・自動意思決定支援製品ではなく研究・教育用フレームワーク リモート認証およびEMRへの直接書き込みは対象外として分離"
  ],
  [
   "/ja/research/estroframe/#research-output",
@@ -504,6 +504,30 @@
   "CleanTextで検査結果を表に移すとき、数値・単位と文章で書かれた所見をどう分けるか。単位の欠落や重複を原文と照合する手順を試せます。"
  ],
  [
+  "/ja/work/cleantext/#ct-demo",
+  "仮想検査結果で分類フローを試す",
+  "CleanText",
+  "仮想検査結果で分類フローを試す 実際のEMRコピー文字列には数値・単位と定性所見・長文コメントが混在します。値と単位だけを機械的に抜くと文章が失われるため、まず4系統へ分離し原文と照合する構成にしました。 体験デモ↺ リセット変換で何がずれた？ A 3.2 mg 結果単位基準 3.2Note mg 2026-01-01 Test A 3.2 mg Test B Positive Note No change解析する定量 · 未解析0行項目結果単位基準Test A3.2–mgNoteNo change––定性 · Test B → Positive原文と照合正しい欄へ移す 単位欠落や項目重複は表だけでは判断できないため、未分類行は別枠に隔離して原文と照合します。"
+ ],
+ [
+  "/ja/work/cleantext/#ct-arch",
+  "Pythonバックエンドを廃止しブラウザ完結へ移行した理由",
+  "CleanText",
+  "Pythonバックエンドを廃止しブラウザ完結へ移行した理由 初期版はStreamlit＋Cloud Run構成でしたが、医療テキストを外部サーバーへ送る構造そのものが法的・運用上の負担になりました。v3.0ではサーバーAPIを完全に廃止し、React 18＋TypeScript＋ExcelJSの静的資産だけをCloudflare Workersから配信しています。 Cloudflare Workers Static dist/ only No POST / No API Browser Sandbox (CSP: connect-src 'none'; form-action 'none') deidentifier.ts 154 LOC · ルール仮名化 labParser.ts 593 LOC · 4分類パーサ textCleaner.ts 294 LOC · 7段階整形 excelExporter.ts 307 LOC · .xlsx / TSV 静的ファイル取得後のすべてのパース・仮名化・Excel出力はブラウザメモリ内で完結します。 public/_headers · ブラウザレベルの外部通信遮断Cloudflare Workers Assets /* Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests Referrer-Policy: no-referrer"
+ ],
+ [
+  "/ja/work/cleantext/#ct-modules",
+  "決定論的コアモジュール構成",
+  "CleanText",
+  "決定論的コアモジュール構成 モジュール規模担当処理 src/core/labParser.ts 593 LOC parseLabText() — 採血時刻ごとの分割と定量・定性・所見・未分類への4系統振り分け src/core/textCleaner.ts 294 LOC 全角空白除去・行分類・SOAP見出し・プロブレムリスト整形の7段階パイプライン src/core/deidentifier.ts 154 LOC 氏名・日付・識別番号の選択的ルールマスクとRemovedCounts集計 src/core/excelExporter.ts 307 LOC ExcelJSによるブラウザ内.xlsx/TSV生成（test/run-tests.tsで回帰検証）"
+ ],
+ [
+  "/ja/work/cleantext/#ct-not-built",
+  "意図的に作らなかった範囲",
+  "CleanText",
+  "意図的に作らなかった範囲 対象範囲 定量値と定性/半定量表現（Trace・1+~3+・cells/HPF）のスキーマ分離 不確実な行を捨てずにunparsedLinesへ隔離して原文照合を促す設計 静的配信のみによる送信リスクと運用負担の最小化 対象外と決めた範囲 内視鏡・画像読影・病理レポートを無理に表セルへ押し込まない（Text Cleanerへ分離） 曖昧な定性結果への自動的な異常/正常判定 クラウド保存・アカウント同期・外部LLM呼び出し CleanTextを開く MedicalFrame事例を読む →"
+ ],
+ [
   "/ja/work/clinic/",
   "100万外来チャレンジ",
   "Jisong Bang",
@@ -514,6 +538,36 @@
   "ジソンのゲーム広場",
   "100万外来チャレンジ",
   "ジソンのゲーム広場 病院を舞台にしたゲーム4本です。ログインなしで遊べます。 経営100万外来チャレンジ ↗小さな内科を12階建ての総合病院に育てる3D経営ゲームです。費用と診療報酬は架空の値です。 タイムアタックお昼休みを守れ！ ↗月曜から土曜まで全5ステージ。長い列に院長を向かわせ、昼休み前に会計を終えてお弁当のおかずを集めましょう。 学習ディフェンス抗菌薬ディフェンス ↗飛んでくる菌に合う抗菌薬を選んで防ぎます。広域の薬ばかり使うと耐性がたまります。病原体は29種類です。 物語灯りのともる医院 ↗夜明け前に開いた医院で、1日に患者1万人を診ます。早く診るか、話を最後まで聞くかを選びます。 ジソンのゲーム広場を見る ↗"
+ ],
+ [
+  "/ja/work/jisong-dev/",
+  "jisong.dev",
+  "Jisong Bang",
+  "ゼロフレームワーク静的サイト、Cloudflare Worker＋SQLite Durable Object CMS、R2重複排除バックアップ、運用ポストモーテムをまとめたjisong.devの設計事例です。"
+ ],
+ [
+  "/ja/work/jisong-dev/#jd-arch",
+  "システムアーキテクチャ",
+  "jisong.dev",
+  "システムアーキテクチャ 初期のStreamlitコンテナ（legacy/streamlit/）はコールドスタートと検索インデックスの制約が大きかったため、静的資産（site/）と記事・管理システム（posts/）を単一のCloudflare Worker（jisong-dev-web）へ統合しました。Gitには公開ページとコードのみを置き、予約原稿・非公開画像・セッション・閲覧統計はSQLite Durable Objectに分離することで、自動デプロイでも原稿データが消えない構成にしています。 Browser / Bot HTTPS · KO/EN/JA Cloudflare Worker posts/worker.js run_worker_first + CSP Static ASSETS site/ (68 pages · WebP) SQLite Durable Object Journal (CMS + Auth) posts · media · drafts · stats R2 Backup Bucket jisong-dev-backups Cron 0 18 * * * · SHA-256 Build & Verification Gate (Workers Builds) npm test · esbuild studio · seo.py --check · check.py · search_check.py 静的ページはエッジから即座に配信し、/posts/*・/admin/*・/sitemap.xml・/rss.xml・/search-*.jsonのみWorkerで先行処理します。"
+ ],
+ [
+  "/ja/work/jisong-dev/#jd-tradeoffs",
+  "設計判断とトレードオフ",
+  "jisong.dev",
+  "設計判断とトレードオフ 領域採用した設計見送った選択肢と理由 静的ページ層 素のHTML/CSS/JS＋navigation.py・seo.py検証 読むことが中心のポートフォリオにSPA/Next.jsのランタイム負荷と依存更新コストを持ち込まないため。 記事ストレージ SQLite Durable Object（Journal） GitのMarkdownだけでは予約公開や非公開画像の404隔離が煩雑。単一DOで強い整合性とアクセス制御を確保。 データ保全 R2日次スナップショット＋SHA-256画像重複排除 原稿がGit外にあるためバックアップ欠落は致命傷。毎日03:00 KSTのCronと保存直後の増分同期で二重化。 3言語SEO Pythonスクリプトで@graph JSON-LD・hreflang・サイトマップを一括生成 60ページ以上の手動管理は必ずズレるため、CIで差分が出たらビルドを失敗させる設計。"
+ ],
+ [
+  "/ja/work/jisong-dev/#jd-postmortems",
+  "実運用ポストモーテム",
+  "jisong.dev",
+  "実運用ポストモーテム POSTMORTEM 01 · AUTH / WEBKIT Safariでの管理者ログイン403 Forbidden障害 原因 Chromeやcurlでは通るPOST /admin/loginがSafariのみ403を返却。Workers Observabilityのトレースで、/admin/のReferrer-Policy: no-referrerによりWebKitがOrigin: nullとSec-Fetch-Site: same-originを送っていたことを特定。 対策と回帰防止 Referrer-Policy: same-originへ変更し、isSameOriginPost(req, url)でSec-Fetch-Site: same-originを検証（cross-siteは常に403）。/adminへの301リダイレクトとあわせ単体テストで固定。 POSTMORTEM 02 · SECURITY / DOS 60 IP全体ロックアウトDoSとランタイム互換修正 原因 recordAttemptの全体60 IP上限により、外部スキャナが60 IPから試行するだけで管理者本人までロックされるDoSリスクがあった。またWorkers固有のtimingSafeEqualはNode 22テストで動作不可。 対策 IP単位6回制限＋1,024行上限（古い256行の自動削除）へ変更し、Workers/Node両対応の定数時間比較timingSafeEqualBytesを実装。 POSTMORTEM 03 · PERFORMANCE / SEO 公開メディアのnoindex解除と571 KB削減 原因 公開記事画像（/posts/media/*）にnoindex・private, no-storeが付与されキャッシュと検索が阻害されており、34pxアバターも144 KB原本を読み込んでいた。 対策 公開画像はpublic, max-age=3600, stale-while-revalidate=86400へ変更し非公開画像は404を維持。専用WebP（アバター1.9 KB等）を分離しホームで約571 KB削減。"
+ ],
+ [
+  "/ja/work/jisong-dev/#jd-code",
+  "実装抜粋",
+  "jisong.dev",
+  "実装抜粋 posts/auth.js · Safari対応CSRF/Origin検証Cloudflare Workers + Node 22 export function isSameOriginPost(req, url) { const origin = req.headers.get(\"Origin\"); if (origin && origin !== \"null\") return origin === url.origin; const fetchSite = req.headers.get(\"Sec-Fetch-Site\"); if (fetchSite) return fetchSite === \"same-origin\"; const referer = req.headers.get(\"Referer\"); if (referer) { try { return new URL(referer).origin === url.origin; } catch { return false; } } return false; } GitHubリポジトリを見る 稼働中の記事一覧へ →"
  ],
  [
   "/ja/work/medicalframe/",
@@ -535,9 +589,21 @@
  ],
  [
   "/ja/work/medicalframe/#result-title",
-  "作業の流れ",
+  "システム構成とモジュール境界",
   "MedicalFrame",
-  "作業の流れ HyperFrameは医療AIツールをまとめた環境です。HyperEMRでは記録を整理・確認し、HyperSOAPでは診療メモからSOAP形式の下書きを作ります。公開デモは合成データを使用しています。 公開デモを開くMedicalFrameのサイト"
+  "システム構成とモジュール境界 病院EMRを全面的に書き換えるのではなく、OpenEMRの隣で非破壊サイドカーとして動作する設計を選びました。製品名（HyperFrame・HyperEMR・HyperSOAP・HyperRAG・Companion）と内部パッケージ・/api/*・X-HyperFrame-*ヘッダーの互換性を分離して管理しています。 200 / 200Parser合成検証summary・lab・med再現率 1.000 200 / 200HyperSOAP合成検証安全ブロック誤検知 0件 15 FilesOpenEMRモジュールappend-only・破壊的SQL 0件 Passkey+AESCompanion認証Keystore暗号化・5分1回接続 OpenEMR (Read-only) Encounter Context · O/A HyperEMR Sidecar (FastAPI) Deterministic Core + HyperSOAP De-ID · Lab/Med Parser · S/P Merge Safety Blocking Flags Clinician Review Gate Source Diff · Review Sign-off Append-only Export note_sha256 · idempotent HyperFrame Companion (Flutter + Pigeon) Credential Manager Passkey · Keystore AES-256-GCM 5m 1-time pair · synthetic summary only HyperRAG (Haystack · Provenance-first) Policy-aware retrieval · Citation provenance Zero provider/HMAC keys in mobile client OpenEMR DBを直接変更せず、読み取り専用収集 → 決定論的構造化 → 医師署名 → ハッシュ・冪等キー付きappend-only出力の順序を強制します。 公開デモを開くMedicalFrameのサイト"
+ ],
+ [
+  "/ja/work/medicalframe/#mf-bench",
+  "合成回帰ベンチマークとOpenEMR安全契約",
+  "MedicalFrame",
+  "合成回帰ベンチマークとOpenEMR安全契約 以下の数値は実患者データではなく合成（synthetic）回帰テストの結果であり、コード変更時の決定論的動作と安全フラグの回帰防止を目的としています。 検証スイート対象結果主な検証内容 Parser Validation 合成外来200件（8軸） 200 / 200 (1.000) summary_field_recall・required_lab_recall・required_med_class_recall・未パース行の手動確認分岐 HyperSOAP Validation 合成外来200件 200 / 200 (1.000) section_term_recall 1.000・safety_flag_recall 1.000・処方/オーダー遮断フラグ誤検知0件 OpenEMR Module Package oe-module-hyperframe (15 files) 9 / 9 markers manual_copy_required・append_only_contract・idempotency_key・note_sha256・no_destructive_database_sql"
+ ],
+ [
+  "/ja/work/medicalframe/#mf-security",
+  "セキュリティ境界：実装済みと実運用前の必須統制",
+  "MedicalFrame",
+  "セキュリティ境界：実装済みと実運用前の必須統制 実装済みの安全策 既定経路は決定論的ローカルパースのみ（外部LLM呼び出しは既定オフ） ブラウザ側の直接識別子（PHI）検知・写真のEXIF除去とIndexedDB分離 FastAPI共有シークレットゲート（HYPERFRAME_SHARED_SECRET） 出力前の医師確認署名メタデータ・note_sha256付与 モバイルクライアントへのAIキー・HMACシークレット非搭載 院内実運用前に必要な統制（未実装範囲） 医療機関SSO / RBACによる実運用アクセス制御 中央append-only監査ログ基盤と長期保存 院内承認ネットワーク上での暗号化永続ストレージ OpenEMRへの自動write-back（現在は手動確認・転記を維持） 正式な臨床妥当性検証コホート"
  ],
  [
   "/ja/writing/cnc/",

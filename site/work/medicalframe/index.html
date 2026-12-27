@@ -120,7 +120,6 @@
       <main id="main" class="content" tabindex="-1">
         <header class="landing-heading"><h1>MedicalFrame</h1><span>대표작</span></header>
         <p class="page-intro">진료 기록을 여러 화면에 반복 입력하는 수고를 줄이는 의료 AI 작업 사례입니다.</p>
-        <div class="profile-actions case-actions"><a class="profile-button" href="https://hyperframe.medicalframe.ai/">공개 데모 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
         <article class="case-panel panel">
           <section class="experiment lab" id="review" data-demo="review" hidden></section><noscript><section class="review" aria-label="합성 메모로 보는 기록 검토 예시">
             <div><h2>01 · 입력 메모</h2><p>“기록 사본은 챙겼어요. 예약은 다음 주쯤이었던 것 같아요.”</p></div>
@@ -139,14 +138,124 @@
           <section><h2>초안을 바로 넘기지 않는 이유</h2>
             <p>“다음 주쯤”을 날짜로 확정하면 원문에 없던 정보가 생깁니다. 검토에 시간이 한 번 더 들더라도, 의료진이 불확실한 표현을 확인하고 수정할 단계를 남겼습니다. 공개 데모에서 확인할 수 있는 범위는 작업 흐름입니다. 실제 진료 시간 절감이나 정확도는 이 화면만으로 판단할 수 없습니다.</p></section>
           <section aria-labelledby="result-title">
-            <h2 id="result-title">만든 작업 흐름</h2>
-            <p>HyperFrame에서 의료 AI 도구를 열 수 있습니다. 진료 기록 정리와 검토는 HyperEMR에서, 진료 메모를 SOAP 초안으로 만드는 작업은 HyperSOAP에서 다룹니다. 아래 공개 데모는 합성 데이터를 사용합니다.</p>
+            <h2 id="result-title">시스템 아키텍처와 모듈 경계</h2>
+            <p>거대한 병원 EMR을 한 번에 재작성하는 대신, 이미 운영 가능한 OpenEMR 옆에서 비파괴 사이드카로 작동하도록 경계를 나눴습니다. 사용자 노출 제품명(<code>HyperFrame</code>·<code>HyperEMR</code>·<code>HyperSOAP</code>·<code>HyperRAG</code>·<code>Companion</code>)은 역할에 맞게 진화시키되, 기존 Python 패키지·<code>/api/*</code> 경로·<code>X-HyperFrame-*</code> 헤더·로컬 저장소 키는 마이그레이션 계획 전까지 호환성을 유지합니다.</p>
+            <div class="eng-kpis" aria-label="합성 검증 및 아키텍처 지표">
+              <div class="eng-kpi"><strong>200 / 200</strong><span>Parser 합성 검증</span><small>summary · lab · med recall 1.000</small></div>
+              <div class="eng-kpi"><strong>200 / 200</strong><span>HyperSOAP 합성 검증</span><small>blocking safety flag 오탐 0건</small></div>
+              <div class="eng-kpi"><strong>15 Files</strong><span>OpenEMR 사이드카 패키지</span><small>append-only · 파괴적 SQL 0건</small></div>
+              <div class="eng-kpi"><strong>Passkey+AES</strong><span>Companion 보안 계약</span><small>Android Keystore · 5분 1회 페어링</small></div>
+            </div>
+            <figure class="arch-figure">
+              <svg viewBox="0 0 820 265" role="img" aria-label="MedicalFrame 시스템 경계 다이어그램: 읽기 전용 OpenEMR 소스에서 HyperEMR 결정론적 파싱과 HyperSOAP 초안 병합을 거쳐 의료진 검토 서명 후에만 append-only 출력이 생성되며, Companion 모바일과 HyperRAG가 분리된 경계로 연결됩니다.">
+                <rect class="arch-box" x="16" y="34" width="154" height="74" rx="10"/>
+                <text class="arch-title" x="93" y="64" text-anchor="middle">OpenEMR (Read-only)</text>
+                <text class="arch-sub" x="93" y="85" text-anchor="middle">Encounter Context · O/A</text>
+
+                <rect class="arch-box-accent" x="212" y="20" width="204" height="102" rx="10"/>
+                <text class="arch-accent-text" x="314" y="46" text-anchor="middle">HyperEMR Sidecar (FastAPI)</text>
+                <text class="arch-title" x="314" y="68" text-anchor="middle">Deterministic Core + HyperSOAP</text>
+                <text class="arch-sub" x="314" y="88" text-anchor="middle">De-ID · Lab/Med Parser · S/P Merge</text>
+                <text class="arch-sub" x="314" y="106" text-anchor="middle">Safety Blocking Flags</text>
+
+                <rect class="arch-box-accent" x="458" y="34" width="166" height="74" rx="10"/>
+                <text class="arch-accent-text" x="541" y="62" text-anchor="middle">Clinician Review Gate</text>
+                <text class="arch-sub" x="541" y="83" text-anchor="middle">Source Diff · Review Sign-off</text>
+
+                <rect class="arch-box" x="654" y="34" width="150" height="74" rx="10"/>
+                <text class="arch-title" x="729" y="62" text-anchor="middle">Append-only Export</text>
+                <text class="arch-sub" x="729" y="83" text-anchor="middle">note_sha256 · idempotent</text>
+
+                <rect class="arch-box" x="212" y="164" width="276" height="76" rx="10"/>
+                <text class="arch-title" x="350" y="191" text-anchor="middle">HyperFrame Companion (Flutter + Pigeon)</text>
+                <text class="arch-sub" x="350" y="211" text-anchor="middle">Credential Manager Passkey · Keystore AES-256-GCM</text>
+                <text class="arch-sub" x="350" y="227" text-anchor="middle">5m 1-time pair · synthetic summary only</text>
+
+                <rect class="arch-box-muted" x="524" y="164" width="280" height="76" rx="10"/>
+                <text class="arch-title" x="664" y="191" text-anchor="middle">HyperRAG (Haystack · Provenance-first)</text>
+                <text class="arch-sub" x="664" y="211" text-anchor="middle">Policy-aware retrieval · Citation provenance</text>
+                <text class="arch-sub" x="664" y="227" text-anchor="middle">Zero provider/HMAC keys in mobile client</text>
+
+                <path class="arch-arrow" d="M170 71 H212"/>
+                <path class="arch-arrow" d="M416 71 H458"/>
+                <path class="arch-arrow" d="M624 71 H654"/>
+                <path class="arch-arrow-muted" d="M314 122 V164"/>
+                <path class="arch-arrow-muted" d="M488 202 H524"/>
+              </svg>
+              <figcaption>OpenEMR DB를 직접 수정하지 않고 읽기 전용 수집 → 결정론적 구조화 → 의료진 서명 → 해시·멱등키 기반 append-only 출력 순서를 강제합니다.</figcaption>
+            </figure>
             <div class="profile-actions"><a class="profile-button" href="https://hyperframe.medicalframe.ai/">공개 데모 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="profile-button profile-button-secondary" href="https://medicalframe.ai/">MedicalFrame 홈페이지<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </section>
+
+          <section aria-labelledby="mf-bench">
+            <h2 id="mf-bench">합성 코퍼스 검증 및 OpenEMR 안전 계약</h2>
+            <p>아래 수치는 실제 병원 환자 데이터가 아닌 <strong>합성(synthetic) 회귀 코퍼스</strong>에서의 결정론적 동작 검증 결과입니다. 실제 임상 정확도나 진료 시간 단축을 입증하지 않으며, 코드 변경 시 안전 규칙과 추출 로직이 깨지지 않음을 보증하는 용도입니다.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>검증 스위트</th><th>대상 코퍼스</th><th>통과율</th><th>핵심 검증 항목</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Parser Validation</strong></td>
+                    <td>합성 외래 200건 (8개 임상 엣지 축)</td>
+                    <td class="num">200 / 200 (1.000)</td>
+                    <td><code>summary_field_recall</code>, <code>required_lab_recall</code>, <code>required_med_class_recall</code>, 미파싱 줄 수동 검토 분기, 다회 방문 carry-forward</td>
+                  </tr>
+                  <tr>
+                    <td><strong>HyperSOAP Validation</strong></td>
+                    <td>합성 외래 200건</td>
+                    <td class="num">200 / 200 (1.000)</td>
+                    <td><code>section_term_recall 1.000</code>, <code>safety_flag_recall 1.000</code>, 처방·오더·시술 문구 차단 플래그(<code>plan-medication-action</code> 등), 오탐 0건</td>
+                  </tr>
+                  <tr>
+                    <td><strong>OpenEMR Module Package</strong></td>
+                    <td><code>oe-module-hyperframe</code> (15 files)</td>
+                    <td class="num">9 / 9 markers</td>
+                    <td><code>manual_copy_required</code>, <code>append_only_contract</code>, <code>idempotency_key</code>, <code>note_sha256</code>, <code>no_destructive_database_sql</code>, <code>read_only_source_collection</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Audit Shipping Rehearsal</strong></td>
+                    <td>로컬 리허설 감사 로그</td>
+                    <td class="num">Verified</td>
+                    <td>해시 체인(<code>last_hash</code>) 무결성 검증 및 중앙 수집기 ingest 매니페스트 스키마 v1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="mf-security">
+            <h2 id="mf-security">보안 경계: 현재 구현 vs 병원 실도입 전 필수 통제</h2>
+            <p>의료 소프트웨어에서는 “이미 되는 것”만큼 “아직 실운영 통제가 아닌 것”을 분명히 선 긋는 일이 중요합니다(<code>SECURITY.md</code> 기준).</p>
+            <div class="boundary-grid">
+              <div class="boundary-card safe">
+                <h3>현재 적용된 안전장치</h3>
+                <ul>
+                  <li>기본 경로는 결정론적 로컬 파싱만 수행(외부 LLM 호출 기본 비활성)</li>
+                  <li>브라우저 내 직접식별자(PHI) 패턴 탐지 및 임상사진 EXIF 제거·IndexedDB 분리</li>
+                  <li>FastAPI 사이드카 공유 비밀키 게이트(<code>HYPERFRAME_SHARED_SECRET</code>)</li>
+                  <li>출력 전 의료진 검토 서명 메타데이터·<code>note_sha256</code> 부여</li>
+                  <li>모바일 클라이언트에 AI Provider 키·HMAC 시크릿 미탑재</li>
+                </ul>
+              </div>
+              <div class="boundary-card limit">
+                <h3>병원 실도입 전 필수 통제 (미적용 범위)</h3>
+                <ul>
+                  <li>기관 SSO / RBAC 기반 실운영 인증·권한 집행</li>
+                  <li>중앙 append-only 감사 저장소 및 장기 보존 정책</li>
+                  <li>암호화된 서버 측 영구 저장소 및 온프레미스 망분리 배포</li>
+                  <li>OpenEMR 자동 write-back (현재 수동 복사·검토 경계 유지)</li>
+                  <li>IRB·기관 심의를 거친 정식 임상 유효성 검증 코호트</li>
+                </ul>
+              </div>
+            </div>
           </section>
           <figure class="case-figure">
             <img src="/hyperframe-public-demo.webp" width="1440" height="750" alt="HyperFrame 공개 데모 시작 화면. HyperEMR, HyperSOAP, HyperRAG, Companion 진입점이 보입니다.">
             <figcaption>HyperFrame 공개 데모 진입 화면. 출처는 HyperFrame입니다.</figcaption>
           </figure>
+          <section id="english" lang="en" class="case-source"><h2>MedicalFrame · Clinical documentation</h2><p>During clinical rotations, I saw clinicians retype information already in the chart. As founder, I work with the team to decide which steps to address and design the review process. A clinician checks the draft against the source before transferring it. The public demo uses synthetic data and does not establish clinical performance or time savings.</p><div class="route-links"><a href="mailto:me@jisong.dev">Contact Jisong</a><a href="/en/">English homepage</a></div></section>
         </article>
         <p class="case-footer"><a href="/work/">대표 작업 목록</a></p>
       </main>

@@ -121,7 +121,134 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <div class="folio"><div class="folio-head"><div><h1>CleanText</h1><h2>한 줄의 소견을 엑셀의 어느 칸에 넣을까?</h2></div><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#clean"/></svg></div><p>검사 결과를 옮기다 보면 숫자 옆에 긴 문장이 끼어듭니다. 숫자와 단위를 먼저 나누는 방식으로는 이 문장을 놓치기 쉽습니다. 그래서 결과의 종류부터 나눠 봤습니다.</p><section class="experiment lab" id="clean" data-demo="clean" hidden></section><p>단위가 빠졌거나 같은 항목이 반복되면 표만 봐서는 판단하기 어렵습니다. 원문과 나란히 두고 확인합니다.</p><a class="profile-button" href="https://cleantext.jisong.dev/">CleanText ↗</a></div>
+        <header class="landing-heading"><h1>CleanText</h1><span>대표작 · 무서버 EMR 파서 v3.0</span></header>
+        <p class="page-intro">“입력 원문을 저장하지 않습니다”라는 문구 대신, 브라우저 <code>CSP: connect-src 'none'</code>으로 외부 네트워크 전송 자체를 원천 차단한 EMR 검사표 변환·텍스트 정리 도구입니다.</p>
+        <article class="case-panel panel">
+          <div class="eng-kpis" aria-label="CleanText v3.0 핵심 지표">
+            <div class="eng-kpi"><strong>connect-src none</strong><span>브라우저 강제 무전송</span><small>public/_headers CSP 정책</small></div>
+            <div class="eng-kpi"><strong>1,569 LOC</strong><span>TypeScript 코어</span><small>src/core/ 5개 결정론 모듈</small></div>
+            <div class="eng-kpi"><strong>4-Way Split</strong><span>보수적 검사 분류</span><small>정량 · 정성 · 서술형 · 미분류</small></div>
+            <div class="eng-kpi"><strong>0 Backend</strong><span>Cloudflare Workers SPA</span><small>Streamlit/Cloud Run에서 v3 이전</small></div>
+          </div>
+
+          <section aria-labelledby="ct-demo">
+            <h2 id="ct-demo">가상 검사 결과로 분류 흐름 체험하기</h2>
+            <p>EMR 검사 결과를 옮기다 보면 숫자·단위 옆에 정성 소견과 긴 문장이 섞여 들어옵니다. 숫자와 단위만 뽑으려 하면 문장이 증발하므로, 먼저 결과의 성격을 4갈래로 나누고 원문과 대조하도록 설계했습니다.</p>
+            <section class="experiment lab" id="clean" data-demo="clean" hidden></section>
+            <p class="caption">단위가 빠졌거나 항목이 반복되면 표만 봐서는 판단할 수 없습니다. 미파싱 줄은 별도 격리해 원문과 나란히 확인합니다.</p>
+          </section>
+
+          <section aria-labelledby="ct-arch">
+            <h2 id="ct-arch">왜 Python 서버를 버리고 브라우저로 전부 옮겼는가</h2>
+            <p>초기 CleanText(v1~v2)는 Streamlit + Python(pandas/openpyxl) 백엔드였습니다. 프로토타입 속도는 빨랐지만, 의료 텍스트를 외부 서버 메모리로 올리는 순간부터 법적·윤리적 책임 경계가 모호해지고 Cloud Run 콜드 스타트·운영 피로가 쌓였습니다. v3.0에서는 <strong>서버 API를 완전히 제거</strong>하고 React 18 + TypeScript + ExcelJS 기반 정적 자산만 Cloudflare Workers로 배포했습니다.</p>
+            <figure class="arch-figure">
+              <svg viewBox="0 0 820 240" role="img" aria-label="CleanText v3.0 무서버 아키텍처 다이어그램: Cloudflare Workers는 정적 번들만 서빙하고, 브라우저 샌드박스 내부에서 connect-src none 정책 하에 비식별화, 4-way 검사 파서, 7단계 텍스트 정리, ExcelJS 내보내기가 완결됩니다.">
+                <rect class="arch-box-muted" x="16" y="76" width="154" height="80" rx="10"/>
+                <text class="arch-title" x="93" y="106" text-anchor="middle">Cloudflare Workers</text>
+                <text class="arch-sub" x="93" y="126" text-anchor="middle">Static dist/ only</text>
+                <text class="arch-sub" x="93" y="144" text-anchor="middle">No POST / No API</text>
+
+                <rect class="arch-box-accent" x="210" y="16" width="594" height="208" rx="12"/>
+                <text class="arch-accent-text" x="232" y="42">Browser Sandbox (CSP: connect-src 'none'; form-action 'none')</text>
+
+                <rect class="arch-box" x="232" y="62" width="156" height="66" rx="8"/>
+                <text class="arch-title" x="310" y="88" text-anchor="middle">deidentifier.ts</text>
+                <text class="arch-sub" x="310" y="108" text-anchor="middle">154 LOC · 규칙 기반 마스킹</text>
+
+                <rect class="arch-box" x="424" y="62" width="174" height="66" rx="8"/>
+                <text class="arch-title" x="511" y="88" text-anchor="middle">labParser.ts</text>
+                <text class="arch-sub" x="511" y="108" text-anchor="middle">593 LOC · 4-Way 결정론 파싱</text>
+
+                <rect class="arch-box" x="424" y="142" width="174" height="64" rx="8"/>
+                <text class="arch-title" x="511" y="168" text-anchor="middle">textCleaner.ts</text>
+                <text class="arch-sub" x="511" y="188" text-anchor="middle">294 LOC · 7단계 SOAP 정리</text>
+
+                <rect class="arch-box" x="634" y="100" width="150" height="68" rx="8"/>
+                <text class="arch-title" x="709" y="128" text-anchor="middle">excelExporter.ts</text>
+                <text class="arch-sub" x="709" y="148" text-anchor="middle">307 LOC · .xlsx / TSV</text>
+
+                <path class="arch-arrow-muted" d="M170 116 H210"/>
+                <path class="arch-arrow" d="M388 95 H424"/>
+                <path class="arch-arrow" d="M388 108 L424 166"/>
+                <path class="arch-arrow" d="M598 95 L634 124"/>
+                <path class="arch-arrow" d="M598 174 L634 146"/>
+              </svg>
+              <figcaption>서버가 입력을 받을 수 없는 물리적 구조: 정적 파일 다운로드 이후 모든 파싱·비식별화·엑셀 생성은 클라이언트 메모리에서만 실행됩니다.</figcaption>
+            </figure>
+
+            <div class="code-block">
+              <div class="code-block-head"><span>public/_headers · 브라우저 레벨 무전송 강제</span><span>Cloudflare Workers Assets</span></div>
+              <pre><code>/*
+  Content-Security-Policy: default-src 'self'; script-src 'self';
+    style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;
+    font-src 'self'; connect-src 'none'; worker-src 'self' blob:;
+    object-src 'none'; base-uri 'self'; form-action 'none';
+    frame-ancestors 'none'; upgrade-insecure-requests
+  Referrer-Policy: no-referrer</code></pre>
+            </div>
+          </section>
+
+          <section aria-labelledby="ct-modules">
+            <h2 id="ct-modules">코어 파싱·정리 파이프라인과 회귀 테스트</h2>
+            <p>실제 병원 EMR 복사 텍스트는 전각 공백, 깨진 줄바꿈, <code>▲/▼</code> 화살표, <code>1~3 cells/HPF</code> 같은 반정량 표현, 다회 채혈 블록이 혼재되어 있습니다. <code>src/core/</code>는 이를 결정론적 파이프라인으로 분해하고 <code>test/run-tests.ts</code>로 회귀를 검증합니다.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>모듈</th><th>규모</th><th>핵심 책임</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>src/core/labParser.ts</code></td>
+                    <td class="num">593 LOC</td>
+                    <td><code>parseLabText()</code> — 채혈 시각별 테이블 분리, 정량(<code>rows</code>)·정성(<code>qualRows</code>)·보고서형(<code>reportLines</code>)·미분류(<code>unparsedLines</code>) 4-Way 분기</td>
+                  </tr>
+                  <tr>
+                    <td><code>src/core/textCleaner.ts</code></td>
+                    <td class="num">294 LOC</td>
+                    <td>전각 공백 제거 → 줄 유형 분류 → 공백 정규화 → 블록/섹션 헤더(SOAP) 정리 → Problem list(<code>#A</code>·<code>#1</code>) 및 특수 기호 정규화 7단계 파이프라인</td>
+                  </tr>
+                  <tr>
+                    <td><code>src/core/deidentifier.ts</code></td>
+                    <td class="num">154 LOC</td>
+                    <td>분석 전 선택적 규칙 기반 환자명·의료진명·날짜·식별번호 마스킹 및 <code>RemovedCounts</code> 집계</td>
+                  </tr>
+                  <tr>
+                    <td><code>src/core/excelExporter.ts</code></td>
+                    <td class="num">307 LOC</td>
+                    <td><code>ExcelJS</code>로 브라우저 내 <code>.xlsx</code> Blob 및 TSV 즉시 생성</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="ct-not-built">
+            <h2 id="ct-not-built">의도적으로 만들지 않은 것 (설계 경계)</h2>
+            <div class="boundary-grid">
+              <div class="boundary-card safe">
+                <h3>CleanText가 책임지는 범위</h3>
+                <ul>
+                  <li>숫자·단위·참고치와 정성 표현(<code>Trace</code>, <code>1+~3+</code>, <code>Positive</code>)을 서로 다른 스키마로 보존</li>
+                  <li>파서가 확신하지 못하는 줄은 버리지 않고 <code>unparsedLines</code>로 분리해 원문 대조 유도</li>
+                  <li>정적 자산 배포만으로 유지보수·서버 비용·전송 위험을 동시에 최소화</li>
+                </ul>
+              </div>
+              <div class="boundary-card limit">
+                <h3>하지 않기로 결정한 범위</h3>
+                <ul>
+                  <li>내시경·영상 판독·병리 보고서 같은 서술형 문장을 억지로 검사표 칸에 끼워 넣지 않음 (<code>Text Cleaner</code>로 분리)</li>
+                  <li>애매한 정성/반정량 결과에 자동 정상·이상 의학적 판정을 강제하지 않음</li>
+                  <li>클라우드 저장·계정 동기화·외부 LLM API 호출을 추가하지 않음</li>
+                </ul>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <a class="profile-button" href="https://cleantext.jisong.dev/">CleanText 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+              <a class="profile-button profile-button-secondary" href="/work/medicalframe/">MedicalFrame 사례 보기 →</a>
+            </div>
+          </section>
+        </article>
+        <p class="case-footer"><a href="/work/">대표 작업 목록</a></p>
       </main>
       <footer class="signoff"><a href="/choonsik/"><img src="/choonsik-small.webp" alt="춘식이" width="40" height="40"></a>방지송 · jisong.dev <a href="/cv/">이력서</a><a href="#main">맨 위로 ↑</a></footer>
     </div>

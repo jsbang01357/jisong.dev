@@ -756,3 +756,89 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
   }
 }
 :root { --theme-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z'/%3E%3C/svg%3E"); }
+
+
+/* Swiss-editorial engineering case studies & 4-flagship /work/ showcase (DESIGN.md + ui-ux-pro-max) */
+.work-lead { max-width:44em; font-size:1.05rem; color:var(--muted); margin:-.35rem 0 1.6rem; line-height:1.7; word-break:keep-all; }
+.flagship-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1.25rem; margin-bottom:2.25rem; }
+.flagship-card { display:flex; flex-direction:column; gap:1rem; padding:clamp(1.2rem, 2.6vw, 1.75rem); background:var(--surface); border:1px solid var(--line); border-radius:18px; min-width:0; }
+.flagship-card:focus-within { outline:2px solid var(--blue); outline-offset:2px; }
+@media(prefers-reduced-motion:no-preference) {
+  .flagship-card { transition:border-color 160ms ease-out, transform 160ms ease-out; }
+  @media(hover:hover) {
+    .flagship-card:hover { border-color:var(--blue); transform:translateY(-2px); }
+  }
+}
+.flagship-top { display:flex; align-items:center; justify-content:space-between; gap:.65rem; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:.75rem; }
+.flagship-index { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.82rem; font-weight:700; color:var(--blue-dark); letter-spacing:.04em; }
+.flagship-badge { display:inline-flex; align-items:center; padding:.22rem .62rem; border-radius:999px; font-size:.78rem; font-weight:700; background:var(--blue-pale); color:var(--blue-dark); white-space:nowrap; }
+.flagship-card h2 { margin:0; font-size:clamp(1.28rem, 2vw, 1.55rem); line-height:1.3; letter-spacing:-.03em; word-break:keep-all; }
+.flagship-card h2 a { color:var(--ink); text-decoration:none; }
+.flagship-card h2 a:hover, .flagship-card h2 a:focus-visible { color:var(--blue-dark); text-decoration:underline; }
+.flagship-thesis { margin:0; font-size:.97rem; line-height:1.68; color:var(--ink); word-break:keep-all; }
+.flagship-media { margin:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--background); }
+.flagship-media img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.spec-strip { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.5rem; margin:0; padding:.75rem; border:1px solid var(--line); border-radius:12px; background:var(--background); }
+.spec-strip > div { min-width:0; }
+.spec-strip dt { font-size:.74rem; color:var(--muted); font-weight:600; line-height:1.3; }
+.spec-strip dd { margin:.18rem 0 0; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.88rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.flagship-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem .9rem; margin-top:auto; padding-top:.25rem; }
+.flagship-actions a { min-height:44px; display:inline-flex; align-items:center; }
+
+/* Engineering Case Study Components */
+.eng-kpis { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.75rem; margin:1.25rem 0 1.6rem; }
+.eng-kpi { padding:.9rem 1rem; border:1px solid var(--line); border-radius:12px; background:var(--background); min-width:0; }
+.eng-kpi strong { display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:clamp(1.1rem, 2vw, 1.38rem); color:var(--blue-dark); font-variant-numeric:tabular-nums; line-height:1.25; }
+.eng-kpi span { display:block; font-size:.82rem; font-weight:700; color:var(--ink); margin-top:.3rem; line-height:1.35; }
+.eng-kpi small { display:block; font-size:.76rem; color:var(--muted); margin-top:.15rem; line-height:1.35; }
+
+.arch-figure { margin:1.35rem 0; padding:1rem; border:1px solid var(--line); border-radius:14px; background:var(--background); }
+.arch-figure svg { display:block; width:100%; height:auto; max-width:860px; margin:0 auto; }
+.arch-figure figcaption { margin-top:.75rem; font-size:.86rem; color:var(--muted); line-height:1.55; text-align:center; }
+.arch-box { fill:var(--surface); stroke:var(--line); stroke-width:1.5; }
+.arch-box-accent { fill:var(--blue-pale); stroke:var(--blue); stroke-width:1.75; }
+.arch-box-muted { fill:var(--background); stroke:var(--muted); stroke-width:1.25; stroke-dasharray:5 4; }
+.arch-title { fill:var(--ink); font-family:system-ui,-apple-system,sans-serif; font-size:12px; font-weight:700; }
+.arch-sub { fill:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:9.2px; }
+.arch-accent-text { fill:var(--blue-dark); font-family:system-ui,-apple-system,sans-serif; font-size:11px; font-weight:700; }
+.arch-arrow { stroke:var(--blue-dark); stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.arch-arrow-muted { stroke:var(--muted); stroke-width:1.4; fill:none; stroke-dasharray:4 3; }
+
+.spec-table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.1rem 0 1.4rem; border:1px solid var(--line); border-radius:12px; background:var(--background); }
+.spec-table { width:100%; border-collapse:collapse; font-size:.9rem; text-align:left; min-width:520px; }
+.spec-table th, .spec-table td { padding:.7rem .9rem; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.5; }
+.spec-table thead th { font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); background:var(--surface); font-weight:700; }
+.spec-table tbody tr:last-child td { border-bottom:0; }
+.spec-table .num, .spec-table code { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-variant-numeric:tabular-nums; font-size:.85rem; }
+
+.code-block { margin:1.1rem 0 1.4rem; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--background); }
+.code-block-head { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.5rem .9rem; border-bottom:1px solid var(--line); background:var(--surface); font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.78rem; color:var(--muted); font-weight:600; }
+.code-block pre { margin:0; padding:.95rem 1rem; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.84rem; line-height:1.62; color:var(--ink); tab-size:2; }
+.case-panel code, .resume code, .page-intro code, .flagship-thesis code { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.86em; padding:.1em .35em; border-radius:6px; background:var(--blue-pale); color:var(--blue-dark); }
+.code-block pre code { padding:0; background:transparent; color:inherit; font-size:inherit; }
+
+.boundary-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1rem; margin:1.1rem 0 1.4rem; }
+.boundary-card { padding:1rem 1.15rem; border:1px solid var(--line); border-radius:12px; background:var(--background); min-width:0; }
+.boundary-card.safe { border-top:3px solid var(--blue); }
+.boundary-card.limit { border-top:3px solid var(--muted); }
+.boundary-card h3 { margin:0 0 .65rem; font-size:1rem; color:var(--ink); }
+.boundary-card ul { margin:0; padding-left:1.15rem; }
+.boundary-card li { margin:.35rem 0; font-size:.93rem; line-height:1.58; }
+
+.postmortem-grid { display:grid; gap:1rem; margin:1.15rem 0 1.4rem; }
+.postmortem-card { padding:1.05rem 1.2rem; border:1px solid var(--line); border-left:3px solid var(--blue); border-radius:12px; background:var(--background); }
+.postmortem-card h3 { margin:0 0 .5rem; font-size:1.04rem; line-height:1.4; }
+.postmortem-meta { margin:0 0 .6rem; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.8rem; color:var(--blue-dark); font-weight:700; }
+.postmortem-card dl { display:grid; gap:.45rem; margin:0; }
+.postmortem-card dt { font-size:.8rem; font-weight:700; color:var(--muted); }
+.postmortem-card dd { margin:.1rem 0 0; font-size:.94rem; line-height:1.62; }
+
+@media(max-width:900px) {
+  .flagship-grid { grid-template-columns:minmax(0, 1fr); }
+  .eng-kpis { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width:670px) {
+  .spec-strip { grid-template-columns:minmax(0, 1fr); }
+  .boundary-grid { grid-template-columns:minmax(0, 1fr); }
+  .eng-kpis { grid-template-columns:minmax(0, 1fr); }
+}

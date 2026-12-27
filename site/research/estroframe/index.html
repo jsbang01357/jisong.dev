@@ -134,9 +134,99 @@
           </section>
           <section class="experiment lab" id="curve" data-demo="curve" hidden></section>
           <section aria-labelledby="research-method">
-            <h2 id="research-method">연구 방법과 제가 맡은 일</h2>
-            <p class="eyebrow">약동학 수업에서 연구 질문 설정 → 시뮬레이션 설계 → 2026년 초록 채택</p>
-            <p>투약을 멈춘 뒤 에스트라디올 농도가 변하는 양상을 약동학 모델로 시뮬레이션합니다. 시간에 따른 변화를 비교하기 위해 시뮬레이션을 택했습니다. 모델의 가정에 따라 결과가 달라지므로 이 연구로 개인의 수술 위험이나 투약 시점을 결정할 수는 없습니다.</p>
+            <h2 id="research-method">연구 방법과 시스템 아키텍처 (v2.0)</h2>
+            <p class="eyebrow">약동학 질문 → Streamlit 오라클 구축 → React+FastAPI 풀스택 재구축 &amp; Golden-Case 회귀 보증 → AsiaPATH 2026 초록 채택</p>
+            <p>투약을 멈춘 뒤 에스트라디올 농도가 변하는 양상을 약동학 모델로 시뮬레이션합니다. 초기 <code>legacy/streamlit/</code> 구현을 수치 기준(오라클)으로 보존한 채, v2.0에서는 <strong>FastAPI 백엔드(6,915 LOC) + React/TypeScript 프런트엔드(5,896 LOC)</strong>로 전면 재구축했습니다. FastAPI가 <code>frontend/dist</code>를 same-origin으로 서빙하며, Cloud Run + Cloudflare Proxy와 오프라인 병원 환경용 PyInstaller macOS <code>.app</code> 번들을 함께 지원합니다.</p>
+            <div class="eng-kpis" aria-label="EstroFrame v2.0 아키텍처 및 검증 지표">
+              <div class="eng-kpi"><strong>5 Golden Cases</strong><span>수치 회귀 오라클</span><small>legacy Streamlit 대비 드리프트 0</small></div>
+              <div class="eng-kpi"><strong>11 pytest</strong><span>백엔드 자동 검증</span><small>drug_db · simulation · validation · report</small></div>
+              <div class="eng-kpi"><strong>90-Case Cohort</strong><span>인실리코 검증 샘플</span><small>EstroFrame-Research MAE/RMSE/Bias</small></div>
+              <div class="eng-kpi"><strong>Web + macOS</strong><span>멀티 타깃 배포</span><small>Cloud Run · Proxy · PyInstaller .app</small></div>
+            </div>
+            <figure class="arch-figure">
+              <svg viewBox="0 0 820 255" role="img" aria-label="EstroFrame v2.0 아키텍처 다이어그램: React+TypeScript 8개 화면에서 FastAPI API로 요청이 전달되고, pk.py Bateman 엔진과 calibration.py 역보정, metrics.py 평가 지표가 실행되며 5개 Golden Cases와 pytest가 회귀를 검증합니다.">
+                <rect class="arch-box" x="16" y="28" width="174" height="88" rx="10"/>
+                <text class="arch-title" x="103" y="56" text-anchor="middle">React + TypeScript</text>
+                <text class="arch-sub" x="103" y="76" text-anchor="middle">Simulator · Surgery · Safety</text>
+                <text class="arch-sub" x="103" y="94" text-anchor="middle">Calibration · Report (PDF/ICS)</text>
+
+                <rect class="arch-box-accent" x="232" y="20" width="212" height="104" rx="10"/>
+                <text class="arch-accent-text" x="338" y="46" text-anchor="middle">FastAPI Core (backend/app)</text>
+                <text class="arch-title" x="338" y="68" text-anchor="middle">HormoneAnalyzer (pk.py)</text>
+                <text class="arch-sub" x="338" y="88" text-anchor="middle">1-Comp Bateman + Superposition</text>
+                <text class="arch-sub" x="338" y="106" text-anchor="middle">calibration.py · metrics.py</text>
+
+                <rect class="arch-box" x="486" y="28" width="154" height="88" rx="10"/>
+                <text class="arch-title" x="563" y="56" text-anchor="middle">Exploratory Research</text>
+                <text class="arch-sub" x="563" y="76" text-anchor="middle">pk2c.py (2-Comp)</text>
+                <text class="arch-sub" x="563" y="94" text-anchor="middle">90-case in silico cohort</text>
+
+                <rect class="arch-box" x="670" y="28" width="134" height="88" rx="10"/>
+                <text class="arch-title" x="737" y="56" text-anchor="middle">Outputs</text>
+                <text class="arch-sub" x="737" y="76" text-anchor="middle">Korean PDF · HTML</text>
+                <text class="arch-sub" x="737" y="94" text-anchor="middle">ICS · Project JSON</text>
+
+                <rect class="arch-box-muted" x="232" y="164" width="572" height="70" rx="10"/>
+                <text class="arch-title" x="518" y="191" text-anchor="middle">Numerical Parity Gate (reference/golden_cases/ + pytest)</text>
+                <text class="arch-sub" x="518" y="212" text-anchor="middle">EV 10mg q14d · EV 5mg q7d · EC 5mg q7d · Oral 2mg daily · Stop/Resume Surgery vs legacy/streamlit/</text>
+
+                <path class="arch-arrow" d="M190 72 H232"/>
+                <path class="arch-arrow" d="M444 72 H486"/>
+                <path class="arch-arrow" d="M640 72 H670"/>
+                <path class="arch-arrow-muted" d="M338 124 V164"/>
+                <path class="arch-arrow-muted" d="M563 116 V164"/>
+              </svg>
+              <figcaption>동일 출처(same-origin) FastAPI + React 구조로 재설계하면서도, 5대 Golden-Case JSON 오라클로 기존 Python 시뮬레이션과의 수치 일치를 자동 검증합니다.</figcaption>
+            </figure>
+
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>엔진 계층</th><th>핵심 파일</th><th>구현 내용</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Primary PK</strong></td>
+                    <td><code>backend/app/core/pk.py</code> (204 LOC)</td>
+                    <td><code>HormoneAnalyzer</code> — 1-구획 개방 모델, Bateman 함수, 다회 투여 선형 중첩(Superposition), 제형별 약물 DB(<code>drug_db.py</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Calibration</strong></td>
+                    <td><code>backend/app/core/calibration.py</code> (72 LOC)</td>
+                    <td>관측 혈중 농도 기반 단순·가중 역보정(<code>calculate_calibration_factor</code>, <code>calculate_weighted_calibration_factor</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Evaluation Metrics</strong></td>
+                    <td><code>backend/app/core/metrics.py</code> (69 LOC)</td>
+                    <td>곡선 지표(<code>peak</code>, <code>trough</code>, <code>average</code>, <code>max_slope</code>, <code>fluctuation</code>) 및 예측 오차(<code>rmse</code>, <code>mae</code>, <code>bias</code>, <code>median_absolute_error</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Exploratory &amp; Parity</strong></td>
+                    <td><code>pk2c.py</code> · <code>reference/golden_cases/</code></td>
+                    <td>2-구획 탐색 모델과 5대 표준 투약/중단 시나리오(각 ~110 KB 시계열 기준 JSON) 회귀 비교</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="boundary-grid">
+              <div class="boundary-card safe">
+                <h3>모델이 설명하는 범위</h3>
+                <ul>
+                  <li>동일한 투약 이력에서 제형·간격·중단 시점에 따른 상대적 농도 곡선 비교</li>
+                  <li>관측 혈중 농도 입력 시 가중 보정을 통한 개별 곡선 민감도 탐색</li>
+                  <li>재현 가능한 CSV 스키마와 90건 샘플 데이터 기반 후향적 검증 파이프라인</li>
+                </ul>
+              </div>
+              <div class="boundary-card limit">
+                <h3>명시적 임상 한계</h3>
+                <ul>
+                  <li>모델의 가정에 따라 예측이 크게 달라지므로 개인의 수술 위험이나 투약 중단 시점을 결정할 수 없음</li>
+                  <li>의료기기 또는 임상 의사결정 자동화 제품(CDSS)이 아닌 연구·교육용 프레임워크</li>
+                  <li>원격 인증 및 EMR 직접 쓰기(write-back)는 의도적으로 범위 밖으로 분리</li>
+                </ul>
+              </div>
+            </div>
           </section>
           <section aria-labelledby="research-output">
             <h2 id="research-output">AsiaPATH 2026 E-Poster 채택</h2>
@@ -149,6 +239,7 @@
             <a href="https://kr.linkedin.com/in/jisongbang#:~:text=Development%20of%20a%20Pharmacokinetic%20Simulation%20Framework%20for%20Perioperative%20Estradiol%20Cessation%20in%20Transfeminine%20Hormone%20Therapy">채택 소식 찾기 · LinkedIn 프로필<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
             <a href="https://orcid.org/0009-0001-5671-3814">ORCID<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
           </div>
+          <section id="english" lang="en" class="case-source"><h2>EstroFrame · Pharmacokinetic modeling</h2><p>I developed a simulation to explore how estradiol concentrations change after dosing stops before surgery. The model describes concentration over time. It does not determine individual risk or recommend a stopping interval. The abstract was accepted for an e-poster at AsiaPATH 2026.</p><div class="route-links"><a href="mailto:me@jisong.dev">Contact Jisong</a><a href="/en/">English homepage</a></div></section>
         </article>
         <p class="case-footer"><a href="/projects/">프로젝트 전체 보기</a></p>
       </main>

@@ -21,6 +21,7 @@ TOPICS = {
     'ja': ('創業者・CEO', '医療AI', '薬物動態モデリング', '医療情報学'),
 }
 APP = {'work/cleantext/': 'https://cleantext.jisong.dev/',
+       'work/jisong-dev/': 'https://jisong.dev/',
        'work/bibleframe/': 'https://bibleframe.jisong.dev/',
        'work/clinic/': 'https://games.jisong.dev/million'}
 COLLECTIONS = {'posts/', 'work/', 'projects/', 'research/', 'books/', 'sns/'}

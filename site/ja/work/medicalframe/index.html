@@ -120,7 +120,6 @@
       <main id="main" class="content" tabindex="-1">
         <header class="landing-heading"><h1>MedicalFrame</h1><span>代表作</span></header>
         <p class="page-intro">複数の画面で同じ情報を入力する手間を減らすための医療AIプロジェクトです。</p>
-        <div class="profile-actions case-actions"><a class="profile-button" href="https://hyperframe.medicalframe.ai/">公開デモを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
         <article class="case-panel panel" id="english">
           <section class="experiment lab" id="review" data-demo="review" hidden></section><noscript><section class="review" aria-label="架空の診療メモを確認する例">
             <div><h2>01 · 元のメモ</h2><p>「記録のコピーを持ってきました。予約は来週のどこかだったと思います」</p></div>
@@ -139,9 +138,111 @@
           <section><h2>確認の工程を残す理由</h2>
             <p>「来週のどこか」を特定の日付に変えると、原文にない情報が加わります。確認には時間がかかりますが、曖昧な記述を医療者が点検し、修正できます。デモだけでは実務での精度や時間短縮の効果はわかりません。</p></section>
           <section aria-labelledby="result-title">
-            <h2 id="result-title">作業の流れ</h2>
-            <p>HyperFrameは医療AIツールをまとめた環境です。HyperEMRでは記録を整理・確認し、HyperSOAPでは診療メモからSOAP形式の下書きを作ります。公開デモは合成データを使用しています。</p>
+            <h2 id="result-title">システム構成とモジュール境界</h2>
+            <p>病院EMRを全面的に書き換えるのではなく、OpenEMRの隣で非破壊サイドカーとして動作する設計を選びました。製品名（<code>HyperFrame</code>・<code>HyperEMR</code>・<code>HyperSOAP</code>・<code>HyperRAG</code>・<code>Companion</code>）と内部パッケージ・<code>/api/*</code>・<code>X-HyperFrame-*</code>ヘッダーの互換性を分離して管理しています。</p>
+            <div class="eng-kpis" aria-label="合成検証とアーキテクチャ指標">
+              <div class="eng-kpi"><strong>200 / 200</strong><span>Parser合成検証</span><small>summary・lab・med再現率 1.000</small></div>
+              <div class="eng-kpi"><strong>200 / 200</strong><span>HyperSOAP合成検証</span><small>安全ブロック誤検知 0件</small></div>
+              <div class="eng-kpi"><strong>15 Files</strong><span>OpenEMRモジュール</span><small>append-only・破壊的SQL 0件</small></div>
+              <div class="eng-kpi"><strong>Passkey+AES</strong><span>Companion認証</span><small>Keystore暗号化・5分1回接続</small></div>
+            </div>
+            <figure class="arch-figure">
+              <svg viewBox="0 0 820 265" role="img" aria-label="MedicalFrameのシステム境界図。読み取り専用OpenEMRからHyperEMRの決定論的パースとHyperSOAP下書き統合を経て、医師の確認署名後にのみappend-only出力を生成し、CompanionおよびHyperRAGが分離境界で接続します。">
+                <rect class="arch-box" x="16" y="34" width="154" height="74" rx="10"/>
+                <text class="arch-title" x="93" y="64" text-anchor="middle">OpenEMR (Read-only)</text>
+                <text class="arch-sub" x="93" y="85" text-anchor="middle">Encounter Context · O/A</text>
+
+                <rect class="arch-box-accent" x="212" y="20" width="204" height="102" rx="10"/>
+                <text class="arch-accent-text" x="314" y="46" text-anchor="middle">HyperEMR Sidecar (FastAPI)</text>
+                <text class="arch-title" x="314" y="68" text-anchor="middle">Deterministic Core + HyperSOAP</text>
+                <text class="arch-sub" x="314" y="88" text-anchor="middle">De-ID · Lab/Med Parser · S/P Merge</text>
+                <text class="arch-sub" x="314" y="106" text-anchor="middle">Safety Blocking Flags</text>
+
+                <rect class="arch-box-accent" x="458" y="34" width="166" height="74" rx="10"/>
+                <text class="arch-accent-text" x="541" y="62" text-anchor="middle">Clinician Review Gate</text>
+                <text class="arch-sub" x="541" y="83" text-anchor="middle">Source Diff · Review Sign-off</text>
+
+                <rect class="arch-box" x="654" y="34" width="150" height="74" rx="10"/>
+                <text class="arch-title" x="729" y="62" text-anchor="middle">Append-only Export</text>
+                <text class="arch-sub" x="729" y="83" text-anchor="middle">note_sha256 · idempotent</text>
+
+                <rect class="arch-box" x="212" y="164" width="276" height="76" rx="10"/>
+                <text class="arch-title" x="350" y="191" text-anchor="middle">HyperFrame Companion (Flutter + Pigeon)</text>
+                <text class="arch-sub" x="350" y="211" text-anchor="middle">Credential Manager Passkey · Keystore AES-256-GCM</text>
+                <text class="arch-sub" x="350" y="227" text-anchor="middle">5m 1-time pair · synthetic summary only</text>
+
+                <rect class="arch-box-muted" x="524" y="164" width="280" height="76" rx="10"/>
+                <text class="arch-title" x="664" y="191" text-anchor="middle">HyperRAG (Haystack · Provenance-first)</text>
+                <text class="arch-sub" x="664" y="211" text-anchor="middle">Policy-aware retrieval · Citation provenance</text>
+                <text class="arch-sub" x="664" y="227" text-anchor="middle">Zero provider/HMAC keys in mobile client</text>
+
+                <path class="arch-arrow" d="M170 71 H212"/>
+                <path class="arch-arrow" d="M416 71 H458"/>
+                <path class="arch-arrow" d="M624 71 H654"/>
+                <path class="arch-arrow-muted" d="M314 122 V164"/>
+                <path class="arch-arrow-muted" d="M488 202 H524"/>
+              </svg>
+              <figcaption>OpenEMR DBを直接変更せず、読み取り専用収集 → 決定論的構造化 → 医師署名 → ハッシュ・冪等キー付きappend-only出力の順序を強制します。</figcaption>
+            </figure>
             <div class="profile-actions"><a class="profile-button" href="https://hyperframe.medicalframe.ai/">公開デモを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="profile-button profile-button-secondary" href="https://medicalframe.ai/">MedicalFrameのサイト<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          </section>
+
+          <section aria-labelledby="mf-bench">
+            <h2 id="mf-bench">合成回帰ベンチマークとOpenEMR安全契約</h2>
+            <p>以下の数値は実患者データではなく<strong>合成（synthetic）回帰テスト</strong>の結果であり、コード変更時の決定論的動作と安全フラグの回帰防止を目的としています。</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>検証スイート</th><th>対象</th><th>結果</th><th>主な検証内容</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Parser Validation</strong></td>
+                    <td>合成外来200件（8軸）</td>
+                    <td class="num">200 / 200 (1.000)</td>
+                    <td><code>summary_field_recall</code>・<code>required_lab_recall</code>・<code>required_med_class_recall</code>・未パース行の手動確認分岐</td>
+                  </tr>
+                  <tr>
+                    <td><strong>HyperSOAP Validation</strong></td>
+                    <td>合成外来200件</td>
+                    <td class="num">200 / 200 (1.000)</td>
+                    <td><code>section_term_recall 1.000</code>・<code>safety_flag_recall 1.000</code>・処方/オーダー遮断フラグ誤検知0件</td>
+                  </tr>
+                  <tr>
+                    <td><strong>OpenEMR Module Package</strong></td>
+                    <td><code>oe-module-hyperframe</code> (15 files)</td>
+                    <td class="num">9 / 9 markers</td>
+                    <td><code>manual_copy_required</code>・<code>append_only_contract</code>・<code>idempotency_key</code>・<code>note_sha256</code>・<code>no_destructive_database_sql</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="mf-security">
+            <h2 id="mf-security">セキュリティ境界：実装済みと実運用前の必須統制</h2>
+            <div class="boundary-grid">
+              <div class="boundary-card safe">
+                <h3>実装済みの安全策</h3>
+                <ul>
+                  <li>既定経路は決定論的ローカルパースのみ（外部LLM呼び出しは既定オフ）</li>
+                  <li>ブラウザ側の直接識別子（PHI）検知・写真のEXIF除去とIndexedDB分離</li>
+                  <li>FastAPI共有シークレットゲート（<code>HYPERFRAME_SHARED_SECRET</code>）</li>
+                  <li>出力前の医師確認署名メタデータ・<code>note_sha256</code>付与</li>
+                  <li>モバイルクライアントへのAIキー・HMACシークレット非搭載</li>
+                </ul>
+              </div>
+              <div class="boundary-card limit">
+                <h3>院内実運用前に必要な統制（未実装範囲）</h3>
+                <ul>
+                  <li>医療機関SSO / RBACによる実運用アクセス制御</li>
+                  <li>中央append-only監査ログ基盤と長期保存</li>
+                  <li>院内承認ネットワーク上での暗号化永続ストレージ</li>
+                  <li>OpenEMRへの自動write-back（現在は手動確認・転記を維持）</li>
+                  <li>正式な臨床妥当性検証コホート</li>
+                </ul>
+              </div>
+            </div>
           </section>
           <figure class="case-figure">
             <img src="/hyperframe-public-demo.webp" width="1440" height="750" alt="各ツールを表示するHyperFrameのデモ">

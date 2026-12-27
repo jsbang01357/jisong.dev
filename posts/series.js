@@ -9,6 +9,11 @@ export const PORTFOLIO_WORKS = {
     en: { title: "CleanText", kind: "Selected Work" },
     ja: { title: "CleanText", kind: "代表作" },
   },
+  "work/jisong-dev/": {
+    ko: { title: "jisong.dev 아키텍처", kind: "대표작" },
+    en: { title: "jisong.dev Architecture", kind: "Selected Work" },
+    ja: { title: "jisong.dev アーキテクチャ", kind: "代表作" },
+  },
   "work/clinic/": {
     ko: { title: "백만 외래 보기", kind: "대표작" },
     en: { title: "Million Outpatients", kind: "Selected Work" },
@@ -82,7 +87,7 @@ export const SERIES_CATALOG = {
       en: "Organizing vast medical curricula through structural frameworks rather than rote memorization.",
       ja: "膨大な医学知識を暗記ではなく構造と流れで整理して学んだ記録です。",
     },
-    works: ["writing/mhm/", "work/bibleframe/"],
+    works: ["writing/mes/"],
   },
   "어느 공대생의 의전원 도전기": {
     slug: "engineering-to-medicine",
@@ -96,7 +101,7 @@ export const SERIES_CATALOG = {
       en: "Moving from civil engineering to medical school: preparation, transition, and early clinical life.",
       ja: "工学部卒業後に医学専門大学院へ進学するまでの転身と適応の記録です。",
     },
-    works: ["writing/mes/", "work/clinic/"],
+    works: ["writing/mes/"],
   },
   "의사 국가고시 수난기": {
     slug: "medical-licensing-exam",
@@ -179,10 +184,15 @@ export function resolveRelatedWorks(post) {
   const text = `${post.title || ""} ${post.subtitle || ""}`;
   const out = new Set(SERIES_CATALOG[s]?.works || []);
   if (/외래|대기|진료실 게임/.test(text)) out.add("work/clinic/");
-  if (/춘식|Codex|코덱스|에이전트/i.test(text)) out.add("writing/cnc/");
+  if (/춘식|Codex|코덱스|에이전트|OpenClaw/i.test(text)) out.add("writing/cnc/");
   if (/성경|Bible/i.test(text)) out.add("work/bibleframe/");
-  if (/약동학|에스트로|호르몬|시뮬레/i.test(text)) out.add("research/estroframe/");
-  if (/EMR|SOAP|의무기록|차트/i.test(text)) out.add("work/medicalframe/");
+  if (/Clean\s*Text|CleanEMR|파싱|비식별/i.test(text)) out.add("work/cleantext/");
+  if (/약동학|에스트로|호르몬|시뮬레|EstroFrame|PharmaFrame|PK/i.test(text))
+    out.add("research/estroframe/");
+  if (/EMR|SOAP|의무기록|차트|DiaFrame|MedicalFrame|디지털 트윈/i.test(text))
+    out.add("work/medicalframe/");
+  if (/jisong\.dev|Cloudflare|Workers|Durable Object|R2|OpenClaw|HAOS|Streamlit/i.test(text))
+    out.add("work/jisong-dev/");
   return [...out].filter((k) => PORTFOLIO_WORKS[k]);
 }
 

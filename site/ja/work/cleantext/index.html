@@ -121,7 +121,133 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <div class="folio"><div class="folio-head"><div><h1>CleanText</h1><h2>文章を表のどの列に入れる？</h2></div><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#clean"/></svg></div><p>数値の間に長い所見が入ります。値と単位だけを分けると文章が抜けるので、まず結果の種類を分けました。</p><section class="experiment lab" id="clean" data-demo="clean" hidden></section><p>単位の欠落や項目の重複は原文と並べて確認します。</p><a class="profile-button" href="https://cleantext.jisong.dev/">CleanText ↗</a></div>
+        <header class="landing-heading"><h1>CleanText</h1><span>代表作 · サーバーレスEMRパーサ v3.0</span></header>
+        <p class="page-intro">「入力原文を保存しません」という宣言ではなく、HTTPヘッダーの<code>CSP: connect-src 'none'</code>で外部通信そのものを遮断したEMR検査表変換・テキスト整形ツールです。</p>
+        <article class="case-panel panel">
+          <div class="eng-kpis" aria-label="CleanText v3.0主要指標">
+            <div class="eng-kpi"><strong>connect-src none</strong><span>ブラウザ強制無送信</span><small>public/_headers CSP設定</small></div>
+            <div class="eng-kpi"><strong>1,569 LOC</strong><span>TypeScriptコア</span><small>src/core/ 5つの決定論モジュール</small></div>
+            <div class="eng-kpi"><strong>4-Way Split</strong><span>保守的4分類</span><small>定量・定性・所見・未分類</small></div>
+            <div class="eng-kpi"><strong>0 Backend</strong><span>Cloudflare Workers SPA</span><small>Streamlit/Cloud Runから移行</small></div>
+          </div>
+
+          <section aria-labelledby="ct-demo">
+            <h2 id="ct-demo">仮想検査結果で分類フローを試す</h2>
+            <p>実際のEMRコピー文字列には数値・単位と定性所見・長文コメントが混在します。値と単位だけを機械的に抜くと文章が失われるため、まず4系統へ分離し原文と照合する構成にしました。</p>
+            <section class="experiment lab" id="clean" data-demo="clean" hidden></section>
+            <p class="caption">単位欠落や項目重複は表だけでは判断できないため、未分類行は別枠に隔離して原文と照合します。</p>
+          </section>
+
+          <section aria-labelledby="ct-arch">
+            <h2 id="ct-arch">Pythonバックエンドを廃止しブラウザ完結へ移行した理由</h2>
+            <p>初期版はStreamlit＋Cloud Run構成でしたが、医療テキストを外部サーバーへ送る構造そのものが法的・運用上の負担になりました。v3.0ではサーバーAPIを完全に廃止し、React 18＋TypeScript＋ExcelJSの静的資産だけをCloudflare Workersから配信しています。</p>
+            <figure class="arch-figure">
+              <svg viewBox="0 0 820 240" role="img" aria-label="CleanText v3.0のゼロバックエンド構成図。Cloudflare Workersは静的ファイルのみ配信し、connect-src none制約下のブラウザ内で仮名化・4分類パーサ・7段階テキスト整形・Excel生成が完結します。">
+                <rect class="arch-box-muted" x="16" y="76" width="154" height="80" rx="10"/>
+                <text class="arch-title" x="93" y="106" text-anchor="middle">Cloudflare Workers</text>
+                <text class="arch-sub" x="93" y="126" text-anchor="middle">Static dist/ only</text>
+                <text class="arch-sub" x="93" y="144" text-anchor="middle">No POST / No API</text>
+
+                <rect class="arch-box-accent" x="210" y="16" width="594" height="208" rx="12"/>
+                <text class="arch-accent-text" x="232" y="42">Browser Sandbox (CSP: connect-src 'none'; form-action 'none')</text>
+
+                <rect class="arch-box" x="232" y="62" width="156" height="66" rx="8"/>
+                <text class="arch-title" x="310" y="88" text-anchor="middle">deidentifier.ts</text>
+                <text class="arch-sub" x="310" y="108" text-anchor="middle">154 LOC · ルール仮名化</text>
+
+                <rect class="arch-box" x="424" y="62" width="174" height="66" rx="8"/>
+                <text class="arch-title" x="511" y="88" text-anchor="middle">labParser.ts</text>
+                <text class="arch-sub" x="511" y="108" text-anchor="middle">593 LOC · 4分類パーサ</text>
+
+                <rect class="arch-box" x="424" y="142" width="174" height="64" rx="8"/>
+                <text class="arch-title" x="511" y="168" text-anchor="middle">textCleaner.ts</text>
+                <text class="arch-sub" x="511" y="188" text-anchor="middle">294 LOC · 7段階整形</text>
+
+                <rect class="arch-box" x="634" y="100" width="150" height="68" rx="8"/>
+                <text class="arch-title" x="709" y="128" text-anchor="middle">excelExporter.ts</text>
+                <text class="arch-sub" x="709" y="148" text-anchor="middle">307 LOC · .xlsx / TSV</text>
+
+                <path class="arch-arrow-muted" d="M170 116 H210"/>
+                <path class="arch-arrow" d="M388 95 H424"/>
+                <path class="arch-arrow" d="M388 108 L424 166"/>
+                <path class="arch-arrow" d="M598 95 L634 124"/>
+                <path class="arch-arrow" d="M598 174 L634 146"/>
+              </svg>
+              <figcaption>静的ファイル取得後のすべてのパース・仮名化・Excel出力はブラウザメモリ内で完結します。</figcaption>
+            </figure>
+
+            <div class="code-block">
+              <div class="code-block-head"><span>public/_headers · ブラウザレベルの外部通信遮断</span><span>Cloudflare Workers Assets</span></div>
+              <pre><code>/*
+  Content-Security-Policy: default-src 'self'; script-src 'self';
+    style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;
+    font-src 'self'; connect-src 'none'; worker-src 'self' blob:;
+    object-src 'none'; base-uri 'self'; form-action 'none';
+    frame-ancestors 'none'; upgrade-insecure-requests
+  Referrer-Policy: no-referrer</code></pre>
+            </div>
+          </section>
+
+          <section aria-labelledby="ct-modules">
+            <h2 id="ct-modules">決定論的コアモジュール構成</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>モジュール</th><th>規模</th><th>担当処理</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>src/core/labParser.ts</code></td>
+                    <td class="num">593 LOC</td>
+                    <td><code>parseLabText()</code> — 採血時刻ごとの分割と定量・定性・所見・未分類への4系統振り分け</td>
+                  </tr>
+                  <tr>
+                    <td><code>src/core/textCleaner.ts</code></td>
+                    <td class="num">294 LOC</td>
+                    <td>全角空白除去・行分類・SOAP見出し・プロブレムリスト整形の7段階パイプライン</td>
+                  </tr>
+                  <tr>
+                    <td><code>src/core/deidentifier.ts</code></td>
+                    <td class="num">154 LOC</td>
+                    <td>氏名・日付・識別番号の選択的ルールマスクと<code>RemovedCounts</code>集計</td>
+                  </tr>
+                  <tr>
+                    <td><code>src/core/excelExporter.ts</code></td>
+                    <td class="num">307 LOC</td>
+                    <td><code>ExcelJS</code>によるブラウザ内<code>.xlsx</code>/TSV生成（<code>test/run-tests.ts</code>で回帰検証）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="ct-not-built">
+            <h2 id="ct-not-built">意図的に作らなかった範囲</h2>
+            <div class="boundary-grid">
+              <div class="boundary-card safe">
+                <h3>対象範囲</h3>
+                <ul>
+                  <li>定量値と定性/半定量表現（<code>Trace</code>・<code>1+~3+</code>・<code>cells/HPF</code>）のスキーマ分離</li>
+                  <li>不確実な行を捨てずに<code>unparsedLines</code>へ隔離して原文照合を促す設計</li>
+                  <li>静的配信のみによる送信リスクと運用負担の最小化</li>
+                </ul>
+              </div>
+              <div class="boundary-card limit">
+                <h3>対象外と決めた範囲</h3>
+                <ul>
+                  <li>内視鏡・画像読影・病理レポートを無理に表セルへ押し込まない（<code>Text Cleaner</code>へ分離）</li>
+                  <li>曖昧な定性結果への自動的な異常/正常判定</li>
+                  <li>クラウド保存・アカウント同期・外部LLM呼び出し</li>
+                </ul>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <a class="profile-button" href="https://cleantext.jisong.dev/">CleanTextを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+              <a class="profile-button profile-button-secondary" href="/ja/work/medicalframe/">MedicalFrame事例を読む →</a>
+            </div>
+          </section>
+        </article>
+        <p class="case-footer"><a href="/ja/work/">代表作に戻る</a></p>
       </main>
       <footer class="signoff"><a href="/ja/choonsik/"><img src="/choonsik-small.webp" alt="チュンシク" width="40" height="40"></a>Jisong Bang · jisong.dev <a href="/ja/cv/">履歴書</a><a href="#main">ページ上部へ ↑</a></footer>
     </div>

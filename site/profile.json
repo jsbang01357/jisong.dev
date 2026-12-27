@@ -115,6 +115,18 @@
       }
     },
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://jisong.dev/work/jisong-dev/#app",
+      "name": "jisong.dev",
+      "url": "https://jisong.dev/",
+      "creator": {
+        "@id": "https://jisong.dev/#jisong-bang"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://jisong.dev/work/jisong-dev/#page"
+      }
+    },
+    {
       "@type": "Organization",
       "@id": "https://medicalframe.ai/#organization",
       "name": "MedicalFrame",

@@ -194,10 +194,14 @@ test("series pages, pinned posts, related works, feed.json, and optional EN/JA t
     }),
   );
 
-  // Series index & detail in ko/en/ja
+  // Series index & detail in ko/en/ja (verify no Korean "목차" leak in EN)
   for (const pre of ["", "/en", "/ja"]) {
     const sIdx = await html(`${pre}/posts/series/`);
     assert(sIdx.includes(`${pre}/posts/series/structuring-medicine/`));
+    if (pre === "/en") {
+      assert(sIdx.includes("Browse episodes →"));
+      assert(!sIdx.includes("목차"));
+    }
     const sDet = await html(`${pre}/posts/series/structuring-medicine/`);
     assert(sDet.includes(pre === "/en" ? "Clinical AI Chart Review" : "의료 AI 기록 검토"));
   }
@@ -214,7 +218,7 @@ test("series pages, pinned posts, related works, feed.json, and optional EN/JA t
   assert(enArticle.includes('href="/en/work/medicalframe/"'));
   assert.equal((await fetchPath("/ja/posts/5/")).status, 404);
 
-  // Pinned post appears in featured section and feed.json
+  // Pinned post appears in featured section and feed.json (including localized series & recentByLocale)
   const koArchive = await html("/posts/");
   assert(koArchive.includes("대표 글 · 의료를 구조화하다"));
   const feedRes = await fetchPath("/posts/feed.json");
@@ -222,8 +226,11 @@ test("series pages, pinned posts, related works, feed.json, and optional EN/JA t
   const feed = await feedRes.json();
   assert.equal(feed.recent[0].id, 5);
   assert.equal(feed.recent[0].pinned, true);
+  assert.equal(feed.recent[0].seriesLocalized.en, "Structuring Medicine");
+  assert.equal(feed.recentByLocale.en[0].id, 5);
   assert.equal(feed.recent[0].translations.en.href, "/en/posts/5/");
   assert(feed.byWork["work/medicalframe/"].some((p) => p.id === 5));
+  assert(Array.isArray(feed.byWork["work/jisong-dev/"]));
 
   // Sitemap includes series pages and translated post URL
   const sitemap = await html("/sitemap.xml");

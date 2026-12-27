@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ゼロフレームワーク静的サイト、Cloudflare Worker＋SQLite Durable Object CMS、R2重複排除バックアップ、運用ポストモーテムをまとめたjisong.devの設計事例です。">
+  <meta name="theme-color" content="#ffffff">
+  <title>jisong.dev エッジアーキテクチャとポストモーテム | Jisong Bang</title>
+  <link rel="canonical" href="https://jisong.dev/ja/work/jisong-dev/">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:title" content="jisong.dev エッジアーキテクチャとポストモーテム | Jisong Bang">
+  <meta property="og:description" content="ゼロフレームワーク静的サイト、Cloudflare Worker＋SQLite Durable Object CMS、R2重複排除バックアップ、運用ポストモーテムをまとめたjisong.devの設計事例です。">
+  <meta property="og:site_name" content="방지송 · Jisong Bang">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://jisong.dev/ja/work/jisong-dev/">
+  <meta property="og:image" content="https://jisong.dev/media/share-ja-work-jisong-dev.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="jisong.dev エッジアーキテクチャとポストモーテム | Jisong Bang">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="ko" href="https://jisong.dev/work/jisong-dev/">
+  <link rel="alternate" hreflang="en" href="https://jisong.dev/en/work/jisong-dev/">
+  <link rel="alternate" hreflang="ja" href="https://jisong.dev/ja/work/jisong-dev/">
+  <link rel="alternate" hreflang="x-default" href="https://jisong.dev/work/jisong-dev/">
+  <script src="/site.js" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://jisong.dev/ja/work/jisong-dev/#page",
+  "url": "https://jisong.dev/ja/work/jisong-dev/",
+  "inLanguage": "ja",
+  "name": "jisong.dev エッジアーキテクチャとポストモーテム | Jisong Bang",
+  "description": "ゼロフレームワーク静的サイト、Cloudflare Worker＋SQLite Durable Object CMS、R2重複排除バックアップ、運用ポストモーテムをまとめたjisong.devの設計事例です。",
+  "isPartOf": {
+    "@id": "https://jisong.dev/#website"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://jisong.dev/#jisong-bang",
+    "name": "Jisong Bang",
+    "alternateName": "방지송",
+    "url": "https://jisong.dev/"
+  },
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://jisong.dev/work/jisong-dev/#app",
+    "name": "jisong.dev",
+    "url": "https://jisong.dev/",
+    "creator": {
+      "@id": "https://jisong.dev/#jisong-bang"
+    },
+    "mainEntityOfPage": {
+      "@id": "https://jisong.dev/work/jisong-dev/#page"
+    }
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "@id": "https://jisong.dev/ja/work/jisong-dev/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "ポートフォリオ",
+        "item": "https://jisong.dev/ja/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "主な取り組み",
+        "item": "https://jisong.dev/ja/work/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "jisong.dev",
+        "item": "https://jisong.dev/ja/work/jisong-dev/"
+      }
+    ]
+  }
+}</script>
+</head>
+<body data-area="work">
+  <a class="skip" href="#main">本文へ</a>
+  <div class="site-layout">
+    <aside class="sidebar">
+      <a class="brand" href="/ja/">
+        <img class="brand-mark" src="/choonsik-small.webp" width="56" height="56" alt="">
+        <span><span class="wordmark">jisong.dev</span><span class="wordmark-note">Jisong Bang</span></span>
+      </a>
+      <div class="locales mobile" role="group" aria-label="言語"><a href="/work/jisong-dev/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/jisong-dev/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/work/jisong-dev/" lang="ja" hreflang="ja" aria-current="true">JA</a></div>
+      <div class="utilities">
+        <button data-search aria-label="サイト内検索 · ⌘ K" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg><span>⌘ K</span></button>
+        <select data-mode aria-label="表示テーマ" hidden><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select>
+      </div>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#menu"/></svg><span>メニュー</span></button>
+      <nav id="navigation" class="site-nav" aria-label="サイトメニュー">
+        <a href="/ja/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>自己紹介</span></a>
+        <a href="/ja/posts/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg><span>記事</span></a>
+        <a href="/ja/work/" aria-current="location"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>代表作</span></a>
+        <a href="/ja/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>プロジェクト</span></a>
+        <a href="/ja/research/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg><span>研究</span></a>
+        <a href="/ja/books/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg><span>ジソン書店</span></a>
+        <a href="/ja/sns/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#share"/></svg><span>SNS</span></a>
+        <a href="/ja/cv/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg><span>履歴書</span></a>
+        <a href="/ja/contact/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#mail"/></svg><span>お問い合わせ</span></a>
+        <a href="/ja/card/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#badge"/></svg><span>名刺</span></a>
+      </nav>
+      <div class="sidebar-contact"><a href="/ja/cv/"><img src="/jisong-avatar.webp" width="34" height="34" alt="">Jisong Bang</a><a href="https://github.com/jsbang01357"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a><a href="https://orcid.org/0009-0001-5671-3814"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg>ORCID</a><a href="mailto:me@jisong.dev">me@jisong.dev</a></div>
+    </aside>
+    <div>
+      <header class="topbar">
+        <p class="path"><a href="/ja/">ポートフォリオ</a><span aria-hidden="true">/</span><a href="/ja/work/">主な取り組み</a><span aria-hidden="true">/</span><strong>jisong.dev</strong></p>
+        <div class="locales desktop" role="group" aria-label="言語"><a href="/work/jisong-dev/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/work/jisong-dev/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/work/jisong-dev/" lang="ja" hreflang="ja" aria-current="true">JA</a></div>
+        <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        <header class="landing-heading"><h1>jisong.dev</h1><span>代表作 · エッジアーキテクチャ</span></header>
+        <p class="page-intro">フレームワークなしの静的HTML、単一のCloudflare Worker＋SQLite Durable Object CMS、R2重複排除バックアップ、13本のPython検証CIを統合運用し、実運用障害を解決した設計記録です。</p>
+        <article class="case-panel panel">
+          <div class="eng-kpis" aria-label="主要アーキテクチャ指標">
+            <div class="eng-kpi"><strong>0 Frameworks</strong><span>静的フロントエンド</span><small>68 HTML · 1.9K CSS · 5.4K JS</small></div>
+            <div class="eng-kpi"><strong>1 Worker + DO</strong><span>エッジCMS基盤</span><small>SQLite Durable Object (Journal)</small></div>
+            <div class="eng-kpi"><strong>SHA-256 R2</strong><span>自動増分バックアップ</span><small>毎日03:00 KST · 90日+月次永続</small></div>
+            <div class="eng-kpi"><strong>13 CI Scripts</strong><span>静的・SEO検証</span><small>リンク・JSON-LD・検索・監査</small></div>
+          </div>
+
+          <section aria-labelledby="jd-arch">
+            <h2 id="jd-arch">システムアーキテクチャ</h2>
+            <p>初期のStreamlitコンテナ（<code>legacy/streamlit/</code>）はコールドスタートと検索インデックスの制約が大きかったため、静的資産（<code>site/</code>）と記事・管理システム（<code>posts/</code>）を単一のCloudflare Worker（<code>jisong-dev-web</code>）へ統合しました。Gitには公開ページとコードのみを置き、予約原稿・非公開画像・セッション・閲覧統計はSQLite Durable Objectに分離することで、自動デプロイでも原稿データが消えない構成にしています。</p>
+            <figure class="arch-figure">
+              <svg viewBox="0 0 820 270" role="img" aria-label="jisong.devのエッジアーキテクチャ図。リクエストがCloudflare Workerに入り、静的ASSETSまたはSQLite Durable Object Journalへ分岐し、R2バックアップバケットおよびPython CIゲートと連携します。">
+                <rect class="arch-box" x="16" y="92" width="132" height="72" rx="10"/>
+                <text class="arch-title" x="82" y="122" text-anchor="middle">Browser / Bot</text>
+                <text class="arch-sub" x="82" y="144" text-anchor="middle">HTTPS · KO/EN/JA</text>
+
+                <rect class="arch-box-accent" x="188" y="80" width="166" height="96" rx="10"/>
+                <text class="arch-accent-text" x="271" y="108" text-anchor="middle">Cloudflare Worker</text>
+                <text class="arch-title" x="271" y="129" text-anchor="middle">posts/worker.js</text>
+                <text class="arch-sub" x="271" y="150" text-anchor="middle">run_worker_first + CSP</text>
+
+                <rect class="arch-box" x="406" y="20" width="178" height="68" rx="10"/>
+                <text class="arch-title" x="495" y="48" text-anchor="middle">Static ASSETS</text>
+                <text class="arch-sub" x="495" y="69" text-anchor="middle">site/ (68 pages · WebP)</text>
+
+                <rect class="arch-box-accent" x="406" y="110" width="178" height="78" rx="10"/>
+                <text class="arch-accent-text" x="495" y="136" text-anchor="middle">SQLite Durable Object</text>
+                <text class="arch-title" x="495" y="156" text-anchor="middle">Journal (CMS + Auth)</text>
+                <text class="arch-sub" x="495" y="175" text-anchor="middle">posts · media · drafts · stats</text>
+
+                <rect class="arch-box" x="626" y="110" width="178" height="78" rx="10"/>
+                <text class="arch-title" x="715" y="138" text-anchor="middle">R2 Backup Bucket</text>
+                <text class="arch-sub" x="715" y="157" text-anchor="middle">jisong-dev-backups</text>
+                <text class="arch-sub" x="715" y="175" text-anchor="middle">Cron 0 18 * * * · SHA-256</text>
+
+                <rect class="arch-box-muted" x="406" y="206" width="398" height="48" rx="10"/>
+                <text class="arch-title" x="605" y="228" text-anchor="middle">Build &amp; Verification Gate (Workers Builds)</text>
+                <text class="arch-sub" x="605" y="245" text-anchor="middle">npm test · esbuild studio · seo.py --check · check.py · search_check.py</text>
+
+                <path class="arch-arrow" d="M148 128 H188"/>
+                <path class="arch-arrow" d="M354 106 L406 54"/>
+                <path class="arch-arrow" d="M354 148 H406"/>
+                <path class="arch-arrow" d="M584 149 H626"/>
+              </svg>
+              <figcaption>静的ページはエッジから即座に配信し、<code>/posts/*</code>・<code>/admin/*</code>・<code>/sitemap.xml</code>・<code>/rss.xml</code>・<code>/search-*.json</code>のみWorkerで先行処理します。</figcaption>
+            </figure>
+          </section>
+
+          <section aria-labelledby="jd-tradeoffs">
+            <h2 id="jd-tradeoffs">設計判断とトレードオフ</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>領域</th><th>採用した設計</th><th>見送った選択肢と理由</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>静的ページ層</strong></td>
+                    <td>素のHTML/CSS/JS＋<code>navigation.py</code>・<code>seo.py</code>検証</td>
+                    <td>読むことが中心のポートフォリオにSPA/Next.jsのランタイム負荷と依存更新コストを持ち込まないため。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>記事ストレージ</strong></td>
+                    <td>SQLite Durable Object（<code>Journal</code>）</td>
+                    <td>GitのMarkdownだけでは予約公開や非公開画像の<code>404</code>隔離が煩雑。単一DOで強い整合性とアクセス制御を確保。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>データ保全</strong></td>
+                    <td>R2日次スナップショット＋<code>SHA-256</code>画像重複排除</td>
+                    <td>原稿がGit外にあるためバックアップ欠落は致命傷。毎日03:00 KSTのCronと保存直後の増分同期で二重化。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3言語SEO</strong></td>
+                    <td>Pythonスクリプトで<code>@graph</code> JSON-LD・<code>hreflang</code>・サイトマップを一括生成</td>
+                    <td>60ページ以上の手動管理は必ずズレるため、CIで差分が出たらビルドを失敗させる設計。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="jd-postmortems">
+            <h2 id="jd-postmortems">実運用ポストモーテム</h2>
+            <div class="postmortem-grid">
+              <div class="postmortem-card">
+                <p class="postmortem-meta">POSTMORTEM 01 · AUTH / WEBKIT</p>
+                <h3>Safariでの管理者ログイン<code>403 Forbidden</code>障害</h3>
+                <dl>
+                  <dt>原因</dt>
+                  <dd>Chromeやcurlでは通る<code>POST /admin/login</code>がSafariのみ<code>403</code>を返却。Workers Observabilityのトレースで、<code>/admin/</code>の<code>Referrer-Policy: no-referrer</code>によりWebKitが<code>Origin: null</code>と<code>Sec-Fetch-Site: same-origin</code>を送っていたことを特定。</dd>
+                  <dt>対策と回帰防止</dt>
+                  <dd><code>Referrer-Policy: same-origin</code>へ変更し、<code>isSameOriginPost(req, url)</code>で<code>Sec-Fetch-Site: same-origin</code>を検証（<code>cross-site</code>は常に<code>403</code>）。<code>/admin</code>への<code>301</code>リダイレクトとあわせ単体テストで固定。</dd>
+                </dl>
+              </div>
+              <div class="postmortem-card">
+                <p class="postmortem-meta">POSTMORTEM 02 · SECURITY / DOS</p>
+                <h3>60 IP全体ロックアウトDoSとランタイム互換修正</h3>
+                <dl>
+                  <dt>原因</dt>
+                  <dd><code>recordAttempt</code>の全体60 IP上限により、外部スキャナが60 IPから試行するだけで管理者本人までロックされるDoSリスクがあった。またWorkers固有の<code>timingSafeEqual</code>はNode 22テストで動作不可。</dd>
+                  <dt>対策</dt>
+                  <dd>IP単位6回制限＋1,024行上限（古い256行の自動削除）へ変更し、Workers/Node両対応の定数時間比較<code>timingSafeEqualBytes</code>を実装。</dd>
+                </dl>
+              </div>
+              <div class="postmortem-card">
+                <p class="postmortem-meta">POSTMORTEM 03 · PERFORMANCE / SEO</p>
+                <h3>公開メディアの<code>noindex</code>解除と571 KB削減</h3>
+                <dl>
+                  <dt>原因</dt>
+                  <dd>公開記事画像（<code>/posts/media/*</code>）に<code>noindex</code>・<code>private, no-store</code>が付与されキャッシュと検索が阻害されており、34pxアバターも144 KB原本を読み込んでいた。</dd>
+                  <dt>対策</dt>
+                  <dd>公開画像は<code>public, max-age=3600, stale-while-revalidate=86400</code>へ変更し非公開画像は<code>404</code>を維持。専用WebP（アバター1.9 KB等）を分離しホームで約571 KB削減。</dd>
+                </dl>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="jd-code">
+            <h2 id="jd-code">実装抜粋</h2>
+            <div class="code-block">
+              <div class="code-block-head"><span>posts/auth.js · Safari対応CSRF/Origin検証</span><span>Cloudflare Workers + Node 22</span></div>
+              <pre><code>export function isSameOriginPost(req, url) {
+  const origin = req.headers.get("Origin");
+  if (origin &amp;&amp; origin !== "null") return origin === url.origin;
+  const fetchSite = req.headers.get("Sec-Fetch-Site");
+  if (fetchSite) return fetchSite === "same-origin";
+  const referer = req.headers.get("Referer");
+  if (referer) {
+    try { return new URL(referer).origin === url.origin; } catch { return false; }
+  }
+  return false;
+}</code></pre>
+            </div>
+            <div class="profile-actions">
+              <a class="profile-button" href="https://github.com/jsbang01357/jisong.dev">GitHubリポジトリを見る<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+              <a class="profile-button profile-button-secondary" href="/ja/posts/">稼働中の記事一覧へ →</a>
+            </div>
+          </section>
+        </article>
+        <p class="case-footer"><a href="/ja/work/">代表作に戻る</a></p>
+      </main>
+      <footer class="signoff"><a href="/ja/choonsik/"><img src="/choonsik-small.webp" alt="チュンシク" width="40" height="40"></a>Jisong Bang · jisong.dev <a href="/ja/cv/">履歴書</a><a href="#main">ページ上部へ ↑</a></footer>
+    </div>
+  </div>
+</body>
+</html>

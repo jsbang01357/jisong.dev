@@ -105,3 +105,10 @@ d765a5f · 책과 지식에 표지 카드 9장과 학습 도구 2개를 배치�
 - [x] 홈 최근 글·근황, 이력서 연혁, 연구, 프로젝트, 연락, MedicalFrame 순서 정리와 `/now/` 리디렉션
 - [x] 코니춘 PDF 쪽수, 대표작 번호, 줄바꿈 수정
 - [x] 1시간·2시간 바이브코딩 강의안 추가
+
+# 시니어 엔지니어 포트폴리오 고도화 · 4대 플래그십 케이스 스터디 (2026-12-27)
+- [x] `ui-ux-pro-max` 스킬 전역 설치(`~/.gemini/config/skills/ui-ux-pro-max`) 및 `DESIGN.md` 가드레일 기반 스위스 에디토리얼 컴포넌트 CSS 추가
+- [x] Phase 1: `/en/posts/series/` `"Series 목차 →"` 한글 누출 수정, `feed.json` `seriesLocalized`·`recentByLocale` 추가, 관련 글 오매핑 교정(`work/clinic/`, `work/bibleframe/`), `/cv/`·`/now/` 팩트·기술 스택 동기화 및 PDF 3종 재생성, `sitemap.xml` `kmle` `<lastmod>` 보완, `llms.txt`·`profile.json` 동기화
+- [x] Phase 2: `/projects/` 구조 유지, `/work/`(KO/EN/JA) 4대 플래그십(`MedicalFrame`, `EstroFrame`, `CleanText`, `jisong.dev`) 재편 및 실제 코드베이스·합성 검증·아키텍처 SVG·보안 경계·포스트모텀 기반 상세 페이지 12종 고도화/신설 (`/work/jisong-dev/` KO/EN/JA + OG 공유 이미지 + 검색 인덱스)
+- [x] Phase 3: R2 사전 전체 백업 후 라이브 DO 대표 엔지니어링 글 4편(`#16`, `#18`, `#22`, `#23`) 상단 고정 + 영문·일문 전문 번역 등록 + 오탈자 4건(`#7`, `#11`, `#16`, `#31`) 수정
+- [x] Phase 4: `320·390·768·1440px` 48개 뷰포트·SVG 텍스트 클리핑·라이트/다크 전수 검증, 로컬 테스트/SEO/링크/검색 통과, 배포 및 라이브 검증 완료

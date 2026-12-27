@@ -328,6 +328,7 @@ function renderSeriesIndex(shell, groups, lang) {
       postsName: "글",
       unit: "편",
       min: "분",
+      toc: "연재 목차 →",
       start: "1화부터 읽기 →",
     },
     en: {
@@ -340,6 +341,7 @@ function renderSeriesIndex(shell, groups, lang) {
       postsName: "Posts",
       unit: " posts",
       min: " min total",
+      toc: "Browse episodes →",
       start: "Read from Part 1 →",
     },
     ja: {
@@ -352,6 +354,7 @@ function renderSeriesIndex(shell, groups, lang) {
       postsName: "記事",
       unit: "件",
       min: "分",
+      toc: "連載目次 →",
       start: "第1回から読む →",
     },
   }[lang];
@@ -413,7 +416,7 @@ function renderSeriesIndex(shell, groups, lang) {
     .map((g) => {
       const m = seriesMeta(g.name, lang);
       const firstPost = g.chronological[0];
-      return `<article class="series-card">${g.cover ? `<a class="series-thumb" href="${path}${g.slug}/" tabindex="-1" aria-hidden="true"><img src="${g.cover}" alt=""></a>` : ""}<div class="series-body"><small>${g.posts.length}${copy.unit} · ${g.totalMinutes}${copy.min}</small><h2><a href="${path}${g.slug}/">${e(m.title)}</a></h2>${lang !== "ko" && m.title !== m.koName ? `<p class="series-ko" lang="ko">${e(m.koName)}</p>` : ""}<p>${e(m.summary)}</p><div class="casebar"><a href="${path}${g.slug}/">${copy.h1} 목차 →</a>${firstPost ? `<a href="${postHref(firstPost, lang)}">${copy.start}</a>` : ""}</div></div></article>`;
+      return `<article class="series-card">${g.cover ? `<a class="series-thumb" href="${path}${g.slug}/" tabindex="-1" aria-hidden="true"><img src="${g.cover}" alt=""></a>` : ""}<div class="series-body"><small>${g.posts.length}${copy.unit} · ${g.totalMinutes}${copy.min}</small><h2><a href="${path}${g.slug}/">${e(m.title)}</a></h2>${lang !== "ko" && m.title !== m.koName ? `<p class="series-ko" lang="ko">${e(m.koName)}</p>` : ""}<p>${e(m.summary)}</p><div class="casebar"><a href="${path}${g.slug}/">${e(copy.toc)}</a>${firstPost ? `<a href="${postHref(firstPost, lang)}">${copy.start}</a>` : ""}</div></div></article>`;
     })
     .join("");
 
@@ -785,12 +788,20 @@ function buildFeedJson(rows) {
     const en = postTranslation(p, "en");
     const ja = postTranslation(p, "ja");
     const sSlug = p.series ? seriesSlug(p.series) : "";
+    const sLocalized = p.series
+      ? {
+          ko: seriesMeta(p.series, "ko").title,
+          en: seriesMeta(p.series, "en").title,
+          ja: seriesMeta(p.series, "ja").title,
+        }
+      : { ko: "에세이", en: "Essay", ja: "エッセイ" };
     return {
       id: p.id,
       href: `/posts/${p.id}/`,
       title: p.title,
       subtitle: p.subtitle || "",
       series: label(p),
+      seriesLocalized: sLocalized,
       seriesSlug: sSlug,
       published: p.published,
       day: day(p),
@@ -806,6 +817,12 @@ function buildFeedJson(rows) {
     ...rows.filter((p) => p.pinned),
     ...rows.filter((p) => !p.pinned),
   ];
+  const recentFor = (lang) => {
+    if (lang === "ko") return prioritized.slice(0, 4).map(toCard);
+    const translated = prioritized.filter((p) => postTranslation(p, lang));
+    const rest = prioritized.filter((p) => !postTranslation(p, lang));
+    return [...translated, ...rest].slice(0, 4).map(toCard);
+  };
   const byWork = {};
   for (const key of Object.keys(PORTFOLIO_WORKS)) byWork[key] = [];
   for (const p of prioritized) {
@@ -828,6 +845,11 @@ function buildFeedJson(rows) {
     updatedAt: new Date().toISOString(),
     totalPosts: rows.length,
     recent: prioritized.slice(0, 4).map(toCard),
+    recentByLocale: {
+      ko: recentFor("ko"),
+      en: recentFor("en"),
+      ja: recentFor("ja"),
+    },
     series,
     byWork,
   };

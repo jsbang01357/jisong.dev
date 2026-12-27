@@ -12,10 +12,14 @@
 - [English profile](https://jisong.dev/en/): Jisong Bang, founder and CEO of MedicalFrame
 - [日本語プロフィール](https://jisong.dev/ja/): Jisong Bangの経歴と活動
 
-## 작업과 근거
+## 대표 엔지니어링 사례 (4대 플래그십)
 
-- [MedicalFrame](https://jisong.dev/work/medicalframe/): 진료 메모와 초안의 검토 과정, 창업자의 역할
-- [EstroFrame](https://jisong.dev/research/estroframe/): 에스트라디올 약동학 연구와 한계, AsiaPATH 2026 전자 포스터 초록 채택 기록. 개인의 수술 위험과 투약 시점을 결정하는 모델이 아닙니다.
+- [MedicalFrame](https://jisong.dev/work/medicalframe/): OpenEMR 비파괴 사이드카 아키텍처, 결정론적 파서·HyperSOAP 합성 검증(각 200/200), Companion 보안 설계, 현시점 안전장치와 병원 실도입 전 필수 통제 구분.
+- [EstroFrame](https://jisong.dev/research/estroframe/): 에스트라디올 약동학 시뮬레이션(1-구획 Bateman·2-구획 탐색·역보정), React+FastAPI 풀스택 재구축 및 Golden-Case 5건 회귀 검증, AsiaPATH 2026 전자 포스터 초록 채택 기록. 개인의 수술 위험과 투약 시점을 결정하는 모델이 아닙니다.
+- [CleanText](https://jisong.dev/work/cleantext/): Cloudflare Workers 정적 SPA와 `CSP: connect-src 'none'`으로 브라우저 외부 전송을 차단한 4-Way 결정론적 EMR 검사표 파서·텍스트 정규화·비식별화 도구.
+- [jisong.dev 아키텍처](https://jisong.dev/work/jisong-dev/): Zero-framework 정적 포트폴리오, Cloudflare Workers + SQLite Durable Object CMS, R2 SHA-256 중복제거 자동 백업, Safari 인증 장애·전역 잠금 DoS 포스트모텀.
+
+## 작업과 근거
 - [프로젝트](https://jisong.dev/projects/): 제품과 연구용 시제품, 공개 코드
 - [지송 책방](https://jisong.dev/books/)에서 [가능성의 부채](https://dop.jisong.dev/)와 [어떻게 딸깍할 것인가](https://cnc.jisong.dev/)의 출간 전 미리보기, 공개본, 기획 중인 가제, [브런치 매거진](https://jisong.dev/books/#brunch)을 볼 수 있다.
 - [강의안 예시](https://jisong.dev/contact/#teaching): 45분 워크숍 구성과 강의 문의

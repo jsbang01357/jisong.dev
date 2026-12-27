@@ -247,6 +247,7 @@ const normalizedRoute = location.pathname
 const WORK_ROUTES = new Set([
   'work/medicalframe/',
   'work/cleantext/',
+  'work/jisong-dev/',
   'work/clinic/',
   'work/bibleframe/',
   'research/estroframe/',
@@ -265,6 +266,7 @@ if (recentBox || WORK_ROUTES.has(normalizedRoute)) {
       const localePrefix = japanese ? '/ja' : english ? '/en' : '';
       const minText = n => (japanese ? `${n}分` : english ? `${n} min` : `${n}분`);
       const pinLabel = japanese ? '注目 · ' : english ? 'Featured · ' : '대표 · ';
+      const origTag = japanese ? ' · 原文(韓国語)' : english ? ' · Korean' : '';
 
       function buildPostLink(item) {
         const tr = langKey !== 'ko' ? item.translations?.[langKey] : null;
@@ -272,17 +274,19 @@ if (recentBox || WORK_ROUTES.has(normalizedRoute)) {
         a.className = 'feed-post-item';
         a.href = tr ? tr.href : item.href;
         if (!tr && langKey !== 'ko') a.lang = 'ko';
+        const seriesLabel = item.seriesLocalized?.[langKey] || item.series;
         const meta = document.createElement('small');
-        meta.textContent = `${item.pinned ? pinLabel : ''}${item.series} · ${item.day} · ${minText(item.minutes)}`;
+        meta.textContent = `${item.pinned ? pinLabel : ''}${seriesLabel} · ${item.day} · ${minText(item.minutes)}${!tr && langKey !== 'ko' ? origTag : ''}`;
         const title = document.createElement('strong');
         title.textContent = tr ? tr.title : item.title;
         a.append(meta, title);
         return a;
       }
 
-      if (recentBox && feed.recent?.length) {
+      const recentItems = feed.recentByLocale?.[langKey] || feed.recent;
+      if (recentBox && recentItems?.length) {
         const listEl = recentBox.querySelector('[data-recent-list]');
-        listEl.replaceChildren(...feed.recent.slice(0, 4).map(buildPostLink));
+        listEl.replaceChildren(...recentItems.slice(0, 4).map(buildPostLink));
         recentBox.hidden = false;
       }
 
@@ -290,13 +294,14 @@ if (recentBox || WORK_ROUTES.has(normalizedRoute)) {
         const items = feed.byWork?.[normalizedRoute];
         const main = document.querySelector('#main');
         if (items?.length && main && !main.querySelector('.work-related-posts')) {
+          const hasLocalized = langKey !== 'ko' && items.some(it => it.translations?.[langKey]);
           const sec = document.createElement('section');
           sec.className = 'panel work-related-posts';
           const h2 = document.createElement('h2');
           h2.textContent = japanese
-            ? '関連する記事・エッセイ'
+            ? '関連する技術記事・エッセイ'
             : english
-              ? 'Related essays (Korean)'
+              ? (hasLocalized ? 'Related engineering posts' : 'Related essays (Korean)')
               : '함께 읽을 글';
           const head = document.createElement('div');
           head.className = 'recent-head';
