@@ -10,7 +10,13 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <script src="/theme.js"></script>
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(()=>{const s=matchMedia('(prefers-color-scheme: dark)'),r=document.documentElement;let m='auto';try{m=localStorage.getItem('scheme')||m}catch{}function a(){r.dataset.theme=m==='auto'?(s.matches?'dark':'light'):m;const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=r.dataset.theme==='dark'?'#101522':'#ffffff'}a();r.classList.add('js');s.addEventListener('change',a);document.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('[data-mode]');if(!p)return;p.hidden=false;p.value=m;p.onchange=()=>{m=p.value;try{localStorage.setItem('scheme',m)}catch{}a()}})})();</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="방지송 디지털 명함 | MedicalFrame">
   <meta property="og:description" content="MedicalFrame 창업자 겸 대표 방지송의 업무용 연락처를 저장하고, 이력서와 LinkedIn, GitHub, ORCID 프로필을 확인하세요.">
@@ -78,6 +84,7 @@
 }</script>
   <link rel="stylesheet" href="/home.css">
   <script src="/profile.js" defer></script>
+  <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Jisong Bang">
 </head>
 <body data-area="card">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -124,7 +131,7 @@
             <a class="profile-button profile-button-secondary" href="/cv/jisong-bang-ko.pdf" download><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#doc"/></svg>이력서 PDF</a>
           </div>
           <div class="socials"><a href="https://www.linkedin.com/in/jisongbang/">LinkedIn</a><a href="https://github.com/jsbang01357">GitHub</a><a href="https://orcid.org/0009-0001-5671-3814">ORCID</a></div>
-          <figure><img width="184" height="184" src="/card/ko.png" alt="https://jisong.dev/card/ QR"><figcaption><a href="/card/">jisong.dev/card</a></figcaption></figure>
+          <figure><img width="184" height="184" src="/card/ko.png" alt="https://jisong.dev/card/ QR" loading="lazy"><figcaption><a href="/card/">jisong.dev/card</a></figcaption></figure>
         </article>
       <section class="media-kit" id="contact" aria-labelledby="bio-title">
   <div>

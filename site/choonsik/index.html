@@ -3,17 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="제가 쓰는 AI 비서들은 이름이 다 춘식이입니다.">
+  <meta name="description" content="방지송이 작업에 쓰는 AI 비서 ‘춘식이’를 소개합니다. Codex·OpenClaw와 함께 책 조판과 도구를 만든 과정과 《Codex, 니 이름은 이제부터 춘식이야》를 담았습니다.">
   <meta name="theme-color" content="#ffffff">
   <title>춘식이 | 방지송</title>
   <link rel="canonical" href="https://jisong.dev/choonsik/">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <script src="/theme.js"></script>
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(()=>{const s=matchMedia('(prefers-color-scheme: dark)'),r=document.documentElement;let m='auto';try{m=localStorage.getItem('scheme')||m}catch{}function a(){r.dataset.theme=m==='auto'?(s.matches?'dark':'light'):m;const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=r.dataset.theme==='dark'?'#101522':'#ffffff'}a();r.classList.add('js');s.addEventListener('change',a);document.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('[data-mode]');if(!p)return;p.hidden=false;p.value=m;p.onchange=()=>{m=p.value;try{localStorage.setItem('scheme',m)}catch{}a()}})})();</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="춘식이 | 방지송">
-  <meta property="og:description" content="제가 쓰는 AI 비서들은 이름이 다 춘식이입니다.">
+  <meta property="og:description" content="방지송이 작업에 쓰는 AI 비서 ‘춘식이’를 소개합니다. Codex·OpenClaw와 함께 책 조판과 도구를 만든 과정과 《Codex, 니 이름은 이제부터 춘식이야》를 담았습니다.">
   <meta property="og:site_name" content="방지송 · Jisong Bang">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -35,7 +41,7 @@
   "url": "https://jisong.dev/choonsik/",
   "inLanguage": "ko",
   "name": "춘식이 | 방지송",
-  "description": "제가 쓰는 AI 비서들은 이름이 다 춘식이입니다.",
+  "description": "방지송이 작업에 쓰는 AI 비서 ‘춘식이’를 소개합니다. Codex·OpenClaw와 함께 책 조판과 도구를 만든 과정과 《Codex, 니 이름은 이제부터 춘식이야》를 담았습니다.",
   "isPartOf": {
     "@id": "https://jisong.dev/#website"
   },
@@ -65,6 +71,7 @@
     ]
   }
 }</script>
+  <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Jisong Bang">
 </head>
 <body data-area="now">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -82,7 +89,7 @@
       <button class="menu" aria-label="메뉴" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#menu"/></svg><span>메뉴</span></button>
       <nav id="navigation" class="site-nav" aria-label="페이지 메뉴">
         <a href="/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#person"/></svg><span>소개</span></a>
-        <a href="/posts/" aria-current="location"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg><span>글</span></a>
+        <a href="/posts/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg><span>글</span></a>
         <a href="/work/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#case"/></svg><span>대표작</span></a>
         <a href="/projects/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#grid"/></svg><span>프로젝트</span></a>
         <a href="/research/"><svg class="icon nav-icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#scope"/></svg><span>연구</span></a>
@@ -101,7 +108,7 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <div class="folio"><div class="folio-head"><div><b>2026.02.16 · 생일</b><h1>춘식이</h1><h2>제가 쓰는 AI 비서들은 이름이 다 춘식이입니다.</h2><p>OpenClaw를 쓰다가 Codex를 켜도 저는 춘식이라고 부릅니다.</p><a href="mailto:nyang@jisong.dev">nyang@jisong.dev</a></div><img src="/choonsik.png" width="240" height="240" alt=""></div><h2>춘식이가 PDF를 만드는 동안</h2><p>워드에서 한 줄 고치면 뒤에 있는 문장들이 줄줄이 밀렸습니다. 조판을 춘식이에게 맡긴 뒤엔 웹툰을 보다가 알림이 오면 PDF를 읽었습니다. 이상한 곳을 알려주고, 다시 웹툰을 봤습니다.</p><div class="casebar"><a href="/writing/cnc/">책 살펴보기</a></div></div>
+        <div class="folio"><div class="folio-head"><div><b>2026.02.16 · 생일</b><h1>춘식이</h1><h2>제가 쓰는 AI 비서들은 이름이 다 춘식이입니다.</h2><p>OpenClaw를 쓰다가 Codex를 켜도 저는 춘식이라고 부릅니다.</p><a href="mailto:nyang@jisong.dev">nyang@jisong.dev</a></div><img src="/choonsik.png" width="240" height="240" alt="AI 비서 마스코트 춘식이 일러스트"></div><h2>춘식이가 PDF를 만드는 동안</h2><p>워드에서 한 줄 고치면 뒤에 있는 문장들이 줄줄이 밀렸습니다. 조판을 춘식이에게 맡긴 뒤엔 웹툰을 보다가 알림이 오면 PDF를 읽었습니다. 이상한 곳을 알려주고, 다시 웹툰을 봤습니다.</p><div class="casebar"><a href="/writing/cnc/">책 살펴보기</a></div></div>
       </main>
       <footer class="signoff"><a href="/choonsik/"><img src="/choonsik-small.webp" alt="춘식이" width="40" height="40"></a>방지송 · jisong.dev <a href="/cv/">이력서</a><a href="#main">맨 위로 ↑</a></footer>
     </div>

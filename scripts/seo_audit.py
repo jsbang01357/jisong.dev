@@ -56,7 +56,7 @@ def audit(base):
     robots = get("robots.txt")
     assert "Sitemap: "+ROOT+"sitemap.xml" in robots
     if not base:
-        assert robots.strip() == 'User-agent: *\nAllow: /\n\nSitemap: '+ROOT+'sitemap.xml'
+        assert robots.strip() == 'User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: '+ROOT+'sitemap.xml'
     profile = json.loads(get('profile.json'))
     assert not re.search(r'@gmail|mailto:|/admin/|/posts/media/',json.dumps(profile))
     urls = [n.text for n in ET.fromstring(get('sitemap.xml')).iterfind('.//{*}loc')]

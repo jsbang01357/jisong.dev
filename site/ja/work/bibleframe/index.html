@@ -10,7 +10,13 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <script src="/theme.js"></script>
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(()=>{const s=matchMedia('(prefers-color-scheme: dark)'),r=document.documentElement;let m='auto';try{m=localStorage.getItem('scheme')||m}catch{}function a(){r.dataset.theme=m==='auto'?(s.matches?'dark':'light'):m;const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=r.dataset.theme==='dark'?'#101522':'#ffffff'}a();r.classList.add('js');s.addEventListener('change',a);document.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('[data-mode]');if(!p)return;p.hidden=false;p.value=m;p.onchange=()=>{m=p.value;try{localStorage.setItem('scheme',m)}catch{}a()}})})();</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="BibleFrame | Jisong Bang（バン・ジソン）">
   <meta property="og:description" content="BibleFrameでカトリック聖書73書の韓国語機械翻訳の草稿を節ごとに検索し、章ごとに聴く仕組みと、公開コードの66書版との違いを紹介します。">
@@ -51,6 +57,13 @@
     "@id": "https://jisong.dev/work/bibleframe/#app",
     "name": "BibleFrame",
     "url": "https://bibleframe.jisong.dev/",
+    "applicationCategory": "ReferenceApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
     "creator": {
       "@id": "https://jisong.dev/#jisong-bang"
     },
@@ -85,6 +98,7 @@
 }</script>
   <link rel="stylesheet" href="/demos.css">
   <script src="/demos.js" defer></script>
+  <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Jisong Bang">
 </head>
 <body data-area="work">
   <a class="skip" href="#main">本文へ</a>

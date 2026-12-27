@@ -33,6 +33,8 @@ class Page(HTMLParser):
             assert "alt" in a
         for name in ["href", "src"]:
             if name in a:
+                if tag == "link" and a.get("rel") in {"preconnect", "dns-prefetch"}:
+                    continue
                 self.links.add(a[name])
         if a.get("property") == "og:image":
             self.links.add(a["content"])

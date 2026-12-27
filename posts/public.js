@@ -121,7 +121,7 @@ const output = (
   s,
   type = "text/html",
   status = 200,
-  cacheControl = "no-store",
+  cacheControl = "public, max-age=60, stale-while-revalidate=300",
 ) =>
   new Response(s, {
     status,
@@ -131,6 +131,32 @@ const output = (
       "Cache-Control": cacheControl,
     },
   });
+
+async function notFound(env, url) {
+  try {
+    const res = await env.ASSETS.fetch(new URL("/404.html", url).href);
+    if (res.ok) {
+      return new Response(await res.text(), {
+        status: 404,
+        headers: {
+          ...securityHeaders,
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Robots-Tag": "noindex",
+        },
+      });
+    }
+  } catch {}
+  return new Response("Not found", {
+    status: 404,
+    headers: {
+      ...securityHeaders,
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex",
+    },
+  });
+}
 
 // Small counts read as "nobody reads this"; the admin stats panel keeps
 // every number. Show the count publicly only from this threshold.
@@ -197,6 +223,7 @@ function archive(rows, lang) {
       pinBadge: "대표 글",
       minUnit: "분",
       viewsUnit: "조회 ",
+      listLabel: "글 목록",
     },
     en: {
       search: "Search posts",
@@ -209,6 +236,7 @@ function archive(rows, lang) {
       pinBadge: "Featured",
       minUnit: " min",
       viewsUnit: "",
+      listLabel: "Post list",
     },
     ja: {
       search: "記事を検索",
@@ -221,6 +249,7 @@ function archive(rows, lang) {
       pinBadge: "注目",
       minUnit: "分",
       viewsUnit: "閲覧 ",
+      listLabel: "記事一覧",
     },
   }[lang];
 
@@ -250,7 +279,7 @@ function archive(rows, lang) {
      : ""
  }
  <p class="total" aria-live="polite"><b id="total">${rows.length}</b>${copy.count}</p>
- <section class="entries" aria-label="글 목록">${orderedRows
+ <section class="entries" aria-label="${copy.listLabel}">${orderedRows
    .map((p) => {
      const tr = lang !== "ko" ? postTranslation(p, lang) : null;
      const itemTitle = tr ? tr.title : p.title;
@@ -431,7 +460,7 @@ function renderSeriesIndex(shell, groups, lang) {
     image: origin + "/jisong-share.jpg",
     alternates,
     ldHtml: jsonLD(pageLd),
-    extraMeta: '<meta property="og:type" content="website">',
+    extraMeta: `<meta property="og:type" content="website"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${e(copy.title)}">`,
   });
   out = rewriteLocaleLinks(
     out,
@@ -561,7 +590,7 @@ function renderSeriesDetail(shell, group, lang) {
     image: origin + (group.cover || "/jisong-share.jpg"),
     alternates,
     ldHtml: jsonLD(pageLd) + listGraph(group.chronological, lang, url),
-    extraMeta: '<meta property="og:type" content="website">',
+    extraMeta: `<meta property="og:type" content="website">${group.cover ? "" : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}<meta property="og:image:alt" content="${e(copy.title)}">`,
   });
   out = rewriteLocaleLinks(
     out,
@@ -618,6 +647,8 @@ function detail(shell, p, rows, lang = "ko") {
       next: "다음 글 →",
       otherNav: "다른 글",
       coverAlt: " 표지",
+      progressLabel: "읽기 진행률",
+      crumbRoot: "포트폴리오",
     },
     en: {
       back: "← All posts",
@@ -634,6 +665,8 @@ function detail(shell, p, rows, lang = "ko") {
       next: "Next →",
       otherNav: "Adjacent posts",
       coverAlt: " cover",
+      progressLabel: "Reading progress",
+      crumbRoot: "Portfolio",
     },
     ja: {
       back: "← 記事一覧",
@@ -650,6 +683,8 @@ function detail(shell, p, rows, lang = "ko") {
       next: "次の記事 →",
       otherNav: "前後の記事",
       coverAlt: " 表紙",
+      progressLabel: "読了の進捗",
+      crumbRoot: "ポートフォリオ",
     },
   }[lang];
 
@@ -705,6 +740,7 @@ function detail(shell, p, rows, lang = "ko") {
       },
     },
     author: authorNode(lang),
+    publisher: { "@id": origin + "/#jisong-bang" },
   };
 
   const i = rows.indexOf(p);
@@ -755,9 +791,11 @@ function detail(shell, p, rows, lang = "ko") {
          .join("")}</details>`
      : ""
  }
- <nav class="adjacent" aria-label="${copy.otherNav}">${link(rows[i + 1], copy.prev)}${link(rows[i - 1], copy.next)}</nav></article><progress id="progress" max="1" value="0" aria-label="읽기 진행률"></progress>`;
+ <nav class="adjacent" aria-label="${copy.otherNav}">${link(rows[i + 1], copy.prev)}${link(rows[i - 1], copy.next)}</nav></article><progress id="progress" max="1" value="0" aria-label="${copy.progressLabel}"></progress>`;
 
-  const extraMeta = `<meta property="og:type" content="article"><meta name="author" content="${authorLabel}"><meta property="article:author" content="${origin}/"><meta property="article:published_time" content="${p.published}"><meta property="article:modified_time" content="${modified(p)}"><meta property="article:section" content="${e(sectionLabel)}"><meta property="og:image:alt" content="${p.cover ? e(headline) + copy.coverAlt : "방지송 · Jisong Bang"}">`;
+  const extraMeta = `<meta property="og:type" content="article"><meta name="author" content="${authorLabel}"><meta property="article:author" content="${origin}/"><meta property="article:published_time" content="${p.published}"><meta property="article:modified_time" content="${modified(p)}"><meta property="article:section" content="${e(sectionLabel)}">${p.cover ? "" : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}<meta property="og:image:alt" content="${p.cover ? e(headline) + copy.coverAlt : "방지송 · Jisong Bang"}">`;
+
+  const crumb = `<p class="path"><a href="${homePath}">${e(copy.crumbRoot)}</a><span aria-hidden="true">/</span><a href="${PREFIX[lang]}/posts/">${e(copy.postsName)}</a><span aria-hidden="true">/</span><strong>${e(headline)}</strong></p>`;
 
   let out = replaceShellHead(shell, {
     title,
@@ -776,6 +814,7 @@ function detail(shell, p, rows, lang = "ko") {
     hasJa ? `/ja/posts/${p.id}/` : "/ja/posts/",
     lang,
   );
+  out = out.replace(/<p class="path">[\s\S]*?<\/p>/, () => crumb);
   return out.replace(
     /<main [^>]+>[\s\S]*?<\/main>/,
     () =>
@@ -893,7 +932,7 @@ export async function publicPage(req, env, url) {
     !seriesDetailMatch &&
     !archiveMatch
   ) {
-    return output("Not found", "text/plain", 404);
+    return notFound(env, url);
   }
 
   const now = new Date().toISOString();
@@ -905,8 +944,16 @@ export async function publicPage(req, env, url) {
   const { results: rows } = await env.DB.prepare(query).bind(now).all();
 
   if (path === "/rss.xml") {
+    const latestBuild = rows.length
+      ? new Date(
+          rows.reduce(
+            (acc, p) => (modified(p) > acc ? modified(p) : acc),
+            modified(rows[0]),
+          ),
+        ).toUTCString()
+      : new Date().toUTCString();
     return output(
-      `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>방지송의 글</title><link>${origin}/posts/</link><description>의학과 공학 사이</description><language>ko</language>${rows.map((p) => `<item><title>${e(p.title)}</title><link>${origin}/posts/${p.id}/</link><guid>${origin}/posts/${p.id}/</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate><description>${e(summary(p))}</description></item>`).join("")}</channel></rss>`,
+      `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>방지송의 글</title><link>${origin}/posts/</link><atom:link href="${origin}/rss.xml" rel="self" type="application/rss+xml"/><description>의학과 공학 사이</description><language>ko</language><lastBuildDate>${latestBuild}</lastBuildDate>${rows.map((p) => `<item><title>${e(p.title)}</title><link>${origin}/posts/${p.id}/</link><guid isPermaLink="true">${origin}/posts/${p.id}/</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate><description>${e(summary(p))}</description></item>`).join("")}</channel></rss>`,
       "application/rss+xml",
     );
   }
@@ -964,11 +1011,22 @@ export async function publicPage(req, env, url) {
         );
       }
     }
+    let xml = await base.text();
+    if (rows.length) {
+      const latestDay = dateKST(
+        rows.reduce(
+          (acc, p) => (modified(p) > acc ? modified(p) : acc),
+          modified(rows[0]),
+        ),
+      );
+      xml = xml.replace(
+        /(<loc>https:\/\/jisong\.dev\/(?:(?:en|ja)\/)?posts\/<\/loc><lastmod>)([^<]+)(<\/lastmod>)/g,
+        (_, open, cur, close) => `${open}${latestDay > cur ? latestDay : cur}${close}`,
+      );
+    }
+    const appended = extraUrls.length ? "  " + extraUrls.join("\n  ") + "\n" : "";
     return output(
-      (await base.text()).replace(
-        "</urlset>",
-        extraUrls.join("") + "</urlset>",
-      ),
+      xml.replace("</urlset>", appended + "</urlset>"),
       "application/xml",
     );
   }
@@ -1004,7 +1062,7 @@ export async function publicPage(req, env, url) {
 
   if (seriesIndexMatch) {
     const groups = groupSeries(rows);
-    if (!groups.length) return output("Not found", "text/plain", 404);
+    if (!groups.length) return notFound(env, url);
     return output(
       await reserveImages(renderSeriesIndex(shell, groups, lang), env.store),
     );
@@ -1013,7 +1071,7 @@ export async function publicPage(req, env, url) {
   if (seriesDetailMatch) {
     const groups = groupSeries(rows);
     const group = groups.find((g) => g.slug === seriesDetailMatch[2]);
-    if (!group) return output("Not found", "text/plain", 404);
+    if (!group) return notFound(env, url);
     return output(
       await reserveImages(renderSeriesDetail(shell, group, lang), env.store),
     );
@@ -1022,9 +1080,9 @@ export async function publicPage(req, env, url) {
   if (detailMatch) {
     const postId = Number(detailMatch[2]);
     const p = rows.find((r) => r.id === postId);
-    if (!p) return output("Not found", "text/plain", 404);
+    if (!p) return notFound(env, url);
     if (lang !== "ko" && !postTranslation(p, lang)) {
-      return output("Not found", "text/plain", 404);
+      return notFound(env, url);
     }
     return output(
       await reserveImages(detail(shell, p, rows, lang), env.store),

@@ -10,7 +10,13 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <script src="/theme.js"></script>
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(()=>{const s=matchMedia('(prefers-color-scheme: dark)'),r=document.documentElement;let m='auto';try{m=localStorage.getItem('scheme')||m}catch{}function a(){r.dataset.theme=m==='auto'?(s.matches?'dark':'light'):m;const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=r.dataset.theme==='dark'?'#101522':'#ffffff'}a();r.classList.add('js');s.addEventListener('change',a);document.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('[data-mode]');if(!p)return;p.hidden=false;p.value=m;p.onchange=()=>{m=p.value;try{localStorage.setItem('scheme',m)}catch{}a()}})})();</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="방지송의 대표작 | MedicalFrame과 EstroFrame">
   <meta property="og:description" content="방지송이 병원 실습에서 발견한 반복 입력 문제를 MedicalFrame으로 풀어 간 과정과, 약동학 수업에서 시작한 EstroFrame 연구를 소개합니다.">
@@ -69,6 +75,53 @@
       "@id": "https://jisong.dev/writing/cnc/#book"
     }
   ],
+  "hasPart": {
+    "@type": "FAQPage",
+    "@id": "https://jisong.dev/work/#faq",
+    "inLanguage": "ko",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "방지송은 MedicalFrame에서 어떤 일을 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "창업자 겸 대표로서 병원에서 반복되는 기록 업무를 찾고, 의료진이 AI 초안을 원문과 대조하고 고칠 수 있도록 제품을 설계합니다. 진료 메모와 초안 비교하기"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "진료 메모를 자동으로 정리할 때 어디까지 맡길 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "“다음 주쯤”에서 “쯤”이 사라지면 잠정적인 일정이 약속으로 바뀝니다. MedicalFrame에서는 원문과 초안을 나란히 놓고 의료진이 날짜를 확인하도록 했습니다. 진료 기록 검토 과정"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "검사 결과를 표로 옮길 때 어떤 정보가 빠질까요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "숫자와 단위만 추출하면 문장으로 쓴 소견이 빠집니다. CleanText에서는 먼저 결과의 종류를 나누고, 단위가 없는 값과 중복 항목을 원문에서 다시 확인합니다. 검사 결과를 표로 바꿔 보기"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "EstroFrame은 어떤 연구인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "방지송이 약동학 수업에서 시작한 연구로, 에스트라디올 투여를 중단한 뒤 농도가 어떻게 달라지는지 모델로 살폈습니다. 초록은 AsiaPATH 2026 전자 포스터로 채택됐습니다. 연구 방법과 한계 보기"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "방지송의 책과 강의 자료는 어디서 볼 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "지송 책방에 책과 브런치 연재를 모았습니다. 책에서 다룬 주제로 강의나 워크숍도 가능합니다. 강의 제안은 강의 문의로 보내 주세요."
+        }
+      }
+    ]
+  },
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "@id": "https://jisong.dev/work/#breadcrumb",
@@ -88,6 +141,7 @@
     ]
   }
 }</script>
+  <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Jisong Bang">
 </head>
 <body data-area="work">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -143,7 +197,7 @@
             <div class="flagship-top"><span class="flagship-index">02 · PK SIMULATION ENGINE</span><span class="flagship-badge">Zenodo DOI · AsiaPATH 2026</span></div>
             <h2><a href="/research/estroframe/">EstroFrame v2.0</a></h2>
             <p class="flagship-thesis">5개 투약 경로의 에스트라디올 농도 곡선을 1-구획 Bateman 모델과 Newton-Raphson 역산으로 시뮬레이션하고, 120명·297건 합성 코호트 논문 및 React+FastAPI v2.0으로 검증한 연구 플랫폼입니다.</p>
-            <figure class="flagship-media"><a href="/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" alt="EstroFrame 약동학 시뮬레이션 미리보기"></a></figure>
+            <figure class="flagship-media"><a href="/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" loading="lazy" alt="EstroFrame 약동학 시뮬레이션 미리보기"></a></figure>
             <dl class="spec-strip">
               <div><dt>합성 코호트</dt><dd>120명 · 297건</dd></div>
               <div><dt>통합 MAE</dt><dd>105.7 → 102.3</dd></div>
@@ -155,7 +209,7 @@
             <div class="flagship-top"><span class="flagship-index">03 · ZERO-BACKEND PARSER</span><span class="flagship-badge">CSP connect-src 'none'</span></div>
             <h2><a href="/work/cleantext/">CleanText v3.0</a></h2>
             <p class="flagship-thesis">“서버에 저장하지 않습니다”라는 약속 대신 브라우저 CSP로 외부 통신 자체를 차단하고, 정량·정성·서술형·미분류 4갈래로 EMR 텍스트를 결정론적으로 파싱합니다.</p>
-            <figure class="flagship-media"><a href="/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" alt="CleanText 검사표 변환 및 텍스트 정리 미리보기"></a></figure>
+            <figure class="flagship-media"><a href="/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" loading="lazy" alt="CleanText 검사표 변환 및 텍스트 정리 미리보기"></a></figure>
             <dl class="spec-strip">
               <div><dt>네트워크 차단</dt><dd>connect-src none</dd></div>
               <div><dt>코어 로직</dt><dd>1,569 LOC TS</dd></div>
@@ -177,16 +231,16 @@
           </article>
         </section>
         <h2 class="other-heading">함께 볼 작업</h2>
-        <div class="work-grid more-work"><article class="work illustrated"><div class="game-image"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#game"/></svg></div><h2><a href="/work/clinic/">백만 외래 보기</a></h2><p>수납이 밀리는 병원에 진료실을 더 열면 얼마나 달라질까요?</p><p><a href="/work/clinic/">처리량 실험하기 →</a></p><p><a href="https://games.jisong.dev/lunch">점심을 지켜라! · 90s ↗</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/bible.jpg" width="1200" height="630" alt="">
+        <div class="work-grid more-work"><article class="work illustrated"><div class="game-image"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#game"/></svg></div><h3><a href="/work/clinic/">백만 외래 보기</a></h3><p>수납이 밀리는 병원에 진료실을 더 열면 얼마나 달라질까요?</p><p><a href="/work/clinic/">처리량 실험하기 →</a></p><p><a href="https://games.jisong.dev/lunch">점심을 지켜라! · 90s ↗</a></p></article>
+          <article class="work illustrated"><img class="thumb" src="/media/bible.jpg" width="1200" height="630" loading="lazy" alt="BibleFrame 성경 검색 및 오디오 앱 미리보기">
             <p class="work-kicker"><span class="tile-mark purple" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg></span>성경 · 검색과 오디오</p>
-            <h2><a href="https://bibleframe.jisong.dev/">BibleFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h2>
+            <h3><a href="https://bibleframe.jisong.dev/">BibleFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
             <p>공개 앱에서 가톨릭 성경 73권의 한국어 기계번역 초안을 구절로 찾고, 한 장씩 이어 들을 수 있습니다. 공개 저장소는 2026년에 만든 66권 검색판입니다. 브라우저에서 검색하도록 만들어 서버 없이도 쓸 수 있지만, 먼저 본문 데이터를 내려받아야 합니다.</p>
             <a class="repo-link" href="https://github.com/jsbang01357/BibleFrame" aria-label="BibleFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
           <p><a href="/work/bibleframe/">제작 과정 보기 →</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/cnc.jpg" width="1200" height="630" alt="">
+          <article class="work illustrated"><img class="thumb" src="/media/cnc.jpg" width="1200" height="630" loading="lazy" alt="《Codex, 니 이름은 이제부터 춘식이야》 책 소개 미리보기">
             <p class="work-kicker"><span class="tile-mark peach" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg></span>책 · 집필</p>
-            <h2><a href="https://cnc.jisong.dev/">Codex, 니 이름은 이제부터 춘식이야<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h2>
+            <h3><a href="https://cnc.jisong.dev/">Codex, 니 이름은 이제부터 춘식이야<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
             <p>AI에게 일을 맡기다가 이름까지 붙였습니다. 춘식이와 일하면서 어디서 막혔고, 그때마다 뭘 바꿨는지 쓴 책입니다.</p>
             <a class="repo-link" href="https://github.com/jsbang01357/codex.jisong.dev" aria-label="춘식이 책 사이트 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
           <p><a href="/writing/cnc/">책 살펴보기 →</a></p></article>

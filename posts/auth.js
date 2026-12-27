@@ -5,6 +5,7 @@ const token = (req) =>
     .get("Cookie")
     ?.match(/(?:^|; *)__Host-jisong=([a-f0-9-]{36})\b/)?.[1];
 const headers = {
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "Cache-Control": "private, no-store",
   "X-Robots-Tag": "noindex",
   "Content-Security-Policy":

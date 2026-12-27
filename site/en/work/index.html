@@ -10,7 +10,13 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <script src="/theme.js"></script>
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(()=>{const s=matchMedia('(prefers-color-scheme: dark)'),r=document.documentElement;let m='auto';try{m=localStorage.getItem('scheme')||m}catch{}function a(){r.dataset.theme=m==='auto'?(s.matches?'dark':'light'):m;const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=r.dataset.theme==='dark'?'#101522':'#ffffff'}a();r.classList.add('js');s.addEventListener('change',a);document.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('[data-mode]');if(!p)return;p.hidden=false;p.value=m;p.onchange=()=>{m=p.value;try{localStorage.setItem('scheme',m)}catch{}a()}})})();</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="Selected work | Jisong Bang">
   <meta property="og:description" content="Explore Jisong Bang’s work in clinical documentation, pharmacokinetic research, software and writing.">
@@ -69,6 +75,37 @@
       "@id": "https://jisong.dev/writing/cnc/#book"
     }
   ],
+  "hasPart": {
+    "@type": "FAQPage",
+    "@id": "https://jisong.dev/en/work/#faq",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which parts of clinical documentation can be automated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A draft can group facts from a note. Turning “probably next week” into a confirmed appointment changes the meaning. In MedicalFrame, the clinician can compare the draft with the source before accepting a date. Review a sample clinical note"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What gets lost when lab results become spreadsheet rows?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A parser looking only for values and units can drop a narrative finding. CleanText separates the two and keeps the source available to check duplicates and missing units. Try the extraction example"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the EstroFrame simulation show?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The model explores changes in estradiol concentration over time. It cannot determine surgical risk for an individual. The abstract was accepted for an e-poster at AsiaPATH 2026. Read the method and limitations"
+        }
+      }
+    ]
+  },
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "@id": "https://jisong.dev/en/work/#breadcrumb",
@@ -88,6 +125,7 @@
     ]
   }
 }</script>
+  <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Jisong Bang">
 </head>
 <body data-area="work">
   <a class="skip" href="#main">Skip to content</a>
@@ -143,7 +181,7 @@
             <div class="flagship-top"><span class="flagship-index">02 · PK SIMULATION ENGINE</span><span class="flagship-badge">Zenodo DOI · AsiaPATH 2026</span></div>
             <h2><a href="/en/research/estroframe/">EstroFrame v2.0</a></h2>
             <p class="flagship-thesis">Literature-informed 1-compartment Bateman PK engine evaluated across 120 synthetic individuals (297 draws, 5 regimens) in a 13-page feasibility manuscript and rebuilt to React + FastAPI under 5 golden-case oracles.</p>
-            <figure class="flagship-media"><a href="/en/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" alt="EstroFrame pharmacokinetic simulation preview"></a></figure>
+            <figure class="flagship-media"><a href="/en/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" loading="lazy" alt="EstroFrame pharmacokinetic simulation preview"></a></figure>
             <dl class="spec-strip">
               <div><dt>Synthetic Cohort</dt><dd>120 / 297 draws</dd></div>
               <div><dt>Pooled MAE</dt><dd>105.7 → 102.3</dd></div>
@@ -155,7 +193,7 @@
             <div class="flagship-top"><span class="flagship-index">03 · ZERO-BACKEND PARSER</span><span class="flagship-badge">CSP connect-src 'none'</span></div>
             <h2><a href="/en/work/cleantext/">CleanText v3.0</a></h2>
             <p class="flagship-thesis">Instead of promising “we don’t store your data,” CleanText enforces <code>connect-src 'none'</code> in HTTP CSP headers and splits messy EMR dumps into 4 deterministic buckets inside the browser.</p>
-            <figure class="flagship-media"><a href="/en/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" alt="CleanText lab table converter and text cleaner preview"></a></figure>
+            <figure class="flagship-media"><a href="/en/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" loading="lazy" alt="CleanText lab table converter and text cleaner preview"></a></figure>
             <dl class="spec-strip">
               <div><dt>Network Lock</dt><dd>connect-src none</dd></div>
               <div><dt>Core Engine</dt><dd>1,569 LOC TS</dd></div>
@@ -177,16 +215,16 @@
           </article>
         </section>
         <h2 class="other-heading">More work</h2>
-        <div class="work-grid more-work"><article class="work illustrated"><div class="game-image"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#game"/></svg></div><h2><a href="/en/work/clinic/">Million Outpatients</a></h2><p>What happens when a busy clinic adds rooms but checkout is already at capacity?</p><p><a href="/en/work/clinic/">Try the simulation →</a></p><p><a href="https://games.jisong.dev/lunch">Save Your Lunch! · 90s ↗</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/bible.jpg" width="1200" height="630" alt="">
+        <div class="work-grid more-work"><article class="work illustrated"><div class="game-image"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#game"/></svg></div><h3><a href="/en/work/clinic/">Million Outpatients</a></h3><p>What happens when a busy clinic adds rooms but checkout is already at capacity?</p><p><a href="/en/work/clinic/">Try the simulation →</a></p><p><a href="https://games.jisong.dev/lunch">Save Your Lunch! · 90s ↗</a></p></article>
+          <article class="work illustrated"><img class="thumb" src="/media/bible.jpg" width="1200" height="630" loading="lazy" alt="BibleFrame search and audio reader preview">
             <p class="work-kicker"><span class="tile-mark purple" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg></span>Bible · Search and audio</p>
-            <h2><a href="https://bibleframe.jisong.dev/">BibleFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h2>
+            <h3><a href="https://bibleframe.jisong.dev/">BibleFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
             <p>The public app lets readers search a draft Korean machine translation of the 73 books of the Catholic Bible and listen by chapter. I built the 66-book edition in the public repository in 2026. Running searches in the browser removes the need for a search server, but requires a download of the text first.</p>
             <a class="repo-link" href="https://github.com/jsbang01357/BibleFrame" aria-label="BibleFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
           <p><a href="/en/work/bibleframe/">Explore the project →</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/cnc.jpg" width="1200" height="630" alt="">
+          <article class="work illustrated"><img class="thumb" src="/media/cnc.jpg" width="1200" height="630" loading="lazy" alt="Codex, I’m Calling You Choonsik Now book preview">
             <p class="work-kicker"><span class="tile-mark peach" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg></span>Book · Writing</p>
-            <h2><a href="https://cnc.jisong.dev/">Codex, I’m Calling You Choonsik Now<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h2>
+            <h3><a href="https://cnc.jisong.dev/">Codex, I’m Calling You Choonsik Now<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
             <p>I started asking an AI for help and ended up giving it a name. This book describes where Choonsik and I got stuck and what I changed each time.</p>
             <a class="repo-link" href="https://github.com/jsbang01357/codex.jisong.dev" aria-label="Choonsik book website GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
           <p><a href="/en/writing/cnc/">Explore the book →</a></p></article>

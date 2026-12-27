@@ -4,6 +4,15 @@
 
 홈페이지를 복구한 이후 `cloudflare-site`에서 시작해 기본 브랜치 `main`으로 이어진 내용을 날짜별로 기록한다. 커밋 번호는 각 변경을 확인할 때 사용한다.
 
+## 2026-12-27 · SEO·AEO·GEO·LLMO·NEO 재점검 일괄 개선
+
+- 홈 3개 언어 평면도 UI 문구(`.plate-walk`, `.sign-tags`, `.floor-foot`, `.hero-scroll`)에 `data-nosnippet`을 추가해 검색 스니펫 오염을 차단하고, 첫 소개 문단에 핵심 사실·연도·내부 링크를 반영했다.
+- `scripts/entities.py`의 `<br>` 제거 공백 버그(`CareFrame` 프로젝트명 붙음)를 수정하고, `SoftwareApplication`에 `applicationCategory`·`operatingSystem`·무료 `offers`를 추가했으며, `/work/` 3개 언어 가시 FAQ에서 `FAQPage` JSON-LD를 자동 생성하도록 연동했다.
+- `posts/public.js`에서 글 상세 상단 Breadcrumb(`<p class="path">`) 갱신, `BlogPosting.publisher`, 연재/글 OG 이미지 메타(`og:image:alt`·`width`·`height`), Worker 404 HTML(`site/404.html` + `X-Robots-Tag: noindex`), 다국어 `aria-label`, `rss.xml` atom self-link/`lastBuildDate`, `sitemap.xml` 글 목록 `lastmod` 동적 갱신과 `Cache-Control`을 정비했다.
+- `/llms.txt`·`/robots.txt`·`/profile.json`·`/site.webmanifest`에 UTF-8 `Content-Type` 헤더를 지정하고(`site/_headers`), `site/robots.txt`에 `Disallow: /admin/`을 추가했으며, `wrangler.jsonc`의 `preview_urls`를 비활성화하고 `/admin/`에 HSTS 헤더를 더했다.
+- 웹폰트 `@import` 직렬 워터폴을 `<link rel="preconnect">` + 병렬 `<link rel="stylesheet">`로 전환하고 `theme.js`를 인라인화했으며, `favicon.ico`, `site.webmanifest`, 전 페이지 RSS 디스커버리 링크, IndexNow 키 파일, `/posts/`·`/choonsik/` 3개 언어 메타 설명, `.more-work` `<h3>` 계층, `/choonsik/` `aria-current` 오류, EstroFrame 슬라이더 명시적 `label`과 지연 로딩(`loading="lazy"`)을 반영했다.
+- Cloudflare에 `jisong.dev` 끝 슬래시 301 리디렉션 규칙을 추가하고 Bot Fight Mode / AI Labyrinth를 해제해 검색·AI 크롤러 및 개인비서 접근성을 확보했다.
+
 ## 2026-12-23 · 브랜치 미리보기 빌드 설정
 
 - `wrangler.jsonc`에 `previews` 설정을 더했다. 미리보기는 글이 없는 별도 저장소를 쓰고, 운영 백업 버킷은 연결하지 않는다.

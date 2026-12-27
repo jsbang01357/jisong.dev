@@ -3,6 +3,7 @@ import { backupToR2 } from "./backup.js";
 import { asset, clean } from "./content.js";
 import { PORTFOLIO_WORKS } from "./series.js";
 const headers = {
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "Cache-Control": "private, no-store",
   "X-Robots-Tag": "noindex",
   "X-Content-Type-Options": "nosniff",

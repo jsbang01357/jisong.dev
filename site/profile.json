@@ -75,7 +75,14 @@
         "@type": "SoftwareApplication",
         "@id": "https://jisong.dev/research/estroframe/#app",
         "name": "EstroFrame",
-        "url": "https://estroframe.jisong.dev/"
+        "url": "https://estroframe.jisong.dev/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       },
       "subjectOf": {
         "@type": "ScholarlyArticle",
@@ -100,6 +107,13 @@
       "@id": "https://jisong.dev/work/bibleframe/#app",
       "name": "BibleFrame",
       "url": "https://bibleframe.jisong.dev/",
+      "applicationCategory": "ReferenceApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "creator": {
         "@id": "https://jisong.dev/#jisong-bang"
       },
@@ -112,6 +126,13 @@
       "@id": "https://jisong.dev/work/cleantext/#app",
       "name": "CleanText",
       "url": "https://cleantext.jisong.dev/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "creator": {
         "@id": "https://jisong.dev/#jisong-bang"
       },
@@ -124,6 +145,13 @@
       "@id": "https://jisong.dev/work/clinic/#app",
       "name": "백만 외래 보기",
       "url": "https://games.jisong.dev/million",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "creator": {
         "@id": "https://jisong.dev/#jisong-bang"
       },
@@ -136,6 +164,13 @@
       "@id": "https://jisong.dev/work/jisong-dev/#app",
       "name": "jisong.dev",
       "url": "https://jisong.dev/",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "creator": {
         "@id": "https://jisong.dev/#jisong-bang"
       },

@@ -209,8 +209,8 @@
         '<div class="pk-kpi"><small>' + t('논문 Table 2 (합성 코호트)', 'Paper Table 2 (Synthetic)', '論文 Table 2 (合成コホート)') + '</small><strong data-out="mae">–</strong><span data-out="cohort">–</span></div>' +
       '</div>' +
       '<div class="pk-controls">' +
-        '<label class="pk-slider"><span>' + t('1회 용량', 'Dose per admin', '1回用量') + ' <output data-out="dose"></output></span><input type="range" data-input="dose"></label>' +
-        '<label class="pk-slider"><span>' + t('수술 전 투약 중단', 'Pre-op cessation', '術前の投与中止') + ' <output data-out="stop"></output></span><input type="range" data-input="stop"></label>' +
+        '<label class="pk-slider" for="pk-dose"><span>' + t('1회 용량', 'Dose per admin', '1回用量') + ' <output data-out="dose"></output></span><input id="pk-dose" type="range" data-input="dose" aria-label="' + t('1회 용량', 'Dose per admin', '1回用量') + '"></label>' +
+        '<label class="pk-slider" for="pk-stop"><span>' + t('수술 전 투약 중단', 'Pre-op cessation', '術前の投与中止') + ' <output data-out="stop"></output></span><input id="pk-stop" type="range" data-input="stop" aria-label="' + t('수술 전 투약 중단', 'Pre-op cessation', '術前の投与中止') + '"></label>' +
       '</div>' +
       '<div class="pk-cal" role="group" aria-label="' + t('Eq. 3 보정 곡선 비교', 'Eq. 3 calibration overlay', 'Eq. 3 補正曲線比較') + '">' +
         '<span class="pk-cal-label">' + t('Eq. 3 보정 겹치기', 'Eq. 3 Calibration', 'Eq. 3 補正比較') + '</span>' +

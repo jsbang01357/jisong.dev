@@ -10,7 +10,13 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <script src="/theme.js"></script>
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(()=>{const s=matchMedia('(prefers-color-scheme: dark)'),r=document.documentElement;let m='auto';try{m=localStorage.getItem('scheme')||m}catch{}function a(){r.dataset.theme=m==='auto'?(s.matches?'dark':'light'):m;const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=r.dataset.theme==='dark'?'#101522':'#ffffff'}a();r.classList.add('js');s.addEventListener('change',a);document.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('[data-mode]');if(!p)return;p.hidden=false;p.value=m;p.onchange=()=>{m=p.value;try{localStorage.setItem('scheme',m)}catch{}a()}})})();</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:title" content="代表作 | Jisong Bang">
   <meta property="og:description" content="臨床実習で同じ情報が繰り返し入力されるのを見ました。創業者として優先順位を決め、診療情報から医療者が確認できる下書きを作る仕組みをチームで開発しています。">
@@ -69,6 +75,37 @@
       "@id": "https://jisong.dev/writing/cnc/#book"
     }
   ],
+  "hasPart": {
+    "@type": "FAQPage",
+    "@id": "https://jisong.dev/ja/work/#faq",
+    "inLanguage": "ja",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "診療記録の下書きはどこまで自動化できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "「来週ごろ」が「来週」に変わると、未確定の予定が確定したように読めます。MedicalFrameでは、医療者が原文と下書きを見比べ、日付を確認できるようにしました。 診療メモを見比べる"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "検査結果を表にすると何が抜け落ちますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "数値と単位だけを抽出すると、文章で書かれた所見が抜け落ちます。CleanTextでは結果の種類を分け、重複や単位の欠落を原文と照合します。 表への変換を試す"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "EstroFrameのモデルから何がわかりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "投与中止後のエストラジオール濃度の推移を調べた研究です。個人の手術リスクは判断できません。抄録はAsiaPATH 2026で電子ポスターに採択されました。 研究の方法と限界を読む"
+        }
+      }
+    ]
+  },
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "@id": "https://jisong.dev/ja/work/#breadcrumb",
@@ -88,6 +125,7 @@
     ]
   }
 }</script>
+  <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Jisong Bang">
 </head>
 <body data-area="work">
   <a class="skip" href="#main">本文へ</a>
@@ -143,7 +181,7 @@
             <div class="flagship-top"><span class="flagship-index">02 · PK SIMULATION ENGINE</span><span class="flagship-badge">Zenodo DOI · AsiaPATH 2026</span></div>
             <h2><a href="/ja/research/estroframe/">EstroFrame v2.0</a></h2>
             <p class="flagship-thesis">5経路の血中エストラジオール濃度推移を1コンパートメントBateman式とNewton-Raphson法で解析し、120名・297件の合成コホート論文およびReact+FastAPI v2.0で検証した研究基盤です。</p>
-            <figure class="flagship-media"><a href="/ja/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" alt="EstroFrame薬物動態シミュレーション画面"></a></figure>
+            <figure class="flagship-media"><a href="/ja/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" loading="lazy" alt="EstroFrame薬物動態シミュレーション画面"></a></figure>
             <dl class="spec-strip">
               <div><dt>合成コホート</dt><dd>120名 · 297件</dd></div>
               <div><dt>全体MAE</dt><dd>105.7 → 102.3</dd></div>
@@ -155,7 +193,7 @@
             <div class="flagship-top"><span class="flagship-index">03 · ZERO-BACKEND PARSER</span><span class="flagship-badge">CSP connect-src 'none'</span></div>
             <h2><a href="/ja/work/cleantext/">CleanText v3.0</a></h2>
             <p class="flagship-thesis">「保存しません」という約束ではなくブラウザCSPで外部送信そのものを遮断し、定量・定性・所見・未分類の4系統へEMRテキストを決定論的に分解します。</p>
-            <figure class="flagship-media"><a href="/ja/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" alt="CleanText検査表変換とテキスト整形画面"></a></figure>
+            <figure class="flagship-media"><a href="/ja/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" loading="lazy" alt="CleanText検査表変換とテキスト整形画面"></a></figure>
             <dl class="spec-strip">
               <div><dt>通信遮断</dt><dd>connect-src none</dd></div>
               <div><dt>コア実装</dt><dd>1,569 LOC TS</dd></div>
@@ -177,16 +215,16 @@
           </article>
         </section>
         <h2 class="other-heading">関連する取り組み</h2>
-        <div class="work-grid more-work"><article class="work illustrated"><div class="game-image"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#game"/></svg></div><h2><a href="/ja/work/clinic/">100万外来チャレンジ</a></h2><p>会計が混んでいるのに診察室を増やしたら？</p><p><a href="/ja/work/clinic/">処理能力を試す →</a></p><p><a href="https://games.jisong.dev/lunch">お昼休みを守れ！ · 90s ↗</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/bible.jpg" width="1200" height="630" alt="">
+        <div class="work-grid more-work"><article class="work illustrated"><div class="game-image"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="/media/projects.svg#game"/></svg></div><h3><a href="/ja/work/clinic/">100万外来チャレンジ</a></h3><p>会計が混んでいるのに診察室を増やしたら？</p><p><a href="/ja/work/clinic/">処理能力を試す →</a></p><p><a href="https://games.jisong.dev/lunch">お昼休みを守れ！ · 90s ↗</a></p></article>
+          <article class="work illustrated"><img class="thumb" src="/media/bible.jpg" width="1200" height="630" loading="lazy" alt="BibleFrame 聖書検索と音声リーダー画面">
             <p class="work-kicker"><span class="tile-mark purple" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#book"/></svg></span>聖書 · 検索と音声</p>
-            <h2><a href="https://bibleframe.jisong.dev/">BibleFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h2>
+            <h3><a href="https://bibleframe.jisong.dev/">BibleFrame<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
             <p>公開アプリではカトリック聖書73書の韓国語機械翻訳の草稿を検索し、章ごとに聴けます。公開リポジトリは2026年に作った66書版です。ブラウザ内で検索するため、検索サーバーは不要ですが、最初に本文のダウンロードが必要です。</p>
             <a class="repo-link" href="https://github.com/jsbang01357/BibleFrame" aria-label="BibleFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
           <p><a href="/ja/work/bibleframe/">制作の過程 →</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/cnc.jpg" width="1200" height="630" alt="">
+          <article class="work illustrated"><img class="thumb" src="/media/cnc.jpg" width="1200" height="630" loading="lazy" alt="『Codex、今日から君はチュンシクだ』書籍プレビュー">
             <p class="work-kicker"><span class="tile-mark peach" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg></span>書籍 · 執筆</p>
-            <h2><a href="https://cnc.jisong.dev/">Codex、今日から君はチュンシクだ<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h2>
+            <h3><a href="https://cnc.jisong.dev/">Codex、今日から君はチュンシクだ<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
             <p>AIに手伝いを頼み、やがて名前をつけました。チュンシクとどこで行き詰まり、そのたびに何を変えたのかを書きました。</p>
             <a class="repo-link" href="https://github.com/jsbang01357/codex.jisong.dev" aria-label="Choonsik book サイト GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
           <p><a href="/ja/writing/cnc/">本を見る →</a></p></article>

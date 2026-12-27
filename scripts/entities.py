@@ -20,16 +20,17 @@ TOPICS = {
     'en': ('Founder & CEO', 'Clinical AI', 'Pharmacokinetic modeling', 'Clinical informatics'),
     'ja': ('創業者・CEO', '医療AI', '薬物動態モデリング', '医療情報学'),
 }
-APP = {'work/cleantext/': 'https://cleantext.jisong.dev/',
-       'work/jisong-dev/': 'https://jisong.dev/',
-       'work/bibleframe/': 'https://bibleframe.jisong.dev/',
-       'work/clinic/': 'https://games.jisong.dev/million'}
+APP = {'work/cleantext/': ('https://cleantext.jisong.dev/', 'HealthApplication'),
+       'work/jisong-dev/': ('https://jisong.dev/', 'WebApplication'),
+       'work/bibleframe/': ('https://bibleframe.jisong.dev/', 'ReferenceApplication'),
+       'work/clinic/': ('https://games.jisong.dev/million', 'GameApplication')}
+FREE_OFFER = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}
 COLLECTIONS = {'posts/', 'work/', 'projects/', 'research/', 'books/', 'sns/'}
 JSON_LD = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
 
 
 def text(raw):
-    return ' '.join(html.unescape(re.sub('<[^>]*>', '', raw)).split())
+    return ' '.join(html.unescape(re.sub('<[^>]*>', '', re.sub(r'<br\s*/?>', ' ', raw, flags=re.I))).split())
 
 
 def extract(pattern, source):
@@ -65,15 +66,19 @@ def work(route, main):
                 'url': base, 'author': author, 'image': ROOT + extract(r'<img src="/([^"]+)"', main),
                 'sameAs': extract(r'href="(https://[^"/]+/)"', main)}
     if route in APP:
+        app_url, app_category = APP[route]
         return {'@type': 'SoftwareApplication', '@id': base+'#app', 'name': name,
-                'url': APP[route], 'creator': author, 'mainEntityOfPage': {'@id': base+'#page'}}
+                'url': app_url, 'applicationCategory': app_category, 'operatingSystem': 'Web',
+                'offers': FREE_OFFER.copy(), 'creator': author, 'mainEntityOfPage': {'@id': base+'#page'}}
     if route == 'research/estroframe/':
         return {'@type': 'CreativeWork', '@id': base+'#abstract',
                 'name': extract(r'<p lang="en">(Development of a .*?)</p>', main),
                 'genre': 'AsiaPATH 2026 E-Poster abstract', 'creator': author,
                 'url': base+'#research-output',
                 'about': {'@type': 'SoftwareApplication',
-                    '@id': base+'#app', 'name': 'EstroFrame', 'url': 'https://estroframe.jisong.dev/'},
+                    '@id': base+'#app', 'name': 'EstroFrame', 'url': 'https://estroframe.jisong.dev/',
+                    'applicationCategory': 'HealthApplication', 'operatingSystem': 'Web',
+                    'offers': FREE_OFFER.copy()},
                 'subjectOf': {'@type': 'ScholarlyArticle', '@id': base+'#manuscript',
                     'name': extract(r'<h3 class="paper-title"[^>]*>(.*?)</h3>', main),
                     'author': author, 'datePublished': '2026-12-27',
@@ -92,6 +97,19 @@ def listing(main, url):
                       'name': extract(r'<h3>(.*?)</h3>', body), 'url': url+'#project-'+key})
     assert items
     return {'@type': 'ItemList', '@id': url+'#list', 'numberOfItems': len(items), 'itemListElement': items}
+
+
+def faq(src, url, lang):
+    match = re.search(r'<section[^>]*aria-labelledby="about-faq"[^>]*>(.*?)</section>', src, re.S)
+    if not match:
+        return None
+    items = []
+    for q, a in re.findall(r'<div>\s*<h3>(.*?)</h3>\s*<p>(.*?)</p>\s*</div>', match[1], re.S):
+        items.append({'@type': 'Question', 'name': text(q),
+                      'acceptedAnswer': {'@type': 'Answer', 'text': text(a)}})
+    if not items:
+        return None
+    return {'@type': 'FAQPage', '@id': url+'#faq', 'inLanguage': lang, 'mainEntity': items}
 
 
 def graph(lang, route, src, works, trail):
@@ -119,6 +137,10 @@ def graph(lang, route, src, works, trail):
         data['mainEntity'] = listing(src, url)
     if route in ('work/', 'books/', 'research/'):
         data['mentions'] = [{'@id': w['@id']} for r,w in works.items() if '/'+PREFIX[lang]+r+'"' in src.split('<main')[1]]
+    if route == 'work/':
+        faq_node = faq(src, url, lang)
+        if faq_node:
+            data['hasPart'] = faq_node
     if route:
         data['breadcrumb'] = {'@type': 'BreadcrumbList', '@id': url+'#breadcrumb',
             'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': name, 'item': ROOT+path}
