@@ -890,6 +890,25 @@ body[data-area="research"] .case-panel .profile-button-secondary:hover { backgro
 html { scroll-padding-top:84px; }
 :focus-visible { outline:2.5px solid var(--area-accent, var(--blue)); outline-offset:2px; }
 [data-theme="dark"] :focus-visible { outline-color:var(--area-accent-dark, #82c6ff); }
+.utilities { position:relative; }
+.utilities > *, .utilities select { height:44px; min-height:44px; }
+.utilities select { appearance:none; -webkit-appearance:none; }
+@media (min-width: 871px) {
+  .utilities select { padding:0 1.75rem 0 .68rem; text-align:left; }
+  .utilities:has(select:not([hidden]))::after {
+    content:""; position:absolute; right:.7rem; top:50%; width:6px; height:6px;
+    border:solid var(--muted); border-width:0 1.6px 1.6px 0;
+    transform:translateY(-65%) rotate(45deg); pointer-events:none;
+  }
+}
+[data-order] select {
+  appearance:none; -webkit-appearance:none; height:44px; min-height:44px;
+  padding:0 1.9rem 0 .75rem;
+  background-image:linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size:5px 5px, 5px 5px;
+  background-repeat:no-repeat;
+}
 .sidebar-contact { gap:.2rem .3rem; padding:.55rem .6rem; }
 .sidebar-contact a { min-height:36px; padding:.22rem .45rem; border-radius:8px; font-size:.83rem; font-weight:700; transition:background-color .15s ease, color .15s ease; }
 .sidebar-contact a:hover, .sidebar-contact a:focus-visible { background:var(--area-accent-soft, var(--blue-pale)); color:var(--area-accent-dark, var(--blue-dark)); }
