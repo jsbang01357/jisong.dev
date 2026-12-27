@@ -131,3 +131,9 @@ body[data-area="research"] .lab .feedback:not(:empty) { background:var(--area-ac
   .lab .pk-controls { grid-template-columns:minmax(0, 1fr); }
   .lab .pk-kpis { grid-template-columns:minmax(0, 1fr); }
 }
+
+/* C2 Design System Unification for Interactive Labs */
+.lab { box-shadow:none; border-radius:var(--radius, 12px); background:var(--surface); border-color:var(--line); }
+.lab button { border-radius:var(--radius-sm, 8px); }
+.lab .pk-plot, .lab .pk-controls, .lab .pk-kpi, .lab .feedback:not(:empty) { border-radius:var(--radius-sm, 8px); }
+.lab .pk-tabs button span, .lab .pk-kpi strong, .lab .pk-slider output, .lab .pk-axis-label { font-family:var(--font-mono, ui-monospace, monospace); }

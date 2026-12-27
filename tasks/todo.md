@@ -118,3 +118,9 @@ d765a5f · 책과 지식에 표지 카드 9장과 학습 도구 2개를 배치�
 - [x] `site/demos.js`·`site/demos.css`: 기존 단순 2점 곡선 가설 체험을 폐기하고, 논문 동결 소스(`paper/source/data.py`·`analysis.py`) 기반 1-구획 Bateman + Newton-Raphson(`k_a`) + 5개 투약 경로(Oral·Sublingual·EV·EEn·EC) + 수술 전 투약 중단 `<50 pg/mL` 도달 시점 + Eq. (3) 전역/제형별 보정(`k`) 인터랙티브 시뮬레이터로 전면 재구축 (KO/EN/JA + `/research/` 티저 카드 연동)
 - [x] UI/UX Pro Max P1–P4 적용: 모바일 언어 전환기 `44×44px` 정렬·평면도 `명함대` 히트 영역 확장·사이드바 하단 링크 여유·전역 포커스/앵커 오프셋(`scroll-padding-top: 84px`), 장문 행폭 `44em` 및 최소 폰트 `>= 12px`, 홈 다크 모드 `.sign` 코발트 네이비 조율·연구 영역 보라 시맨틱 토큰(`--area-accent`), `/work/` 4번 카드(`jisong.dev`) 16:9 엣지 아키텍처 SVG 추가·모바일 3열 `.spec-strip`·4대 케이스 스터디 상단 빠른 점프 바(`.case-toc`)·`/cv/` 섹션 리듬 및 PDF 3종 재생성
 - [x] Playwright 54개 조합(9개 페이지 × 라이트/다크 × `1440/390/320px`) 재계측 `0 issues`, Bateman 시뮬레이터 5개 경로 동작 및 라이트/다크 육안 검증, 로컬/라이브 전체 게이트 통과 및 배포 완료
+
+# Option C2 Flagship Tech Founder 디자인 시스템 통일 (2026-12-27)
+- [x] Stitch Design으로 A/B/C → C1/C2 시안 탐색 후 채택된 **Option C2** 비주얼 언어를 `site/styles.css`·`site/home.css`·`site/demos.css` 전체에 통일 적용 (`Pretendard Variable` + `JetBrains Mono` 웹폰트 로드, 슬레이트 화이트 `#F8FAFC`/`#FFFFFF` + 먹색 `#0F172A` + 딥 코발트 `#1E40AF`, `220px` 슬림 사이드바, 12px/8px/6px 절제 반경, 카드 중첩·그림자 제거)
+- [x] 기존 핵심 자산 보존: `/projects/` 39개 프로젝트 카드(`gallery.css`), 춘식이 홈 마크, 홈 정밀 1층 평면도 SVG·`floor.js` 경로 미리보기, 인물 사진, 10개 메뉴, EstroFrame Zenodo DOI(`10.5281/zenodo.25673703`) 및 Bateman 시뮬레이터 유지
+- [x] 홈 히어로를 C2 좌측 오픈 에디토리얼 컬럼 + 우측 코발트 `목적지` 도킹 헤더 + 1층 평면도 통합 모듈로 개편, `/work/` 4대 플래그십을 12컬럼 비대칭 벤토(7+5 / 6+6) 및 프로젝트별 시맨틱 액센트(코발트·바이올렛·틸·잉크)로 정돈
+- [x] Playwright 54개 조합 전수 검증 `0 issues`, 이력서 PDF 3종 재생성, 로컬·실서비스 전체 게이트 통과 및 배포 완료
