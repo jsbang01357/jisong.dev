@@ -129,22 +129,85 @@
         <p class="page-intro">術前にエストラジオールの投与を中止した後の濃度変化を薬物動態モデルで調べました。</p>
         <article class="case-panel panel" id="english">
           <section aria-labelledby="research-question">
-            <h2 id="research-question">研究の問い</h2>
-            <p>トランスジェンダー女性が手術前に治療を中断したとき、エストラジオールの血中濃度は時間とともにどう変わるのでしょうか。授業で生まれた疑問をシミュレーションで検討しました。</p>
+            <h2 id="research-question">研究の問いと論文原稿</h2>
+            <p>女性化ホルモン療法（GAHT）において、製剤・用量・投与間隔・採血タイミング・術前休薬によって血中エストラジオール濃度はどう推移するのでしょうか。ブラックボックス予測ではなく仮定を直接検証できる1コンパートメントBateman基盤を設計し、合成コホート（120名・297回採血）によるインシリコ実行可能性（in silico feasibility）研究をまとめました。</p>
+            <div class="paper-card" id="manuscript">
+              <p class="paper-kicker">IN SILICO FEASIBILITY MANUSCRIPT · 13 PAGES · PDF</p>
+              <h3 class="paper-title" lang="en">EstroFrame: An Open, Literature-Informed Pharmacokinetic Framework for Simulating Serum Estradiol in Feminizing Gender-Affirming Hormone Therapy – An In Silico Feasibility Study Using a Synthetic Cohort</h3>
+              <p class="paper-meta">Jisong Bang · Konkuk University School of Medicine · 5製剤経路（経口・舌下・EV・EEn・EC）· 3,000回患者クラスタブートストラップ · Bland-Altman · 全体/製剤別較正</p>
+              <div class="profile-actions">
+                <a class="profile-button" href="/research/estroframe/estroframe-in-silico-manuscript.pdf">論文PDFを開く (13頁) ↓</a>
+                <a class="profile-button profile-button-secondary" href="https://estroframe.jisong.dev/">EstroFrameアプリを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+              </div>
+            </div>
           </section>
           <section class="experiment lab" id="curve" data-demo="curve" hidden></section>
           <section aria-labelledby="research-method">
-            <h2 id="research-method">研究方法とv2.0システム構成</h2>
-            <p class="eyebrow">薬物動態の問い → Streamlit基準実装 → ゴールデンケース回帰下のReact+FastAPI再構築 → AsiaPATH 2026採択</p>
-            <p>投与中止後の濃度推移を比較するため、既存の<code>legacy/streamlit/</code>を数値検証オラクルとして保持したまま、v2.0で<strong>FastAPI（6,915 LOC）＋React/TypeScript（5,896 LOC）</strong>へ再構築しました。FastAPIが<code>frontend/dist</code>を同一オリジン配信し、Cloud Run＋Cloudflare Proxyおよびオフライン環境向けPyInstaller macOS <code>.app</code>バンドルに対応しています。</p>
-            <div class="eng-kpis" aria-label="EstroFrame v2.0のアーキテクチャおよび検証指標">
-              <div class="eng-kpi"><strong>5 Golden Cases</strong><span>数値回帰オラクル</span><small>legacy Streamlitとの一致検証</small></div>
-              <div class="eng-kpi"><strong>11 pytest</strong><span>バックエンド自動テスト</span><small>drug_db・simulation・validation・report</small></div>
-              <div class="eng-kpi"><strong>90-Case Cohort</strong><span>インシリコ検証サンプル</span><small>MAE・RMSE・Bias・MedAE</small></div>
-              <div class="eng-kpi"><strong>Web + macOS</strong><span>マルチターゲット配布</span><small>Cloud Run・Proxy・PyInstaller .app</small></div>
+            <h2 id="research-method">薬物動態モデル数式と合成コホート検証</h2>
+            <p class="eyebrow">1コンパートメントBateman＋重ね合わせ · Newton-Raphson解法 · 120名/297件合成検証 · React+FastAPI v2.0</p>
+            <p>単回投与を一次吸収・消失Bateman式で表し反復投与を線形重ね合わせで算出します。消失速度定数<code>k_e = ln(2) / t_(1/2)</code>から、<code>T_max</code>を満たす吸収速度定数<code>k_a</code>をNewton-Raphson法（最大15回・許容誤差<code>10^-5</code>・<code>k_a &gt; k_e</code>）で数値算出します。</p>
+            <div class="eq-list" aria-label="EstroFrame主要数式">
+              <div class="eq-row"><code>C(t) = [F · D · k_a / (V_d · (k_a − k_e))] · (e^(−k_e·t) − e^(−k_a·t))</code><span class="eq-num">Eq. (1)</span></div>
+              <div class="eq-row"><code>T_max = (ln(k_a) − ln(k_e)) / (k_a − k_e)   [Newton-Raphson, max 15 iter, tol 10⁻⁵, k_a &gt; k_e]</code><span class="eq-num">Eq. (2)</span></div>
+              <div class="eq-row"><code>k = Σ(ŷ_i · y_i) / Σ(ŷ_i²)   [Global k = 0.954; Formulation k = 0.767–1.155]</code><span class="eq-num">Eq. (3)</span></div>
             </div>
+            <p>90日シミュレーションの55〜89日目に<strong>120名・297回採血</strong>の合成コホートを生成し、潜在的個人差・<strong>直近投与忘れ確率12%</strong>・<strong>CV 15%の測定ノイズ</strong>を観測値に注入しました。信頼区間は<strong>3,000回の患者クラスタ・ブートストラップ</strong>で推定しています。</p>
+
+            <div class="eng-kpis" aria-label="インシリコ研究とv2.0主要指標">
+              <div class="eng-kpi"><strong>120 / 297</strong><span>合成コホート規模</span><small>5経路・90日シミュレーション</small></div>
+              <div class="eng-kpi"><strong>105.7 → 102.3</strong><span>全体MAE (pg/mL)</span><small>Bias +30.3 → +15.1 (k=0.954)</small></div>
+              <div class="eng-kpi"><strong>r = 0.745</strong><span>対数相関係数</span><small>Bland-Altman LoA -274〜+334</small></div>
+              <div class="eng-kpi"><strong>5 Golden Cases</strong><span>v2.0数値回帰検証</span><small>FastAPI・React・11 pytest</small></div>
+            </div>
+
+            <figure class="paper-figure">
+              <div class="paper-figure-canvas"><img src="/media/estro-fig1-curves.webp" width="3480" height="1370" loading="lazy" alt="Figure 1: 経口・舌下およびデポ注射製剤ごとのEstroFrame代表濃度曲線"></div>
+              <figcaption><strong>Figure 1.</strong> 投与経路ごとの代表濃度曲線（経口・舌下・デポ注射EV/EEn/EC）。100–200 pg/mLの帯はEndocrine Societyのモニタリング参考範囲であり、有効性・安全性の基準ではありません。</figcaption>
+            </figure>
+
+            <h3>Table 1 · 全体指標および全体較正（n = 297）</h3>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>分析</th><th>n</th><th>MAE (pg/mL)</th><th>RMSE</th><th>Bias</th><th>Median AE</th><th>MAE 95% CI</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Uncalibrated（未較正）</strong></td><td class="num">297</td><td class="num">105.69</td><td class="num">157.87</td><td class="num">+30.31</td><td class="num">68.60</td><td class="num">89.5 – 124.2</td></tr>
+                  <tr><td><strong>Global calibration (<code>k = 0.954</code>)</strong></td><td class="num">297</td><td class="num">102.31</td><td class="num">156.85</td><td class="num">+15.10</td><td class="num">59.69</td><td class="num">85.5 – 121.9</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Table 2 · 製剤別の誤差指標と標本内較正係数</h3>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>製剤</th><th>採血数</th><th>人数</th><th>MAE</th><th>RMSE</th><th>Bias</th><th>Median AE</th><th>k</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Oral（経口）</strong></td><td class="num">118</td><td class="num">49</td><td class="num">75.12</td><td class="num">96.18</td><td class="num">+37.27</td><td class="num">62.10</td><td class="num">0.901</td></tr>
+                  <tr><td><strong>Sublingual（舌下）</strong></td><td class="num">21</td><td class="num">9</td><td class="num">254.11</td><td class="num">318.97</td><td class="num">+11.88</td><td class="num">218.30</td><td class="num">0.963</td></tr>
+                  <tr><td><strong>Injectable EV</strong></td><td class="num">83</td><td class="num">31</td><td class="num">87.51</td><td class="num">139.68</td><td class="num">+56.72</td><td class="num">47.40</td><td class="num">0.767</td></tr>
+                  <tr><td><strong>Injectable EEn</strong></td><td class="num">33</td><td class="num">15</td><td class="num">186.62</td><td class="num">245.22</td><td class="num">-54.72</td><td class="num">167.70</td><td class="num">1.155</td></tr>
+                  <tr><td><strong>Injectable EC</strong></td><td class="num">42</td><td class="num">16</td><td class="num">89.70</td><td class="num">116.52</td><td class="num">+34.60</td><td class="num">76.55</td><td class="num">0.895</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="paper-figure">
+              <div class="paper-figure-canvas"><img src="/media/estro-fig2-validation.webp" width="3480" height="2776" loading="lazy" alt="Figure 2: 合成コホート297件の検証結果（対数散布図・Bland-Altman・製剤別誤差・較正係数k）"></div>
+              <figcaption><strong>Figure 2.</strong> 合成コホート検証出力（297 draws, 120 individuals）。(A) 対数軸の観測対予測（<code>r = 0.745</code>）、(B) Bland-Altman一致度（<code>-274〜+334 pg/mL</code>）、(C) 製剤別絶対誤差、(D) 製剤別較正係数<code>k</code>。</figcaption>
+            </figure>
+
+            <figure class="paper-figure">
+              <div class="paper-figure-canvas"><img src="/media/estro-fig3-calibration.webp" width="3328" height="1370" loading="lazy" alt="Figure 3: 全体較正と製剤別較正の誤差比較"></div>
+              <figcaption><strong>Figure 3.</strong> 全体較正（<code>k = 0.954</code>）と製剤別較正の比較（標本内評価）。全体較正は主にバイアスを減らし、製剤別較正が経路間異質性に作用します。</figcaption>
+            </figure>
+
+            <h3>v2.0フルスタック再構築と数値回帰保証</h3>
+            <p>旧<code>legacy/streamlit/</code>を検証オラクルとして保持し、v2.0では<strong>FastAPI（6,915 LOC）＋React/TypeScript（5,896 LOC）</strong>へ再構築しました。5件のゴールデンケースと11件のpytestで数値一致を保証し、Cloud Run＋Cloudflare ProxyおよびPyInstaller macOS <code>.app</code>に対応します。</p>
             <figure class="arch-figure">
-              <svg viewBox="0 0 820 255" role="img" aria-label="EstroFrame v2.0アーキテクチャ図。React+TypeScript画面からFastAPIのHormoneAnalyzer・較正・評価指標・2コンパートメント探索モデルへ接続し、5件のゴールデンケースとpytestで回帰検証を行います。">
+              <svg viewBox="0 0 820 255" role="img" aria-label="EstroFrame v2.0アーキテクチャ図。React+TypeScript画面からFastAPI、インシリコ検証パイプライン、出力層、5件のゴールデンケース回帰ゲートへ接続します。">
                 <rect class="arch-box" x="16" y="28" width="174" height="88" rx="10"/>
                 <text class="arch-title" x="103" y="56" text-anchor="middle">React + TypeScript</text>
                 <text class="arch-sub" x="103" y="76" text-anchor="middle">Simulator · Surgery · Safety</text>
@@ -157,9 +220,9 @@
                 <text class="arch-sub" x="338" y="106" text-anchor="middle">calibration.py · metrics.py</text>
 
                 <rect class="arch-box" x="486" y="28" width="154" height="88" rx="10"/>
-                <text class="arch-title" x="563" y="56" text-anchor="middle">Exploratory Research</text>
-                <text class="arch-sub" x="563" y="76" text-anchor="middle">pk2c.py (2-Comp)</text>
-                <text class="arch-sub" x="563" y="94" text-anchor="middle">90-case in silico cohort</text>
+                <text class="arch-title" x="563" y="56" text-anchor="middle">In Silico Paper</text>
+                <text class="arch-sub" x="563" y="76" text-anchor="middle">120 indiv · 297 draws</text>
+                <text class="arch-sub" x="563" y="94" text-anchor="middle">3,000 bootstrap · pk2c.py</text>
 
                 <rect class="arch-box" x="670" y="28" width="134" height="88" rx="10"/>
                 <text class="arch-title" x="737" y="56" text-anchor="middle">Outputs</text>
@@ -179,51 +242,23 @@
               <figcaption>同一オリジンFastAPI＋React構成へ刷新しつつ、5件のゴールデンケースJSONで旧実装との数値一致を自動検証します。</figcaption>
             </figure>
 
-            <div class="spec-table-wrap">
-              <table class="spec-table">
-                <thead>
-                  <tr><th>エンジン層</th><th>主要ファイル</th><th>実装内容</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Primary PK</strong></td>
-                    <td><code>backend/app/core/pk.py</code> (204 LOC)</td>
-                    <td><code>HormoneAnalyzer</code> — 1コンパートメントBateman式・反復投与の重ね合わせ・製剤DB（<code>drug_db.py</code>）</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Calibration</strong></td>
-                    <td><code>backend/app/core/calibration.py</code> (72 LOC)</td>
-                    <td>実測血中濃度からの単純・重み付き逆較正（<code>calculate_calibration_factor</code>等）</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Evaluation Metrics</strong></td>
-                    <td><code>backend/app/core/metrics.py</code> (69 LOC)</td>
-                    <td>曲線指標（<code>peak</code>・<code>trough</code>・<code>max_slope</code>・<code>fluctuation</code>）および誤差指標（<code>rmse</code>・<code>mae</code>・<code>bias</code>・<code>median_absolute_error</code>）</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Exploratory &amp; Parity</strong></td>
-                    <td><code>pk2c.py</code> · <code>reference/golden_cases/</code></td>
-                    <td>2コンパートメント探索モデルと5つの標準投与/休薬シナリオの回帰比較</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
             <div class="boundary-grid">
               <div class="boundary-card safe">
-                <h3>モデルが扱う範囲</h3>
+                <h3>本研究が示した範囲（技術的実行可能性）</h3>
                 <ul>
-                  <li>製剤・投与間隔・休薬タイミングの違いによる相対的な濃度推移の比較</li>
-                  <li>実測値入力による重み付き較正とパラメータ感度探索</li>
-                  <li>再現可能なCSVスキーマと90件サンプルに基づく後ろ向き検証基盤</li>
+                  <li>5経路で解釈可能な濃度−時間プロファイルを生成</li>
+                  <li>患者クラスタ・ブートストラップ・Bland-Altman・較正までの一貫パイプライン実行</li>
+                  <li>舌下など短時間作用製剤では投与−採血間隔の記録が不可欠であることを明確化</li>
                 </ul>
               </div>
               <div class="boundary-card limit">
-                <h3>明確な臨床上の限界</h3>
+                <h3>明示された限界（論文 Section 4.1）</h3>
                 <ul>
-                  <li>モデルの仮定に強く依存するため、個人の手術リスクや休薬時期は決定できない</li>
-                  <li>医療機器・自動意思決定支援製品ではなく研究・教育用フレームワーク</li>
-                  <li>リモート認証およびEMRへの直接書き込みは対象外として分離</li>
+                  <li>実患者データおよび独立参照モデル未使用のため外部臨床妥当性は未検証</li>
+                  <li>体組成・年齢・肝酵素の補正項は未検証のヒューリスティック仮定</li>
+                  <li>1コンパートメント構造は複雑なデポ放出・腸肝循環・測定法差を網羅しない</li>
+                  <li>舌下（9名・21件）など少数群および標本内較正の楽観バイアス</li>
+                  <li>固定シードの一括再生成スクリプトは投稿前の必須課題として明記</li>
                 </ul>
               </div>
             </div>

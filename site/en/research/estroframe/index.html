@@ -129,22 +129,86 @@
         <p class="page-intro">I used a pharmacokinetic model to study how estradiol concentrations change when dosing stops before surgery.</p>
         <article class="case-panel panel" id="english">
           <section aria-labelledby="research-question">
-            <h2 id="research-question">Research question</h2>
-            <p>How do blood estradiol concentrations change over time when transgender women pause treatment before surgery? I explored this question from a pharmacokinetics class through simulation.</p>
+            <h2 id="research-question">Research question &amp; manuscript</h2>
+            <p>How do serum estradiol concentrations vary across formulations, dosing intervals, draw timing, and perioperative cessation in feminizing gender-affirming hormone therapy (GAHT)? Rather than building a black-box predictor, EstroFrame implements an inspectable one-compartment Bateman framework evaluated end-to-end in an in silico feasibility study (120 synthetic individuals, 297 simulated draws).</p>
+            <div class="paper-card" id="manuscript">
+              <p class="paper-kicker">IN SILICO FEASIBILITY MANUSCRIPT · 13 PAGES · PDF</p>
+              <h3 class="paper-title">EstroFrame: An Open, Literature-Informed Pharmacokinetic Framework for Simulating Serum Estradiol in Feminizing Gender-Affirming Hormone Therapy – An In Silico Feasibility Study Using a Synthetic Cohort</h3>
+              <p class="paper-meta">Jisong Bang · Konkuk University School of Medicine · 5 regimens (Oral · Sublingual · EV · EEn · EC) · 3,000 patient-clustered bootstrap resamples · Bland-Altman · Global &amp; route-specific calibration</p>
+              <div class="profile-actions">
+                <a class="profile-button" href="/research/estroframe/estroframe-in-silico-manuscript.pdf">Read / Download PDF (13 pp) ↓</a>
+                <a class="profile-button profile-button-secondary" href="https://estroframe.jisong.dev/">Open EstroFrame app<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+              </div>
+            </div>
           </section>
           <section class="experiment lab" id="curve" data-demo="curve" hidden></section>
           <section aria-labelledby="research-method">
-            <h2 id="research-method">Method and v2.0 engineering architecture</h2>
-            <p class="eyebrow">PK research question → Streamlit oracle → React + FastAPI rewrite under golden-case regression → AsiaPATH 2026 abstract</p>
-            <p>I chose pharmacokinetic simulation to compare concentration trajectories over time after dosing stops. Keeping the original <code>legacy/streamlit/</code> implementation as a numerical oracle, v2.0 rebuilds the platform on <strong>FastAPI (6,915 LOC Python) + React/TypeScript (5,896 LOC)</strong>. FastAPI serves <code>frontend/dist</code> same-origin across Cloud Run + Cloudflare Proxy alongside an offline PyInstaller macOS <code>.app</code> bundle.</p>
-            <div class="eng-kpis" aria-label="EstroFrame v2.0 architecture and verification metrics">
-              <div class="eng-kpi"><strong>5 Golden Cases</strong><span>Numerical oracles</span><small>Zero drift vs. legacy Streamlit</small></div>
-              <div class="eng-kpi"><strong>11 pytest</strong><span>Backend test suite</span><small>drug_db · simulation · validation · report</small></div>
-              <div class="eng-kpi"><strong>90-Case Cohort</strong><span>In silico sample</span><small>MAE · RMSE · Bias · MedAE</small></div>
-              <div class="eng-kpi"><strong>Web + macOS</strong><span>Multi-target deploy</span><small>Cloud Run · Proxy · PyInstaller .app</small></div>
+            <h2 id="research-method">Mechanistic PK model &amp; synthetic feasibility design</h2>
+            <p class="eyebrow">1-Comp Bateman + superposition · Newton-Raphson solver · 120 individuals / 297 draws · React + FastAPI v2.0</p>
+            <p>Each dose follows a first-order absorption/elimination Bateman equation combined by linear superposition. Elimination is derived from terminal half-life (<code>k_e = ln(2) / t_(1/2)</code>), while absorption rate <code>k_a</code> is solved numerically from <code>T_max</code> via Newton-Raphson iteration (max 15 iterations, tolerance <code>10^-5</code>, safeguard <code>k_a &gt; k_e</code>).</p>
+            <div class="eq-list" aria-label="Core EstroFrame equations">
+              <div class="eq-row"><code>C(t) = [F · D · k_a / (V_d · (k_a − k_e))] · (e^(−k_e·t) − e^(−k_a·t))</code><span class="eq-num">Eq. (1)</span></div>
+              <div class="eq-row"><code>T_max = (ln(k_a) − ln(k_e)) / (k_a − k_e)   [Newton-Raphson, max 15 iter, tol 10⁻⁵, k_a &gt; k_e]</code><span class="eq-num">Eq. (2)</span></div>
+              <div class="eq-row"><code>k = Σ(ŷ_i · y_i) / Σ(ŷ_i²)   [Global k = 0.954; Formulation k = 0.767–1.155]</code><span class="eq-num">Eq. (3)</span></div>
             </div>
+            <p>The synthetic cohort spans <strong>120 individuals and 297 draws</strong> sampled between days 55 and 89 of a 90-day simulation across five regimens. Synthetic “observed” values inject a latent log-normal individual PK multiplier, a <strong>12% missed most-recent dose probability</strong>, and <strong>15% CV log-normal assay noise</strong>—all withheld from EstroFrame during prediction. Uncertainty was quantified via a <strong>3,000-resample patient-clustered nonparametric bootstrap</strong>.</p>
+
+            <div class="eng-kpis" aria-label="In silico study and v2.0 metrics">
+              <div class="eng-kpi"><strong>120 / 297</strong><span>Synthetic cohort</span><small>5 regimens · 90-day simulation</small></div>
+              <div class="eng-kpi"><strong>105.7 → 102.3</strong><span>Pooled MAE (pg/mL)</span><small>Bias +30.3 → +15.1 (global k=0.954)</small></div>
+              <div class="eng-kpi"><strong>r = 0.745</strong><span>Log-log correlation</span><small>Bland-Altman LoA -274 to +334</small></div>
+              <div class="eng-kpi"><strong>5 Golden Cases</strong><span>v2.0 parity oracles</span><small>FastAPI · React · 11 pytest</small></div>
+            </div>
+
+            <figure class="paper-figure">
+              <div class="paper-figure-canvas"><img src="/media/estro-fig1-curves.webp" width="3480" height="1370" loading="lazy" alt="Figure 1: Representative EstroFrame concentration-time profiles for oral, sublingual, and depot injectable esters"></div>
+              <figcaption><strong>Figure 1.</strong> Representative model outputs across oral (2 mg BID), sublingual (1 mg TID), and depot injectables (EV 5 mg/2 wk, EEn 5 mg/10 d, EC 4 mg/2 wk). Shaded 100–200 pg/mL band shows the Endocrine Society monitoring reference only.</figcaption>
+            </figure>
+
+            <h3>Table 1 · Pooled primary and globally calibrated feasibility metrics (n = 297)</h3>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>Analysis</th><th>n</th><th>MAE (pg/mL)</th><th>RMSE</th><th>Bias</th><th>Median AE</th><th>MAE 95% CI (Clustered)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Uncalibrated</strong></td><td class="num">297</td><td class="num">105.69</td><td class="num">157.87</td><td class="num">+30.31</td><td class="num">68.60</td><td class="num">89.5 – 124.2</td></tr>
+                  <tr><td><strong>Global calibration (<code>k = 0.954</code>)</strong></td><td class="num">297</td><td class="num">102.31</td><td class="num">156.85</td><td class="num">+15.10</td><td class="num">59.69</td><td class="num">85.5 – 121.9</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Uniform global rescaling (<code>k = 0.954</code>) halved mean bias (<code>+30.31 → +15.10 pg/mL</code>) but barely moved MAE (<code>105.69 → 102.31</code>), confirming that future clinical studies must prespecify route-stratified evaluation and capture exact dose-to-draw timing.</p>
+
+            <h3>Table 2 · Formulation-specific metrics and in-sample calibration factors</h3>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>Formulation</th><th>Labs</th><th>Persons</th><th>MAE</th><th>RMSE</th><th>Bias</th><th>Median AE</th><th>k</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Oral</strong></td><td class="num">118</td><td class="num">49</td><td class="num">75.12</td><td class="num">96.18</td><td class="num">+37.27</td><td class="num">62.10</td><td class="num">0.901</td></tr>
+                  <tr><td><strong>Sublingual</strong></td><td class="num">21</td><td class="num">9</td><td class="num">254.11</td><td class="num">318.97</td><td class="num">+11.88</td><td class="num">218.30</td><td class="num">0.963</td></tr>
+                  <tr><td><strong>Injectable EV</strong></td><td class="num">83</td><td class="num">31</td><td class="num">87.51</td><td class="num">139.68</td><td class="num">+56.72</td><td class="num">47.40</td><td class="num">0.767</td></tr>
+                  <tr><td><strong>Injectable EEn</strong></td><td class="num">33</td><td class="num">15</td><td class="num">186.62</td><td class="num">245.22</td><td class="num">-54.72</td><td class="num">167.70</td><td class="num">1.155</td></tr>
+                  <tr><td><strong>Injectable EC</strong></td><td class="num">42</td><td class="num">16</td><td class="num">89.70</td><td class="num">116.52</td><td class="num">+34.60</td><td class="num">76.55</td><td class="num">0.895</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="paper-figure">
+              <div class="paper-figure-canvas"><img src="/media/estro-fig2-validation.webp" width="3480" height="2776" loading="lazy" alt="Figure 2: Synthetic validation outputs across 297 draws from 120 individuals including log-log scatter, Bland-Altman plot, error by formulation, and empirical k"></div>
+              <figcaption><strong>Figure 2.</strong> Validation outputs (297 synthetic draws, 120 individuals): (A) log-log observed vs. predicted (<code>r = 0.745</code>), (B) Bland-Altman agreement (<code>-274</code> to <code>+334 pg/mL</code>), (C) absolute error by formulation, and (D) empirical route-specific <code>k</code> (0.767–1.155).</figcaption>
+            </figure>
+
+            <figure class="paper-figure">
+              <div class="paper-figure-canvas"><img src="/media/estro-fig3-calibration.webp" width="3328" height="1370" loading="lazy" alt="Figure 3: Comparison of global versus formulation-specific empirical calibration"></div>
+              <figcaption><strong>Figure 3.</strong> Exploratory in-sample calibration: global scaling reduces pooled bias, whereas route-specific factors address cross-formulation heterogeneity.</figcaption>
+            </figure>
+
+            <h3>v2.0 full-stack rewrite &amp; numerical parity gate</h3>
+            <p>Keeping <code>legacy/streamlit/</code> as a regression oracle, v2.0 rebuilds EstroFrame on <strong>FastAPI (6,915 LOC Python) + React/TypeScript (5,896 LOC)</strong> verified by 5 trajectory golden cases (<code>reference/golden_cases/</code>) and 11 pytest tests, shipping both Cloud Run + Cloudflare Proxy and an offline PyInstaller macOS <code>.app</code> bundle.</p>
             <figure class="arch-figure">
-              <svg viewBox="0 0 820 255" role="img" aria-label="EstroFrame v2.0 architecture diagram showing React + TypeScript views communicating with FastAPI HormoneAnalyzer, calibration, metrics, exploratory 2-compartment research, and the 5 golden-case parity gate.">
+              <svg viewBox="0 0 820 255" role="img" aria-label="EstroFrame v2.0 architecture diagram showing React + TypeScript views communicating with FastAPI HormoneAnalyzer, in silico paper validation pipeline, outputs, and the 5 golden-case parity gate.">
                 <rect class="arch-box" x="16" y="28" width="174" height="88" rx="10"/>
                 <text class="arch-title" x="103" y="56" text-anchor="middle">React + TypeScript</text>
                 <text class="arch-sub" x="103" y="76" text-anchor="middle">Simulator · Surgery · Safety</text>
@@ -157,9 +221,9 @@
                 <text class="arch-sub" x="338" y="106" text-anchor="middle">calibration.py · metrics.py</text>
 
                 <rect class="arch-box" x="486" y="28" width="154" height="88" rx="10"/>
-                <text class="arch-title" x="563" y="56" text-anchor="middle">Exploratory Research</text>
-                <text class="arch-sub" x="563" y="76" text-anchor="middle">pk2c.py (2-Comp)</text>
-                <text class="arch-sub" x="563" y="94" text-anchor="middle">90-case in silico cohort</text>
+                <text class="arch-title" x="563" y="56" text-anchor="middle">In Silico Paper</text>
+                <text class="arch-sub" x="563" y="76" text-anchor="middle">120 indiv · 297 draws</text>
+                <text class="arch-sub" x="563" y="94" text-anchor="middle">3,000 bootstrap · pk2c.py</text>
 
                 <rect class="arch-box" x="670" y="28" width="134" height="88" rx="10"/>
                 <text class="arch-title" x="737" y="56" text-anchor="middle">Outputs</text>
@@ -179,51 +243,23 @@
               <figcaption>Same-origin FastAPI + React architecture verified against 5 ~110 KB trajectory JSON golden cases from the legacy Python engine.</figcaption>
             </figure>
 
-            <div class="spec-table-wrap">
-              <table class="spec-table">
-                <thead>
-                  <tr><th>Engine layer</th><th>Key files</th><th>Implementation details</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Primary PK</strong></td>
-                    <td><code>backend/app/core/pk.py</code> (204 LOC)</td>
-                    <td><code>HormoneAnalyzer</code> — 1-compartment open model, Bateman equation, multi-dose superposition, formulation database (<code>drug_db.py</code>)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Calibration</strong></td>
-                    <td><code>backend/app/core/calibration.py</code> (72 LOC)</td>
-                    <td>Simple and weighted reverse calibration from observed labs (<code>calculate_calibration_factor</code>, <code>calculate_weighted_calibration_factor</code>)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Evaluation Metrics</strong></td>
-                    <td><code>backend/app/core/metrics.py</code> (69 LOC)</td>
-                    <td>Trajectory summaries (<code>peak</code>, <code>trough</code>, <code>average</code>, <code>max_slope</code>, <code>fluctuation</code>) and error metrics (<code>rmse</code>, <code>mae</code>, <code>bias</code>, <code>median_absolute_error</code>)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Exploratory &amp; Parity</strong></td>
-                    <td><code>pk2c.py</code> · <code>reference/golden_cases/</code></td>
-                    <td>Exploratory 2-compartment model and 5 canonical dosing/cessation golden-case regression fixtures</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
             <div class="boundary-grid">
               <div class="boundary-card safe">
-                <h3>What the model supports</h3>
+                <h3>What this study establishes (technical feasibility)</h3>
                 <ul>
-                  <li>Comparing relative washout trajectories across formulations, intervals, and cessation timing</li>
-                  <li>Exploring parameter sensitivity via weighted calibration against observed lab values</li>
-                  <li>Reproducible retrospective evaluation schema with a 90-case in silico sample cohort</li>
+                  <li>Interpretable route-specific concentration-time profiles across 5 feminizing GAHT regimens</li>
+                  <li>End-to-end execution of clustered bootstrap, Bland-Altman, and calibration workflows</li>
+                  <li>Protocol design guidance: short-acting sublingual regimens require exact dose-to-draw timing and assay metadata</li>
                 </ul>
               </div>
               <div class="boundary-card limit">
-                <h3>Explicit clinical boundaries</h3>
+                <h3>Explicit limitations (Manuscript Section 4.1)</h3>
                 <ul>
-                  <li>Results depend heavily on model assumptions; it cannot determine individual surgical risk or stopping intervals</li>
-                  <li>Research and educational framework—not a medical device or automated clinical decision tool</li>
-                  <li>Remote auth and direct EMR write-back are intentionally excluded from scope</li>
+                  <li>No real patient data or independent reference model—external clinical validity is unknown</li>
+                  <li>Route scaling, body-composition, age, and AST/ALT modifiers are unvalidated heuristic terms</li>
+                  <li>One-compartment structure omits complex depot release, enterohepatic cycling, and assay heterogeneity</li>
+                  <li>Small subgroup counts (e.g., 9 sublingual individuals) and optimistic in-sample calibration</li>
+                  <li>Single fixed-seed regeneration script remains a pre-submission requirement</li>
                 </ul>
               </div>
             </div>
