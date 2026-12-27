@@ -30,4 +30,31 @@
     el.addEventListener('pointerenter', () => show(el));
     el.addEventListener('focus', () => show(el));
   }
+
+  // Subtle one-shot scroll reveal for sections below the full-viewport hero.
+  // Respects reduced motion and never hides content already in or above view.
+  if (
+    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    'IntersectionObserver' in window
+  ) {
+    const sections = [...document.querySelectorAll('#main > section:not(#about)')];
+    const cutoff = window.innerHeight * 0.92;
+    const hidden = sections.filter((el) => el.getBoundingClientRect().top > cutoff);
+    if (hidden.length) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.06, rootMargin: '0px 0px -32px 0px' },
+      );
+      for (const el of hidden) {
+        el.setAttribute('data-reveal', '');
+        io.observe(el);
+      }
+    }
+  }
 })();

@@ -356,21 +356,21 @@ body #main.about-page {max-width:1190px}
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--plan-here) 18%, transparent);
 }
 
-/* Horizontal founder lockup: crisp framed portrait + greeting & role */
+/* Editorial vertical portrait + greeting lockup balancing the right 1F floor plan */
 #main #about.wayfinding .sign-id {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .85rem;
   flex: none;
 }
 #main #about.wayfinding .sign-photo {
   flex: none;
-  width: 78px;
-  height: 78px;
+  width: 100%;
+  height: auto;
   min-height: 0;
-  max-height: none;
-  aspect-ratio: 1;
+  max-height: 235px;
+  aspect-ratio: 16 / 10;
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--background);
@@ -378,15 +378,19 @@ body #main.about-page {max-width:1190px}
   object-position: 50% 20%;
   filter: none;
 }
+[data-theme="dark"] #main #about.wayfinding .sign-photo {
+  border-color: var(--line-strong);
+  filter: brightness(.95) contrast(1.02);
+}
 #main #about.wayfinding .sign #profile-name {
   color: var(--ink);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: -.02em;
   line-height: 1.35;
 }
 #main #about.wayfinding .sign-role {
-  margin-top: .22rem;
+  margin-top: .18rem;
   color: var(--muted);
   font-size: .88rem;
   font-weight: 600;
@@ -402,36 +406,46 @@ body #main.about-page {max-width:1190px}
 
 #main #about.wayfinding .sign-question {
   color: var(--ink);
-  font-size: clamp(2.15rem, 4.2cqw, 3.1rem);
+  font-size: clamp(2rem, 3.35cqw, 2.75rem);
   font-weight: 800;
-  line-height: 1.16;
-  letter-spacing: -.05em;
+  line-height: 1.18;
+  letter-spacing: -.048em;
   text-wrap: balance;
+}
+:lang(en) #main #about.wayfinding .sign-question {
+  font-size: clamp(1.8rem, 2.65cqw, 2.28rem);
 }
 #main #about.wayfinding .sign-intro {
   color: var(--ink-2);
-  font-size: 1rem;
-  line-height: 1.72;
-  max-width: 36ch;
+  font-size: .96rem;
+  line-height: 1.7;
+  max-width: 40ch;
 }
 #main #about.wayfinding .sign-byline {
-  gap: .65rem;
-  margin-top: .25rem;
+  gap: .5rem;
+  margin-top: .1rem;
 }
 #main #about.wayfinding .sign-byline span[aria-hidden="true"] { display: none; }
 #main #about.wayfinding .sign-byline a {
   min-height: 44px;
-  padding: 0 1.15rem;
+  padding: 0 1rem;
   border-radius: 8px;
-  font-size: .9rem;
+  font-size: .88rem;
   font-weight: 650;
   text-decoration: none;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+#main #about.wayfinding .sign-byline a:hover {
+  border-color: var(--line-strong);
+  background: var(--background);
 }
 #main #about.wayfinding .sign-byline a:first-of-type {
   background: var(--action);
   color: #fff;
-  border: 1px solid transparent;
+  border-color: transparent;
 }
 #main #about.wayfinding .sign-byline a:first-of-type:hover {
   background: var(--ink);
@@ -441,14 +455,31 @@ body #main.about-page {max-width:1190px}
   background: #3b82f6;
   color: #fff;
 }
-#main #about.wayfinding .sign-byline a:last-of-type {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
+
+/* 3-column Proof Strip grounding the left column to the right floor plan bottom */
+#main #about.wayfinding .sign-proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: .35rem 0 0;
+  padding-top: .95rem;
+  border-top: 1px solid var(--line);
 }
-#main #about.wayfinding .sign-byline a:last-of-type:hover {
-  border-color: var(--line-strong);
-  background: var(--background);
+#main #about.wayfinding .sign-proof > div { min-width: 0; }
+#main #about.wayfinding .sign-proof dt {
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#main #about.wayfinding .sign-proof dd {
+  margin: .18rem 0 0;
+  font-size: .78rem;
+  color: var(--muted);
+  line-height: 1.4;
+  word-break: keep-all;
 }
 
 /* C2 Right Column: Docked Cobalt Wayfinding Header (.plate) fused to 1F Floor Plan (.floor) */
@@ -510,25 +541,74 @@ body #main.about-page {max-width:1190px}
 }
 #main #about.wayfinding .floor-foot { font-size: .8rem; }
 
-/* Dock .plate directly above .floor with zero gap */
+/* Dock .plate directly above .floor with zero gap; full-viewport first screen on desktop */
 @container way (min-width: 940px) {
   #main #about.wayfinding .way {
-    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
     grid-template-areas:
       "sign plate"
       "sign floor";
     grid-template-rows: auto 1fr;
-    align-items: start;
+    align-items: stretch;
     column-gap: 2.25rem;
     row-gap: 0;
   }
   #main #about.wayfinding .sign {
     grid-area: sign;
-    align-self: center;
+    align-self: stretch;
+    justify-content: space-between;
   }
   #main #about.wayfinding .plate { grid-area: plate; }
   #main #about.wayfinding .floor { grid-area: floor; }
 }
+@media (min-width: 940px) and (min-height: 760px) {
+  #main #about.wayfinding {
+    min-height: calc(100dvh - 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem 0 1rem;
+  }
+  #main #about.wayfinding .way { margin-block: auto; }
+}
+.hero-scroll {
+  margin: 1.25rem 0 0;
+  text-align: center;
+}
+.hero-scroll a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.hero-scroll a:hover, .hero-scroll a:focus-visible {
+  color: var(--blue-dark);
+  background: var(--blue-pale);
+}
+
+/* Subtle one-shot scroll reveal for lower home sections (respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .js #main > section[data-reveal] {
+    transition: opacity 280ms cubic-bezier(.2, 0, 0, 1), transform 280ms cubic-bezier(.2, 0, 0, 1);
+  }
+  .js #main > section[data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .js #main > section[data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @container way (max-width: 939px) {
   #main #about.wayfinding .way {
     grid-template-areas: "sign" "plate" "floor";
@@ -541,7 +621,12 @@ body #main.about-page {max-width:1190px}
   #main #about.wayfinding .sign { margin-inline: 0; padding: 0; }
   #main #about.wayfinding .plate { border-radius: 10px 10px 0 0; margin-inline: 0; }
   #main #about.wayfinding .floor { border-radius: 0 0 10px 10px; border-inline: 1px solid var(--line); margin-inline: 0; padding: .65rem .55rem .75rem; }
-  #main #about.wayfinding .sign-photo { width: 64px; height: 64px; }
+  #main #about.wayfinding .sign-photo { max-height: 220px; }
+  #main #about.wayfinding .sign-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+  .hero-scroll { margin-top: .75rem; }
+}
+@media (max-width: 370px) {
+  #main #about.wayfinding .sign-proof { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 }
 
 /* Home lower sections: sharp C2 rhythm */

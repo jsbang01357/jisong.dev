@@ -38,9 +38,15 @@ TEXT = {
         "tag": "안내도", "here": "현위치 · 1층 로비",
         "h1": "안녕하세요. 방지송입니다.",
         "role": '<a href="/work/medicalframe/">MedicalFrame 대표</a>&nbsp;· 건국대학교 의학 과정 재학',
-        "question": "나라면 여기다 뭘 놓을까.",
-        "intro": "의학을 공부하고, 이것저것 만듭니다. 만든 것들은 방마다 놓아 두었습니다.",
-        "byline": '<a href="/cv/">이력서</a><span aria-hidden="true">·</span><a href="/contact/">협업·강의·연구 문의</a>',
+        "question": "공간의 도면에서,<br>진료의 구조로.",
+        "intro": "건축공학을 전공하고 의학을 공부하며, 병원의 반복 업무와 약동학 문제를 소프트웨어로 풉니다. 만든 도구·연구·책을 오른쪽 방마다 놓아 두었습니다.",
+        "byline": '<a href="/work/">대표작 보기 →</a><span aria-hidden="true">·</span><a href="/cv/">이력서</a><span aria-hidden="true">·</span><a href="/contact/">협업·강의·연구 문의</a>',
+        "proof": [
+            ("MedicalFrame", "임상 AI 창업자 · 대표"),
+            ("EstroFrame", "Zenodo DOI · AsiaPATH"),
+            ("39 Projects", "6권 집필 · 오픈소스"),
+        ],
+        "scroll": "아래로 내려 이야기와 최근 글 보기 ↓",
         "floor": "1층 평면도", "scale": "축척 1:300 · 치수 단위 mm",
         "key": ["현위치", "안내 경로", "방문객", "기둥", "구조 그리드"],
         "hint": "방을 가리키면 현위치에서 가는 길이 보이고, 누르면 들어갑니다.",
@@ -50,9 +56,9 @@ TEXT = {
         "rooms": {
             "intro": ("로비", "소개", "토목공학을 공부하다가 의대에 왔습니다. 병원 실습을 하다가 프로그램을 만들었습니다.", "지금 계신 곳", "이야기 이어 읽기 ↓"),
             "writing": ("열람실", "글", "브런치에 쓴 에세이와 연재를 모았습니다. 《재수는 없다고 다짐했다》도 여기서 읽을 수 있습니다.", "에세이 · 연재 · 브런치", "글 읽기 →"),
-            "work": ("전시실", "대표작", "MedicalFrame, EstroFrame, 백만 외래 보기처럼 오래 붙든 작업을 걸어 두었습니다.", "사례 · 공개 데모 · 자주 묻는 질문", "대표작 보기 →"),
+            "work": ("전시실", "대표작", "MedicalFrame, EstroFrame, CleanText, jisong.dev 4대 엔지니어링 사례를 걸어 두었습니다.", "케이스 스터디 · 공개 데모 · FAQ", "대표작 보기 →"),
             "projects": ("작업실", "프로젝트", "병원과 연구, 건강과 생활, 의료 데이터, 책, 게임과 사진까지 만든 것을 펼쳐 두었습니다.", "분야별 필터 · GitHub 공개 코드", "프로젝트 보기 →"),
-            "research": ("연구실", "연구", "수술 전 에스트라디올 투약을 멈춘 뒤의 농도 변화를 약동학 모델로 살폈습니다.", "AsiaPATH 2026 · E-Poster 초록 채택", "연구 보기 →"),
+            "research": ("연구실", "연구", "수술 전 에스트라디올 투약을 멈춘 뒤의 농도 변화를 1-구획 Bateman 모델로 살폈습니다.", "Zenodo DOI · AsiaPATH 2026", "연구 보기 →"),
             "books": ("서가", "지송 책방", "《가능성의 부채》, 《어떻게 딸깍할 것인가》처럼 의학과 개발, AI 이야기를 책으로 묶습니다.", "책 · 기획 · 브런치 매거진", "책방 둘러보기 →"),
             "channel": ("방송실", "채널", "브런치에는 긴 글을, 쓰레드에는 짧은 생각을, LinkedIn에는 창업과 연구 소식을 올립니다.", "브런치 · 쓰레드 · LinkedIn · GitHub", "채널 보기 →"),
             "cv": ("기록실", "이력서", "고려대 건축사회환경공학 공학사부터 건국대 의학 과정, MedicalFrame 창업까지의 기록입니다.", "PDF 다운로드 · 인쇄", "이력서 보기 →"),
@@ -65,9 +71,15 @@ TEXT = {
         "tag": "Directory", "here": "You are here · Lobby, 1F",
         "h1": "Hello, I’m Jisong Bang.",
         "role": '<a href="/en/work/medicalframe/">Founder, MedicalFrame</a>&nbsp;· Medical student, Konkuk University',
-        "question": "What would I put here?",
-        "intro": "I study medicine and make things. Each room holds some of what I’ve made.",
-        "byline": '<a href="/en/cv/">CV</a><span aria-hidden="true">·</span><a href="/en/contact/">Collaboration, speaking &amp; research</a>',
+        "question": "From architectural blueprints<br>to clinical structure.",
+        "intro": "Trained in architectural engineering and studying medicine, I build software for repetitive clinical documentation and pharmacokinetic modeling. Every tool, paper, and book sits in a room on this floor.",
+        "byline": '<a href="/en/work/">Selected work →</a><span aria-hidden="true">·</span><a href="/en/cv/">CV</a><span aria-hidden="true">·</span><a href="/en/contact/">Contact</a>',
+        "proof": [
+            ("MedicalFrame", "Clinical AI Founder & CEO"),
+            ("EstroFrame", "Zenodo DOI · AsiaPATH"),
+            ("39 Projects", "6 Books · Open Code"),
+        ],
+        "scroll": "Scroll down for story & recent posts ↓",
         "floor": "First floor plan", "scale": "Scale 1:300 · dimensions in mm",
         "key": ["You are here", "Route", "Visitors", "Columns", "Structural grid"],
         "hint": "Point to a room to see the way from here; select it to go in.",
@@ -77,9 +89,9 @@ TEXT = {
         "rooms": {
             "intro": ("Lobby", "About", "From civil engineering to medical school, where clinical rotations led me to build software.", "You are here", "Keep reading ↓"),
             "writing": ("Reading Room", "Posts", "Essays and series I first wrote on Brunch, mostly in Korean.", "Essays · Series · Brunch", "Read posts →"),
-            "work": ("Gallery", "Work", "MedicalFrame, EstroFrame and Million Outpatients: the work I’ve stayed with longest.", "Cases · Public demo · FAQ", "See my work →"),
+            "work": ("Gallery", "Work", "MedicalFrame, EstroFrame, CleanText, and jisong.dev: four flagship engineering case studies.", "Case studies · Public demo · FAQ", "See my work →"),
             "projects": ("Workshop", "Projects", "Everything I’ve built, from hospital and research tools to health, data, books, games and photos.", "Filter by field · Open code on GitHub", "See projects →"),
-            "research": ("Lab", "Research", "A pharmacokinetic model of how estradiol levels change after it is stopped before surgery.", "AsiaPATH 2026 · E-Poster abstract accepted", "See research →"),
+            "research": ("Lab", "Research", "A 1-compartment Bateman pharmacokinetic model of serum estradiol and perioperative cessation.", "Zenodo DOI · AsiaPATH 2026", "See research →"),
             "books": ("Shelves", "Jisong’s Bookshop", "Books on medicine, software and AI, including The Debt of Possibility and How Should We Click?", "Books · Plans · Brunch magazines", "Browse the shop →"),
             "channel": ("On Air", "Social", "Long essays on Brunch, short notes on Threads, and company and research news on LinkedIn.", "Brunch · Threads · LinkedIn · GitHub", "See channels →"),
             "cv": ("Records", "CV", "From civil engineering at Korea University to medical school at Konkuk and founding MedicalFrame.", "PDF download · Print", "See my CV →"),
@@ -92,9 +104,15 @@ TEXT = {
         "tag": "案内図", "here": "現在地 · 1階ロビー",
         "h1": "こんにちは、Jisong Bangです。",
         "role": '<a href="/ja/work/medicalframe/">MedicalFrame 代表</a>&nbsp;· 建国大学校 医学課程 在学',
-        "question": "自分なら<wbr>ここに<wbr>何を<wbr>置くだろう。",
-        "intro": "医学を学び、いろいろ作っています。作ったものは部屋ごとに置いてあります。",
-        "byline": '<a href="/ja/cv/">履歴書</a><span aria-hidden="true">·</span><a href="/ja/contact/">協業・講演・研究のご相談</a>',
+        "question": "空間の図面から、<br>診療の構造へ。",
+        "intro": "建築工学を学び医学へ進み、臨床の反復業務と薬物動態の課題をソフトウェアで解いています。作ったツール・研究・書籍を右側の各部屋に収めました。",
+        "byline": '<a href="/ja/work/">代表作を見る →</a><span aria-hidden="true">·</span><a href="/ja/cv/">履歴書</a><span aria-hidden="true">·</span><a href="/ja/contact/">お問い合わせ</a>',
+        "proof": [
+            ("MedicalFrame", "医療AI創業者・CEO"),
+            ("EstroFrame", "Zenodo DOI · AsiaPATH"),
+            ("39 Projects", "6冊執筆・公開コード"),
+        ],
+        "scroll": "スクロールしてストーリーと最新記事を読む ↓",
         "floor": "1階平面図", "scale": "縮尺 1:300 · 寸法単位 mm",
         "key": ["現在地", "案内ルート", "来館者", "柱", "通り芯"],
         "hint": "部屋を指すと現在地からの道順が表示され、押すとその部屋に入ります。",
@@ -104,9 +122,9 @@ TEXT = {
         "rooms": {
             "intro": ("ロビー", "自己紹介", "土木工学を学んでから医学部に来ました。病院実習でプログラムを、薬物動態の授業でシミュレーターを作りました。", "現在地", "続きを読む ↓"),
             "writing": ("閲覧室", "記事", "Brunchに書いたエッセイと連載を集めました。記事は主に韓国語です。", "エッセイ · 連載 · Brunch", "記事を読む →"),
-            "work": ("展示室", "代表作", "MedicalFrame、EstroFrame、100万外来チャレンジなど、長く取り組んできた作品を掛けています。", "事例 · 公開デモ · よくある質問", "代表作を見る →"),
+            "work": ("展示室", "代表作", "MedicalFrame、EstroFrame、CleanText、jisong.devの4大エンジニアリング事例を掛けています。", "事例 · 公開デモ · よくある質問", "代表作を見る →"),
             "projects": ("作業室", "プロジェクト", "病院と研究、健康と生活、医療データ、本、ゲームや写真まで、作ったものを広げています。", "分野で絞り込み · GitHub公開コード", "プロジェクトを見る →"),
-            "research": ("研究室", "研究", "手術前にエストラジオールの投与を止めた後の濃度変化を、薬物動態モデルで調べました。", "AsiaPATH 2026 · E-Poster 採択", "研究を見る →"),
+            "research": ("研究室", "研究", "術前のエストラジオール休薬と濃度推移を1コンパートメントBatemanモデルで解析しました。", "Zenodo DOI · AsiaPATH 2026", "研究を見る →"),
             "books": ("書架", "ジソン書店", "『可能性の負債』『どう「クリック」するか』など、医学と開発、AIの話を本にまとめています。", "本 · 企画 · Brunchマガジン", "書店をのぞく →"),
             "channel": ("放送室", "SNS", "長い文章はBrunch、短い考えはThreads、創業と研究の知らせはLinkedInに載せています。", "Brunch · Threads · LinkedIn · GitHub", "SNSを見る →"),
             "cv": ("記録室", "履歴書", "高麗大学校の工学士から、建国大学校の医学課程、MedicalFrame創業までの記録です。", "PDFダウンロード · 印刷", "履歴書を見る →"),
@@ -250,14 +268,16 @@ def hero(lang):
     keys = "".join(f"<li>{icon}{esc(label)}</li>" for icon, label in zip(key_icons, t["key"]))
     walker = ('<svg class="sign-walker" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">'
               '<circle cx="14.5" cy="4" r="2.2"/><path d="M9 9.5 13.5 7.5l3 3.2 3.5.6M13.5 7.5 11.6 14l4 3.2V22M11.6 14 8.8 17.6H4.5"/></svg>')
+    proof = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in t["proof"])
     return f'''<section id="about" class="wayfinding" aria-labelledby="profile-name">
           <div class="way">
             <div class="sign">
               <p class="sign-tags"><span class="sign-chip">{walker}{t["tag"]}</span><span class="sign-here"><i aria-hidden="true"></i>{t["here"]}</span></p>
-              <header class="sign-id"><img class="sign-photo" src="/media/jisong-hero-480.webp" srcset="/media/jisong-hero-480.webp 480w, /media/jisong-hero.webp 900w" sizes="(min-width: 1160px) 400px, 100vw" width="900" height="1125" fetchpriority="high" alt=""><div><h1 id="profile-name">{t["h1"]}</h1><p class="sign-role">{t["role"]}</p></div></header>
+              <header class="sign-id"><img class="sign-photo" src="/media/jisong-hero-480.webp" srcset="/media/jisong-hero-480.webp 480w, /media/jisong-hero.webp 900w" sizes="(min-width: 1160px) 460px, 100vw" width="900" height="1125" fetchpriority="high" alt=""><div><h1 id="profile-name">{t["h1"]}</h1><p class="sign-role">{t["role"]}</p></div></header>
               <p class="sign-question">{t["question"]}</p>
               <p class="sign-intro">{t["intro"]}</p>
               <p class="sign-byline">{t["byline"]}</p>
+              <dl class="sign-proof">{proof}</dl>
             </div>
             <figure class="floor">
               <figcaption class="floor-head"><b>{t["floor"]}</b><span>{t["scale"]}</span></figcaption>
@@ -274,6 +294,7 @@ def hero(lang):
               </div>
             </div>
           </div>
+          <p class="hero-scroll"><a href="#story">{esc(t["scroll"])}</a></p>
         </section>'''
 
 
