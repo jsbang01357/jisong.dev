@@ -26,7 +26,7 @@
   font-weight: 700;
   text-decoration: none;
 }
-:is(.tools, .topics, .reader, #studio) :is(button, input, textarea, select) {
+:where(.tools, .topics, .reader, #studio) :is(button, input, textarea, select) {
   font: inherit;
   color: var(--ink);
   border: 1px solid var(--line);
