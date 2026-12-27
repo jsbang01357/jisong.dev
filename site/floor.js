@@ -31,8 +31,29 @@
     el.addEventListener('focus', () => show(el));
   }
 
+  // Pure entrance stage on desktop home: reveal sidebar & topbar once scrolled past hero.
+  const hero = document.querySelector('#about.wayfinding');
+  if (hero && document.body.dataset.area === '') {
+    const syncChrome = () => {
+      const threshold = Math.max(220, hero.offsetHeight * 0.42);
+      document.body.classList.toggle('home-scrolled', window.scrollY > threshold);
+    };
+    syncChrome();
+    window.addEventListener('scroll', syncChrome, { passive: true });
+    window.addEventListener('resize', syncChrome, { passive: true });
+
+    const scrollBtn = hero.querySelector('.hero-scroll a');
+    const storyEl = document.getElementById('story');
+    if (scrollBtn && storyEl) {
+      scrollBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        storyEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      });
+    }
+  }
+
   // Subtle one-shot scroll reveal for sections below the full-viewport hero.
-  // Respects reduced motion and never hides content already in or above view.
   if (
     !matchMedia('(prefers-reduced-motion: reduce)').matches &&
     'IntersectionObserver' in window

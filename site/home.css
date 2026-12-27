@@ -356,12 +356,12 @@ body #main.about-page {max-width:1190px}
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--plan-here) 18%, transparent);
 }
 
-/* Editorial vertical portrait + greeting lockup balancing the right 1F floor plan */
+/* Full-face native 4:5 portrait lockup (zero chin/head cropping) */
 #main #about.wayfinding .sign-id {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .85rem;
+  display: grid;
+  grid-template-columns: 192px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
   flex: none;
 }
 #main #about.wayfinding .sign-photo {
@@ -369,13 +369,13 @@ body #main.about-page {max-width:1190px}
   width: 100%;
   height: auto;
   min-height: 0;
-  max-height: 235px;
-  aspect-ratio: 16 / 10;
+  max-height: none;
+  aspect-ratio: 4 / 5;
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--background);
   object-fit: cover;
-  object-position: 50% 20%;
+  object-position: 50% 15%;
   filter: none;
 }
 [data-theme="dark"] #main #about.wayfinding .sign-photo {
@@ -384,17 +384,17 @@ body #main.about-page {max-width:1190px}
 }
 #main #about.wayfinding .sign #profile-name {
   color: var(--ink);
-  font-size: 1.02rem;
-  font-weight: 700;
-  letter-spacing: -.02em;
-  line-height: 1.35;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.3;
 }
 #main #about.wayfinding .sign-role {
-  margin-top: .18rem;
+  margin-top: .45rem;
   color: var(--muted);
-  font-size: .88rem;
+  font-size: .92rem;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 #main #about.wayfinding .sign-role a {
@@ -541,16 +541,95 @@ body #main.about-page {max-width:1190px}
 }
 #main #about.wayfinding .floor-foot { font-size: .8rem; }
 
-/* Dock .plate directly above .floor with zero gap; full-viewport first screen on desktop */
+/* Dock .plate directly above .floor with zero gap; pure full-bleed entrance stage on desktop */
+@media (min-width: 940px) {
+  .js body[data-area=""] .site-layout {
+    display: block;
+  }
+  .js body[data-area=""] .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 220px;
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-18px);
+    transition: opacity 260ms cubic-bezier(.2, 0, 0, 1), transform 260ms cubic-bezier(.2, 0, 0, 1);
+  }
+  .js body[data-area=""] .topbar {
+    position: fixed;
+    inset: 0 0 auto 220px;
+    z-index: 25;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-14px);
+    transition: opacity 260ms cubic-bezier(.2, 0, 0, 1), transform 260ms cubic-bezier(.2, 0, 0, 1);
+  }
+  .js body[data-area=""].home-scrolled .sidebar,
+  .js body[data-area=""] .sidebar:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  .js body[data-area=""].home-scrolled .topbar,
+  .js body[data-area=""] .topbar:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  .js body[data-area=""] .site-layout .content.about-page {
+    max-width: none;
+    padding: 0;
+  }
+  .js body[data-area=""] #main #about.wayfinding {
+    max-width: 1360px;
+    margin-inline: auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.5rem, 3.2vh, 2.75rem) clamp(1.75rem, 4vw, 3.5rem) 1.25rem;
+  }
+  .js body[data-area=""] #main #about.wayfinding .way {
+    margin-block: auto;
+  }
+  .js body[data-area=""] #main > :not(#about) {
+    margin-left: 220px;
+    max-width: 1180px;
+    padding-inline: clamp(1.75rem, 3.5vw, 3rem);
+  }
+  .js body[data-area=""] #main > .more-story {
+    margin-top: -.5rem;
+    margin-bottom: 1.8rem;
+  }
+  .js body[data-area=""] #main > #story {
+    scroll-margin-top: 64px;
+    padding-top: clamp(3rem, 5vw, 4.5rem);
+  }
+  .js body[data-area=""].home-scrolled .hero-scroll {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .js body[data-area=""] #main > section.overview:not(#about) {
+    margin-left: calc(220px + clamp(1.75rem, 3.5vw, 3rem));
+    margin-right: clamp(1.75rem, 3.5vw, 3rem);
+    max-width: calc(1180px - 2 * clamp(1.75rem, 3.5vw, 3rem));
+  }
+  .js body[data-area=""] .signoff {
+    margin-left: 220px;
+    max-width: none;
+    padding-inline: clamp(1.75rem, 3.5vw, 3rem);
+  }
+}
 @container way (min-width: 940px) {
   #main #about.wayfinding .way {
-    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
     grid-template-areas:
       "sign plate"
       "sign floor";
     grid-template-rows: auto 1fr;
     align-items: stretch;
-    column-gap: 2.25rem;
+    column-gap: clamp(2rem, 3.6vw, 3.5rem);
     row-gap: 0;
   }
   #main #about.wayfinding .sign {
@@ -561,18 +640,8 @@ body #main.about-page {max-width:1190px}
   #main #about.wayfinding .plate { grid-area: plate; }
   #main #about.wayfinding .floor { grid-area: floor; }
 }
-@media (min-width: 940px) and (min-height: 760px) {
-  #main #about.wayfinding {
-    min-height: calc(100dvh - 64px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 1.5rem 0 1rem;
-  }
-  #main #about.wayfinding .way { margin-block: auto; }
-}
 .hero-scroll {
-  margin: 1.25rem 0 0;
+  margin: 1.5rem 0 0;
   text-align: center;
 }
 .hero-scroll a {
@@ -580,18 +649,21 @@ body #main.about-page {max-width:1190px}
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 1rem;
+  padding: 0 1.15rem;
+  border: 1px solid var(--line);
   border-radius: 8px;
+  background: var(--surface);
   font-family: var(--font-mono);
   font-size: .8rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--ink-2);
   text-decoration: none;
-  transition: color 150ms ease, background-color 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 .hero-scroll a:hover, .hero-scroll a:focus-visible {
   color: var(--blue-dark);
   background: var(--blue-pale);
+  border-color: var(--blue-border);
 }
 
 /* Subtle one-shot scroll reveal for lower home sections (respects reduced motion) */
@@ -619,13 +691,15 @@ body #main.about-page {max-width:1190px}
 @media (max-width: 670px) {
   #main #about.wayfinding { padding: .6rem 0 1.4rem; }
   #main #about.wayfinding .sign { margin-inline: 0; padding: 0; }
+  #main #about.wayfinding .sign-id { grid-template-columns: 124px minmax(0, 1fr); gap: .9rem; }
+  #main #about.wayfinding .sign #profile-name { font-size: 1.05rem; }
   #main #about.wayfinding .plate { border-radius: 10px 10px 0 0; margin-inline: 0; }
   #main #about.wayfinding .floor { border-radius: 0 0 10px 10px; border-inline: 1px solid var(--line); margin-inline: 0; padding: .65rem .55rem .75rem; }
-  #main #about.wayfinding .sign-photo { max-height: 220px; }
   #main #about.wayfinding .sign-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
   .hero-scroll { margin-top: .75rem; }
 }
 @media (max-width: 370px) {
+  #main #about.wayfinding .sign-id { grid-template-columns: 104px minmax(0, 1fr); gap: .75rem; }
   #main #about.wayfinding .sign-proof { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 }
 
