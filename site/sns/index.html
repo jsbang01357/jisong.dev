@@ -28,6 +28,7 @@
   <link rel="alternate" hreflang="ja" href="https://jisong.dev/ja/sns/">
   <link rel="alternate" hreflang="x-default" href="https://jisong.dev/sns/">
   <script src="/site.js" defer></script>
+  <script src="/sns.js" defer></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -101,13 +102,68 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <header class="landing-heading"><h1>채널</h1></header>
-        <p class="page-intro">방지송의 글, SNS, 개발·연구 프로필입니다.</p>
+        <header class="landing-heading"><h1>채널</h1><span>THREADS · GITHUB LIVE</span></header>
+        <p class="page-intro">가장 활발하게 기록하는 쓰레드와 GitHub의 실시간 활동 그래프, 그리고 모든 공개 프로필입니다.</p>
+        <section class="activity-showcase" aria-label="실시간 활동 지표">
+          <article class="activity-card activity-card--threads">
+            <div class="activity-card-head">
+              <div class="activity-brand">
+                <div class="activity-title-row">
+                  <h2>Threads</h2>
+                  <span class="activity-handle">@jisongbang</span>
+                  <span class="activity-live-pill">LIVE</span>
+                </div>
+                <p class="activity-desc">의학·창업·소프트웨어 작업 과정을 매일 짧게 공유하는 메인 SNS입니다.</p>
+              </div>
+              <dl class="activity-kpis">
+                <div class="activity-kpi activity-kpi--primary"><dt>팔로워</dt><dd data-threads-followers>2,400+</dd></div>
+                <div class="activity-kpi"><dt>최근 1년 활동</dt><dd data-threads-actions>4,300+</dd></div>
+                <div class="activity-kpi"><dt>활동일</dt><dd data-threads-days>67일</dd></div>
+              </dl>
+            </div>
+            <div class="activity-graph-frame">
+              <img src="https://threads.jisong.dev/activity/1/2516ceb6-20de-40da-9c14-f6b57b3061b3.svg" width="870" height="228" loading="lazy" decoding="async" alt="Threads 최근 1년 활동 잔디 그래프 (@jisongbang)">
+            </div>
+            <div class="activity-card-foot">
+              <span class="activity-source">threads.jisong.dev 자동 동기화</span>
+              <div class="activity-links-inline">
+                <a href="https://www.threads.com/@jisongbang">Threads 프로필<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+                <a href="https://threads.jisong.dev/grass">쓰레드 잔디 만들기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="activity-card activity-card--github">
+            <div class="activity-card-head">
+              <div class="activity-brand">
+                <div class="activity-title-row">
+                  <h2>GitHub</h2>
+                  <span class="activity-handle">jsbang01357</span>
+                  <span class="activity-live-pill">LIVE</span>
+                </div>
+                <p class="activity-desc">의료 도구, 연구 코드, 웹사이트와 실험 프로젝트를 꾸준히 커밋합니다.</p>
+              </div>
+              <dl class="activity-kpis">
+                <div class="activity-kpi activity-kpi--primary"><dt>최근 1년 기여</dt><dd data-github-total>1,800+</dd></div>
+                <div class="activity-kpi"><dt>활동일</dt><dd data-github-days>—</dd></div>
+              </dl>
+            </div>
+            <div class="activity-graph-frame" data-github-graph>
+              <p class="activity-placeholder" data-github-status>GitHub 활동 그래프를 불러오는 중입니다…</p>
+            </div>
+            <div class="activity-card-foot">
+              <span class="activity-source">github.com/jsbang01357 실시간 연동</span>
+              <div class="activity-links-inline">
+                <a href="https://github.com/jsbang01357">GitHub 프로필<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+                <a href="/projects/?github=1">공개 코드 모아보기 →</a>
+              </div>
+            </div>
+          </article>
+        </section>
         <section class="about-section"><h2>글과 소식</h2>
-          <div class="channel-grid"><a class="channel panel" rel="me" href="https://brunch.co.kr/@jsbang"><h3>브런치</h3><span class="channel-id">@jsbang</span><p>창업과 공부, 책을 쓰는 이야기를 길게 정리합니다.</p></a><a class="channel panel" rel="me" href="https://www.threads.com/@jisongbang"><h3>쓰레드</h3><span class="channel-id">@jisongbang</span><p>짧은 생각과 작업 이야기를 올립니다.</p></a><a class="channel panel" rel="me" href="https://www.linkedin.com/in/jisongbang/"><h3>LinkedIn</h3><span class="channel-id">Jisong Bang</span><p>창업, 연구, 발표 소식을 확인할 수 있습니다.</p></a></div>
+          <div class="channel-grid"><a class="channel panel" rel="me" href="https://www.threads.com/@jisongbang"><h3>쓰레드<span class="channel-stat" data-threads-followers-badge>2,400+</span></h3><span class="channel-id">@jisongbang</span><p>가장 활발한 채널로, 짧은 생각과 작업 이야기를 매일 올립니다.</p></a><a class="channel panel" rel="me" href="https://brunch.co.kr/@jsbang"><h3>브런치</h3><span class="channel-id">@jsbang</span><p>창업과 공부, 책을 쓰는 이야기를 길게 정리합니다.</p></a><a class="channel panel" rel="me" href="https://www.linkedin.com/in/jisongbang/"><h3>LinkedIn</h3><span class="channel-id">Jisong Bang</span><p>창업, 연구, 발표 소식을 확인할 수 있습니다.</p></a></div>
           <p class="route-links"><a href="/books/#brunch">브런치 매거진 →</a><a href="/books/">지송 책방 →</a></p></section>
         <section class="about-section"><h2>코드와 연구</h2>
-          <div class="channel-grid"><a class="channel panel" rel="me" href="https://github.com/jsbang01357"><h3>GitHub</h3><span class="channel-id">jsbang01357</span><p>공개 프로젝트의 소스 코드와 개발 문서를 볼 수 있습니다.</p></a><a class="channel panel" rel="me" href="https://orcid.org/0009-0001-5671-3814"><h3>ORCID</h3><span class="channel-id">0009-0001-5671-3814</span><p>연구자 프로필과 식별 번호입니다.</p></a></div>
+          <div class="channel-grid"><a class="channel panel" rel="me" href="https://github.com/jsbang01357"><h3>GitHub<span class="channel-stat" data-github-total-badge>1,800+</span></h3><span class="channel-id">jsbang01357</span><p>공개 프로젝트의 소스 코드와 개발 문서를 볼 수 있습니다.</p></a><a class="channel panel" rel="me" href="https://orcid.org/0009-0001-5671-3814"><h3>ORCID</h3><span class="channel-id">0009-0001-5671-3814</span><p>연구자 프로필과 식별 번호입니다.</p></a></div>
           <p class="route-links"><a href="/projects/?github=1">공개 코드 모아보기</a></p></section>
         <section class="about-section"><h2>사진</h2>
           <div class="channel-grid"><a class="channel panel" rel="me" href="https://www.instagram.com/jisongbang/"><h3>인스타그램</h3><span class="channel-id">@jisongbang</span><p>방지송의 인스타그램 프로필입니다.</p></a></div>

@@ -4,6 +4,7 @@ import { backupToR2 } from "./backup.js";
 import { studio, media } from "./studio.js";
 import { publicPage } from "./public.js";
 import { cachedPublic, purgePublic } from "./edge.js";
+import { githubActivityResponse } from "./activity.js";
 const PURGE_ON = new Set(["save", "import", "replace-media"]);
 let initialBackupChecked = false;
 export default {
@@ -89,6 +90,8 @@ export default {
         headers: { "Cache-Control": "no-store" },
       });
     }
+    if (path === "/sns/github.json")
+      return guard(githubActivityResponse(req, url, edge));
     if (path.startsWith("/posts/media/"))
       return guard(media(env, path, false));
     if (

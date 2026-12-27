@@ -28,6 +28,7 @@
   <link rel="alternate" hreflang="ja" href="https://jisong.dev/ja/sns/">
   <link rel="alternate" hreflang="x-default" href="https://jisong.dev/sns/">
   <script src="/site.js" defer></script>
+  <script src="/sns.js" defer></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -101,13 +102,68 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <header class="landing-heading"><h1>Profiles</h1></header>
-        <p class="page-intro">Where I share my writing, code and research.</p>
+        <header class="landing-heading"><h1>Profiles</h1><span>THREADS · GITHUB LIVE</span></header>
+        <p class="page-intro">Live activity across my two most active channels — Threads and GitHub — alongside my public writing and research profiles.</p>
+        <section class="activity-showcase" aria-label="Live activity">
+          <article class="activity-card activity-card--threads">
+            <div class="activity-card-head">
+              <div class="activity-brand">
+                <div class="activity-title-row">
+                  <h2>Threads</h2>
+                  <span class="activity-handle">@jisongbang</span>
+                  <span class="activity-live-pill">LIVE</span>
+                </div>
+                <p class="activity-desc">My primary social channel for daily notes on medicine, clinical software, and building in public.</p>
+              </div>
+              <dl class="activity-kpis">
+                <div class="activity-kpi activity-kpi--primary"><dt>Followers</dt><dd data-threads-followers>2,400+</dd></div>
+                <div class="activity-kpi"><dt>1-year actions</dt><dd data-threads-actions>4,300+</dd></div>
+                <div class="activity-kpi"><dt>Active days</dt><dd data-threads-days>67d</dd></div>
+              </dl>
+            </div>
+            <div class="activity-graph-frame">
+              <img src="https://threads.jisong.dev/activity/1/2516ceb6-20de-40da-9c14-f6b57b3061b3.svg" width="870" height="228" loading="lazy" decoding="async" alt="Threads 1-year activity heatmap for @jisongbang">
+            </div>
+            <div class="activity-card-foot">
+              <span class="activity-source">Synced live from threads.jisong.dev</span>
+              <div class="activity-links-inline">
+                <a href="https://www.threads.com/@jisongbang">Threads profile<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+                <a href="https://threads.jisong.dev/grass?lang=en">Threads Grass tool<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="activity-card activity-card--github">
+            <div class="activity-card-head">
+              <div class="activity-brand">
+                <div class="activity-title-row">
+                  <h2>GitHub</h2>
+                  <span class="activity-handle">jsbang01357</span>
+                  <span class="activity-live-pill">LIVE</span>
+                </div>
+                <p class="activity-desc">Continuous commits across clinical tools, PK/PD modeling research, and web infrastructure.</p>
+              </div>
+              <dl class="activity-kpis">
+                <div class="activity-kpi activity-kpi--primary"><dt>1-year contributions</dt><dd data-github-total>1,800+</dd></div>
+                <div class="activity-kpi"><dt>Active days</dt><dd data-github-days>—</dd></div>
+              </dl>
+            </div>
+            <div class="activity-graph-frame" data-github-graph>
+              <p class="activity-placeholder" data-github-status>Loading GitHub contribution graph…</p>
+            </div>
+            <div class="activity-card-foot">
+              <span class="activity-source">Synced live from github.com/jsbang01357</span>
+              <div class="activity-links-inline">
+                <a href="https://github.com/jsbang01357">GitHub profile<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+                <a href="/en/projects/?github=1">Browse public code →</a>
+              </div>
+            </div>
+          </article>
+        </section>
         <section class="about-section"><h2>Writing and updates</h2>
-          <div class="channel-grid"><a class="channel panel" rel="me" href="https://brunch.co.kr/@jsbang"><h3>Brunch</h3><span class="channel-id">@jsbang</span><p>Essays in Korean about starting a company, studying and writing books.</p></a><a class="channel panel" rel="me" href="https://www.threads.com/@jisongbang"><h3>Threads</h3><span class="channel-id">@jisongbang</span><p>Short notes on ideas and work in progress.</p></a><a class="channel panel" rel="me" href="https://www.linkedin.com/in/jisongbang/"><h3>LinkedIn</h3><span class="channel-id">Jisong Bang</span><p>Updates on my company, research and presentations.</p></a></div>
+          <div class="channel-grid"><a class="channel panel" rel="me" href="https://www.threads.com/@jisongbang"><h3>Threads<span class="channel-stat" data-threads-followers-badge>2,400+</span></h3><span class="channel-id">@jisongbang</span><p>My largest social channel for daily notes on ideas and work in progress.</p></a><a class="channel panel" rel="me" href="https://brunch.co.kr/@jsbang"><h3>Brunch</h3><span class="channel-id">@jsbang</span><p>Essays in Korean about starting a company, studying and writing books.</p></a><a class="channel panel" rel="me" href="https://www.linkedin.com/in/jisongbang/"><h3>LinkedIn</h3><span class="channel-id">Jisong Bang</span><p>Updates on my company, research and presentations.</p></a></div>
           <p class="route-links"><a href="/en/books/#brunch">Brunch magazines →</a><a href="/en/books/">Jisong’s Bookshop →</a></p></section>
         <section class="about-section"><h2>Code and research</h2>
-          <div class="channel-grid"><a class="channel panel" rel="me" href="https://github.com/jsbang01357"><h3>GitHub</h3><span class="channel-id">jsbang01357</span><p>Browse source code and documentation for my public projects.</p></a><a class="channel panel" rel="me" href="https://orcid.org/0009-0001-5671-3814"><h3>ORCID</h3><span class="channel-id">0009-0001-5671-3814</span><p>My researcher profile and persistent identifier.</p></a></div>
+          <div class="channel-grid"><a class="channel panel" rel="me" href="https://github.com/jsbang01357"><h3>GitHub<span class="channel-stat" data-github-total-badge>1,800+</span></h3><span class="channel-id">jsbang01357</span><p>Browse source code and documentation for my public projects.</p></a><a class="channel panel" rel="me" href="https://orcid.org/0009-0001-5671-3814"><h3>ORCID</h3><span class="channel-id">0009-0001-5671-3814</span><p>My researcher profile and persistent identifier.</p></a></div>
           <p class="route-links"><a href="/en/projects/?github=1">Browse public code</a></p></section>
         <section class="about-section"><h2>Photography</h2>
           <div class="channel-grid"><a class="channel panel" rel="me" href="https://www.instagram.com/jisongbang/"><h3>Instagram</h3><span class="channel-id">@jisongbang</span><p>My Instagram profile.</p></a></div>

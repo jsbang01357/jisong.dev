@@ -34,7 +34,8 @@
       "/sitemap.xml",
       "/search-ko.json",
       "/search-en.json",
-      "/search-ja.json"
+      "/search-ja.json",
+      "/sns/github.json"
     ]
   },
   "main": "posts/worker.js",
