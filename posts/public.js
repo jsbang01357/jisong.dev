@@ -699,7 +699,7 @@ function detail(shell, p, rows, lang = "ko") {
     isPartOf: { "@id": origin + `${PREFIX[lang]}/posts/#page` },
     articleSection: sectionLabel,
     ...(p.source
-      ? { isBasedOn: "https://brunch.co.kr/@jsbang/" + p.source }
+      ? { isBasedOn: "https://brunch.co.kr/@jisongbang/" + p.source }
       : {}),
     ...(lang !== "ko"
       ? { translationOfWork: { "@id": `${origin}/posts/${p.id}/#article` } }
@@ -779,7 +779,7 @@ function detail(shell, p, rows, lang = "ko") {
   const article = `<article class="reader" data-post-id="${p.id}"><a href="${PREFIX[lang]}/posts/">${copy.back}</a><header>${seriesHeader}<h1>${e(headline)}</h1><p>${e(sub)}</p><div><a rel="author" href="${homePath}">${authorLabel}</a> · <time datetime="${p.published}">${day(p)}</time> · ${minutes(p, lang)}${copy.min}${e(copy.views)}</div>${langBar}</header>
  <div class="read-tools"><button id="font">${copy.serif}</button><button id="focus">${copy.focus}</button><button id="copy">${copy.copyLink}</button></div>
  ${p.cover ? '<img class="cover" fetchpriority="high" src="' + p.cover + '" alt="' + e(headline) + copy.coverAlt + '">' : ""}<div class="prose">${outline(bodyHtml)}</div>
- ${p.source ? '<a href="https://brunch.co.kr/@jsbang/' + p.source + '">' + copy.brunch + "</a>" : ""}
+ ${p.source ? '<a href="https://brunch.co.kr/@jisongbang/' + p.source + '">' + copy.brunch + "</a>" : ""}
  ${relatedHtml}
  ${
    series.length

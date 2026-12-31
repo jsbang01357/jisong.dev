@@ -73,7 +73,7 @@ test("Korean article replaces archive metadata and joins author, website and col
   assert.equal(article.description, "의학 · A & B");
   assert.equal(article.author["@id"], root + "/#jisong-bang");
   assert.equal(article.isPartOf["@id"], root + "/posts/#page");
-  assert.equal(article.isBasedOn, "https://brunch.co.kr/@jsbang/12");
+  assert.equal(article.isBasedOn, "https://brunch.co.kr/@jisongbang/12");
   const page = article.mainEntityOfPage;
   assert.equal(page.mainEntity["@id"], article["@id"]);
   assert.equal(page.isPartOf["@id"], root + "/#website");
