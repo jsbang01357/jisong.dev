@@ -16,9 +16,13 @@ export async function parseArchive(html) {
     const source = Number(article.attribs.id.split("-")[1]);
     const header = all(article, "header")[0],
       time = all(header, "time")[0];
-    assert.equal(
-      all(header, "a")[0].attribs.href,
-      "https://brunch.co.kr/@jsbang/" + source,
+    // Archives saved before the handle changed still use @jsbang.
+    assert.ok(
+      ["@jisongbang", "@jsbang"].some(
+        (handle) =>
+          all(header, "a")[0].attribs.href ===
+          `https://brunch.co.kr/${handle}/${source}`,
+      ),
     );
     const published = new Date(time.attribs.datetime).toISOString();
     const title = text(all(header, "h2")[0]),

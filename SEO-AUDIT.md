@@ -59,7 +59,7 @@ GitHub API의 stars, pushed_at(UTC 원자료), 기본 브랜치 커밋과 README
 - [OpenAI](https://developers.openai.com/api/docs/bots/)의 검색 수집과 사용자 요청·학습 수집, [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)의 검색과 사용자 요청, [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)의 검색·학습, [Google-Extended](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers)의 별도 제어를 구별했다. 기존 robots.txt와 AI 학습 정책은 유지했다.
 - [Google 생성형 검색 지침](https://developers.google.com/search/docs/appearance/ai-features)에 따라 공개 HTML과 명확한 근거를 우선했다. llms.txt와 profile.json은 실험적 탐색 보조다. 중복과 예약 글 노출 위험을 줄이기 위해 llms-full.txt 복사본은 만들지 않았다.
 - [GitHub](https://github.com/jsbang01357), [ORCID](https://orcid.org/0009-0001-5671-3814), [LinkedIn](https://www.linkedin.com/in/jisongbang/)은 본인 관리 프로필이다. 초기 공개 조사에서 홈페이지 연결을 확인했다. 최신 LinkedIn 단축 주소는 자동 요청에 999를 반환해 로그인 환경에서 재확인이 필요하다. [NICE 기업정보](https://www.nicebizinfo.com/ep/EP0100M002GE.nice?kiscode=SP9068)는 대표 관계에 대한 독립 자료다. [AsiaPATH 일정](https://asiapath2026.org/datacontent/program)만으로 저자나 논문 게재까지 입증되지 않는다.
-- 우선순위 1은 [회사](https://medicalframe.ai/)와 [브런치](https://brunch.co.kr/@jsbang)의 공개 소개에 홈페이지 역링크가 있는지 확인하고 공식 저자 소개를 연결하는 일이다. 2는 학회 초록집의 영구 URL과 ORCID 연구 기록, 대학·행사 공식 발표자 소개 확보다. 3은 출간 확정 후 대광서림·서점 저자 페이지와 ISBN 대조다. 언론·학술 DB 추가 등재나 전체 백링크 수는 검증하지 못했다. 외부 계정 변경과 메시지 발송은 하지 않았다.
+- 우선순위 1은 [회사](https://medicalframe.ai/)와 [브런치](https://brunch.co.kr/@jisongbang)의 공개 소개에 홈페이지 역링크가 있는지 확인하고 공식 저자 소개를 연결하는 일이다. 2는 학회 초록집의 영구 URL과 ORCID 연구 기록, 대학·행사 공식 발표자 소개 확보다. 3은 출간 확정 후 대광서림·서점 저자 페이지와 ISBN 대조다. 언론·학술 DB 추가 등재나 전체 백링크 수는 검증하지 못했다. 외부 계정 변경과 메시지 발송은 하지 않았다.
 
 ## 6. 회귀 검사와 운영
 
