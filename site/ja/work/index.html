@@ -166,7 +166,7 @@
         <p class="work-lead">実際のコードベース・回帰ベンチマーク・セキュリティ境界・運用ポストモーテムまで検証できる4つの主要システムをまとめました。全39件の試作・ツール一覧は<a href="/ja/projects/">プロジェクト</a>にあります。</p>
         <section class="flagship-grid" aria-label="4大エンジニアリング事例">
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">01 · CLINICAL AI SIDECAR</span><span class="flagship-badge">合成ベンチ 200/200</span></div>
+            <div class="flagship-top"><span class="flagship-index">01 · 診療記録のレビュー</span><span class="flagship-badge">合成ベンチ 200/200</span></div>
             <h2><a href="/ja/work/medicalframe/">MedicalFrame · HyperFrame</a></h2>
             <p class="flagship-thesis">既存EMRを丸ごと作り直すのではなく、OpenEMRの隣で非破壊サイドカーとして動作し、決定論的パース・HyperSOAP下書き・医師の確認署名境界を守る臨床AI環境です。</p>
             <figure class="flagship-media"><a href="/ja/work/medicalframe/"><img src="/hyperframe-public-demo.webp" width="1440" height="750" alt="HyperFrameの作業画面とHyperEMRのデモへの入口"></a></figure>
@@ -178,7 +178,7 @@
             <div class="flagship-actions"><a class="profile-button" href="/ja/work/medicalframe/">ケーススタディを読む →</a><a href="https://hyperframe.medicalframe.ai/">公開デモ<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">02 · PK SIMULATION ENGINE</span><span class="flagship-badge">Zenodo DOI · AsiaPATH 2026</span></div>
+            <div class="flagship-top"><span class="flagship-index">02 · 薬物動態シミュレーション</span><span class="flagship-badge">Zenodo DOI · AsiaPATH 2026</span></div>
             <h2><a href="/ja/research/estroframe/">EstroFrame v2.0</a></h2>
             <p class="flagship-thesis">5経路の血中エストラジオール濃度推移を1コンパートメントBateman式とNewton-Raphson法で解析し、120名・297件の合成コホート論文およびReact+FastAPI v2.0で検証した研究基盤です。</p>
             <figure class="flagship-media"><a href="/ja/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" loading="lazy" alt="EstroFrame薬物動態シミュレーション画面"></a></figure>
@@ -190,7 +190,7 @@
             <div class="flagship-actions"><a class="profile-button" href="/ja/research/estroframe/">論文・事例を読む →</a><a href="https://doi.org/10.5281/zenodo.25673703">DOI<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a href="/research/estroframe/estroframe-in-silico-manuscript.pdf">PDF ↓</a><a href="https://estroframe.jisong.dev/">アプリを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">03 · ZERO-BACKEND PARSER</span><span class="flagship-badge">CSP connect-src 'none'</span></div>
+            <div class="flagship-top"><span class="flagship-index">03 · サーバー不要の記録整理</span><span class="flagship-badge">CSP connect-src 'none'</span></div>
             <h2><a href="/ja/work/cleantext/">CleanText v3.0</a></h2>
             <p class="flagship-thesis">「保存しません」という約束ではなくブラウザCSPで外部送信そのものを遮断し、定量・定性・所見・未分類の4系統へEMRテキストを決定論的に分解します。</p>
             <figure class="flagship-media"><a href="/ja/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" loading="lazy" alt="CleanText検査表変換とテキスト整形画面"></a></figure>
@@ -202,7 +202,7 @@
             <div class="flagship-actions"><a class="profile-button" href="/ja/work/cleantext/">ケーススタディを読む →</a><a href="https://cleantext.jisong.dev/">アプリを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">04 · EDGE ARCHITECTURE</span><span class="flagship-badge">Production · Zero-Framework</span></div>
+            <div class="flagship-top"><span class="flagship-index">04 · このサイトの構造</span><span class="flagship-badge">Production · Zero-Framework</span></div>
             <h2><a href="/ja/work/jisong-dev/">jisong.dev</a></h2>
             <p class="flagship-thesis">フレームワークなしの静的HTMLとCloudflare Worker＋SQLite Durable Object CMS、R2重複排除バックアップ、3言語SEO CIを統合運用し、Safari認証障害とロックアウトDoSを解決した設計記です。</p>
             <figure class="flagship-media"><a href="/ja/work/jisong-dev/"><svg viewBox="0 0 640 360" role="img" aria-label="jisong.devエッジアーキテクチャ図：Cloudflare WorkerがStatic ASSETS、SQLite Durable Object、R2バックアップを接続します。"><rect width="640" height="360" fill="var(--background)"/><g stroke="var(--line)" stroke-width="1" opacity=".65"><path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360"/></g><rect x="28" y="132" width="128" height="96" rx="12" class="arch-box"/><text x="92" y="172" text-anchor="middle" class="arch-title">Browser / Bot</text><text x="92" y="196" text-anchor="middle" class="arch-sub">KO · EN · JA</text><rect x="210" y="114" width="174" height="132" rx="14" class="arch-box-accent"/><text x="297" y="152" text-anchor="middle" class="arch-accent-text">Cloudflare Worker</text><text x="297" y="178" text-anchor="middle" class="arch-title">posts/worker.js</text><text x="297" y="202" text-anchor="middle" class="arch-sub">run_worker_first</text><text x="297" y="220" text-anchor="middle" class="arch-sub">CSP · CSRF Auth</text><rect x="442" y="38" width="170" height="76" rx="12" class="arch-box"/><text x="527" y="70" text-anchor="middle" class="arch-title">Static ASSETS</text><text x="527" y="92" text-anchor="middle" class="arch-sub">68 HTML · 0 Frameworks</text><rect x="442" y="142" width="170" height="76" rx="12" class="arch-box-accent"/><text x="527" y="173" text-anchor="middle" class="arch-accent-text">SQLite Durable Object</text><text x="527" y="195" text-anchor="middle" class="arch-sub">Journal · Media · Auth</text><rect x="442" y="246" width="170" height="76" rx="12" class="arch-box-muted"/><text x="527" y="278" text-anchor="middle" class="arch-title">R2 Daily Backup</text><text x="527" y="300" text-anchor="middle" class="arch-sub">SHA-256 · 03:00 KST</text><path d="M156 180 H210 M384 150 L442 76 M384 180 H442 M384 210 L442 284" class="arch-arrow"/></svg></a></figure>

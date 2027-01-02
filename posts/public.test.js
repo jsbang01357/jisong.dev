@@ -229,6 +229,15 @@ test("series pages, pinned posts, related works, feed.json, and optional EN/JA t
   assert.equal(feed.recent[0].seriesLocalized.en, "Structuring Medicine");
   assert.equal(feed.recentByLocale.en[0].id, 5);
   assert.equal(feed.recent[0].translations.en.href, "/en/posts/5/");
+  // "Recent" means newest: an unpinned newer post comes before the pinned one
+  db.prepare(
+    "INSERT INTO posts (title,subtitle,series,body,media,cover,published,updated,revision,pinned) VALUES('새 글','','기록','<p>새 글</p>','[]','','2026-12-11T00:00:00.000Z','2026-12-11T00:00:00.000Z',1,0)",
+  ).run();
+  const newer = await (await fetchPath("/posts/feed.json")).json();
+  assert.equal(newer.recent[0].title, "새 글");
+  assert.equal(newer.recent[1].id, 5);
+  assert.equal(newer.recentByLocale.ko[0].title, "새 글");
+  assert.equal(newer.recentByLocale.en[0].id, 5);
   assert(feed.byWork["work/medicalframe/"].some((p) => p.id === 5));
   assert(Array.isArray(feed.byWork["work/jisong-dev/"]));
 

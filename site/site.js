@@ -206,6 +206,19 @@ dialog.querySelector('form').onsubmit = e => {
 input.oninput = listResults;
 search.hidden = false;
 search.onclick = openSearch;
+for (const button of document.querySelectorAll('[data-search-open]')) button.onclick = openSearch;
+// The home opening stage repeats the sidebar theme picker; the page head owns the setting.
+const stageMode = document.querySelector('[data-stage-mode]');
+if (stageMode) {
+  const picker = document.querySelector('[data-mode]');
+  // The head script fills the picker on DOMContentLoaded, after deferred scripts run.
+  document.addEventListener('DOMContentLoaded', () => { stageMode.value = picker.value; });
+  picker.addEventListener('change', () => { stageMode.value = picker.value; });
+  stageMode.onchange = () => {
+    picker.value = stageMode.value;
+    picker.dispatchEvent(new Event('change'));
+  };
+}
 document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
@@ -225,6 +238,27 @@ document.addEventListener('keydown', e => {
     (e.key === 'ArrowDown' ? current.nextElementSibling || input : current.previousElementSibling || input)?.focus();
   }
 });
+
+// Wide tables, formulas and code scroll sideways on small screens; let the keyboard reach them only then.
+const scrollers = document.querySelectorAll('.spec-table-wrap, .eq-row, .code-block pre');
+if (scrollers.length && 'ResizeObserver' in window) {
+  const name = japanese ? '横にスクロール' : english ? 'scrolls sideways' : '옆으로 스크롤';
+  const observer = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      if (target.scrollWidth > target.clientWidth) {
+        const title = target.closest('section')?.querySelector('h2, h3')?.textContent.trim();
+        target.tabIndex = 0;
+        // Formulas and code are read out as they are; only tables need a name.
+        if (!target.matches('.spec-table-wrap')) continue;
+        target.setAttribute('role', 'group');
+        target.setAttribute('aria-label', title ? `${title} · ${name}` : name);
+      } else {
+        for (const attribute of ['tabindex', 'role', 'aria-label']) target.removeAttribute(attribute);
+      }
+    }
+  });
+  for (const scroller of scrollers) observer.observe(scroller);
+}
 
 const progressBar = document.createElement('div');
 progressBar.className = 'reading-progress';

@@ -1614,3 +1614,6 @@ html { scroll-padding-top:84px; }
 @media (max-width: 520px) {
   .sidebar { padding: .6rem .5rem; gap: .25rem; }
 }
+
+/* Text links that stand alone in a work card: 24px minimum target (WCAG 2.5.8). */
+.more-work p > a:only-child { display: inline-flex; align-items: center; min-height: 28px; }

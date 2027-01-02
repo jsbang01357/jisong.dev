@@ -39,7 +39,8 @@ TEXT = {
         "h1": "안녕하세요. 방지송입니다.",
         "role": '<a href="/work/medicalframe/">MedicalFrame 대표</a>&nbsp;· 건국대학교 의학 과정 재학',
         "question": "공간의 도면에서,<br>진료의 구조로.",
-        "intro": "건축공학을 전공하고 의학을 공부하며, 병원의 반복 업무와 약동학 문제를 소프트웨어로 풉니다. 만든 도구·연구·책을 오른쪽 방마다 놓아 두었습니다.",
+        "intro": '고려대학교 건축사회환경공학 공학사(2022)를 마치고 건국대학교 의학 과정(2027년 2월 졸업 예정)에 재학 중이며, 2026년 설립한 MedicalFrame 대표로 진료 기록 검토 도구와 <a href="/research/">EstroFrame 약동학 연구</a>(AsiaPATH 2026 채택), 39개 프로젝트와 <a href="/posts/">글</a>을 만듭니다.',
+        "photo": "방지송 프로필 사진",
         "byline": '<a href="/work/">대표작 보기 →</a><span aria-hidden="true">·</span><a href="/cv/">이력서</a><span aria-hidden="true">·</span><a href="/contact/">협업·강의·연구 문의</a>',
         "proof": [
             ("MedicalFrame", "임상 AI 창업자 · 대표"),
@@ -50,6 +51,8 @@ TEXT = {
         "floor": "1층 평면도", "scale": "축척 1:300 · 치수 단위 mm",
         "key": ["현위치", "안내 경로", "방문객", "기둥", "구조 그리드"],
         "hint": "방을 가리키면 현위치에서 가는 길이 보이고, 누르면 들어갑니다.",
+        "hint_touch": "방을 누르면 들어갑니다.",
+        "tools": '<div class="stage-tools" data-nosnippet><button type="button" data-search-open><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg>검색</button><select data-stage-mode aria-label="화면 테마"><option value="auto">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select><div class="locales" role="group" aria-label="언어 선택"><a href="/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/" lang="ja" hreflang="ja" data-switch>JA</a></div></div>',
         "plate": "목적지",
         "exit": "비상구", "entrance": "출입구", "youarehere": "현위치",
         "walk": lambda m, s: f"현위치에서 {m}m · 걸어서 약 {s}초",
@@ -72,7 +75,8 @@ TEXT = {
         "h1": "Hello, I’m Jisong Bang.",
         "role": '<a href="/en/work/medicalframe/">Founder, MedicalFrame</a>&nbsp;· Medical student, Konkuk University',
         "question": "From architectural blueprints<br>to clinical structure.",
-        "intro": "Trained in architectural engineering and studying medicine, I build software for repetitive clinical documentation and pharmacokinetic modeling. Every tool, paper, and book sits in a room on this floor.",
+        "intro": 'After earning a B.S. in architectural engineering at Korea University (2022), I am studying medicine at Konkuk University (expected Feb 2027) and lead MedicalFrame (founded 2026), building clinical documentation review tools, <a href="/en/research/">EstroFrame pharmacokinetic research</a> (AsiaPATH 2026), 39 projects, and <a href="/en/posts/">essays</a>.',
+        "photo": "Portrait of Jisong Bang",
         "byline": '<a href="/en/work/">Selected work →</a><span aria-hidden="true">·</span><a href="/en/cv/">CV</a><span aria-hidden="true">·</span><a href="/en/contact/">Contact</a>',
         "proof": [
             ("MedicalFrame", "Clinical AI Founder & CEO"),
@@ -83,6 +87,8 @@ TEXT = {
         "floor": "First floor plan", "scale": "Scale 1:300 · dimensions in mm",
         "key": ["You are here", "Route", "Visitors", "Columns", "Structural grid"],
         "hint": "Point to a room to see the way from here; select it to go in.",
+        "hint_touch": "Tap a room to go in.",
+        "tools": '<div class="stage-tools" data-nosnippet><button type="button" data-search-open><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg>Search</button><select data-stage-mode aria-label="Color scheme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select><div class="locales" role="group" aria-label="Language"><a href="/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/" lang="en" hreflang="en" aria-current="true">EN</a><a href="/ja/" lang="ja" hreflang="ja" data-switch>JA</a></div></div>',
         "plate": "Destination",
         "exit": "EXIT", "entrance": "Entrance", "youarehere": "You are here",
         "walk": lambda m, s: f"{m} m from here · about {s} s on foot",
@@ -105,7 +111,8 @@ TEXT = {
         "h1": "こんにちは、Jisong Bangです。",
         "role": '<a href="/ja/work/medicalframe/">MedicalFrame 代表</a>&nbsp;· 建国大学校 医学課程 在学',
         "question": "空間の図面から、<br>診療の構造へ。",
-        "intro": "建築工学を学び医学へ進み、臨床の反復業務と薬物動態の課題をソフトウェアで解いています。作ったツール・研究・書籍を右側の各部屋に収めました。",
+        "intro": '高麗大学校で建築社会環境工学を修了(2022)し、建国大学校の医学課程(2027年2月卒業予定)に在学しながら、2026年創業のMedicalFrame代表として診療記録レビューツール、<a href="/ja/research/">EstroFrame薬物動態研究</a>(AsiaPATH 2026採択)、39件のプロジェクトと<a href="/ja/posts/">記事</a>を制作しています。',
+        "photo": "Jisong Bangのプロフィール写真",
         "byline": '<a href="/ja/work/">代表作を見る →</a><span aria-hidden="true">·</span><a href="/ja/cv/">履歴書</a><span aria-hidden="true">·</span><a href="/ja/contact/">お問い合わせ</a>',
         "proof": [
             ("MedicalFrame", "医療AI創業者・CEO"),
@@ -116,6 +123,8 @@ TEXT = {
         "floor": "1階平面図", "scale": "縮尺 1:300 · 寸法単位 mm",
         "key": ["現在地", "案内ルート", "来館者", "柱", "通り芯"],
         "hint": "部屋を指すと現在地からの道順が表示され、押すとその部屋に入ります。",
+        "hint_touch": "部屋を押すと入れます。",
+        "tools": '<div class="stage-tools" data-nosnippet><button type="button" data-search-open><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#search"/></svg>検索</button><select data-stage-mode aria-label="表示テーマ"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select><div class="locales" role="group" aria-label="言語"><a href="/" lang="ko" hreflang="ko" data-switch>한국어</a><a href="/en/" lang="en" hreflang="en" data-switch>EN</a><a href="/ja/" lang="ja" hreflang="ja" aria-current="true">JA</a></div></div>',
         "plate": "目的地",
         "exit": "非常口", "entrance": "出入口", "youarehere": "現在地",
         "walk": lambda m, s: f"現在地から{m}m · 徒歩約{s}秒",
@@ -255,7 +264,7 @@ def hero(lang):
         stops_html.append(
             f'<div class="plate-stop" data-for="{rid}"{active}>'
             f'<div class="plate-head"><p class="plate-name"><strong>{esc(name)}</strong> <span>{esc(menu)}</span></p>'
-            f'<p class="plate-walk">{esc(t["walk"](meters, secs))}</p></div>'
+            f'<p class="plate-walk" data-nosnippet>{esc(t["walk"](meters, secs))}</p></div>'
             f'<div class="plate-body"><p class="plate-desc">{esc(desc)}</p><p class="plate-meta">{esc(meta)}</p></div>'
             f'<a class="plate-go" href="{url}">{esc(cta)}</a></div>')
     key_icons = [
@@ -270,10 +279,11 @@ def hero(lang):
               '<circle cx="14.5" cy="4" r="2.2"/><path d="M9 9.5 13.5 7.5l3 3.2 3.5.6M13.5 7.5 11.6 14l4 3.2V22M11.6 14 8.8 17.6H4.5"/></svg>')
     proof = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in t["proof"])
     return f'''<section id="about" class="wayfinding" aria-labelledby="profile-name">
+          {t["tools"]}
           <div class="way">
             <div class="sign">
-              <p class="sign-tags"><span class="sign-chip">{walker}{t["tag"]}</span><span class="sign-here"><i aria-hidden="true"></i>{t["here"]}</span></p>
-              <header class="sign-id"><img class="sign-photo" src="/media/jisong-hero-480.webp" srcset="/media/jisong-hero-480.webp 480w, /media/jisong-hero.webp 900w" sizes="(min-width: 1160px) 460px, 100vw" width="900" height="1125" fetchpriority="high" alt=""><div><h1 id="profile-name">{t["h1"]}</h1><p class="sign-role">{t["role"]}</p></div></header>
+              <p class="sign-tags" data-nosnippet><span class="sign-chip">{walker}{t["tag"]}</span><span class="sign-here"><i aria-hidden="true"></i>{t["here"]}</span></p>
+              <header class="sign-id"><img class="sign-photo" src="/media/jisong-hero-480.webp" srcset="/media/jisong-hero-480.webp 480w, /media/jisong-hero.webp 900w" sizes="(min-width: 1160px) 460px, 100vw" width="900" height="1125" fetchpriority="high" alt="{t["photo"]}"><div><h1 id="profile-name">{t["h1"]}</h1><p class="sign-role">{t["role"]}</p></div></header>
               <p class="sign-question">{t["question"]}</p>
               <p class="sign-intro">{t["intro"]}</p>
               <p class="sign-byline">{t["byline"]}</p>
@@ -285,7 +295,7 @@ def hero(lang):
                 {svg(t)}
                 {chr(10).join("                " + r for r in rooms_html).lstrip()}
               </div>
-              <div class="floor-foot"><ul class="floor-key" aria-hidden="true">{keys}</ul><p>{t["hint"]}</p></div>
+              <div class="floor-foot" data-nosnippet><ul class="floor-key" aria-hidden="true">{keys}</ul><p class="hint-point">{t["hint"]}</p><p class="hint-touch">{t["hint_touch"]}</p></div>
             </figure>
             <div class="plate" data-plate>
               <p class="plate-label">{t["plate"]}</p>
@@ -294,7 +304,7 @@ def hero(lang):
               </div>
             </div>
           </div>
-          <p class="hero-scroll"><a href="#story">{esc(t["scroll"])}</a></p>
+          <p class="hero-scroll" data-nosnippet><a href="#story">{esc(t["scroll"])}</a></p>
         </section>'''
 
 

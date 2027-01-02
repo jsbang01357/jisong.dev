@@ -856,10 +856,11 @@ function buildFeedJson(rows) {
     ...rows.filter((p) => p.pinned),
     ...rows.filter((p) => !p.pinned),
   ];
+  // Home labels this list "recent", so pinned posts do not jump the queue here.
   const recentFor = (lang) => {
-    if (lang === "ko") return prioritized.slice(0, 4).map(toCard);
-    const translated = prioritized.filter((p) => postTranslation(p, lang));
-    const rest = prioritized.filter((p) => !postTranslation(p, lang));
+    if (lang === "ko") return rows.slice(0, 4).map(toCard);
+    const translated = rows.filter((p) => postTranslation(p, lang));
+    const rest = rows.filter((p) => !postTranslation(p, lang));
     return [...translated, ...rest].slice(0, 4).map(toCard);
   };
   const byWork = {};
@@ -883,7 +884,7 @@ function buildFeedJson(rows) {
   return {
     updatedAt: new Date().toISOString(),
     totalPosts: rows.length,
-    recent: prioritized.slice(0, 4).map(toCard),
+    recent: rows.slice(0, 4).map(toCard),
     recentByLocale: {
       ko: recentFor("ko"),
       en: recentFor("en"),
