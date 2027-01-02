@@ -136,40 +136,53 @@
         <header class="landing-heading"><h1>jisong.dev</h1><span>代表作</span></header>
         <p class="page-intro">いまご覧のサイトです。記事の公開から毎日のバックアップまで自分で作って運用し、ログイン障害を直した過程も残しました。</p>
         <article class="case-panel panel">
-          <div class="case-toc" role="region" aria-label="セクション移動"><span class="case-toc-label">目次</span><a href="#jd-postmortems">ポストモーテム3件</a><a href="#jd-arch">アーキテクチャ</a><a href="#jd-tradeoffs">トレードオフ</a><a href="#jd-code">実装抜粋</a></div>
+          <div class="case-toc" role="region" aria-label="セクション移動"><span class="case-toc-label">目次</span><a href="#jd-postmortems">直した話</a><a href="#jd-arch">アーキテクチャ</a><a href="#jd-tradeoffs">トレードオフ</a><a href="#jd-code">実装抜粋</a></div>
 
           <section aria-labelledby="jd-postmortems">
-            <h2 id="jd-postmortems">実運用ポストモーテム</h2>
-            <div class="postmortem-grid">
-              <div class="postmortem-card">
-                <p class="postmortem-meta">POSTMORTEM 01 · AUTH / WEBKIT</p>
-                <h3>Safariでの管理者ログイン<code>403 Forbidden</code>障害</h3>
+            <h2 id="jd-postmortems">直しながら学んだ3つのこと</h2>
+            <p>一人で運営する小さなサイトでも故障は起きます。何が問題で、どう直したのかを書きました。</p>
+            <div class="fix-stories">
+              <div class="fix-story">
+                <h3>Chromeでは動くのに、Safariだけ入れませんでした</h3>
+                <p>同じパスワードなのに、Chromeではログインでき、Safariでは拒否されました。原因は、自分で有効にしていたプライバシー設定でした。その設定のためSafariはログイン要求の送信元を空にして送り、サーバーは送信元の分からない要求として断っていました。</p>
+                <p>送信元が空のときは、同じサイトからの要求かどうかを別の目印でもう一度確かめるようにしました。ほかのサイトからの要求は今も断ります。同じことが起きないよう、テストも残しました。</p>
+                <details><summary>技術記録を見る</summary>
+                <p class="fix-topic">Safariでの管理者ログイン<code>403 Forbidden</code>障害</p>
                 <dl>
                   <dt>原因</dt>
                   <dd>Chromeやcurlでは通る<code>POST /admin/login</code>がSafariのみ<code>403</code>を返却。Workers Observabilityのトレースで、<code>/admin/</code>の<code>Referrer-Policy: no-referrer</code>によりWebKitが<code>Origin: null</code>と<code>Sec-Fetch-Site: same-origin</code>を送っていたことを特定。</dd>
                   <dt>対策と回帰防止</dt>
                   <dd><code>Referrer-Policy: same-origin</code>へ変更し、<code>isSameOriginPost(req, url)</code>で<code>Sec-Fetch-Site: same-origin</code>を検証（<code>cross-site</code>は常に<code>403</code>）。<code>/admin</code>への<code>301</code>リダイレクトとあわせ単体テストで固定。</dd>
                 </dl>
+                </details>
               </div>
-              <div class="postmortem-card">
-                <p class="postmortem-meta">POSTMORTEM 02 · SECURITY / DOS</p>
-                <h3>60 IP全体ロックアウトDoSとランタイム互換修正</h3>
+              <div class="fix-story">
+                <h3>泥棒よけの鍵で、持ち主まで締め出されるところでした</h3>
+                <p>ログインに失敗した接続元が60か所になると、全員のログインを止める仕組みにしていました。安全そうに見えますが、誰かが接続元を変えながら60回間違えるだけで、持ち主の私まで入れなくなるおそれがありました。</p>
+                <p>今は、6回間違えた接続元だけを止めます。ほかの接続元からは普段どおりログインできます。</p>
+                <details><summary>技術記録を見る</summary>
+                <p class="fix-topic">60 IP全体ロックアウトDoSとランタイム互換修正</p>
                 <dl>
                   <dt>原因</dt>
                   <dd><code>recordAttempt</code>の全体60 IP上限により、外部スキャナが60 IPから試行するだけで管理者本人までロックされるDoSリスクがあった。またWorkers固有の<code>timingSafeEqual</code>はNode 22テストで動作不可。</dd>
                   <dt>対策</dt>
                   <dd>IP単位6回制限＋1,024行上限（古い256行の自動削除）へ変更し、Workers/Node両対応の定数時間比較<code>timingSafeEqualBytes</code>を実装。</dd>
                 </dl>
+                </details>
               </div>
-              <div class="postmortem-card">
-                <p class="postmortem-meta">POSTMORTEM 03 · PERFORMANCE / SEO</p>
-                <h3>公開メディアの<code>noindex</code>解除と571 KB削減</h3>
+              <div class="fix-story">
+                <h3>親指の爪ほどの写真に、大きなファイルを送っていました</h3>
+                <p>メニュー横の小さなプロフィール写真のために、144 KBの元画像をそのまま送っていました。大きさに合った1.9 KBのファイルを作り、ほかの画像も軽くして、ホームの読み込み量を約571 KB減らしました。</p>
+                <p>公開した記事の写真が検索に出ない設定も直しました。まだ公開していない記事の写真は、今も開けません。</p>
+                <details><summary>技術記録を見る</summary>
+                <p class="fix-topic">公開メディアの<code>noindex</code>解除と571 KB削減</p>
                 <dl>
                   <dt>原因</dt>
                   <dd>公開記事画像（<code>/posts/media/*</code>）に<code>noindex</code>・<code>private, no-store</code>が付与されキャッシュと検索が阻害されており、34pxアバターも144 KB原本を読み込んでいた。</dd>
                   <dt>対策</dt>
                   <dd>公開画像は<code>public, max-age=3600, stale-while-revalidate=86400</code>へ変更し非公開画像は<code>404</code>を維持。専用WebP（アバター1.9 KB等）を分離しホームで約571 KB削減。</dd>
                 </dl>
+                </details>
               </div>
             </div>
           </section>
@@ -261,16 +274,13 @@
             <h2 id="jd-code">実装抜粋</h2>
             <div class="code-block">
               <div class="code-block-head"><span>posts/auth.js · Safari対応CSRF/Origin検証</span><span>Cloudflare Workers + Node 22</span></div>
-              <pre><code>export function isSameOriginPost(req, url) {
+              <pre><code>export function isSameOriginPost(req, u) {
   const origin = req.headers.get("Origin");
-  if (origin &amp;&amp; origin !== "null") return origin === url.origin;
-  const fetchSite = req.headers.get("Sec-Fetch-Site");
-  if (fetchSite) return fetchSite === "same-origin";
-  const referer = req.headers.get("Referer");
-  if (referer) {
-    try { return new URL(referer).origin === url.origin; } catch { return false; }
-  }
-  return false;
+  if (origin === u.origin) return true;
+  return (
+    (!origin || origin === "null") &amp;&amp;
+    req.headers.get("Sec-Fetch-Site") === "same-origin"
+  );
 }</code></pre>
             </div>
             <div class="profile-actions">

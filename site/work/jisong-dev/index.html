@@ -136,41 +136,53 @@
         <header class="landing-heading"><h1>jisong.dev</h1><span>대표작</span></header>
         <p class="page-intro">지금 보고 계신 사이트입니다. 글 발행부터 매일 백업까지 직접 만들어 운영하고, 로그인 장애를 고친 과정도 남겼습니다.</p>
         <article class="case-panel panel">
-          <div class="case-toc" role="region" aria-label="문서 빠른 이동"><span class="case-toc-label">바로 가기</span><a href="#jd-postmortems">포스트모텀 3건</a><a href="#jd-arch">시스템 아키텍처</a><a href="#jd-tradeoffs">트레이드오프</a><a href="#jd-code">구현 발췌</a></div>
+          <div class="case-toc" role="region" aria-label="문서 빠른 이동"><span class="case-toc-label">바로 가기</span><a href="#jd-postmortems">고친 이야기</a><a href="#jd-arch">시스템 아키텍처</a><a href="#jd-tradeoffs">트레이드오프</a><a href="#jd-code">구현 발췌</a></div>
 
           <section aria-labelledby="jd-postmortems">
-            <h2 id="jd-postmortems">실전 운영 포스트모텀</h2>
-            <p>개인 사이트라도 인증·캐시·브라우저 호환성 경계에서는 프로덕션과 똑같은 장애가 발생합니다. 실제 라이브 운영 중 잡아내고 회귀 테스트로 고정한 3건의 기록입니다.</p>
-            <div class="postmortem-grid">
-              <div class="postmortem-card">
-                <p class="postmortem-meta">POSTMORTEM 01 · AUTH / WEBKIT</p>
-                <h3>Safari 관리자 로그인 <code>403 Forbidden</code> 장애</h3>
+            <h2 id="jd-postmortems">고치면서 배운 세 가지</h2>
+            <p>혼자 운영하는 작은 사이트도 고장이 납니다. 무엇이 문제였고 어떻게 고쳤는지 적었습니다.</p>
+            <div class="fix-stories">
+              <div class="fix-story">
+                <h3>Chrome에서는 되는데 Safari에서만 막혔습니다</h3>
+                <p>같은 비밀번호인데 Chrome에서는 로그인이 되고 Safari에서는 거절됐습니다. 원인은 제가 켜 둔 개인정보 보호 설정이었습니다. 그 설정 때문에 Safari가 로그인 요청의 출처를 비워서 보냈고, 서버는 출처를 모르는 요청이라며 돌려보냈습니다.</p>
+                <p>출처가 비어 있으면 같은 사이트에서 온 요청인지 다른 표시로 한 번 더 확인하게 했습니다. 다른 사이트에서 온 요청은 그대로 막습니다. 같은 일이 되풀이되지 않도록 테스트도 남겼습니다.</p>
+                <details><summary>기술 기록 보기</summary>
+                <p class="fix-topic">Safari 관리자 로그인 <code>403 Forbidden</code> 장애</p>
                 <dl>
                   <dt>증상 및 원인 확정</dt>
                   <dd>Chrome/curl에서는 정상 로그인되던 <code>POST /admin/login</code>이 Safari(WebKit)에서만 <code>403</code>을 반환. Cloudflare Workers Observability Ray 트레이스로 확인한 결과, <code>/admin/</code> 응답 헤더의 <code>Referrer-Policy: no-referrer</code> 때문에 WebKit이 폼 제출 시 <code>Origin: null</code>과 <code>Sec-Fetch-Site: same-origin</code>을 전송해 엄격한 <code>Origin !== url.origin</code> 검사에 걸림.</dd>
                   <dt>해결 및 회귀 방지</dt>
                   <dd>관리자 페이지 헤더를 <code>Referrer-Policy: same-origin</code>으로 변경하고, <code>isSameOriginPost(req, url)</code>가 <code>Origin: null</code>/누락 상황에서도 <code>Sec-Fetch-Site: same-origin</code>을 검증하되 <code>cross-site</code>는 무조건 <code>403</code>으로 차단하도록 보강. <code>/admin</code>(트레일링 슬래시 없음)도 <code>301</code> 리디렉션 추가 후 <code>posts/content.test.js</code> 단위 테스트 고정.</dd>
                 </dl>
+                </details>
               </div>
-              <div class="postmortem-card">
-                <p class="postmortem-meta">POSTMORTEM 02 · SECURITY / DOS</p>
-                <h3>로그인 실패 기록 60-IP 전역 잠금 취약점 및 런타임 호환성</h3>
+              <div class="fix-story">
+                <h3>도둑을 막는 자물쇠에 주인도 갇힐 뻔했습니다</h3>
+                <p>로그인에 실패한 접속 주소가 60곳이 되면 모두의 로그인을 막게 해 두었습니다. 안전해 보였지만, 누군가 주소를 바꿔 가며 60번만 틀려도 주인인 저까지 못 들어올 수 있는 구조였습니다.</p>
+                <p>이제는 여섯 번 틀린 주소만 따로 막습니다. 다른 주소에서는 평소처럼 로그인할 수 있습니다.</p>
+                <details><summary>기술 기록 보기</summary>
+                <p class="fix-topic">로그인 실패 기록 60-IP 전역 잠금 취약점 및 런타임 호환성</p>
                 <dl>
                   <dt>증상 및 원인</dt>
                   <dd>초기 <code>recordAttempt</code>가 전체 IP 수 60개 상한에 도달하면 모든 요청을 차단해, 외부 스캐너가 서로 다른 IP로 60회만 두드려도 소유자 본인까지 잠기는 DoS 가능성이 있었음. 또한 Workers 전용 <code>crypto.subtle.timingSafeEqual</code>은 Node 22 로컬 테스트에서 실행 불가.</dd>
                   <dt>해결</dt>
                   <dd>IP당 6회 잠금으로 격리하고 테이블 상한을 1,024행(초과 시 오래된 256행 축출)으로 변경. MAC 비교는 Workers 네이티브 <code>timingSafeEqual</code>과 Node 상수 시간 XOR 폴백을 모두 지원하는 <code>timingSafeEqualBytes</code>로 통일.</dd>
                 </dl>
+                </details>
               </div>
-              <div class="postmortem-card">
-                <p class="postmortem-meta">POSTMORTEM 03 · PERFORMANCE / SEO</p>
-                <h3>공개 미디어 <code>noindex</code> 제거 및 정적 자산 571 KB 절감</h3>
+              <div class="fix-story">
+                <h3>엄지손톱만 한 사진에 큰 파일을 보내고 있었습니다</h3>
+                <p>메뉴 옆 작은 프로필 사진을 띄우려고 144 KB짜리 원본을 그대로 보내고 있었습니다. 크기에 맞는 1.9&nbsp;KB 파일을 따로 만들었고, 다른 그림까지 줄여 홈에서 내려받는 양을 약 571 KB 덜었습니다.</p>
+                <p>공개한 글의 사진이 검색에 나오지 않던 설정도 함께 고쳤습니다. 아직 공개하지 않은 글의 사진은 지금도 열리지 않습니다.</p>
+                <details><summary>기술 기록 보기</summary>
+                <p class="fix-topic">공개 미디어 <code>noindex</code> 제거 및 정적 자산 571 KB 절감</p>
                 <dl>
                   <dt>증상 및 원인</dt>
                   <dd>공개 글 이미지(<code>/posts/media/*</code>)에 일괄 <code>X-Robots-Tag: noindex</code>와 <code>Cache-Control: private, no-store</code>가 붙어 검색 색인과 엣지 캐시가 막혀 있었고, 사이드바 34px 아바타가 144 KB 원본을 그대로 내려받고 있었음.</dd>
                   <dt>해결</dt>
                   <dd>공개 글 이미지는 <code>public, max-age=3600, stale-while-revalidate=86400</code>으로 열고, 예약/비공개 글 이미지는 여전히 <code>404</code>로 격리. 아바타(1.9 KB)·춘식이(2.7 KB)·사진집(198 KB) 전용 WebP를 분리해 홈 전송량을 약 571 KB, 하위 페이지를 약 222 KB 줄임.</dd>
                 </dl>
+                </details>
               </div>
             </div>
           </section>
@@ -262,16 +274,13 @@
             <h2 id="jd-code">핵심 구현 발췌</h2>
             <div class="code-block">
               <div class="code-block-head"><span>posts/auth.js · Safari-safe CSRF/Origin 검사</span><span>Cloudflare Workers + Node 22</span></div>
-              <pre><code>export function isSameOriginPost(req, url) {
+              <pre><code>export function isSameOriginPost(req, u) {
   const origin = req.headers.get("Origin");
-  if (origin &amp;&amp; origin !== "null") return origin === url.origin;
-  const fetchSite = req.headers.get("Sec-Fetch-Site");
-  if (fetchSite) return fetchSite === "same-origin";
-  const referer = req.headers.get("Referer");
-  if (referer) {
-    try { return new URL(referer).origin === url.origin; } catch { return false; }
-  }
-  return false;
+  if (origin === u.origin) return true;
+  return (
+    (!origin || origin === "null") &amp;&amp;
+    req.headers.get("Sec-Fetch-Site") === "same-origin"
+  );
 }</code></pre>
             </div>
             <div class="profile-actions">

@@ -143,4 +143,5 @@ d765a5f · 책과 지식에 표지 카드 9장과 학습 도구 2개를 배치�
 - [x] 구조도 4개에 좁은 화면용 세로 흐름 추가
 - [x] 프로젝트 전체 위에 추천 네 가지 추가
 - [x] 한국어 MedicalFrame·EstroFrame 상세의 중복 영어 소개 제거, "4대 엔지니어링 사례" 표현 정리
-- [ ] jisong.dev 장애 기록 3건을 비개발자도 읽을 수 있게 풀어 쓰기
+- [x] jisong.dev 장애 기록 3건을 비개발자도 읽을 수 있게 풀어 쓰기
+- [x] jisong.dev 상세의 `isSameOriginPost` 발췌를 실제 `posts/auth.js`와 일치시키기

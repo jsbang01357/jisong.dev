@@ -136,40 +136,53 @@
         <header class="landing-heading"><h1>jisong.dev</h1><span>Selected work</span></header>
         <p class="page-intro">This is the site you are reading. I built and run everything from publishing to daily backups, and I kept notes on how I fixed the login failure.</p>
         <article class="case-panel panel">
-          <div class="case-toc" role="region" aria-label="Jump to section"><span class="case-toc-label">JUMP</span><a href="#jd-postmortems">3 Postmortems</a><a href="#jd-arch">Architecture</a><a href="#jd-tradeoffs">Trade-offs</a><a href="#jd-code">Code excerpt</a></div>
+          <div class="case-toc" role="region" aria-label="Jump to section"><span class="case-toc-label">JUMP</span><a href="#jd-postmortems">What I fixed</a><a href="#jd-arch">Architecture</a><a href="#jd-tradeoffs">Trade-offs</a><a href="#jd-code">Code excerpt</a></div>
 
           <section aria-labelledby="jd-postmortems">
-            <h2 id="jd-postmortems">Production postmortems</h2>
-            <div class="postmortem-grid">
-              <div class="postmortem-card">
-                <p class="postmortem-meta">POSTMORTEM 01 · AUTH / WEBKIT</p>
-                <h3>Safari <code>403 Forbidden</code> on <code>POST /admin/login</code></h3>
+            <h2 id="jd-postmortems">Three things I learned by fixing them</h2>
+            <p>Even a small one-person site breaks. Here is what went wrong and how I fixed it.</p>
+            <div class="fix-stories">
+              <div class="fix-story">
+                <h3>It worked in Chrome. Only Safari locked me out.</h3>
+                <p>The same password worked in Chrome and was refused in Safari. The cause was a privacy setting I had turned on. Because of it, Safari sent the login request with its origin left blank, and the server turned away a request it could not place.</p>
+                <p>Now, when the origin is blank, the server checks a second signal to see whether the request came from this site. Requests from other sites are still blocked. I also added a test so it does not happen again.</p>
+                <details><summary>Show technical notes</summary>
+                <p class="fix-topic">Safari <code>403 Forbidden</code> on <code>POST /admin/login</code></p>
                 <dl>
                   <dt>Root cause</dt>
                   <dd>Login succeeded in Chrome and curl but failed with <code>403</code> in Safari. Cloudflare Workers Observability traces revealed that <code>Referrer-Policy: no-referrer</code> on <code>/admin/</code> caused WebKit to send <code>Origin: null</code> alongside <code>Sec-Fetch-Site: same-origin</code> on form submission, tripping the strict <code>Origin !== url.origin</code> check.</dd>
                   <dt>Resolution &amp; regression guard</dt>
                   <dd>Switched <code>/admin/</code> to <code>Referrer-Policy: same-origin</code>, added <code>isSameOriginPost(req, url)</code> accepting <code>Sec-Fetch-Site: same-origin</code> when <code>Origin</code> is <code>"null"</code> while still rejecting <code>cross-site</code> with <code>403</code>, added a <code>301</code> redirect for <code>/admin</code>, and locked both in <code>posts/content.test.js</code>.</dd>
                 </dl>
+                </details>
               </div>
-              <div class="postmortem-card">
-                <p class="postmortem-meta">POSTMORTEM 02 · SECURITY / DOS</p>
-                <h3>60-IP global lockout DoS &amp; cross-runtime constant-time MAC</h3>
+              <div class="fix-story">
+                <h3>The lock meant for burglars could have shut me out too</h3>
+                <p>Once failed logins had come from 60 different addresses, the site blocked everyone. It looked safe, but anyone who got the password wrong from 60 addresses could have locked me, the owner, out as well.</p>
+                <p>Now only an address that fails six times is blocked. Everyone else can log in as usual.</p>
+                <details><summary>Show technical notes</summary>
+                <p class="fix-topic">60-IP global lockout DoS &amp; cross-runtime constant-time MAC</p>
                 <dl>
                   <dt>Root cause</dt>
                   <dd>An early global cap of 60 distinct IPs in <code>recordAttempt</code> meant an external scanner could lock out the site owner simply by probing from 60 IPs. Separately, Workers-only <code>crypto.subtle.timingSafeEqual</code> crashed local Node 22 unit tests.</dd>
                   <dt>Resolution</dt>
                   <dd>Scoped lockouts to 6 failures per IP with a 1,024-row cap and oldest-256 eviction, and implemented <code>timingSafeEqualBytes</code> with native Workers support plus a constant-time XOR fallback for Node.</dd>
                 </dl>
+                </details>
               </div>
-              <div class="postmortem-card">
-                <p class="postmortem-meta">POSTMORTEM 03 · PERFORMANCE / SEO</p>
-                <h3>Public media indexing &amp; 571 KB homepage payload reduction</h3>
+              <div class="fix-story">
+                <h3>I was sending a large file for a thumbnail-sized photo</h3>
+                <p>The small profile photo beside the menu was loading a 144 KB original. I made a 1.9 KB version that fits, trimmed other images too, and cut about 571 KB from the homepage download.</p>
+                <p>I also fixed a setting that kept photos in published posts out of search results. Photos in unpublished posts still cannot be opened.</p>
+                <details><summary>Show technical notes</summary>
+                <p class="fix-topic">Public media indexing &amp; 571 KB homepage payload reduction</p>
                 <dl>
                   <dt>Root cause</dt>
                   <dd>Published post images under <code>/posts/media/*</code> carried <code>X-Robots-Tag: noindex</code> and <code>private, no-store</code>, blocking search indexing and edge caching, while a 34px sidebar avatar downloaded a 144 KB file.</dd>
                   <dt>Resolution</dt>
                   <dd>Switched published media to <code>public, max-age=3600, stale-while-revalidate=86400</code> while preserving <code>404</code> isolation for unpublished media; split dedicated WebP thumbnails (1.9 KB avatar, 2.7 KB Choonsik, 198 KB photobook) saving ~571 KB on the homepage and ~222 KB on subpages.</dd>
                 </dl>
+                </details>
               </div>
             </div>
           </section>
@@ -261,16 +274,13 @@
             <h2 id="jd-code">Selected implementation</h2>
             <div class="code-block">
               <div class="code-block-head"><span>posts/auth.js · Safari-safe CSRF / Origin guard</span><span>Cloudflare Workers + Node 22</span></div>
-              <pre><code>export function isSameOriginPost(req, url) {
+              <pre><code>export function isSameOriginPost(req, u) {
   const origin = req.headers.get("Origin");
-  if (origin &amp;&amp; origin !== "null") return origin === url.origin;
-  const fetchSite = req.headers.get("Sec-Fetch-Site");
-  if (fetchSite) return fetchSite === "same-origin";
-  const referer = req.headers.get("Referer");
-  if (referer) {
-    try { return new URL(referer).origin === url.origin; } catch { return false; }
-  }
-  return false;
+  if (origin === u.origin) return true;
+  return (
+    (!origin || origin === "null") &amp;&amp;
+    req.headers.get("Sec-Fetch-Site") === "same-origin"
+  );
 }</code></pre>
             </div>
             <div class="profile-actions">

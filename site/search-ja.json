@@ -559,9 +559,9 @@
  ],
  [
   "/ja/work/jisong-dev/#jd-postmortems",
-  "実運用ポストモーテム",
+  "直しながら学んだ3つのこと",
   "jisong.dev",
-  "実運用ポストモーテム POSTMORTEM 01 · AUTH / WEBKIT Safariでの管理者ログイン403 Forbidden障害 原因 Chromeやcurlでは通るPOST /admin/loginがSafariのみ403を返却。Workers Observabilityのトレースで、/admin/のReferrer-Policy: no-referrerによりWebKitがOrigin: nullとSec-Fetch-Site: same-originを送っていたことを特定。 対策と回帰防止 Referrer-Policy: same-originへ変更し、isSameOriginPost(req, url)でSec-Fetch-Site: same-originを検証（cross-siteは常に403）。/adminへの301リダイレクトとあわせ単体テストで固定。 POSTMORTEM 02 · SECURITY / DOS 60 IP全体ロックアウトDoSとランタイム互換修正 原因 recordAttemptの全体60 IP上限により、外部スキャナが60 IPから試行するだけで管理者本人までロックされるDoSリスクがあった。またWorkers固有のtimingSafeEqualはNode 22テストで動作不可。 対策 IP単位6回制限＋1,024行上限（古い256行の自動削除）へ変更し、Workers/Node両対応の定数時間比較timingSafeEqualBytesを実装。 POSTMORTEM 03 · PERFORMANCE / SEO 公開メディアのnoindex解除と571 KB削減 原因 公開記事画像（/posts/media/*）にnoindex・private, no-storeが付与されキャッシュと検索が阻害されており、34pxアバターも144 KB原本を読み込んでいた。 対策 公開画像はpublic, max-age=3600, stale-while-revalidate=86400へ変更し非公開画像は404を維持。専用WebP（アバター1.9 KB等）を分離しホームで約571 KB削減。"
+  "直しながら学んだ3つのこと 一人で運営する小さなサイトでも故障は起きます。何が問題で、どう直したのかを書きました。 Chromeでは動くのに、Safariだけ入れませんでした 同じパスワードなのに、Chromeではログインでき、Safariでは拒否されました。原因は、自分で有効にしていたプライバシー設定でした。その設定のためSafariはログイン要求の送信元を空にして送り、サーバーは送信元の分からない要求として断っていました。 送信元が空のときは、同じサイトからの要求かどうかを別の目印でもう一度確かめるようにしました。ほかのサイトからの要求は今も断ります。同じことが起きないよう、テストも残しました。 技術記録を見る Safariでの管理者ログイン403 Forbidden障害 原因 Chromeやcurlでは通るPOST /admin/loginがSafariのみ403を返却。Workers Observabilityのトレースで、/admin/のReferrer-Policy: no-referrerによりWebKitがOrigin: nullとSec-Fetch-Site: same-originを送っていたことを特定。 対策と回帰防止 Referrer-Policy: same-originへ変更し、isSameOriginPost(req, url)でSec-Fetch-Site: same-originを検証（cross-siteは常に403）。/adminへの301リダイレクトとあわせ単体テストで固定。 泥棒よけの鍵で、持ち主まで締め出されるところでした ログインに失敗した接続元が60か所になると、全員のログインを止める仕組みにしていました。安全そうに見えますが、誰かが接続元を変えながら60回間違えるだけで、持ち主の私まで入れなくなるおそれがありました。 今は、6回間違えた接続元だけを止めます。ほかの接続元からは普段どおりログインできます。 技術記録を見る 60 IP全体ロックアウトDoSとランタイム互換修正 原因 recordAttemptの全体60 IP上限により、外部スキャナが60 IPから試行するだけで管理者本人までロックされるDoSリスクがあった。またWorkers固有のtimingSafeEqualはNode 22テストで動作不可。 対策 IP単位6回制限＋1,024行上限（古い256行の自動削除）へ変更し、Workers/Node両対応の定数時間比較timingSafeEqualBytesを実装。 親指の爪ほどの写真に、大きなファイルを送っていました メニュー横の小さなプロフィール写真のために、144 KBの元画像をそのまま送っていました。大きさに合った1.9 KBのファイルを作り、ほかの画像も軽くして、ホームの読み込み量を約571 KB減らしました。 公開した記事の写真が検索に出ない設定も直しました。まだ公開していない記事の写真は、今も開けません。 技術記録を見る 公開メディアのnoindex解除と571 KB削減 原因 公開記事画像（/posts/media/*）にnoindex・private, no-storeが付与されキャッシュと検索が阻害されており、34pxアバターも144 KB原本を読み込んでいた。 対策 公開画像はpublic, max-age=3600, stale-while-revalidate=86400へ変更し非公開画像は404を維持。専用WebP（アバター1.9 KB等）を分離しホームで約571 KB削減。"
  ],
  [
   "/ja/work/jisong-dev/#jd-arch",
@@ -579,7 +579,7 @@
   "/ja/work/jisong-dev/#jd-code",
   "実装抜粋",
   "jisong.dev",
-  "実装抜粋 posts/auth.js · Safari対応CSRF/Origin検証Cloudflare Workers + Node 22 export function isSameOriginPost(req, url) { const origin = req.headers.get(\"Origin\"); if (origin && origin !== \"null\") return origin === url.origin; const fetchSite = req.headers.get(\"Sec-Fetch-Site\"); if (fetchSite) return fetchSite === \"same-origin\"; const referer = req.headers.get(\"Referer\"); if (referer) { try { return new URL(referer).origin === url.origin; } catch { return false; } } return false; } GitHubリポジトリを見る 稼働中の記事一覧へ →"
+  "実装抜粋 posts/auth.js · Safari対応CSRF/Origin検証Cloudflare Workers + Node 22 export function isSameOriginPost(req, u) { const origin = req.headers.get(\"Origin\"); if (origin === u.origin) return true; return ( (!origin || origin === \"null\") && req.headers.get(\"Sec-Fetch-Site\") === \"same-origin\" ); } GitHubリポジトリを見る 稼働中の記事一覧へ →"
  ],
  [
   "/ja/work/medicalframe/",
