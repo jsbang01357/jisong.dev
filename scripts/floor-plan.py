@@ -59,7 +59,7 @@ TEXT = {
         "rooms": {
             "intro": ("로비", "소개", "토목공학을 공부하다가 의대에 왔습니다. 병원 실습을 하다가 프로그램을 만들었습니다.", "지금 계신 곳", "이야기 이어 읽기 ↓"),
             "writing": ("열람실", "글", "브런치에 쓴 에세이와 연재를 모았습니다. 《재수는 없다고 다짐했다》도 여기서 읽을 수 있습니다.", "에세이 · 연재 · 브런치", "글 읽기 →"),
-            "work": ("전시실", "대표작", "MedicalFrame, EstroFrame, CleanText, jisong.dev 4대 엔지니어링 사례를 걸어 두었습니다.", "케이스 스터디 · 공개 데모 · FAQ", "대표작 보기 →"),
+            "work": ("전시실", "대표작", "MedicalFrame, EstroFrame, CleanText, jisong.dev. 네 작업을 걸어 두었습니다.", "케이스 스터디 · 공개 데모 · FAQ", "대표작 보기 →"),
             "projects": ("작업실", "프로젝트", "병원과 연구, 건강과 생활, 의료 데이터, 책, 게임과 사진까지 만든 것을 펼쳐 두었습니다.", "분야별 필터 · GitHub 공개 코드", "프로젝트 보기 →"),
             "research": ("연구실", "연구", "수술 전 에스트라디올 투약을 멈춘 뒤의 농도 변화를 1-구획 Bateman 모델로 살폈습니다.", "Zenodo DOI · AsiaPATH 2026", "연구 보기 →"),
             "books": ("서가", "지송 책방", "《가능성의 부채》, 《어떻게 딸깍할 것인가》처럼 의학과 개발, AI 이야기를 책으로 묶습니다.", "책 · 기획 · 브런치 매거진", "책방 둘러보기 →"),
@@ -95,7 +95,7 @@ TEXT = {
         "rooms": {
             "intro": ("Lobby", "About", "From civil engineering to medical school, where clinical rotations led me to build software.", "You are here", "Keep reading ↓"),
             "writing": ("Reading Room", "Posts", "Essays and series I first wrote on Brunch, mostly in Korean.", "Essays · Series · Brunch", "Read posts →"),
-            "work": ("Gallery", "Work", "MedicalFrame, EstroFrame, CleanText, and jisong.dev: four flagship engineering case studies.", "Case studies · Public demo · FAQ", "See my work →"),
+            "work": ("Gallery", "Work", "MedicalFrame, EstroFrame, CleanText, and jisong.dev: four projects on display.", "Case studies · Public demo · FAQ", "See my work →"),
             "projects": ("Workshop", "Projects", "Everything I’ve built, from hospital and research tools to health, data, books, games and photos.", "Filter by field · Open code on GitHub", "See projects →"),
             "research": ("Lab", "Research", "A 1-compartment Bateman pharmacokinetic model of serum estradiol and perioperative cessation.", "Zenodo DOI · AsiaPATH 2026", "See research →"),
             "books": ("Shelves", "Jisong’s Bookshop", "Books on medicine, software and AI, including The Debt of Possibility and How Should We Click?", "Books · Plans · Brunch magazines", "Browse the shop →"),
@@ -131,7 +131,7 @@ TEXT = {
         "rooms": {
             "intro": ("ロビー", "自己紹介", "土木工学を学んでから医学部に来ました。病院実習でプログラムを、薬物動態の授業でシミュレーターを作りました。", "現在地", "続きを読む ↓"),
             "writing": ("閲覧室", "記事", "Brunchに書いたエッセイと連載を集めました。記事は主に韓国語です。", "エッセイ · 連載 · Brunch", "記事を読む →"),
-            "work": ("展示室", "代表作", "MedicalFrame、EstroFrame、CleanText、jisong.devの4大エンジニアリング事例を掛けています。", "事例 · 公開デモ · よくある質問", "代表作を見る →"),
+            "work": ("展示室", "代表作", "MedicalFrame、EstroFrame、CleanText、jisong.devの4つを展示しています。", "事例 · 公開デモ · よくある質問", "代表作を見る →"),
             "projects": ("作業室", "プロジェクト", "病院と研究、健康と生活、医療データ、本、ゲームや写真まで、作ったものを広げています。", "分野で絞り込み · GitHub公開コード", "プロジェクトを見る →"),
             "research": ("研究室", "研究", "術前のエストラジオール休薬と濃度推移を1コンパートメントBatemanモデルで解析しました。", "Zenodo DOI · AsiaPATH 2026", "研究を見る →"),
             "books": ("書架", "ジソン書店", "『可能性の負債』『どう「クリック」するか』など、医学と開発、AIの話を本にまとめています。", "本 · 企画 · Brunchマガジン", "書店をのぞく →"),

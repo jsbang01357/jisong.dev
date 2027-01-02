@@ -12,7 +12,7 @@
 - [English profile](https://jisong.dev/en/): Jisong Bang, founder and CEO of MedicalFrame
 - [日本語プロフィール](https://jisong.dev/ja/): Jisong Bangの経歴と活動
 
-## 대표 엔지니어링 사례 (4대 플래그십)
+## 대표 작업 네 가지
 
 - [MedicalFrame](https://jisong.dev/work/medicalframe/): OpenEMR 비파괴 사이드카 아키텍처, 결정론적 파서·HyperSOAP 합성 검증(각 200/200), Companion 보안 설계, 현시점 안전장치와 병원 실도입 전 필수 통제 구분.
 - [EstroFrame](https://jisong.dev/research/estroframe/): 에스트라디올 약동학 시뮬레이션(1-구획 Bateman·Newton-Raphson·선형 중첩), 120명·297건 합성 코호트 인실리코 타당성 프리프린트([DOI: 10.5281/zenodo.25673703](https://doi.org/10.5281/zenodo.25673703), [PDF 13쪽](https://jisong.dev/research/estroframe/estroframe-in-silico-manuscript.pdf), MAE 105.7→102.3 pg/mL, r=0.745), React+FastAPI v2.0 및 AsiaPATH 2026 E-Poster 초록 채택 기록. 기술적 타당성 연구이며 개인의 수술 위험과 투약 시점을 결정하는 모델이 아닙니다.

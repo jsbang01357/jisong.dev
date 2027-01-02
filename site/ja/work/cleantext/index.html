@@ -135,16 +135,10 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <header class="landing-heading"><h1>CleanText</h1><span>代表作 · サーバーレスEMRパーサ v3.0</span></header>
-        <p class="page-intro">「入力原文を保存しません」という宣言ではなく、HTTPヘッダーの<code>CSP: connect-src 'none'</code>で外部通信そのものを遮断したEMR検査表変換・テキスト整形ツールです。</p>
+        <header class="landing-heading"><h1>CleanText</h1><span>代表作</span></header>
+        <p class="page-intro">検査結果を移すとき、文章が消えないように作ったツールです。入力した内容はブラウザの外に出ません。</p>
         <article class="case-panel panel">
           <div class="case-toc" role="region" aria-label="セクション移動"><span class="case-toc-label">目次</span><a href="#ct-demo">分類デモ</a><a href="#ct-arch">CSPゼロ構成</a><a href="#ct-modules">コアモジュール</a><a href="#ct-not-built">設計境界</a></div>
-          <div class="eng-kpis" aria-label="CleanText v3.0主要指標">
-            <div class="eng-kpi"><strong>connect-src none</strong><span>ブラウザ強制無送信</span><small>public/_headers CSP設定</small></div>
-            <div class="eng-kpi"><strong>1,569 LOC</strong><span>TypeScriptコア</span><small>src/core/ 5つの決定論モジュール</small></div>
-            <div class="eng-kpi"><strong>4-Way Split</strong><span>保守的4分類</span><small>定量・定性・所見・未分類</small></div>
-            <div class="eng-kpi"><strong>0 Backend</strong><span>Cloudflare Workers SPA</span><small>Streamlit/Cloud Runから移行</small></div>
-          </div>
 
           <section aria-labelledby="ct-demo">
             <h2 id="ct-demo">仮想検査結果で分類フローを試す</h2>
@@ -153,8 +147,20 @@
             <p class="caption">単位欠落や項目重複は表だけでは判断できないため、未分類行は別枠に隔離して原文と照合します。</p>
           </section>
 
+          <div class="profile-actions">
+            <a class="profile-button" href="https://cleantext.jisong.dev/">CleanTextを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+            <a class="profile-button profile-button-secondary" href="/ja/work/medicalframe/">MedicalFrame事例を読む →</a>
+          </div>
+          <p class="case-part">ここからは、開発の中身を知りたい方のための技術記録です。</p>
+          <div class="eng-kpis" aria-label="CleanText v3.0主要指標">
+            <div class="eng-kpi"><strong>connect-src none</strong><span>ブラウザ強制無送信</span><small>public/_headers CSP設定</small></div>
+            <div class="eng-kpi"><strong>1,569 LOC</strong><span>TypeScriptコア</span><small>src/core/ 5つの決定論モジュール</small></div>
+            <div class="eng-kpi"><strong>4-Way Split</strong><span>保守的4分類</span><small>定量・定性・所見・未分類</small></div>
+            <div class="eng-kpi"><strong>0 Backend</strong><span>Cloudflare Workers SPA</span><small>Streamlit/Cloud Runから移行</small></div>
+          </div>
           <section aria-labelledby="ct-arch">
             <h2 id="ct-arch">Pythonバックエンドを廃止しブラウザ完結へ移行した理由</h2>
+            <p>「入力原文を保存しません」という宣言ではなく、HTTPヘッダーの<code>CSP: connect-src 'none'</code>で外部通信そのものを遮断したEMR検査表変換・テキスト整形ツールです。</p>
             <p>初期版はStreamlit＋Cloud Run構成でしたが、医療テキストを外部サーバーへ送る構造そのものが法的・運用上の負担になりました。v3.0ではサーバーAPIを完全に廃止し、React 18＋TypeScript＋ExcelJSの静的資産だけをCloudflare Workersから配信しています。</p>
             <figure class="arch-figure">
               <svg viewBox="0 0 820 240" role="img" aria-label="CleanText v3.0のゼロバックエンド構成図。Cloudflare Workersは静的ファイルのみ配信し、connect-src none制約下のブラウザ内で仮名化・4分類パーサ・7段階テキスト整形・Excel生成が完結します。">
@@ -188,6 +194,7 @@
                 <path class="arch-arrow" d="M598 95 L634 124"/>
                 <path class="arch-arrow" d="M598 174 L634 146"/>
               </svg>
+              <div class="arch-steps"><ol><li><div class="arch-step"><b>Cloudflare Workers</b><span>Static dist/ only</span><span>No POST / No API</span></div></li><li><div class="arch-step accent"><b>Browser Sandbox (CSP: connect-src 'none'; form-action 'none')</b><ol><li><div class="arch-step"><b>deidentifier.ts</b><span>154 LOC · ルール仮名化</span></div></li><li><div class="arch-step"><b>labParser.ts</b><span>593 LOC · 4分類パーサ</span></div><div class="arch-step"><b>textCleaner.ts</b><span>294 LOC · 7段階整形</span></div></li><li><div class="arch-step"><b>excelExporter.ts</b><span>307 LOC · .xlsx / TSV</span></div></li></ol></div></li></ol></div>
               <figcaption>静的ファイル取得後のすべてのパース・仮名化・Excel出力はブラウザメモリ内で完結します。</figcaption>
             </figure>
 
@@ -255,10 +262,6 @@
                   <li>クラウド保存・アカウント同期・外部LLM呼び出し</li>
                 </ul>
               </div>
-            </div>
-            <div class="profile-actions">
-              <a class="profile-button" href="https://cleantext.jisong.dev/">CleanTextを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
-              <a class="profile-button profile-button-secondary" href="/ja/work/medicalframe/">MedicalFrame事例を読む →</a>
             </div>
           </section>
         </article>

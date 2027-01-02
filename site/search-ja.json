@@ -210,6 +210,12 @@
   "医療AI、研究、執筆、写真など39件のプロジェクトを紹介します。"
  ],
  [
+  "/ja/projects/#picks",
+  "はじめての方は、この4つから",
+  "プロジェクト一覧",
+  "はじめての方は、この4つから MedicalFrame同じ内容を二度書かなくて済むように EstroFrame2回の血液検査の間に何が起きたのか？ CleanText検査結果を移すとき、文章が消えないように お昼休みを守れ！長い列に院長を向かわせ、昼休み前に会計を終えるゲーム"
+ ],
+ [
   "/ja/projects/#project-medical",
   "MedicalFrame",
   "プロジェクト一覧",
@@ -457,15 +463,21 @@
  ],
  [
   "/ja/research/estroframe/#research-question",
-  "研究の問いと論文原稿",
+  "研究の問い",
   "EstroFrameの研究",
-  "研究の問いと論文原稿 女性化ホルモン療法（GAHT）において、製剤・用量・投与間隔・採血タイミング・術前休薬によって血中エストラジオール濃度はどう推移するのでしょうか。ブラックボックス予測ではなく仮定を直接検証できる1コンパートメントBateman基盤を設計し、合成コホート（120名・297回採血）によるインシリコ実行可能性（in silico feasibility）研究をまとめました。 ZENODO PREPRINT · DOI 10.5281/zenodo.25673703 · 13 PAGES EstroFrame: An Open, Literature-Informed Pharmacokinetic Framework for Simulating Serum Estradiol in Feminizing Gender-Affirming Hormone Therapy – An In Silico Feasibility Study Using a Synthetic Cohort Jisong Bang (2026) · Konkuk University School of Medicine · 引用DOI: 10.5281/zenodo.25673703 · 5製剤経路（経口・舌下・EV・EEn・EC）· 3,000回患者クラスタブートストラップ · Bland-Altman Zenodo DOIを開く 論文PDF (13頁) ↓ EstroFrameアプリ"
+  "研究の問い 女性化ホルモン療法（GAHT）において、製剤・用量・投与間隔・採血タイミング・術前休薬によって血中エストラジオール濃度はどう推移するのでしょうか。ブラックボックス予測ではなく仮定を直接検証できる1コンパートメントBateman基盤を設計し、合成コホート（120名・297回採血）によるインシリコ実行可能性（in silico feasibility）研究をまとめました。"
+ ],
+ [
+  "/ja/research/estroframe/#paper-title",
+  "プレプリント原稿",
+  "EstroFrameの研究",
+  "プレプリント原稿 ZENODO PREPRINT · DOI 10.5281/zenodo.25673703 · 13 PAGES EstroFrame: An Open, Literature-Informed Pharmacokinetic Framework for Simulating Serum Estradiol in Feminizing Gender-Affirming Hormone Therapy – An In Silico Feasibility Study Using a Synthetic Cohort Jisong Bang (2026) · Konkuk University School of Medicine · 引用DOI: 10.5281/zenodo.25673703 · 5製剤経路（経口・舌下・EV・EEn・EC）· 3,000回患者クラスタブートストラップ · Bland-Altman Zenodo DOIを開く 論文PDF (13頁) ↓ EstroFrameアプリ"
  ],
  [
   "/ja/research/estroframe/#research-method",
   "薬物動態モデル数式と合成コホート検証",
   "EstroFrameの研究",
-  "薬物動態モデル数式と合成コホート検証 1コンパートメントBateman＋重ね合わせ · Newton-Raphson解法 · 120名/297件合成検証 · React+FastAPI v2.0 単回投与を一次吸収・消失Bateman式で表し反復投与を線形重ね合わせで算出します。消失速度定数k_e = ln(2) / t_(1/2)から、T_maxを満たす吸収速度定数k_aをNewton-Raphson法（最大15回・許容誤差10^-5・k_a > k_e）で数値算出します。 C(t) = [F · D · k_a / (V_d · (k_a − k_e))] · (e^(−k_e·t) − e^(−k_a·t))Eq. (1) T_max = (ln(k_a) − ln(k_e)) / (k_a − k_e) [Newton-Raphson, max 15 iter, tol 10⁻⁵, k_a > k_e]Eq. (2) k = Σ(ŷ_i · y_i) / Σ(ŷ_i²) [Global k = 0.954; Formulation k = 0.767–1.155]Eq. (3) 90日シミュレーションの55〜89日目に120名・297回採血の合成コホートを生成し、潜在的個人差・直近投与忘れ確率12%・CV 15%の測定ノイズを観測値に注入しました。信頼区間は3,000回の患者クラスタ・ブートストラップで推定しています。 120 / 297合成コホート規模5経路・90日シミュレーション 105.7 → 102.3全体MAE (pg/mL)Bias +30.3 → +15.1 (k=0.954) r = 0.745対数相関係数Bland-Altman LoA -274〜+334 5 Golden Casesv2.0数値回帰検証FastAPI・React・11 pytest Figure 1. 投与経路ごとの代表濃度曲線（経口・舌下・デポ注射EV/EEn/EC）。100–200 pg/mLの帯はEndocrine Societyのモニタリング参考範囲であり、有効性・安全性の基準ではありません。 Table 1 · 全体指標および全体較正（n = 297） 分析nMAE (pg/mL)RMSEBiasMedian AEMAE 95% CI Uncalibrated（未較正）297105.69157.87+30.3168.6089.5 – 124.2 Global calibration (k = 0.954)297102.31156.85+15.1059.6985.5 – 121.9 Table 2 · 製剤別の誤差指標と標本内較正係数 製剤採血数人数MAERMSEBiasMedian AEk Oral（経口）1184975.1296.18+37.2762.100.901 Sublingual（舌下）219254.11318.97+11.88218.300.963 Injectable EV833187.51139.68+56.7247.400.767 Injectable EEn3315186.62245.22-54.72167.701.155 Injectable EC421689.70116.52+34.6076.550.895 Figure 2. 合成コホート検証出力（297 draws, 120 individuals）。(A) 対数軸の観測対予測（r = 0.745）、(B) Bland-Altman一致度（-274〜+334 pg/mL）、(C) 製剤別絶対誤差、(D) 製剤別較正係数k。 Figure 3. 全体較正（k = 0.954）と製剤別較正の比較（標本内評価）。全体較正は主にバイアスを減らし、製剤別較正が経路間異質性に作用します。 v2.0フルスタック再構築と数値回帰保証 旧legacy/streamlit/を検証オラクルとして保持し、v2.0ではFastAPI（6,915 LOC）＋React/TypeScript（5,896 LOC）へ再構築しました。5件のゴールデンケースと11件のpytestで数値一致を保証し、Cloud Run＋Cloudflare ProxyおよびPyInstaller macOS .appに対応します。 React + TypeScript Simulator · Surgery · Safety Calibration · Report (PDF/ICS) FastAPI Core (backend/app) HormoneAnalyzer (pk.py) 1-Comp Bateman + Superposition calibration.py · metrics.py In Silico Paper 120 indiv · 297 draws 3,000 bootstrap · pk2c.py Outputs Korean PDF · HTML ICS · Project JSON Numerical Parity Gate (reference/golden_cases/ + pytest) EV 10mg q14d · EV 5mg q7d · EC 5mg q7d · Oral 2mg daily · Stop/Resume Surgery vs legacy/streamlit/ 同一オリジンFastAPI＋React構成へ刷新しつつ、5件のゴールデンケースJSONで旧実装との数値一致を自動検証します。 本研究が示した範囲（技術的実行可能性） 5経路で解釈可能な濃度−時間プロファイルを生成 患者クラスタ・ブートストラップ・Bland-Altman・較正までの一貫パイプライン実行 舌下など短時間作用製剤では投与−採血間隔の記録が不可欠であることを明確化 明示された限界（論文 Section 4.1） 実患者データおよび独立参照モデル未使用のため外部臨床妥当性は未検証 体組成・年齢・肝酵素の補正項は未検証のヒューリスティック仮定 1コンパートメント構造は複雑なデポ放出・腸肝循環・測定法差を網羅しない 舌下（9名・21件）など少数群および標本内較正の楽観バイアス 固定シードの一括再生成スクリプトは投稿前の必須課題として明記"
+  "薬物動態モデル数式と合成コホート検証 1コンパートメントBateman＋重ね合わせ · Newton-Raphson解法 · 120名/297件合成検証 · React+FastAPI v2.0 単回投与を一次吸収・消失Bateman式で表し反復投与を線形重ね合わせで算出します。消失速度定数k_e = ln(2) / t_(1/2)から、T_maxを満たす吸収速度定数k_aをNewton-Raphson法（最大15回・許容誤差10^-5・k_a > k_e）で数値算出します。 C(t) = [F · D · k_a / (V_d · (k_a − k_e))] · (e^(−k_e·t) − e^(−k_a·t))Eq. (1) T_max = (ln(k_a) − ln(k_e)) / (k_a − k_e) [Newton-Raphson, max 15 iter, tol 10⁻⁵, k_a > k_e]Eq. (2) k = Σ(ŷ_i · y_i) / Σ(ŷ_i²) [Global k = 0.954; Formulation k = 0.767–1.155]Eq. (3) 90日シミュレーションの55〜89日目に120名・297回採血の合成コホートを生成し、潜在的個人差・直近投与忘れ確率12%・CV 15%の測定ノイズを観測値に注入しました。信頼区間は3,000回の患者クラスタ・ブートストラップで推定しています。 120 / 297合成コホート規模5経路・90日シミュレーション 105.7 → 102.3全体MAE (pg/mL)Bias +30.3 → +15.1 (k=0.954) r = 0.745対数相関係数Bland-Altman LoA -274〜+334 5 Golden Casesv2.0数値回帰検証FastAPI・React・11 pytest Figure 1. 投与経路ごとの代表濃度曲線（経口・舌下・デポ注射EV/EEn/EC）。100–200 pg/mLの帯はEndocrine Societyのモニタリング参考範囲であり、有効性・安全性の基準ではありません。 Table 1 · 全体指標および全体較正（n = 297） 分析nMAE (pg/mL)RMSEBiasMedian AEMAE 95% CI Uncalibrated（未較正）297105.69157.87+30.3168.6089.5 – 124.2 Global calibration (k = 0.954)297102.31156.85+15.1059.6985.5 – 121.9 Table 2 · 製剤別の誤差指標と標本内較正係数 製剤採血数人数MAERMSEBiasMedian AEk Oral（経口）1184975.1296.18+37.2762.100.901 Sublingual（舌下）219254.11318.97+11.88218.300.963 Injectable EV833187.51139.68+56.7247.400.767 Injectable EEn3315186.62245.22-54.72167.701.155 Injectable EC421689.70116.52+34.6076.550.895 Figure 2. 合成コホート検証出力（297 draws, 120 individuals）。(A) 対数軸の観測対予測（r = 0.745）、(B) Bland-Altman一致度（-274〜+334 pg/mL）、(C) 製剤別絶対誤差、(D) 製剤別較正係数k。 Figure 3. 全体較正（k = 0.954）と製剤別較正の比較（標本内評価）。全体較正は主にバイアスを減らし、製剤別較正が経路間異質性に作用します。 v2.0フルスタック再構築と数値回帰保証 旧legacy/streamlit/を検証オラクルとして保持し、v2.0ではFastAPI（6,915 LOC）＋React/TypeScript（5,896 LOC）へ再構築しました。5件のゴールデンケースと11件のpytestで数値一致を保証し、Cloud Run＋Cloudflare ProxyおよびPyInstaller macOS .appに対応します。 React + TypeScript Simulator · Surgery · Safety Calibration · Report (PDF/ICS) FastAPI Core (backend/app) HormoneAnalyzer (pk.py) 1-Comp Bateman + Superposition calibration.py · metrics.py In Silico Paper 120 indiv · 297 draws 3,000 bootstrap · pk2c.py Outputs Korean PDF · HTML ICS · Project JSON Numerical Parity Gate (reference/golden_cases/ + pytest) EV 10mg q14d · EV 5mg q7d · EC 5mg q7d · Oral 2mg daily · Stop/Resume Surgery vs legacy/streamlit/ React + TypeScriptSimulator · Surgery · SafetyCalibration · Report (PDF/ICS)FastAPI Core (backend/app)HormoneAnalyzer (pk.py)1-Comp Bateman + Superpositioncalibration.py · metrics.pyIn Silico Paper120 indiv · 297 draws3,000 bootstrap · pk2c.pyOutputsKorean PDF · HTMLICS · Project JSONあわせてつながるものNumerical Parity Gate (reference/golden_cases/ + pytest)EV 10mg q14d · EV 5mg q7d · EC 5mg q7d · Oral 2mg daily · Stop/Resume Surgery vs legacy/streamlit/ 同一オリジンFastAPI＋React構成へ刷新しつつ、5件のゴールデンケースJSONで旧実装との数値一致を自動検証します。 本研究が示した範囲（技術的実行可能性） 5経路で解釈可能な濃度−時間プロファイルを生成 患者クラスタ・ブートストラップ・Bland-Altman・較正までの一貫パイプライン実行 舌下など短時間作用製剤では投与−採血間隔の記録が不可欠であることを明確化 明示された限界（論文 Section 4.1） 実患者データおよび独立参照モデル未使用のため外部臨床妥当性は未検証 体組成・年齢・肝酵素の補正項は未検証のヒューリスティック仮定 1コンパートメント構造は複雑なデポ放出・腸肝循環・測定法差を網羅しない 舌下（9名・21件）など少数群および標本内較正の楽観バイアス 固定シードの一括再生成スクリプトは投稿前の必須課題として明記"
  ],
  [
   "/ja/research/estroframe/#research-output",
@@ -513,7 +525,7 @@
   "/ja/work/cleantext/#ct-arch",
   "Pythonバックエンドを廃止しブラウザ完結へ移行した理由",
   "CleanText",
-  "Pythonバックエンドを廃止しブラウザ完結へ移行した理由 初期版はStreamlit＋Cloud Run構成でしたが、医療テキストを外部サーバーへ送る構造そのものが法的・運用上の負担になりました。v3.0ではサーバーAPIを完全に廃止し、React 18＋TypeScript＋ExcelJSの静的資産だけをCloudflare Workersから配信しています。 Cloudflare Workers Static dist/ only No POST / No API Browser Sandbox (CSP: connect-src 'none'; form-action 'none') deidentifier.ts 154 LOC · ルール仮名化 labParser.ts 593 LOC · 4分類パーサ textCleaner.ts 294 LOC · 7段階整形 excelExporter.ts 307 LOC · .xlsx / TSV 静的ファイル取得後のすべてのパース・仮名化・Excel出力はブラウザメモリ内で完結します。 public/_headers · ブラウザレベルの外部通信遮断Cloudflare Workers Assets /* Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests Referrer-Policy: no-referrer"
+  "Pythonバックエンドを廃止しブラウザ完結へ移行した理由 「入力原文を保存しません」という宣言ではなく、HTTPヘッダーのCSP: connect-src 'none'で外部通信そのものを遮断したEMR検査表変換・テキスト整形ツールです。 初期版はStreamlit＋Cloud Run構成でしたが、医療テキストを外部サーバーへ送る構造そのものが法的・運用上の負担になりました。v3.0ではサーバーAPIを完全に廃止し、React 18＋TypeScript＋ExcelJSの静的資産だけをCloudflare Workersから配信しています。 Cloudflare Workers Static dist/ only No POST / No API Browser Sandbox (CSP: connect-src 'none'; form-action 'none') deidentifier.ts 154 LOC · ルール仮名化 labParser.ts 593 LOC · 4分類パーサ textCleaner.ts 294 LOC · 7段階整形 excelExporter.ts 307 LOC · .xlsx / TSV Cloudflare WorkersStatic dist/ onlyNo POST / No APIBrowser Sandbox (CSP: connect-src 'none'; form-action 'none')deidentifier.ts154 LOC · ルール仮名化labParser.ts593 LOC · 4分類パーサtextCleaner.ts294 LOC · 7段階整形excelExporter.ts307 LOC · .xlsx / TSV 静的ファイル取得後のすべてのパース・仮名化・Excel出力はブラウザメモリ内で完結します。 public/_headers · ブラウザレベルの外部通信遮断Cloudflare Workers Assets /* Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests Referrer-Policy: no-referrer"
  ],
  [
   "/ja/work/cleantext/#ct-modules",
@@ -525,7 +537,7 @@
   "/ja/work/cleantext/#ct-not-built",
   "意図的に作らなかった範囲",
   "CleanText",
-  "意図的に作らなかった範囲 対象範囲 定量値と定性/半定量表現（Trace・1+~3+・cells/HPF）のスキーマ分離 不確実な行を捨てずにunparsedLinesへ隔離して原文照合を促す設計 静的配信のみによる送信リスクと運用負担の最小化 対象外と決めた範囲 内視鏡・画像読影・病理レポートを無理に表セルへ押し込まない（Text Cleanerへ分離） 曖昧な定性結果への自動的な異常/正常判定 クラウド保存・アカウント同期・外部LLM呼び出し CleanTextを開く MedicalFrame事例を読む →"
+  "意図的に作らなかった範囲 対象範囲 定量値と定性/半定量表現（Trace・1+~3+・cells/HPF）のスキーマ分離 不確実な行を捨てずにunparsedLinesへ隔離して原文照合を促す設計 静的配信のみによる送信リスクと運用負担の最小化 対象外と決めた範囲 内視鏡・画像読影・病理レポートを無理に表セルへ押し込まない（Text Cleanerへ分離） 曖昧な定性結果への自動的な異常/正常判定 クラウド保存・アカウント同期・外部LLM呼び出し"
  ],
  [
   "/ja/work/clinic/",
@@ -546,22 +558,22 @@
   "ゼロフレームワーク静的サイト、Cloudflare Worker＋SQLite Durable Object CMS、R2重複排除バックアップ、運用ポストモーテムをまとめたjisong.devの設計事例です。"
  ],
  [
+  "/ja/work/jisong-dev/#jd-postmortems",
+  "実運用ポストモーテム",
+  "jisong.dev",
+  "実運用ポストモーテム POSTMORTEM 01 · AUTH / WEBKIT Safariでの管理者ログイン403 Forbidden障害 原因 Chromeやcurlでは通るPOST /admin/loginがSafariのみ403を返却。Workers Observabilityのトレースで、/admin/のReferrer-Policy: no-referrerによりWebKitがOrigin: nullとSec-Fetch-Site: same-originを送っていたことを特定。 対策と回帰防止 Referrer-Policy: same-originへ変更し、isSameOriginPost(req, url)でSec-Fetch-Site: same-originを検証（cross-siteは常に403）。/adminへの301リダイレクトとあわせ単体テストで固定。 POSTMORTEM 02 · SECURITY / DOS 60 IP全体ロックアウトDoSとランタイム互換修正 原因 recordAttemptの全体60 IP上限により、外部スキャナが60 IPから試行するだけで管理者本人までロックされるDoSリスクがあった。またWorkers固有のtimingSafeEqualはNode 22テストで動作不可。 対策 IP単位6回制限＋1,024行上限（古い256行の自動削除）へ変更し、Workers/Node両対応の定数時間比較timingSafeEqualBytesを実装。 POSTMORTEM 03 · PERFORMANCE / SEO 公開メディアのnoindex解除と571 KB削減 原因 公開記事画像（/posts/media/*）にnoindex・private, no-storeが付与されキャッシュと検索が阻害されており、34pxアバターも144 KB原本を読み込んでいた。 対策 公開画像はpublic, max-age=3600, stale-while-revalidate=86400へ変更し非公開画像は404を維持。専用WebP（アバター1.9 KB等）を分離しホームで約571 KB削減。"
+ ],
+ [
   "/ja/work/jisong-dev/#jd-arch",
   "システムアーキテクチャ",
   "jisong.dev",
-  "システムアーキテクチャ 初期のStreamlitコンテナ（legacy/streamlit/）はコールドスタートと検索インデックスの制約が大きかったため、静的資産（site/）と記事・管理システム（posts/）を単一のCloudflare Worker（jisong-dev-web）へ統合しました。Gitには公開ページとコードのみを置き、予約原稿・非公開画像・セッション・閲覧統計はSQLite Durable Objectに分離することで、自動デプロイでも原稿データが消えない構成にしています。 Browser / Bot HTTPS · KO/EN/JA Cloudflare Worker posts/worker.js run_worker_first + CSP Static ASSETS site/ (68 pages · WebP) SQLite Durable Object Journal (CMS + Auth) posts · media · drafts · stats R2 Backup Bucket jisong-dev-backups Cron 0 18 * * * · SHA-256 Build & Verification Gate (Workers Builds) npm test · esbuild studio · seo.py --check · check.py · search_check.py 静的ページはエッジから即座に配信し、/posts/*・/admin/*・/sitemap.xml・/rss.xml・/search-*.jsonのみWorkerで先行処理します。"
+  "システムアーキテクチャ フレームワークなしの静的HTML、単一のCloudflare Worker＋SQLite Durable Object CMS、R2重複排除バックアップ、13本のPython検証CIを統合運用し、実運用障害を解決した設計記録です。 初期のStreamlitコンテナ（legacy/streamlit/）はコールドスタートと検索インデックスの制約が大きかったため、静的資産（site/）と記事・管理システム（posts/）を単一のCloudflare Worker（jisong-dev-web）へ統合しました。Gitには公開ページとコードのみを置き、予約原稿・非公開画像・セッション・閲覧統計はSQLite Durable Objectに分離することで、自動デプロイでも原稿データが消えない構成にしています。 Browser / Bot HTTPS · KO/EN/JA Cloudflare Worker posts/worker.js run_worker_first + CSP Static ASSETS site/ (68 pages · WebP) SQLite Durable Object Journal (CMS + Auth) posts · media · drafts · stats R2 Backup Bucket jisong-dev-backups Cron 0 18 * * * · SHA-256 Build & Verification Gate (Workers Builds) npm test · esbuild studio · seo.py --check · check.py · search_check.py Browser / BotHTTPS · KO/EN/JACloudflare Workerposts/worker.jsrun_worker_first + CSPStatic ASSETSsite/ (68 pages · WebP)SQLite Durable ObjectJournal (CMS + Auth)posts · media · drafts · statsR2 Backup Bucketjisong-dev-backupsCron 0 18 * * * · SHA-256あわせてつながるものBuild & Verification Gate (Workers Builds)npm test · esbuild studio · seo.py --check · check.py · search_check.py 静的ページはエッジから即座に配信し、/posts/*・/admin/*・/sitemap.xml・/rss.xml・/search-*.jsonのみWorkerで先行処理します。"
  ],
  [
   "/ja/work/jisong-dev/#jd-tradeoffs",
   "設計判断とトレードオフ",
   "jisong.dev",
   "設計判断とトレードオフ 領域採用した設計見送った選択肢と理由 静的ページ層 素のHTML/CSS/JS＋navigation.py・seo.py検証 読むことが中心のポートフォリオにSPA/Next.jsのランタイム負荷と依存更新コストを持ち込まないため。 記事ストレージ SQLite Durable Object（Journal） GitのMarkdownだけでは予約公開や非公開画像の404隔離が煩雑。単一DOで強い整合性とアクセス制御を確保。 データ保全 R2日次スナップショット＋SHA-256画像重複排除 原稿がGit外にあるためバックアップ欠落は致命傷。毎日03:00 KSTのCronと保存直後の増分同期で二重化。 3言語SEO Pythonスクリプトで@graph JSON-LD・hreflang・サイトマップを一括生成 60ページ以上の手動管理は必ずズレるため、CIで差分が出たらビルドを失敗させる設計。"
- ],
- [
-  "/ja/work/jisong-dev/#jd-postmortems",
-  "実運用ポストモーテム",
-  "jisong.dev",
-  "実運用ポストモーテム POSTMORTEM 01 · AUTH / WEBKIT Safariでの管理者ログイン403 Forbidden障害 原因 Chromeやcurlでは通るPOST /admin/loginがSafariのみ403を返却。Workers Observabilityのトレースで、/admin/のReferrer-Policy: no-referrerによりWebKitがOrigin: nullとSec-Fetch-Site: same-originを送っていたことを特定。 対策と回帰防止 Referrer-Policy: same-originへ変更し、isSameOriginPost(req, url)でSec-Fetch-Site: same-originを検証（cross-siteは常に403）。/adminへの301リダイレクトとあわせ単体テストで固定。 POSTMORTEM 02 · SECURITY / DOS 60 IP全体ロックアウトDoSとランタイム互換修正 原因 recordAttemptの全体60 IP上限により、外部スキャナが60 IPから試行するだけで管理者本人までロックされるDoSリスクがあった。またWorkers固有のtimingSafeEqualはNode 22テストで動作不可。 対策 IP単位6回制限＋1,024行上限（古い256行の自動削除）へ変更し、Workers/Node両対応の定数時間比較timingSafeEqualBytesを実装。 POSTMORTEM 03 · PERFORMANCE / SEO 公開メディアのnoindex解除と571 KB削減 原因 公開記事画像（/posts/media/*）にnoindex・private, no-storeが付与されキャッシュと検索が阻害されており、34pxアバターも144 KB原本を読み込んでいた。 対策 公開画像はpublic, max-age=3600, stale-while-revalidate=86400へ変更し非公開画像は404を維持。専用WebP（アバター1.9 KB等）を分離しホームで約571 KB削減。"
  ],
  [
   "/ja/work/jisong-dev/#jd-code",
@@ -591,7 +603,7 @@
   "/ja/work/medicalframe/#result-title",
   "システム構成とモジュール境界",
   "MedicalFrame",
-  "システム構成とモジュール境界 病院EMRを全面的に書き換えるのではなく、OpenEMRの隣で非破壊サイドカーとして動作する設計を選びました。製品名（HyperFrame・HyperEMR・HyperSOAP・HyperRAG・Companion）と内部パッケージ・/api/*・X-HyperFrame-*ヘッダーの互換性を分離して管理しています。 200 / 200Parser合成検証summary・lab・med再現率 1.000 200 / 200HyperSOAP合成検証安全ブロック誤検知 0件 15 FilesOpenEMRモジュールappend-only・破壊的SQL 0件 Passkey+AESCompanion認証Keystore暗号化・5分1回接続 OpenEMR (Read-only) Encounter Context · O/A HyperEMR Sidecar (FastAPI) Deterministic Core + HyperSOAP De-ID · Lab/Med Parser · S/P Merge Safety Blocking Flags Clinician Review Gate Source Diff · Review Sign-off Append-only Export note_sha256 · idempotent HyperFrame Companion (Flutter + Pigeon) Credential Manager Passkey · Keystore AES-256-GCM 5m 1-time pair · synthetic summary only HyperRAG (Haystack · Provenance-first) Policy-aware retrieval · Citation provenance Zero provider/HMAC keys in mobile client OpenEMR DBを直接変更せず、読み取り専用収集 → 決定論的構造化 → 医師署名 → ハッシュ・冪等キー付きappend-only出力の順序を強制します。 公開デモを開くMedicalFrameのサイト"
+  "システム構成とモジュール境界 病院EMRを全面的に書き換えるのではなく、OpenEMRの隣で非破壊サイドカーとして動作する設計を選びました。製品名（HyperFrame・HyperEMR・HyperSOAP・HyperRAG・Companion）と内部パッケージ・/api/*・X-HyperFrame-*ヘッダーの互換性を分離して管理しています。 200 / 200Parser合成検証summary・lab・med再現率 1.000 200 / 200HyperSOAP合成検証安全ブロック誤検知 0件 15 FilesOpenEMRモジュールappend-only・破壊的SQL 0件 Passkey+AESCompanion認証Keystore暗号化・5分1回接続 OpenEMR (Read-only) Encounter Context · O/A HyperEMR Sidecar (FastAPI) Deterministic Core + HyperSOAP De-ID · Lab/Med Parser · S/P Merge Safety Blocking Flags Clinician Review Gate Source Diff · Review Sign-off Append-only Export note_sha256 · idempotent HyperFrame Companion (Flutter + Pigeon) Credential Manager Passkey · Keystore AES-256-GCM 5m 1-time pair · synthetic summary only HyperRAG (Haystack · Provenance-first) Policy-aware retrieval · Citation provenance Zero provider/HMAC keys in mobile client OpenEMR (Read-only)Encounter Context · O/AHyperEMR Sidecar (FastAPI)Deterministic Core + HyperSOAPDe-ID · Lab/Med Parser · S/P MergeSafety Blocking FlagsClinician Review GateSource Diff · Review Sign-offAppend-only Exportnote_sha256 · idempotentあわせてつながるものHyperFrame Companion (Flutter + Pigeon)Credential Manager Passkey · Keystore AES-256-GCM5m 1-time pair · synthetic summary onlyHyperRAG (Haystack · Provenance-first)Policy-aware retrieval · Citation provenanceZero provider/HMAC keys in mobile client OpenEMR DBを直接変更せず、読み取り専用収集 → 決定論的構造化 → 医師署名 → ハッシュ・冪等キー付きappend-only出力の順序を強制します。"
  ],
  [
   "/ja/work/medicalframe/#mf-bench",

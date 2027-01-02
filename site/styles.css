@@ -1589,3 +1589,29 @@ html { scroll-padding-top:84px; }
 .more-work p.pair-link > a { display: inline-flex; align-items: center; min-height: 28px; margin-right: 1rem; }
 .flagship-card h2 { text-wrap: balance; }
 :lang(ja) > body .flagship-card h2 { word-break: auto-phrase; }
+
+/* Case studies run story, demo, then technical notes. This line marks where the notes start. */
+.case-panel > p.case-part { max-width: none; margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+/* Narrow figures swap the wide diagram for the same boxes as a readable vertical flow. */
+.arch-figure { container-type: inline-size; }
+.arch-steps { display: none; }
+@container (max-width: 700px) {
+  .arch-figure > svg { display: none; }
+  .arch-steps { display: block; }
+}
+.arch-steps ol { display: grid; gap: 1.9rem; margin: 0; padding: 0; list-style: none; }
+.arch-steps li { position: relative; display: grid; gap: .5rem; }
+.arch-steps li + li::before { content: ""; position: absolute; top: -1.55rem; left: 50%; width: .6rem; height: .6rem; border: solid var(--area-accent-dark); border-width: 0 2px 2px 0; transform: translateX(-50%) rotate(45deg); }
+.arch-step { min-width: 0; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); overflow-wrap: anywhere; }
+.arch-step.accent { border-color: var(--area-accent); background: var(--area-accent-soft); }
+.arch-step b { display: block; color: var(--ink); font-size: .95rem; line-height: 1.4; }
+.arch-step span { display: block; margin-top: .2rem; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.arch-step > ol { margin-top: .75rem; }
+.case-panel .arch-steps > p { margin: 1.4rem 0 .5rem; color: var(--ink); font-size: .9rem; font-weight: 600; }
+.arch-side { display: grid; gap: .5rem; }
+.project-picks { margin-bottom: 1.75rem; }
+.project-picks h2 { margin-bottom: .6rem; font-size: 1.18rem; letter-spacing: -.02em; }
+.project-picks ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+.project-picks li { padding: .5rem 0 .75rem; border-top: 1px solid var(--line); }
+.project-picks a { display: inline-flex; align-items: center; gap: .2rem; min-height: 44px; font-weight: 700; }
+.project-picks p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; word-break: keep-all; }

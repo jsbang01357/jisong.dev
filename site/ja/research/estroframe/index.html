@@ -159,10 +159,14 @@
         <header class="landing-heading"><h1>EstroFrameの研究</h1></header>
         <p class="page-intro">術前にエストラジオールの投与を中止した後の濃度変化を薬物動態モデルで調べました。</p>
         <article class="case-panel panel" id="english">
-          <div class="case-toc" role="region" aria-label="セクション移動"><span class="case-toc-label">目次</span><a href="#manuscript">論文PDF</a><a href="#curve">Bateman試算</a><a href="#research-method">数式・表・図</a><a href="#research-output">AsiaPATH 2026</a></div>
+          <div class="case-toc" role="region" aria-label="セクション移動"><span class="case-toc-label">目次</span><a href="#research-question">研究の問い</a><a href="#curve">Bateman試算</a><a href="#manuscript">論文PDF</a><a href="#research-method">数式・表・図</a><a href="#research-output">AsiaPATH 2026</a></div>
           <section aria-labelledby="research-question">
-            <h2 id="research-question">研究の問いと論文原稿</h2>
+            <h2 id="research-question">研究の問い</h2>
             <p>女性化ホルモン療法（GAHT）において、製剤・用量・投与間隔・採血タイミング・術前休薬によって血中エストラジオール濃度はどう推移するのでしょうか。ブラックボックス予測ではなく仮定を直接検証できる1コンパートメントBateman基盤を設計し、合成コホート（120名・297回採血）によるインシリコ実行可能性（in silico feasibility）研究をまとめました。</p>
+          </section>
+          <section class="experiment lab" id="curve" data-demo="curve" hidden></section>
+          <section aria-labelledby="paper-title">
+            <h2 id="paper-title">プレプリント原稿</h2>
             <div class="paper-card" id="manuscript">
               <p class="paper-kicker">ZENODO PREPRINT · DOI 10.5281/zenodo.25673703 · 13 PAGES</p>
               <h3 class="paper-title" lang="en">EstroFrame: An Open, Literature-Informed Pharmacokinetic Framework for Simulating Serum Estradiol in Feminizing Gender-Affirming Hormone Therapy – An In Silico Feasibility Study Using a Synthetic Cohort</h3>
@@ -174,7 +178,7 @@
               </div>
             </div>
           </section>
-          <section class="experiment lab" id="curve" data-demo="curve" hidden></section>
+          <p class="case-part">ここからは、モデルの数式と検証結果です。</p>
           <section aria-labelledby="research-method">
             <h2 id="research-method">薬物動態モデル数式と合成コホート検証</h2>
             <p class="eyebrow">1コンパートメントBateman＋重ね合わせ · Newton-Raphson解法 · 120名/297件合成検証 · React+FastAPI v2.0</p>
@@ -272,6 +276,7 @@
                 <path class="arch-arrow-muted" d="M338 124 V164"/>
                 <path class="arch-arrow-muted" d="M563 116 V164"/>
               </svg>
+              <div class="arch-steps"><ol><li><div class="arch-step"><b>React + TypeScript</b><span>Simulator · Surgery · Safety</span><span>Calibration · Report (PDF/ICS)</span></div></li><li><div class="arch-step accent"><b>FastAPI Core (backend/app)</b><span>HormoneAnalyzer (pk.py)</span><span>1-Comp Bateman + Superposition</span><span>calibration.py · metrics.py</span></div></li><li><div class="arch-step"><b>In Silico Paper</b><span>120 indiv · 297 draws</span><span>3,000 bootstrap · pk2c.py</span></div></li><li><div class="arch-step"><b>Outputs</b><span>Korean PDF · HTML</span><span>ICS · Project JSON</span></div></li></ol><p>あわせてつながるもの</p><div class="arch-side"><div class="arch-step"><b>Numerical Parity Gate (reference/golden_cases/ + pytest)</b><span>EV 10mg q14d · EV 5mg q7d · EC 5mg q7d · Oral 2mg daily · Stop/Resume Surgery vs legacy/streamlit/</span></div></div></div>
               <figcaption>同一オリジンFastAPI＋React構成へ刷新しつつ、5件のゴールデンケースJSONで旧実装との数値一致を自動検証します。</figcaption>
             </figure>
 

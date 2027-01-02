@@ -135,16 +135,10 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <header class="landing-heading"><h1>CleanText</h1><span>Selected Work · Zero-Backend EMR Parser v3.0</span></header>
-        <p class="page-intro">Instead of promising “we never store your clinical notes,” CleanText enforces <code>CSP: connect-src 'none'</code> in HTTP headers so pasted EMR text cannot leave the browser at all.</p>
+        <header class="landing-heading"><h1>CleanText</h1><span>Selected work</span></header>
+        <p class="page-intro">A tool that keeps the sentences when lab results move. What you paste never leaves the browser.</p>
         <article class="case-panel panel">
           <div class="case-toc" role="region" aria-label="Jump to section"><span class="case-toc-label">JUMP</span><a href="#ct-demo">Live parser demo</a><a href="#ct-arch">Zero-backend CSP</a><a href="#ct-modules">Core modules</a><a href="#ct-not-built">Scope boundary</a></div>
-          <div class="eng-kpis" aria-label="CleanText v3.0 key metrics">
-            <div class="eng-kpi"><strong>connect-src none</strong><span>Browser-enforced lock</span><small>public/_headers CSP policy</small></div>
-            <div class="eng-kpi"><strong>1,569 LOC</strong><span>TypeScript core</span><small>5 deterministic modules in src/core/</small></div>
-            <div class="eng-kpi"><strong>4-Way Split</strong><span>Conservative routing</span><small>Quant · Qual · Report · Unparsed</small></div>
-            <div class="eng-kpi"><strong>0 Backend</strong><span>Cloudflare Workers SPA</span><small>Migrated off Streamlit / Cloud Run</small></div>
-          </div>
 
           <section aria-labelledby="ct-demo">
             <h2 id="ct-demo">Interactive extraction example</h2>
@@ -153,8 +147,20 @@
             <p class="caption">Missing units and duplicate entries cannot be verified from a table alone; unparsed lines stay isolated for source comparison.</p>
           </section>
 
+          <div class="profile-actions">
+            <a class="profile-button" href="https://cleantext.jisong.dev/">Open CleanText<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+            <a class="profile-button profile-button-secondary" href="/en/work/medicalframe/">Read MedicalFrame case study →</a>
+          </div>
+          <p class="case-part">From here on: technical notes, for readers who want to see how it is built.</p>
+          <div class="eng-kpis" aria-label="CleanText v3.0 key metrics">
+            <div class="eng-kpi"><strong>connect-src none</strong><span>Browser-enforced lock</span><small>public/_headers CSP policy</small></div>
+            <div class="eng-kpi"><strong>1,569 LOC</strong><span>TypeScript core</span><small>5 deterministic modules in src/core/</small></div>
+            <div class="eng-kpi"><strong>4-Way Split</strong><span>Conservative routing</span><small>Quant · Qual · Report · Unparsed</small></div>
+            <div class="eng-kpi"><strong>0 Backend</strong><span>Cloudflare Workers SPA</span><small>Migrated off Streamlit / Cloud Run</small></div>
+          </div>
           <section aria-labelledby="ct-arch">
             <h2 id="ct-arch">Why we deleted the Python backend in v3.0</h2>
+            <p>Instead of promising “we never store your clinical notes,” CleanText enforces <code>CSP: connect-src 'none'</code> in HTTP headers so pasted EMR text cannot leave the browser at all.</p>
             <p>Earlier versions ran on Streamlit and Cloud Run with Python parsers and openpyxl. While fast to prototype, sending pasted hospital text to any remote server created unnecessary legal and operational exposure. In v3.0 we removed the backend entirely—serving only static React 18 + TypeScript + ExcelJS assets from Cloudflare Workers.</p>
             <figure class="arch-figure">
               <svg viewBox="0 0 820 240" role="img" aria-label="CleanText v3.0 zero-backend architecture diagram: Cloudflare Workers serves static assets only; inside the browser sandbox under connect-src none, deidentifier.ts, labParser.ts, textCleaner.ts, and excelExporter.ts run locally.">
@@ -188,6 +194,7 @@
                 <path class="arch-arrow" d="M598 95 L634 124"/>
                 <path class="arch-arrow" d="M598 174 L634 146"/>
               </svg>
+              <div class="arch-steps"><ol><li><div class="arch-step"><b>Cloudflare Workers</b><span>Static dist/ only</span><span>No POST / No API</span></div></li><li><div class="arch-step accent"><b>Browser Sandbox (CSP: connect-src 'none'; form-action 'none')</b><ol><li><div class="arch-step"><b>deidentifier.ts</b><span>154 LOC · Rule masking</span></div></li><li><div class="arch-step"><b>labParser.ts</b><span>593 LOC · 4-Way parser</span></div><div class="arch-step"><b>textCleaner.ts</b><span>294 LOC · 7-stage SOAP</span></div></li><li><div class="arch-step"><b>excelExporter.ts</b><span>307 LOC · .xlsx / TSV</span></div></li></ol></div></li></ol></div>
               <figcaption>Structural privacy: once static assets load, all parsing, de-identification, and Excel generation happen strictly inside browser memory.</figcaption>
             </figure>
 
@@ -255,10 +262,6 @@
                   <li>Cloud storage, user accounts, or external LLM API calls</li>
                 </ul>
               </div>
-            </div>
-            <div class="profile-actions">
-              <a class="profile-button" href="https://cleantext.jisong.dev/">Open CleanText<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
-              <a class="profile-button profile-button-secondary" href="/en/work/medicalframe/">Read MedicalFrame case study →</a>
             </div>
           </section>
         </article>
