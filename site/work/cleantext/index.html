@@ -135,16 +135,10 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <header class="landing-heading"><h1>CleanText</h1><span>대표작 · 무서버 EMR 파서 v3.0</span></header>
-        <p class="page-intro">“입력 원문을 저장하지 않습니다”라는 문구 대신, 브라우저 <code>CSP: connect-src 'none'</code>으로 외부 네트워크 전송 자체를 원천 차단한 EMR 검사표 변환·텍스트 정리 도구입니다.</p>
+        <header class="landing-heading"><h1>CleanText</h1><span>대표작</span></header>
+        <p class="page-intro">검사 결과를 옮기다 문장이 사라지지 않도록 만든 도구입니다. 입력한 내용은 브라우저 밖으로 나가지 않습니다.</p>
         <article class="case-panel panel">
-          <div class="case-toc" role="region" aria-label="문서 빠른 이동"><span class="case-toc-label">JUMP</span><a href="#ct-demo">분류 데모</a><a href="#ct-arch">무서버 CSP 구조</a><a href="#ct-modules">코어 모듈</a><a href="#ct-not-built">설계 경계</a></div>
-          <div class="eng-kpis" aria-label="CleanText v3.0 핵심 지표">
-            <div class="eng-kpi"><strong>connect-src none</strong><span>브라우저 강제 무전송</span><small>public/_headers CSP 정책</small></div>
-            <div class="eng-kpi"><strong>1,569 LOC</strong><span>TypeScript 코어</span><small>src/core/ 5개 결정론 모듈</small></div>
-            <div class="eng-kpi"><strong>4-Way Split</strong><span>보수적 검사 분류</span><small>정량 · 정성 · 서술형 · 미분류</small></div>
-            <div class="eng-kpi"><strong>0 Backend</strong><span>Cloudflare Workers SPA</span><small>Streamlit/Cloud Run에서 v3 이전</small></div>
-          </div>
+          <div class="case-toc" role="region" aria-label="문서 빠른 이동"><span class="case-toc-label">바로 가기</span><a href="#ct-demo">분류 데모</a><a href="#ct-arch">무서버 CSP 구조</a><a href="#ct-modules">코어 모듈</a><a href="#ct-not-built">설계 경계</a></div>
 
           <section aria-labelledby="ct-demo">
             <h2 id="ct-demo">가상 검사 결과로 분류 흐름 체험하기</h2>
@@ -153,8 +147,20 @@
             <p class="caption">단위가 빠졌거나 항목이 반복되면 표만 봐서는 판단할 수 없습니다. 미파싱 줄은 별도 격리해 원문과 나란히 확인합니다.</p>
           </section>
 
+          <div class="profile-actions">
+            <a class="profile-button" href="https://cleantext.jisong.dev/">CleanText 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
+            <a class="profile-button profile-button-secondary" href="/work/medicalframe/">MedicalFrame 사례 보기 →</a>
+          </div>
+          <p class="case-part">여기부터는 개발 과정이 궁금한 분을 위한 기술 기록입니다.</p>
+          <div class="eng-kpis" aria-label="CleanText v3.0 핵심 지표">
+            <div class="eng-kpi"><strong>connect-src none</strong><span>브라우저 강제 무전송</span><small>public/_headers CSP 정책</small></div>
+            <div class="eng-kpi"><strong>1,569 LOC</strong><span>TypeScript 코어</span><small>src/core/ 5개 결정론 모듈</small></div>
+            <div class="eng-kpi"><strong>4-Way Split</strong><span>보수적 검사 분류</span><small>정량 · 정성 · 서술형 · 미분류</small></div>
+            <div class="eng-kpi"><strong>0 Backend</strong><span>Cloudflare Workers SPA</span><small>Streamlit/Cloud Run에서 v3 이전</small></div>
+          </div>
           <section aria-labelledby="ct-arch">
             <h2 id="ct-arch">왜 Python 서버를 버리고 브라우저로 전부 옮겼는가</h2>
+            <p>“입력 원문을 저장하지 않습니다”라는 문구 대신, 브라우저 <code>CSP: connect-src 'none'</code>으로 외부 네트워크 전송 자체를 원천 차단한 EMR 검사표 변환·텍스트 정리 도구입니다.</p>
             <p>초기 CleanText(v1~v2)는 Streamlit + Python(pandas/openpyxl) 백엔드였습니다. 프로토타입 속도는 빨랐지만, 의료 텍스트를 외부 서버 메모리로 올리는 순간부터 법적·윤리적 책임 경계가 모호해지고 Cloud Run 콜드 스타트·운영 피로가 쌓였습니다. v3.0에서는 <strong>서버 API를 완전히 제거</strong>하고 React 18 + TypeScript + ExcelJS 기반 정적 자산만 Cloudflare Workers로 배포했습니다.</p>
             <figure class="arch-figure">
               <svg viewBox="0 0 820 240" role="img" aria-label="CleanText v3.0 무서버 아키텍처 다이어그램: Cloudflare Workers는 정적 번들만 서빙하고, 브라우저 샌드박스 내부에서 connect-src none 정책 하에 비식별화, 4-way 검사 파서, 7단계 텍스트 정리, ExcelJS 내보내기가 완결됩니다.">
@@ -188,6 +194,7 @@
                 <path class="arch-arrow" d="M598 95 L634 124"/>
                 <path class="arch-arrow" d="M598 174 L634 146"/>
               </svg>
+              <div class="arch-steps"><ol><li><div class="arch-step"><b>Cloudflare Workers</b><span>Static dist/ only</span><span>No POST / No API</span></div></li><li><div class="arch-step accent"><b>Browser Sandbox (CSP: connect-src 'none'; form-action 'none')</b><ol><li><div class="arch-step"><b>deidentifier.ts</b><span>154 LOC · 규칙 기반 마스킹</span></div></li><li><div class="arch-step"><b>labParser.ts</b><span>593 LOC · 4-Way 결정론 파싱</span></div><div class="arch-step"><b>textCleaner.ts</b><span>294 LOC · 7단계 SOAP 정리</span></div></li><li><div class="arch-step"><b>excelExporter.ts</b><span>307 LOC · .xlsx / TSV</span></div></li></ol></div></li></ol></div>
               <figcaption>서버가 입력을 받을 수 없는 물리적 구조: 정적 파일 다운로드 이후 모든 파싱·비식별화·엑셀 생성은 클라이언트 메모리에서만 실행됩니다.</figcaption>
             </figure>
 
@@ -256,10 +263,6 @@
                   <li>클라우드 저장·계정 동기화·외부 LLM API 호출을 추가하지 않음</li>
                 </ul>
               </div>
-            </div>
-            <div class="profile-actions">
-              <a class="profile-button" href="https://cleantext.jisong.dev/">CleanText 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
-              <a class="profile-button profile-button-secondary" href="/work/medicalframe/">MedicalFrame 사례 보기 →</a>
             </div>
           </section>
         </article>

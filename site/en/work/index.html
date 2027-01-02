@@ -70,9 +70,6 @@
     },
     {
       "@id": "https://medicalframe.ai/#organization"
-    },
-    {
-      "@id": "https://jisong.dev/writing/cnc/#book"
     }
   ],
   "hasPart": {
@@ -162,56 +159,51 @@
         <a href="https://github.com/jsbang01357">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
       </header>
       <main id="main" class="content" tabindex="-1">
-        <header class="landing-heading"><h1>Selected work</h1><span>4 Flagship Engineering Cases</span></header>
-        <p class="work-lead">Four systems documented down to real source architecture, synthetic regression benchmarks, security boundaries, and production postmortems. Browse all 39 tools and prototypes in <a href="/en/projects/">Projects</a>.</p>
-        <section class="flagship-grid" aria-label="Four flagship engineering case studies">
+        <header class="landing-heading"><h1>Selected work</h1></header>
+        <p class="work-lead">Four projects that began with a frustration I saw on the wards, a question from class, or an outage of my own. Each one says what I set out to solve and how far I have checked it.</p>
+        <section class="flagship-grid" aria-label="Four selected projects">
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">01 · CLINICAL AI SIDECAR</span><span class="flagship-badge">Synthetic Bench 200/200</span></div>
-            <h2><a href="/en/work/medicalframe/">MedicalFrame · HyperFrame</a></h2>
-            <p class="flagship-thesis">A local-first clinical AI sidecar built beside OpenEMR rather than rewriting the hospital EMR—combining deterministic parsing, HyperSOAP review gates, and signed export boundaries.</p>
-            <figure class="flagship-media"><a href="/en/work/medicalframe/"><img src="/hyperframe-public-demo.webp" width="1440" height="750" alt="HyperFrame workspace and entry point to the HyperEMR public demo"></a></figure>
-            <dl class="spec-strip">
-              <div><dt>Parser / SOAP</dt><dd>200/200 pass</dd></div>
-              <div><dt>EMR Contract</dt><dd>Append-only</dd></div>
-              <div><dt>Mobile Auth</dt><dd>Passkey · AES</dd></div>
+            <h2><a href="/en/work/medicalframe/"><span class="flagship-name">MedicalFrame</span> So nobody has to write the same thing twice</a></h2>
+            <p class="flagship-thesis">During clinical rotations, I saw people retype information that was already in the chart. MedicalFrame drafts from the visit notes, and nothing moves on until a clinician has checked it against the source.</p>
+            <figure class="flagship-media"><a href="/en/work/medicalframe/"><img src="/hyperframe-public-demo.webp" width="1440" height="810" alt="HyperFrame workspace and entry point to the HyperEMR public demo"></a></figure>
+            <dl class="flagship-facts">
+              <div><dt>My role</dt><dd>Founder · product planning and review flow</dd></div>
+              <div><dt>Checked so far</dt><dd>Passed tests on 200 synthetic outpatient records</dd></div>
+              <div><dt>Still unknown</dt><dd>Accuracy and time saved in real care</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/en/work/medicalframe/">Read case study →</a><a href="https://hyperframe.medicalframe.ai/">Public demo<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">02 · PK SIMULATION ENGINE</span><span class="flagship-badge">Zenodo DOI · AsiaPATH 2026</span></div>
-            <h2><a href="/en/research/estroframe/">EstroFrame v2.0</a></h2>
-            <p class="flagship-thesis">Literature-informed 1-compartment Bateman PK engine evaluated across 120 synthetic individuals (297 draws, 5 regimens) in a 13-page feasibility manuscript and rebuilt to React + FastAPI under 5 golden-case oracles.</p>
+            <h2><a href="/en/research/estroframe/"><span class="flagship-name">EstroFrame</span> What happens between two blood tests?</a></h2>
+            <p class="flagship-thesis">This study models how estradiol levels change when dosing stops before surgery. You can change the assumptions yourself and compare the curves.</p>
             <figure class="flagship-media"><a href="/en/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" loading="lazy" alt="EstroFrame pharmacokinetic simulation preview"></a></figure>
-            <dl class="spec-strip">
-              <div><dt>Synthetic Cohort</dt><dd>120 / 297 draws</dd></div>
-              <div><dt>Pooled MAE</dt><dd>105.7 → 102.3</dd></div>
-              <div><dt>Parity Oracles</dt><dd>5 Golden Cases</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>My role</dt><dd>Study design · paper · app development</dd></div>
+              <div><dt>Checked so far</dt><dd>Tested on 120 synthetic patients and 297 blood draws</dd></div>
+              <div><dt>Still unknown</dt><dd>Error on real patient data</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/en/research/estroframe/">Paper &amp; case study →</a><a href="https://doi.org/10.5281/zenodo.25673703">DOI<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a href="/research/estroframe/estroframe-in-silico-manuscript.pdf">PDF ↓</a><a href="https://estroframe.jisong.dev/">Open app<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">03 · ZERO-BACKEND PARSER</span><span class="flagship-badge">CSP connect-src 'none'</span></div>
-            <h2><a href="/en/work/cleantext/">CleanText v3.0</a></h2>
-            <p class="flagship-thesis">Instead of promising “we don’t store your data,” CleanText enforces <code>connect-src 'none'</code> in HTTP CSP headers and splits messy EMR dumps into 4 deterministic buckets inside the browser.</p>
+            <h2><a href="/en/work/cleantext/"><span class="flagship-name">CleanText</span> Keeping the sentences when lab results move</a></h2>
+            <p class="flagship-thesis">Pull out only the numbers and the written findings disappear. CleanText sorts results into four kinds and sets unclear lines aside instead of dropping them. What you paste never leaves the browser.</p>
             <figure class="flagship-media"><a href="/en/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" loading="lazy" alt="CleanText lab table converter and text cleaner preview"></a></figure>
-            <dl class="spec-strip">
-              <div><dt>Network Lock</dt><dd>connect-src none</dd></div>
-              <div><dt>Core Engine</dt><dd>1,569 LOC TS</dd></div>
-              <div><dt>Outputs</dt><dd>4-Way · .xlsx</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>My role</dt><dd>Planning · development</dd></div>
+              <div><dt>Checked so far</dt><dd>Browser policy blocks outbound requests</dd></div>
+              <div><dt>What it won’t do</dt><dd>Label results normal or abnormal</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/en/work/cleantext/">Read case study →</a><a href="https://cleantext.jisong.dev/">Open app<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">04 · EDGE ARCHITECTURE</span><span class="flagship-badge">Production · Zero-Framework</span></div>
-            <h2><a href="/en/work/jisong-dev/">jisong.dev</a></h2>
-            <p class="flagship-thesis">Zero-framework static portfolio unified with a Cloudflare Worker + SQLite Durable Object CMS, SHA-256-deduped R2 backups, trilingual SEO CI, and production auth/DoS postmortems.</p>
+            <h2><a href="/en/work/jisong-dev/"><span class="flagship-name">jisong.dev</span> It worked in Chrome. Only Safari locked me out.</a></h2>
+            <p class="flagship-thesis">This is the site you are reading. I built and run everything from publishing to daily backups, and I kept notes on how I fixed the login failure.</p>
             <figure class="flagship-media"><a href="/en/work/jisong-dev/"><svg viewBox="0 0 640 360" role="img" aria-label="jisong.dev edge architecture blueprint connecting Cloudflare Worker with Static ASSETS, SQLite Durable Object, and R2 backups."><rect width="640" height="360" fill="var(--background)"/><g stroke="var(--line)" stroke-width="1" opacity=".65"><path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360"/></g><rect x="28" y="132" width="128" height="96" rx="12" class="arch-box"/><text x="92" y="172" text-anchor="middle" class="arch-title">Browser / Bot</text><text x="92" y="196" text-anchor="middle" class="arch-sub">KO · EN · JA</text><rect x="210" y="114" width="174" height="132" rx="14" class="arch-box-accent"/><text x="297" y="152" text-anchor="middle" class="arch-accent-text">Cloudflare Worker</text><text x="297" y="178" text-anchor="middle" class="arch-title">posts/worker.js</text><text x="297" y="202" text-anchor="middle" class="arch-sub">run_worker_first</text><text x="297" y="220" text-anchor="middle" class="arch-sub">CSP · CSRF Auth</text><rect x="442" y="38" width="170" height="76" rx="12" class="arch-box"/><text x="527" y="70" text-anchor="middle" class="arch-title">Static ASSETS</text><text x="527" y="92" text-anchor="middle" class="arch-sub">68 HTML · 0 Frameworks</text><rect x="442" y="142" width="170" height="76" rx="12" class="arch-box-accent"/><text x="527" y="173" text-anchor="middle" class="arch-accent-text">SQLite Durable Object</text><text x="527" y="195" text-anchor="middle" class="arch-sub">Journal · Media · Auth</text><rect x="442" y="246" width="170" height="76" rx="12" class="arch-box-muted"/><text x="527" y="278" text-anchor="middle" class="arch-title">R2 Daily Backup</text><text x="527" y="300" text-anchor="middle" class="arch-sub">SHA-256 · 03:00 KST</text><path d="M156 180 H210 M384 150 L442 76 M384 180 H442 M384 210 L442 284" class="arch-arrow"/></svg></a></figure>
-            <dl class="spec-strip">
-              <div><dt>Runtime</dt><dd>Workers · DO · R2</dd></div>
-              <div><dt>Backups</dt><dd>SHA-256 · Daily</dd></div>
-              <div><dt>Verification</dt><dd>13 Python CI</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>My role</dt><dd>Design · development · operations</dd></div>
+              <div><dt>Checked so far</dt><dd>Cause and regression tests are public</dd></div>
             </dl>
-            <div class="flagship-actions"><a class="profile-button" href="/en/work/jisong-dev/">Architecture &amp; postmortems →</a><a href="https://github.com/jsbang01357/jisong.dev">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+            <div class="flagship-actions"><a class="profile-button" href="/en/work/jisong-dev/">How I built and fixed it →</a><a href="https://github.com/jsbang01357/jisong.dev">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
         </section>
         <h2 class="other-heading">More work</h2>
@@ -222,12 +214,11 @@
             <p>The public app lets readers search a draft Korean machine translation of the 73 books of the Catholic Bible and listen by chapter. I built the 66-book edition in the public repository in 2026. Running searches in the browser removes the need for a search server, but requires a download of the text first.</p>
             <a class="repo-link" href="https://github.com/jsbang01357/BibleFrame" aria-label="BibleFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
           <p><a href="/en/work/bibleframe/">Explore the project →</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/cnc.jpg" width="1200" height="630" loading="lazy" alt="Codex, I’m Calling You Choonsik Now book preview">
+          <article class="work illustrated"><img class="thumb" src="/media/click.webp" width="1200" height="630" loading="lazy" alt="Pre-release image for How Should We Click?, showing a draft cover with a cat pondering a computer mouse.">
             <p class="work-kicker"><span class="tile-mark peach" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg></span>Book · Writing</p>
-            <h3><a href="https://cnc.jisong.dev/">Codex, I’m Calling You Choonsik Now<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
-            <p>I started asking an AI for help and ended up giving it a name. This book describes where Choonsik and I got stuck and what I changed each time.</p>
-            <a class="repo-link" href="https://github.com/jsbang01357/codex.jisong.dev" aria-label="Choonsik book website GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
-          <p><a href="/en/writing/cnc/">Explore the book →</a></p></article>
+            <h3><a href="https://cnc.jisong.dev/">How Should We Click?<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
+            <p>How much can you delegate with a simple “Do it for me”? How to delegate work to AI. Due in Korean in February 2027.</p>
+          <p class="pair-link"><a href="https://cnc.jisong.dev/#preview">Read preview ↗</a><a href="https://cnc.jisong.dev/#buy">Get notified ↗</a></p></article>
         </div>
         <p class="case-footer"><a href="/en/books/">Jisong’s Bookshop</a> · <a href="/en/contact/#teaching">Workshop outline</a> · <a href="/en/projects/">View all projects</a></p>
         <section class="about-section" aria-labelledby="about-faq">

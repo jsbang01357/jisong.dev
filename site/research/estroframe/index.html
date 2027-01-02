@@ -159,10 +159,14 @@
         <header class="landing-heading"><h1>EstroFrame 연구</h1></header>
         <p class="page-intro">수술 전 에스트라디올 투약 중단 후의 농도 변화를 약동학 모델로 살피는 연구입니다.</p>
         <article class="case-panel panel">
-          <div class="case-toc" role="region" aria-label="문서 빠른 이동"><span class="case-toc-label">JUMP</span><a href="#manuscript">논문 PDF</a><a href="#curve">Bateman 시뮬레이터</a><a href="#research-method">수식·표·그림</a><a href="#research-output">AsiaPATH 2026</a></div>
+          <div class="case-toc" role="region" aria-label="문서 빠른 이동"><span class="case-toc-label">바로 가기</span><a href="#research-question">연구 질문</a><a href="#curve">Bateman 시뮬레이터</a><a href="#manuscript">논문 PDF</a><a href="#research-method">수식·표·그림</a><a href="#research-output">AsiaPATH 2026</a></div>
           <section aria-labelledby="research-question">
-            <h2 id="research-question">연구 질문과 프리프린트 원고</h2>
+            <h2 id="research-question">연구 질문</h2>
             <p>트랜스여성 호르몬 치료(GAHT)에서 제형·용량·투약 간격·채혈 시점과 수술 전 투약 중단에 따라 혈중 에스트라디올 농도는 어떻게 달라질까요? 블랙박스 예측기 대신 가정을 직접 점검할 수 있는 공개 1-구획 Bateman 약동학 프레임워크를 설계하고, 실제 임상 데이터 적용 전 합성 코호트(120명 · 297회 채혈) 기반 인실리코 타당성(in silico feasibility) 연구를 완료했습니다.</p>
+          </section>
+          <section class="experiment lab" id="curve" data-demo="curve" hidden></section>
+          <section aria-labelledby="paper-title">
+            <h2 id="paper-title">프리프린트 원고</h2>
             <div class="paper-card" id="manuscript">
               <p class="paper-kicker">ZENODO PREPRINT · DOI 10.5281/zenodo.25673703 · 13 PAGES</p>
               <h3 class="paper-title" lang="en">EstroFrame: An Open, Literature-Informed Pharmacokinetic Framework for Simulating Serum Estradiol in Feminizing Gender-Affirming Hormone Therapy – An In Silico Feasibility Study Using a Synthetic Cohort</h3>
@@ -174,7 +178,7 @@
               </div>
             </div>
           </section>
-          <section class="experiment lab" id="curve" data-demo="curve" hidden></section>
+          <p class="case-part">여기부터는 모델의 수식과 검증 결과입니다.</p>
           <section aria-labelledby="research-method">
             <h2 id="research-method">약동학 모델 수식 및 합성 코호트 설계</h2>
             <p class="eyebrow">1-구획 Bateman + 선형 중첩 · Newton-Raphson 역산 · 120명 / 297건 합성 코호트 · React+FastAPI v2.0</p>
@@ -289,6 +293,7 @@
                 <path class="arch-arrow-muted" d="M338 124 V164"/>
                 <path class="arch-arrow-muted" d="M563 116 V164"/>
               </svg>
+              <div class="arch-steps"><ol><li><div class="arch-step"><b>React + TypeScript</b><span>Simulator · Surgery · Safety</span><span>Calibration · Report (PDF/ICS)</span></div></li><li><div class="arch-step accent"><b>FastAPI Core (backend/app)</b><span>HormoneAnalyzer (pk.py)</span><span>1-Comp Bateman + Superposition</span><span>calibration.py · metrics.py</span></div></li><li><div class="arch-step"><b>In Silico Paper</b><span>120 indiv · 297 draws</span><span>3,000 bootstrap · pk2c.py</span></div></li><li><div class="arch-step"><b>Outputs</b><span>Korean PDF · HTML</span><span>ICS · Project JSON</span></div></li></ol><p>함께 연결되는 것</p><div class="arch-side"><div class="arch-step"><b>Numerical Parity Gate (reference/golden_cases/ + pytest)</b><span>EV 10mg q14d · EV 5mg q7d · EC 5mg q7d · Oral 2mg daily · Stop/Resume Surgery vs legacy/streamlit/</span></div></div></div>
               <figcaption>동일 출처(same-origin) FastAPI + React 구조로 재설계하면서도, 5대 Golden-Case JSON 오라클로 기존 Python 시뮬레이션과의 수치 일치를 자동 검증합니다.</figcaption>
             </figure>
 
@@ -324,7 +329,6 @@
             <a href="https://kr.linkedin.com/in/jisongbang#:~:text=Development%20of%20a%20Pharmacokinetic%20Simulation%20Framework%20for%20Perioperative%20Estradiol%20Cessation%20in%20Transfeminine%20Hormone%20Therapy">채택 소식 찾기 · LinkedIn 프로필<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
             <a href="https://orcid.org/0009-0001-5671-3814">ORCID<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a>
           </div>
-          <section id="english" lang="en" class="case-source"><h2>EstroFrame · Pharmacokinetic modeling</h2><p>I developed a simulation to explore how estradiol concentrations change after dosing stops before surgery. The model describes concentration over time. It does not determine individual risk or recommend a stopping interval. The abstract was accepted for an e-poster at AsiaPATH 2026.</p><div class="route-links"><a href="mailto:me@jisong.dev">Contact Jisong</a><a href="/en/">English homepage</a></div></section>
         </article>
         <p class="case-footer"><a href="/projects/">프로젝트 전체 보기</a></p>
       </main>

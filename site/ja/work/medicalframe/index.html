@@ -128,12 +128,7 @@
         <header class="landing-heading"><h1>MedicalFrame</h1><span>代表作</span></header>
         <p class="page-intro">複数の画面で同じ情報を入力する手間を減らすための医療AIプロジェクトです。</p>
         <article class="case-panel panel" id="english">
-          <div class="case-toc" role="region" aria-label="セクション移動"><span class="case-toc-label">JUMP</span><a href="#review">確認デモ</a><a href="#result-title">構成図</a><a href="#mf-bench">合成ベンチ</a><a href="#mf-security">セキュリティ境界</a></div>
-          <section class="experiment lab" id="review" data-demo="review" hidden></section><noscript><section class="review" aria-label="架空の診療メモを確認する例">
-            <div><h2>01 · 元のメモ</h2><p>「記録のコピーを持ってきました。予約は来週のどこかだったと思います」</p></div>
-            <div><h2>02 · 確認用の下書き</h2><p>書類 — 記録のコピーを持参</p><p>予約日　<mark>正確な日付は要確認</mark></p></div>
-          </section></noscript>
-          <p class="caption">流れを示すための架空の例です。実際の製品は下の公開デモでご覧いただけます。</p>
+          <div class="case-toc" role="region" aria-label="セクション移動"><span class="case-toc-label">目次</span><a href="#problem-title">きっかけ</a><a href="#review">確認デモ</a><a href="#result-title">構成図</a><a href="#mf-bench">合成ベンチ</a><a href="#mf-security">セキュリティ境界</a></div>
           <section aria-labelledby="problem-title">
             <h2 id="problem-title">きっかけ</h2>
             <p>実習中、カルテにある情報を探し、整理し、別の画面に打ち直す様子を見ました。自分用に小さなツールを作り、後にMedicalFrameを設立しました。</p>
@@ -143,8 +138,19 @@
             <p class="eyebrow">臨床実習中の個人開発 → 創業後のチーム開発・製品企画と確認手順の設計</p>
             <p>繰り返し発生する業務を洗い出し、取り組む順番を決めます。既存の記録に転記する前に医療者が下書きを確認できるよう、チームで入力情報を整理しています。</p>
           </section>
+          <section class="experiment lab" id="review" data-demo="review" hidden></section><noscript><section class="review" aria-label="架空の診療メモを確認する例">
+            <div><h2>01 · 元のメモ</h2><p>「記録のコピーを持ってきました。予約は来週のどこかだったと思います」</p></div>
+            <div><h2>02 · 確認用の下書き</h2><p>書類 — 記録のコピーを持参</p><p>予約日　<mark>正確な日付は要確認</mark></p></div>
+          </section></noscript>
+          <p class="caption">流れを示すための架空の例です。実際の製品は下の公開デモでご覧いただけます。</p>
           <section><h2>確認の工程を残す理由</h2>
             <p>「来週のどこか」を特定の日付に変えると、原文にない情報が加わります。確認には時間がかかりますが、曖昧な記述を医療者が点検し、修正できます。デモだけでは実務での精度や時間短縮の効果はわかりません。</p></section>
+          <figure class="case-figure">
+            <img src="/hyperframe-public-demo.webp" width="1440" height="810" alt="HyperFrame公開デモの開始画面（韓国語）。HyperEMRデモとCompanion連携デモのボタンがあります。" loading="lazy">
+            <figcaption>HyperFrameの公開デモ。出典はHyperFrameです。</figcaption>
+          </figure>
+          <div class="profile-actions"><a class="profile-button" href="https://hyperframe.medicalframe.ai/">公開デモを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="profile-button profile-button-secondary" href="https://medicalframe.ai/">MedicalFrameのサイト<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
+          <p class="case-part">ここからは、開発の中身を知りたい方のための技術記録です。</p>
           <section aria-labelledby="result-title">
             <h2 id="result-title">システム構成とモジュール境界</h2>
             <p>病院EMRを全面的に書き換えるのではなく、OpenEMRの隣で非破壊サイドカーとして動作する設計を選びました。製品名（<code>HyperFrame</code>・<code>HyperEMR</code>・<code>HyperSOAP</code>・<code>HyperRAG</code>・<code>Companion</code>）と内部パッケージ・<code>/api/*</code>・<code>X-HyperFrame-*</code>ヘッダーの互換性を分離して管理しています。</p>
@@ -190,9 +196,9 @@
                 <path class="arch-arrow-muted" d="M314 122 V164"/>
                 <path class="arch-arrow-muted" d="M488 202 H524"/>
               </svg>
+              <div class="arch-steps"><ol><li><div class="arch-step"><b>OpenEMR (Read-only)</b><span>Encounter Context · O/A</span></div></li><li><div class="arch-step accent"><b>HyperEMR Sidecar (FastAPI)</b><span>Deterministic Core + HyperSOAP</span><span>De-ID · Lab/Med Parser · S/P Merge</span><span>Safety Blocking Flags</span></div></li><li><div class="arch-step accent"><b>Clinician Review Gate</b><span>Source Diff · Review Sign-off</span></div></li><li><div class="arch-step"><b>Append-only Export</b><span>note_sha256 · idempotent</span></div></li></ol><p>あわせてつながるもの</p><div class="arch-side"><div class="arch-step"><b>HyperFrame Companion (Flutter + Pigeon)</b><span>Credential Manager Passkey · Keystore AES-256-GCM</span><span>5m 1-time pair · synthetic summary only</span></div><div class="arch-step"><b>HyperRAG (Haystack · Provenance-first)</b><span>Policy-aware retrieval · Citation provenance</span><span>Zero provider/HMAC keys in mobile client</span></div></div></div>
               <figcaption>OpenEMR DBを直接変更せず、読み取り専用収集 → 決定論的構造化 → 医師署名 → ハッシュ・冪等キー付きappend-only出力の順序を強制します。</figcaption>
             </figure>
-            <div class="profile-actions"><a class="profile-button" href="https://hyperframe.medicalframe.ai/">公開デモを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a class="profile-button profile-button-secondary" href="https://medicalframe.ai/">MedicalFrameのサイト<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </section>
 
           <section aria-labelledby="mf-bench">
@@ -252,10 +258,6 @@
               </div>
             </div>
           </section>
-          <figure class="case-figure">
-            <img src="/hyperframe-public-demo.webp" width="1440" height="750" alt="各ツールを表示するHyperFrameのデモ" loading="lazy">
-            <figcaption>HyperFrameの公開デモ。出典はHyperFrameです。</figcaption>
-          </figure>
 
         </article>
         <p class="case-footer"><a href="/ja/work/">代表作に戻る</a></p>
