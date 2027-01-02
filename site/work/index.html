@@ -70,9 +70,6 @@
     },
     {
       "@id": "https://medicalframe.ai/#organization"
-    },
-    {
-      "@id": "https://jisong.dev/writing/cnc/#book"
     }
   ],
   "hasPart": {
@@ -179,53 +176,48 @@
       </header>
       <main id="main" class="content" tabindex="-1">
         <header class="landing-heading"><h1>대표 작업</h1><span>4대 엔지니어링 사례</span></header>
-        <p class="work-lead">실제 코드베이스·회귀 벤치마크·보안 경계·운영 포스트모텀까지 검증할 수 있는 4개 핵심 시스템을 먼저 정리했습니다. 전체 39개 실험·도구 목록은 <a href="/projects/">프로젝트</a>에서 볼 수 있습니다.</p>
+        <p class="work-lead">병원에서 본 불편, 수업에서 생긴 궁금증, 직접 겪은 장애에서 시작한 작업 네 가지입니다. 무엇을 풀었고 어디까지 확인했는지 적었습니다.</p>
         <section class="flagship-grid" aria-label="4대 대표 엔지니어링 사례">
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">01 · 진료 기록 검토</span><span class="flagship-badge">Synthetic Bench 200/200</span></div>
-            <h2><a href="/work/medicalframe/">MedicalFrame · HyperFrame</a></h2>
-            <p class="flagship-thesis">병원 EMR을 갈아엎지 않고 OpenEMR 옆에서 비파괴 사이드카로 작동하며, 결정론적 파싱·HyperSOAP 초안·의료진 검토 서명 경계를 지키는 임상 AI 워크스페이스입니다.</p>
+            <h2><a href="/work/medicalframe/"><span class="flagship-name">MedicalFrame</span> 같은 내용을 두 번 쓰지 않도록</a></h2>
+            <p class="flagship-thesis">병원 실습 중에 이미 기록에 있는 내용을 다른 화면에 다시 입력하는 일을 봤습니다. 진료 메모로 초안을 만들고, 의료진이 원문과 대조한 뒤에만 넘기도록 했습니다.</p>
             <figure class="flagship-media"><a href="/work/medicalframe/"><img src="/hyperframe-public-demo.webp" width="1440" height="810" alt="HyperFrame 작업 공간과 HyperEMR 공개 데모 진입 화면"></a></figure>
-            <dl class="spec-strip">
-              <div><dt>합성 파서/SOAP</dt><dd>200/200 통과</dd></div>
-              <div><dt>EMR 계약</dt><dd>Append-only</dd></div>
-              <div><dt>모바일 보안</dt><dd>Passkey · AES</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>제 역할</dt><dd>창업자 · 제품 기획과 검토 흐름 설계</dd></div>
+              <div><dt>확인한 것</dt><dd>가상 외래 기록 200건 검사 통과</dd></div>
+              <div><dt>아직 모르는 것</dt><dd>실제 진료에서의 정확도와 시간 절감</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/work/medicalframe/">케이스 스터디 읽기 →</a><a href="https://hyperframe.medicalframe.ai/">공개 데모<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">02 · 약동학 시뮬레이션</span><span class="flagship-badge">Zenodo DOI · AsiaPATH 2026</span></div>
-            <h2><a href="/research/estroframe/">EstroFrame v2.0</a></h2>
-            <p class="flagship-thesis">5개 투약 경로의 에스트라디올 농도 곡선을 1-구획 Bateman 모델과 Newton-Raphson 역산으로 시뮬레이션하고, 120명·297건 합성 코호트 논문 및 React+FastAPI v2.0으로 검증한 연구 플랫폼입니다.</p>
+            <h2><a href="/research/estroframe/"><span class="flagship-name">EstroFrame</span> 혈액검사 두 번 사이에는 무슨 일이 있었을까?</a></h2>
+            <p class="flagship-thesis">에스트라디올 투약을 수술 전에 멈추면 혈중 농도가 어떻게 달라지는지 계산하는 연구입니다. 가정을 직접 바꿔 보며 곡선을 비교할 수 있습니다.</p>
             <figure class="flagship-media"><a href="/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" loading="lazy" alt="EstroFrame 약동학 시뮬레이션 미리보기"></a></figure>
-            <dl class="spec-strip">
-              <div><dt>합성 코호트</dt><dd>120명 · 297건</dd></div>
-              <div><dt>통합 MAE</dt><dd>105.7 → 102.3</dd></div>
-              <div><dt>회귀 오라클</dt><dd>5 Golden Cases</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>제 역할</dt><dd>연구 설계 · 논문 · 앱 개발</dd></div>
+              <div><dt>확인한 것</dt><dd>가상 환자 120명, 채혈 297회로 시험</dd></div>
+              <div><dt>아직 모르는 것</dt><dd>실제 환자 데이터에서의 오차</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/research/estroframe/">논문·케이스 스터디 →</a><a href="https://doi.org/10.5281/zenodo.25673703">DOI<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a href="/research/estroframe/estroframe-in-silico-manuscript.pdf">PDF ↓</a><a href="https://estroframe.jisong.dev/">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">03 · 서버 없는 기록 정리</span><span class="flagship-badge">CSP connect-src 'none'</span></div>
-            <h2><a href="/work/cleantext/">CleanText v3.0</a></h2>
-            <p class="flagship-thesis">“서버에 저장하지 않습니다”라는 약속 대신 브라우저 CSP로 외부 통신 자체를 차단하고, 정량·정성·서술형·미분류 4갈래로 EMR 텍스트를 결정론적으로 파싱합니다.</p>
+            <h2><a href="/work/cleantext/"><span class="flagship-name">CleanText</span> 검사 결과를 옮기다 문장이 사라지지 않도록</a></h2>
+            <p class="flagship-thesis">숫자만 뽑으면 글로 적힌 소견이 빠집니다. 결과를 네 종류로 나누고, 애매한 줄은 버리지 않고 따로 보여 줍니다. 입력한 내용은 브라우저 밖으로 나가지 않습니다.</p>
             <figure class="flagship-media"><a href="/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" loading="lazy" alt="CleanText 검사표 변환 및 텍스트 정리 미리보기"></a></figure>
-            <dl class="spec-strip">
-              <div><dt>네트워크 차단</dt><dd>connect-src none</dd></div>
-              <div><dt>코어 로직</dt><dd>1,569 LOC TS</dd></div>
-              <div><dt>출력 파이프라인</dt><dd>4-Way · .xlsx</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>제 역할</dt><dd>기획 · 개발</dd></div>
+              <div><dt>확인한 것</dt><dd>외부 전송을 브라우저 설정으로 차단</dd></div>
+              <div><dt>하지 않는 것</dt><dd>정상·이상 자동 판정</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/work/cleantext/">케이스 스터디 읽기 →</a><a href="https://cleantext.jisong.dev/">앱 열기<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">04 · 이 사이트의 구조</span><span class="flagship-badge">Production · Zero-Framework</span></div>
-            <h2><a href="/work/jisong-dev/">jisong.dev</a></h2>
-            <p class="flagship-thesis">프레임워크 없이 정적 HTML과 Cloudflare Worker + SQLite Durable Object CMS, R2 중복제거 백업, 3개 국어 SEO CI를 통합 운영하며 Safari 인증 장애와 전역 잠금 취약점을 해결한 기록입니다.</p>
+            <h2><a href="/work/jisong-dev/"><span class="flagship-name">jisong.dev</span> Chrome에서는 되는데 Safari에서만 막혔습니다</a></h2>
+            <p class="flagship-thesis">지금 보고 계신 사이트입니다. 글 발행부터 매일 백업까지 직접 만들어 운영하고, 로그인 장애를 고친 과정도 남겼습니다.</p>
             <figure class="flagship-media"><a href="/work/jisong-dev/"><svg viewBox="0 0 640 360" role="img" aria-label="jisong.dev 엣지 아키텍처 블루프린트: Cloudflare Worker가 Static ASSETS, SQLite Durable Object, R2 백업을 연결합니다."><rect width="640" height="360" fill="var(--background)"/><g stroke="var(--line)" stroke-width="1" opacity=".65"><path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360"/></g><rect x="28" y="132" width="128" height="96" rx="12" class="arch-box"/><text x="92" y="172" text-anchor="middle" class="arch-title">Browser / Bot</text><text x="92" y="196" text-anchor="middle" class="arch-sub">KO · EN · JA</text><rect x="210" y="114" width="174" height="132" rx="14" class="arch-box-accent"/><text x="297" y="152" text-anchor="middle" class="arch-accent-text">Cloudflare Worker</text><text x="297" y="178" text-anchor="middle" class="arch-title">posts/worker.js</text><text x="297" y="202" text-anchor="middle" class="arch-sub">run_worker_first</text><text x="297" y="220" text-anchor="middle" class="arch-sub">CSP · CSRF Auth</text><rect x="442" y="38" width="170" height="76" rx="12" class="arch-box"/><text x="527" y="70" text-anchor="middle" class="arch-title">Static ASSETS</text><text x="527" y="92" text-anchor="middle" class="arch-sub">68 HTML · 0 Frameworks</text><rect x="442" y="142" width="170" height="76" rx="12" class="arch-box-accent"/><text x="527" y="173" text-anchor="middle" class="arch-accent-text">SQLite Durable Object</text><text x="527" y="195" text-anchor="middle" class="arch-sub">Journal · Media · Auth</text><rect x="442" y="246" width="170" height="76" rx="12" class="arch-box-muted"/><text x="527" y="278" text-anchor="middle" class="arch-title">R2 Daily Backup</text><text x="527" y="300" text-anchor="middle" class="arch-sub">SHA-256 · 03:00 KST</text><path d="M156 180 H210 M384 150 L442 76 M384 180 H442 M384 210 L442 284" class="arch-arrow"/></svg></a></figure>
-            <dl class="spec-strip">
-              <div><dt>런타임</dt><dd>Workers · DO · R2</dd></div>
-              <div><dt>백업 무결성</dt><dd>SHA-256 · 매일</dd></div>
-              <div><dt>검증 파이프라인</dt><dd>13 Python CI</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>제 역할</dt><dd>설계 · 개발 · 운영</dd></div>
+              <div><dt>확인한 것</dt><dd>장애 원인과 재발 방지 테스트 공개</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/work/jisong-dev/">아키텍처·포스트모텀 →</a><a href="https://github.com/jsbang01357/jisong.dev">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
@@ -238,12 +230,11 @@
             <p>공개 앱에서 가톨릭 성경 73권의 한국어 기계번역 초안을 구절로 찾고, 한 장씩 이어 들을 수 있습니다. 공개 저장소는 2026년에 만든 66권 검색판입니다. 브라우저에서 검색하도록 만들어 서버 없이도 쓸 수 있지만, 먼저 본문 데이터를 내려받아야 합니다.</p>
             <a class="repo-link" href="https://github.com/jsbang01357/BibleFrame" aria-label="BibleFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
           <p><a href="/work/bibleframe/">제작 과정 보기 →</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/cnc.jpg" width="1200" height="630" loading="lazy" alt="《Codex, 니 이름은 이제부터 춘식이야》 책 소개 미리보기">
+          <article class="work illustrated"><img class="thumb" src="/media/click.webp" width="1200" height="630" loading="lazy" alt="《어떻게 딸깍할 것인가》 출간 전 미리보기 이미지. 마우스 앞에서 고민하는 고양이가 그려진 표지 시안입니다.">
             <p class="work-kicker"><span class="tile-mark peach" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg></span>책 · 집필</p>
-            <h3><a href="https://cnc.jisong.dev/">Codex, 니 이름은 이제부터 춘식이야<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
-            <p>AI에게 일을 맡기다가 이름까지 붙였습니다. 춘식이와 일하면서 어디서 막혔고, 그때마다 뭘 바꿨는지 쓴 책입니다.</p>
-            <a class="repo-link" href="https://github.com/jsbang01357/codex.jisong.dev" aria-label="춘식이 책 사이트 GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
-          <p><a href="/writing/cnc/">책 살펴보기 →</a></p></article>
+            <h3><a href="https://cnc.jisong.dev/">어떻게 딸깍할 것인가<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
+            <p>“해줘” 한마디로 어디까지 맡길 수 있을까? AI에게 제대로 일을 맡기는 기술. 2027년 2월 출간 예정입니다.</p>
+          <p class="pair-link"><a href="https://cnc.jisong.dev/#preview">미리 읽기 ↗</a><a href="https://cnc.jisong.dev/#buy">출간 알림 ↗</a></p></article>
         </div>
         <p class="case-footer"><a href="/books/">지송 책방</a> · <a href="/contact/#teaching">강의안 예시</a> · <a href="/projects/">프로젝트 전체 보기</a></p>
       <section class="about-section" aria-labelledby="about-faq">

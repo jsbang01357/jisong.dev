@@ -70,9 +70,6 @@
     },
     {
       "@id": "https://medicalframe.ai/#organization"
-    },
-    {
-      "@id": "https://jisong.dev/writing/cnc/#book"
     }
   ],
   "hasPart": {
@@ -163,53 +160,48 @@
       </header>
       <main id="main" class="content" tabindex="-1">
         <header class="landing-heading"><h1>主な取り組み</h1><span>4大エンジニアリング事例</span></header>
-        <p class="work-lead">実際のコードベース・回帰ベンチマーク・セキュリティ境界・運用ポストモーテムまで検証できる4つの主要システムをまとめました。全39件の試作・ツール一覧は<a href="/ja/projects/">プロジェクト</a>にあります。</p>
+        <p class="work-lead">病院で見た不便、授業で生まれた疑問、自分で経験した障害から始まった4つの取り組みです。何を解決し、どこまで確かめたのかを書きました。</p>
         <section class="flagship-grid" aria-label="4大エンジニアリング事例">
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">01 · 診療記録のレビュー</span><span class="flagship-badge">合成ベンチ 200/200</span></div>
-            <h2><a href="/ja/work/medicalframe/">MedicalFrame · HyperFrame</a></h2>
-            <p class="flagship-thesis">既存EMRを丸ごと作り直すのではなく、OpenEMRの隣で非破壊サイドカーとして動作し、決定論的パース・HyperSOAP下書き・医師の確認署名境界を守る臨床AI環境です。</p>
+            <h2><a href="/ja/work/medicalframe/"><span class="flagship-name">MedicalFrame</span> 同じ内容を二度書かなくて済むように</a></h2>
+            <p class="flagship-thesis">病院実習中、すでに記録にある内容を別の画面へ入力し直す場面を見ました。診療メモから下書きを作り、医療者が原文と照合した後にだけ次へ渡します。</p>
             <figure class="flagship-media"><a href="/ja/work/medicalframe/"><img src="/hyperframe-public-demo.webp" width="1440" height="810" alt="HyperFrameの作業画面とHyperEMRのデモへの入口"></a></figure>
-            <dl class="spec-strip">
-              <div><dt>合成パーサ/SOAP</dt><dd>200/200 合格</dd></div>
-              <div><dt>EMR契約</dt><dd>Append-only</dd></div>
-              <div><dt>モバイル認証</dt><dd>Passkey · AES</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>私の役割</dt><dd>創業者 · 製品企画と確認フローの設計</dd></div>
+              <div><dt>確かめたこと</dt><dd>架空の外来記録200件のテストに合格</dd></div>
+              <div><dt>まだ分からないこと</dt><dd>実際の診療での正確さと時間短縮</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/ja/work/medicalframe/">ケーススタディを読む →</a><a href="https://hyperframe.medicalframe.ai/">公開デモ<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">02 · 薬物動態シミュレーション</span><span class="flagship-badge">Zenodo DOI · AsiaPATH 2026</span></div>
-            <h2><a href="/ja/research/estroframe/">EstroFrame v2.0</a></h2>
-            <p class="flagship-thesis">5経路の血中エストラジオール濃度推移を1コンパートメントBateman式とNewton-Raphson法で解析し、120名・297件の合成コホート論文およびReact+FastAPI v2.0で検証した研究基盤です。</p>
+            <h2><a href="/ja/research/estroframe/"><span class="flagship-name">EstroFrame</span> 2回の血液検査の間に何が起きたのか？</a></h2>
+            <p class="flagship-thesis">手術前にエストラジオールの投与を止めると、血中濃度がどう変わるかを計算する研究です。仮定を変えながら曲線を比べられます。</p>
             <figure class="flagship-media"><a href="/ja/research/estroframe/"><img src="/media/estro.jpg" width="1200" height="630" loading="lazy" alt="EstroFrame薬物動態シミュレーション画面"></a></figure>
-            <dl class="spec-strip">
-              <div><dt>合成コホート</dt><dd>120名 · 297件</dd></div>
-              <div><dt>全体MAE</dt><dd>105.7 → 102.3</dd></div>
-              <div><dt>回帰オラクル</dt><dd>5 Golden Cases</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>私の役割</dt><dd>研究設計 · 論文 · アプリ開発</dd></div>
+              <div><dt>確かめたこと</dt><dd>仮想患者120名、採血297回で試験</dd></div>
+              <div><dt>まだ分からないこと</dt><dd>実際の患者データでの誤差</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/ja/research/estroframe/">論文・事例を読む →</a><a href="https://doi.org/10.5281/zenodo.25673703">DOI<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a><a href="/research/estroframe/estroframe-in-silico-manuscript.pdf">PDF ↓</a><a href="https://estroframe.jisong.dev/">アプリを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">03 · サーバー不要の記録整理</span><span class="flagship-badge">CSP connect-src 'none'</span></div>
-            <h2><a href="/ja/work/cleantext/">CleanText v3.0</a></h2>
-            <p class="flagship-thesis">「保存しません」という約束ではなくブラウザCSPで外部送信そのものを遮断し、定量・定性・所見・未分類の4系統へEMRテキストを決定論的に分解します。</p>
+            <h2><a href="/ja/work/cleantext/"><span class="flagship-name">CleanText</span> 検査結果を移すとき、文章が消えないように</a></h2>
+            <p class="flagship-thesis">数字だけを抜き出すと、文章で書かれた所見が抜け落ちます。結果を4種類に分け、判断しにくい行は捨てずに別に表示します。入力した内容はブラウザの外に出ません。</p>
             <figure class="flagship-media"><a href="/ja/work/cleantext/"><img src="/media/clean.jpg" width="1200" height="630" loading="lazy" alt="CleanText検査表変換とテキスト整形画面"></a></figure>
-            <dl class="spec-strip">
-              <div><dt>通信遮断</dt><dd>connect-src none</dd></div>
-              <div><dt>コア実装</dt><dd>1,569 LOC TS</dd></div>
-              <div><dt>出力</dt><dd>4分類 · .xlsx</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>私の役割</dt><dd>企画 · 開発</dd></div>
+              <div><dt>確かめたこと</dt><dd>外部送信をブラウザの設定で遮断</dd></div>
+              <div><dt>しないこと</dt><dd>正常・異常の自動判定</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/ja/work/cleantext/">ケーススタディを読む →</a><a href="https://cleantext.jisong.dev/">アプリを開く<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
           <article class="flagship-card">
-            <div class="flagship-top"><span class="flagship-index">04 · このサイトの構造</span><span class="flagship-badge">Production · Zero-Framework</span></div>
-            <h2><a href="/ja/work/jisong-dev/">jisong.dev</a></h2>
-            <p class="flagship-thesis">フレームワークなしの静的HTMLとCloudflare Worker＋SQLite Durable Object CMS、R2重複排除バックアップ、3言語SEO CIを統合運用し、Safari認証障害とロックアウトDoSを解決した設計記です。</p>
+            <h2><a href="/ja/work/jisong-dev/"><span class="flagship-name">jisong.dev</span> Chromeでは動くのに、Safariだけ入れませんでした</a></h2>
+            <p class="flagship-thesis">いまご覧のサイトです。記事の公開から毎日のバックアップまで自分で作って運用し、ログイン障害を直した過程も残しました。</p>
             <figure class="flagship-media"><a href="/ja/work/jisong-dev/"><svg viewBox="0 0 640 360" role="img" aria-label="jisong.devエッジアーキテクチャ図：Cloudflare WorkerがStatic ASSETS、SQLite Durable Object、R2バックアップを接続します。"><rect width="640" height="360" fill="var(--background)"/><g stroke="var(--line)" stroke-width="1" opacity=".65"><path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360"/></g><rect x="28" y="132" width="128" height="96" rx="12" class="arch-box"/><text x="92" y="172" text-anchor="middle" class="arch-title">Browser / Bot</text><text x="92" y="196" text-anchor="middle" class="arch-sub">KO · EN · JA</text><rect x="210" y="114" width="174" height="132" rx="14" class="arch-box-accent"/><text x="297" y="152" text-anchor="middle" class="arch-accent-text">Cloudflare Worker</text><text x="297" y="178" text-anchor="middle" class="arch-title">posts/worker.js</text><text x="297" y="202" text-anchor="middle" class="arch-sub">run_worker_first</text><text x="297" y="220" text-anchor="middle" class="arch-sub">CSP · CSRF Auth</text><rect x="442" y="38" width="170" height="76" rx="12" class="arch-box"/><text x="527" y="70" text-anchor="middle" class="arch-title">Static ASSETS</text><text x="527" y="92" text-anchor="middle" class="arch-sub">68 HTML · 0 Frameworks</text><rect x="442" y="142" width="170" height="76" rx="12" class="arch-box-accent"/><text x="527" y="173" text-anchor="middle" class="arch-accent-text">SQLite Durable Object</text><text x="527" y="195" text-anchor="middle" class="arch-sub">Journal · Media · Auth</text><rect x="442" y="246" width="170" height="76" rx="12" class="arch-box-muted"/><text x="527" y="278" text-anchor="middle" class="arch-title">R2 Daily Backup</text><text x="527" y="300" text-anchor="middle" class="arch-sub">SHA-256 · 03:00 KST</text><path d="M156 180 H210 M384 150 L442 76 M384 180 H442 M384 210 L442 284" class="arch-arrow"/></svg></a></figure>
-            <dl class="spec-strip">
-              <div><dt>ランタイム</dt><dd>Workers · DO · R2</dd></div>
-              <div><dt>バックアップ</dt><dd>SHA-256 · 毎日</dd></div>
-              <div><dt>検証CI</dt><dd>13 Python検証</dd></div>
+            <dl class="flagship-facts">
+              <div><dt>私の役割</dt><dd>設計 · 開発 · 運用</dd></div>
+              <div><dt>確かめたこと</dt><dd>障害の原因と再発防止テストを公開</dd></div>
             </dl>
             <div class="flagship-actions"><a class="profile-button" href="/ja/work/jisong-dev/">設計とポストモーテム →</a><a href="https://github.com/jsbang01357/jisong.dev">GitHub<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></div>
           </article>
@@ -222,12 +214,11 @@
             <p>公開アプリではカトリック聖書73書の韓国語機械翻訳の草稿を検索し、章ごとに聴けます。公開リポジトリは2026年に作った66書版です。ブラウザ内で検索するため、検索サーバーは不要ですが、最初に本文のダウンロードが必要です。</p>
             <a class="repo-link" href="https://github.com/jsbang01357/BibleFrame" aria-label="BibleFrame GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
           <p><a href="/ja/work/bibleframe/">制作の過程 →</a></p></article>
-          <article class="work illustrated"><img class="thumb" src="/media/cnc.jpg" width="1200" height="630" loading="lazy" alt="『Codex、今日から君はチュンシクだ』書籍プレビュー">
+          <article class="work illustrated"><img class="thumb" src="/media/click.webp" width="1200" height="630" loading="lazy" alt="『どう「クリック」するか』刊行前の紹介画像。マウスの前で悩む猫を描いた表紙案です。">
             <p class="work-kicker"><span class="tile-mark peach" aria-hidden="true"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#pen"/></svg></span>書籍 · 執筆</p>
-            <h3><a href="https://cnc.jisong.dev/">Codex、今日から君はチュンシクだ<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
-            <p>AIに手伝いを頼み、やがて名前をつけました。チュンシクとどこで行き詰まり、そのたびに何を変えたのかを書きました。</p>
-            <a class="repo-link" href="https://github.com/jsbang01357/codex.jisong.dev" aria-label="Choonsik book サイト GitHub"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="/icons.svg#code"/></svg>GitHub</a>
-          <p><a href="/ja/writing/cnc/">本を見る →</a></p></article>
+            <h3><a href="https://cnc.jisong.dev/">どう「クリック」するか<svg class="icon outbound" aria-hidden="true" width="20" height="20"><use href="/icons.svg#open"/></svg></a></h3>
+            <p>「やって」の一言でどこまで任せられるか。 AIに仕事を任せる技術。韓国語版は2027年2月刊行予定です。</p>
+          <p class="pair-link"><a href="https://cnc.jisong.dev/#preview">試し読み ↗</a><a href="https://cnc.jisong.dev/#buy">刊行のお知らせ ↗</a></p></article>
         </div>
         <p class="case-footer"><a href="/ja/books/">ジソン書店</a> · <a href="/ja/contact/#teaching">講座の例</a> · <a href="/ja/projects/">全プロジェクトを見る</a></p>
         <section class="about-section" aria-labelledby="about-faq">

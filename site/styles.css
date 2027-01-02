@@ -769,19 +769,12 @@ dialog p { font-size:.9rem; margin:.7rem 0; color:var(--muted); }
     .flagship-card:hover { border-color:var(--blue); transform:translateY(-2px); }
   }
 }
-.flagship-top { display:flex; align-items:center; justify-content:space-between; gap:.65rem; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:.75rem; }
-.flagship-index { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.82rem; font-weight:700; color:var(--blue-dark); letter-spacing:.04em; }
-.flagship-badge { display:inline-flex; align-items:center; padding:.22rem .62rem; border-radius:999px; font-size:.78rem; font-weight:700; background:var(--blue-pale); color:var(--blue-dark); white-space:nowrap; }
 .flagship-card h2 { margin:0; font-size:clamp(1.28rem, 2vw, 1.55rem); line-height:1.3; letter-spacing:-.03em; word-break:keep-all; }
 .flagship-card h2 a { color:var(--ink); text-decoration:none; }
 .flagship-card h2 a:hover, .flagship-card h2 a:focus-visible { color:var(--blue-dark); text-decoration:underline; }
 .flagship-thesis { margin:0; font-size:.97rem; line-height:1.68; color:var(--ink); word-break:keep-all; }
 .flagship-media { margin:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--background); }
 .flagship-media img, .flagship-media svg { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
-.spec-strip { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.5rem; margin:0; padding:.75rem; border:1px solid var(--line); border-radius:12px; background:var(--background); }
-.spec-strip > div { min-width:0; }
-.spec-strip dt { font-size:.78rem; color:var(--muted); font-weight:600; line-height:1.3; }
-.spec-strip dd { margin:.18rem 0 0; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.88rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
 .flagship-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem .9rem; margin-top:auto; padding-top:.25rem; }
 .flagship-actions a { min-height:44px; display:inline-flex; align-items:center; }
 
@@ -949,14 +942,11 @@ html { scroll-padding-top:84px; }
   .locales.mobile a { min-height:44px; min-width:44px; padding:0 .45rem; border-radius:8px; white-space:nowrap; }
 }
 @media(max-width:670px) {
-  .spec-strip { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.45rem .55rem; padding:.65rem .7rem; }
-  .spec-strip dd { font-size:.82rem; }
   .boundary-grid { grid-template-columns:minmax(0, 1fr); }
   .eng-kpis { grid-template-columns:minmax(0, 1fr); }
 }
 @media(max-width:370px) {
   .locales.mobile a { min-width:32px; padding:0 .2rem; font-size:.78rem; }
-  .spec-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
 }
 
 /* ==========================================================================
@@ -1297,27 +1287,6 @@ html { scroll-padding-top:84px; }
       transform: none;
     }
   }
-  .flagship-top {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-  .flagship-index {
-    font-family: var(--font-mono);
-    font-size: .78rem;
-    font-weight: 600;
-    color: var(--card-accent, var(--blue-dark));
-    letter-spacing: .04em;
-  }
-  .flagship-badge {
-    font-family: var(--font-mono);
-    border-radius: var(--radius-xs);
-    background: var(--card-soft, var(--blue-pale));
-    border: 1px solid var(--card-border, var(--blue-border));
-    color: var(--card-accent, var(--blue-dark));
-    font-size: .76rem;
-    font-weight: 600;
-    padding: .2rem .55rem;
-  }
   .flagship-card h2 {
     font-size: clamp(1.3rem, 1.9vw, 1.55rem);
     font-weight: 800;
@@ -1329,14 +1298,6 @@ html { scroll-padding-top:84px; }
     border: 1px solid var(--line);
     background: var(--background);
   }
-  .spec-strip {
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-    background: var(--background);
-    padding: .7rem .85rem;
-  }
-  .spec-strip dt { font-family: var(--font-sans); font-size: .76rem; color: var(--muted); }
-  .spec-strip dd { font-family: var(--font-mono); font-size: .84rem; font-weight: 600; color: var(--ink); }
   .flagship-actions a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
   .flagship-actions a:not(.profile-button) {
     font-size: .88rem;
@@ -1617,3 +1578,14 @@ html { scroll-padding-top:84px; }
 
 /* Text links that stand alone in a work card: 24px minimum target (WCAG 2.5.8). */
 .more-work p > a:only-child { display: inline-flex; align-items: center; min-height: 28px; }
+
+/* /work/ cards: the product name sits inside the heading, then what I did and how far it is checked. */
+.flagship-name { display: block; margin-bottom: .3rem; font-size: .95rem; letter-spacing: 0; color: var(--card-accent, var(--blue-dark)); }
+.flagship-facts { display: grid; margin: 0; border-top: 1px solid var(--line); }
+.flagship-facts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem; padding: .6rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.5; }
+.flagship-facts dt { color: var(--muted); font-weight: 600; }
+.flagship-facts dd { margin: 0; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
+:lang(ja) > body .flagship-facts > div { grid-template-columns: 9rem minmax(0, 1fr); }
+.more-work p.pair-link > a { display: inline-flex; align-items: center; min-height: 28px; margin-right: 1rem; }
+.flagship-card h2 { text-wrap: balance; }
+:lang(ja) > body .flagship-card h2 { word-break: auto-phrase; }
